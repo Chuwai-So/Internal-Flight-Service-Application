@@ -1,5 +1,3 @@
-
-
 | permission                 | agent | sales | manager | captain |
 | -------------------------- | ----- | ----- | ------- | ------- |
 | create indivdual trips     | x     | x     | x       |         |

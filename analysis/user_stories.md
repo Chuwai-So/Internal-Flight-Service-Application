@@ -1,0 +1,3 @@
+- As a **captain**, I want to choose the flights that will be available to be sold in trips, in order to ensure that we clear collaboration with the agency.
+- As a **account manager**, I want to create employee accounts, check the dashboard overviews and grant global discounts, to ensure that everything at the company runs as expected.
+- As a **sales employee**, I want to create 
