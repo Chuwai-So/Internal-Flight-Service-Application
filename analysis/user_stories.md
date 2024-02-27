@@ -1,3 +1,4 @@
 - As a **captain**, I want to choose the flights that will be available to be sold in trips, in order to ensure that we clear collaboration with the agency.
-- As a **account manager**, I want to create employee accounts, check the dashboard overviews and grant global discounts, to ensure that everything at the company runs as expected.
-- As a **sales employee**, I want to create 
+- As a **manager**, I want to create employee accounts, check the dashboard overviews and grant global discounts, to ensure that everything at the company runs as expected.
+- As a **sales employee**, I want to create global discounts and have an overall overview of all flights to base my decisions on, to achieve the maximum possible sales and profit by catering to our customers demands where possible.
+- As an **agent**, I want to be able to offer and sell individual trips based on a set of parameters to the customers at my desk / registry, in order to quickly offer them the trip that best suits their needs.
