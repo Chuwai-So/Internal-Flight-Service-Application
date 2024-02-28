@@ -1,3 +1,4 @@
+
 | permission                 | agent | sales manager | account manager | captain | admin |
 | -------------------------- | ----- | ------------- | --------------- | ------- | ----- |
 | create indivdual trips     | x     | x             | x               |         | x     |
