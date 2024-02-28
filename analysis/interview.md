@@ -64,3 +64,15 @@
  - verifitcation?
  - admin?
  - ui?
+
+Interview Questions for 28.02.2024
+1. Just to be sure: The actual user group of the application consists of 1.Sales Employees / 2. Sales Manager / 3. Account Manager — If not so, what is the functional differences between account manager and Admin?
+2. Does the flight officer have access to the application?
+3. Why do you want this application and not do it in a different way (e.g. Excel sheets)?
+4. Can the application only search for trips, or is it also possible to search for individual flights (e.g. by a flight id)?
+5. Did your expectations change from the last interview?
+6. Do you have an it-specialist in your company for more in dept technical questions?
+7. Does discount such as early bird or late minute discount needs to be automatically set with a fixed timeframe, or does such discounts only applicable by a user every time?
+8. Just to be clear for the general use cases for this application besides creating accounts: 1. Search for different trips, which can be filtered / 2.Checking sales (trip) records / 3.Making new entries of the sales(trip)  records with different filter and also the ability to cancel them.
+9. Who has the access to cancel flights? 
+10. Should we keep the log or storage for all the canceled flights and canceled bookings
