@@ -8,6 +8,8 @@
 6. Do you have an it-specialist in your company for more in dept technical questions?
 7. We have identified these user groups: manager, sales, flight officer
 8. Is the base price per kilometer for economy and business class provided?
+9. Is the business class just economy with all upgrades or is there something like extra service? 
+10. Can you upgrade business class with (e.g. extra leg room) or is it just one standard seat with all upgrades?
 
 
 
