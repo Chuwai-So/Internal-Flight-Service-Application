@@ -7,6 +7,7 @@
 5. Did your expectations change from the last interview?
 6. Do you have an it-specialist in your company for more in dept technical questions?
 7. We have identified these user groups: manager, sales, flight officer
+8. Is the base price per kilometer for economy and business class provided?
 
 
 
