@@ -9,3 +9,6 @@
 - **Captain** ("Flight Officer"): Airline workers that register upcoming flights (Part of the app user?)
 - **Admin**: IT personnel that requires access for maintenance and diagnostic purposes.
 
+#### Trips
+- **Early Bird**
+- **Late Booking**
