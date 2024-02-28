@@ -1,26 +1,32 @@
-# Introduction
-
-### Purpose
-
-### Product scope
-
-### Definitions, acronyms, abbreviations
 
 
-# General Description
 
-### Product perspective
+# 1. Introduction
 
-### Product functions
+### 1.1 Purpose
+The Software Requirements Specification is like a blueprint of the developer team...
 
-### User characteristics
+### 1.2 Product scope
+
+### 1.3 Definitions, acronyms, abbreviations
 
 
-# Specific requirements
 
-### External interface requirements
 
-### Functional requirements
+# 2. General Description
 
-### Software system attributes
+### 2.1 Product perspective
+
+### 2.2 Product functions
+
+### 2.3 User characteristics
+
+
+# 3. Specific requirements
+
+### 3.1 External interface requirements
+
+### 3.2 Functional requirements
+
+### 3.3 Software system attributes
 
