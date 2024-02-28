@@ -80,3 +80,4 @@ Interview Questions for 28.02.2024
 10. Should we keep the log or storage for all the canceled flights and canceled bookings
 11.  Is the business class just economy with all upgrades or is there something like extra service? 
 12. Can you upgrade business class with (e.g. extra leg room) or is it just one standard seat with all upgrades?
+13. Is the dashboard providing information about one flight or information about multiple flights and trips in a given timeframe or both?
