@@ -1,1 +1,2 @@
-![[Domain-Model.jpg]]
+
+[[Domain-Model.jpg]]
