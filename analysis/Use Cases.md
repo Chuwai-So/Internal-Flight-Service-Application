@@ -58,6 +58,24 @@
 	 Description: User of the Application logs out
 
 
+## Search Trip
+	
+	Name: Search trip
+	Actor: Agent
+	Description:  The agent searches for a trip and sees various trips to choose.
+	Precondition: The agent person is logged in.
+	Scenario: 
+		1. System shows option to enter the airport for arrival and destination
+		2. Agent enters start airport and destination
+		3. System shows option to enter arrival date
+		4. Agent enters the date for arrival 
+		5. System shows trips
+		6. System shows option to filter the search
+		7. Agent 
+
+	Result:
+	Extensions: 
+	Exceptions:
 ## Use Case
 	
 	Name: 
@@ -69,3 +87,4 @@
 	Result:
 	Extensions: 
 	Exceptions:
+	
