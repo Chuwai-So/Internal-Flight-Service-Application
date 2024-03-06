@@ -56,4 +56,16 @@
 	 Name: Log Out
 	 Actor: All User
 	 Description: User of the Application logs out
-	 
+
+
+## Use Case
+	
+	Name: 
+	Actor: 
+	Description:  
+	Precondition: 
+	Scenario: 1.
+
+	Result:
+	Extensions: 
+	Exceptions:
