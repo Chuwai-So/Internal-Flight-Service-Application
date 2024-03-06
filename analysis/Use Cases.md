@@ -1,11 +1,9 @@
 
 ### Agent:
 
-- create trip (stops?)
+- create booking (stops?) (giving trip discounts as extensions)
 - search trips
 - filter trips (maybe an extensions)
-- giving trip discounts
-- booking
 - cancelling
 - storing passenger info
 - storing customer info
@@ -34,6 +32,7 @@
 
 
 ### Detailed Use Cases
+<<<<<<< Updated upstream
 ## General Use Case 
 	
 1.Log in
@@ -56,6 +55,7 @@
 	 Name: Log Out
 	 Actor: All User
 	 Description: User of the Application logs out
+<<<<<<< Updated upstream
 	 Precondition: User is logged in
     Scenario: 1. System shows the option for actor to leave the application 
             2. Actor confirms to leave the application
@@ -84,6 +84,29 @@
 	Result:
 	Extensions: 
 	Exceptions:
+
+
+	create booking
+	Name: create booking
+	Actor: Agent
+	Description:  Agent creates a booking out of a trip 
+	Precondition: Log In
+	Scenario:     1. <u>Actor search trips</u>
+			   2. Actor selects one trip based on the users preferences 
+			   3. System displayes the selected trip and ask for the extra information
+			   4. Actor inserts all the extra information that the customer prefers.
+			   5. System asks if the Actor wants to add a trip discount
+			   6. Actor says no and confirms the booking 
+			   7. System saves all this information in the database creating a booking
+			    
+	Result: A booking was created
+	Extensions:     6a Actor confirms that he wants discounts
+						1. System asks for how much discount he wants
+						2. Actor inserts a percentage
+						3. System reduces the final price by the percentage and returns to step 7
+							
+	Exceptions: none
+	
 ## Use Case
 	
 	Name: 
@@ -97,4 +120,8 @@
 	Exceptions:
 =======
 	 Precondition: User 
+=======
+	 
+=======
+>>>>>>> Stashed changes
 >>>>>>> Stashed changes
