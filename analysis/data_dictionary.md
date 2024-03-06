@@ -2,7 +2,7 @@
 | Term                             | Definition                                                                                                                                                                         |
 | -------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Airport**                      | Start-, end-, or checkpoint of a flight.                                                                                                                                           |
-| **Booking**                      | A trip that was booked, bought (and potentially paid) by a customer.                                                                                                               |
+| **Booking**                      | A trip that was booked by a customer.                                                                                                                                              |
 | **Business class**               | A premium seating class for a higher price with extra service.                                                                                                                     |
 | **Cancellation**                 | Refers to nullifying a whole booking and getting a refund.                                                                                                                         |
 | **Customer**                     | A person that books a trip. Doesn't necessarily take it himself.                                                                                                                   |
@@ -19,7 +19,7 @@
 | **Price**                        | Is based on distance and can be changed.                                                                                                                                           |
 | **Refund**                       | The return of money to a customer due to cancellation of the trip.                                                                                                                 |
 | **Ticket**                       | A ticket for an individual flight for an individual passenger. Given out as part of a booking.                                                                                     |
-| **Trips**                        | A flight plan that can be one or more stops in between the point of departure to the destination.                                                                                  |
+| **Trip**                         | A combination of multiple flights, that is only calculated but not stored.                                                                                                         |
 | **Upgrade**                      | Moving to a higher class for an additional cost.                                                                                                                                   |
 
 | User                               | Definition                                                                                                                                                                                                                                  |
