@@ -73,20 +73,38 @@
 	Description:  The agent searches for a trip and sees various trips to choose.
 	Precondition: The agent person is logged in.
 	Scenario: 
-		1. System shows option to enter the airport for arrival and destination
-		2. Agent enters start airport and destination
-		3. System shows option to enter arrival date
-		4. Agent enters the date for arrival 
-		5. System shows trips
-		6. System shows option to filter the search
-		7. Agent 
+		1. System shows option to enter the airport for arrival and destination and 
+		shows a search option
+		3. Agent enters start airport and destination //either he simply cannot enter //the same airport twice or it needs to be an extension 
+		4. System shows option to enter arrival date
+		5. Agent enters the date for arrival 
+		6. Agent chooses the search option
+		7. System shows trips
+	Result: The system shows the trips according the given airport for arrival and 
+	destination and the date.
+	Extensions: none
+	Exceptions: none
 
-	Result:
+##  Filter trip search
+	
+	Name: Filter trip search
+	Actor: Agent
+	Description: Agent filter the search of trips by time of travel, 
+	Precondition: Agent is logged in
+	Scenario: 
+	1. <u>search trip</u>
+	2. System shows option to filter the search by time of travel and by price
+	3. Agent filters by fastest trips
+	4. System shows the trips ascending by time of travel
+	Result: System shows the trips ascending by the selected parameter
 	Extensions: 
-	Exceptions:
+	3a. Agent filters by price
+	1. System shows the trips ascending by price
+	2. Use case ends here
+	Exceptions: none
 
 
-	create booking
+## Create booking
 	Name: create booking
 	Actor: Agent
 	Description:  Agent creates a booking out of a trip 
