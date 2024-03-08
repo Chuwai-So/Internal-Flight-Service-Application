@@ -1,33 +1,32 @@
 
 ### Agent:
 
-- create booking (stops?) (giving trip discounts as extensions)
-- search trips
-- filter trips (maybe an extensions)
-- cancelling
-- storing passenger info
-- storing customer info
+- [ ] create booking (stops?) (giving trip discounts as extensions)
+- [x] search trips
+- [x] filter trips (maybe an extensions)
+- [ ] cancelling
+- [ ] storing passenger info
+- [ ] storing customer info
 
 ### Sales:
 
-- global discounts
-- set price per kilometer
+- [ ] set global discounts
+- [ ] set price per kilometer
 
 ### Admin:
 
-- create account
-- modify accounts(delete/change(e.g. give roles))
-- search employee
+- [ ] create account
+- [ ] modify accounts(delete/change(e.g. give roles))
+- [ ] search employee
 
 ### Accounting:
 
-- view dashboard
+- [ ] view dashboard
 
 ### General Use Cases
 
-- log in
-	- 
-- log out
+- [x] log in
+- [x] log out
 
 
 
@@ -108,32 +107,53 @@
 	Name: create booking
 	Actor: Agent
 	Description:  Agent creates a booking out of a trip 
-	Precondition: Log In
-	Scenario:     1. <u>Actor search trips</u>
+	Precondition: Log In //referring to a use case or a "situation"? log in or Agent //needs to be logged in
+	Scenario:     1. <u>Actor searches trips</u>
 			   2. Actor selects one trip based on the users preferences 
-			   3. System displayes the selected trip and ask for the extra information
+			   3. System displays the selected trip and asks for the extra information
 			   4. Actor inserts all the extra information that the customer prefers.
 			   5. System asks if the Actor wants to add a trip discount
-			   6. Actor says no and confirms the booking 
+			   6. Actor says no and confirms the booking //maybe add the "storing customer information" and or creating passenger list ...
 			   7. System saves all this information in the database creating a booking
+			   
 			    
 	Result: A booking was created
-	Extensions:     6a Actor confirms that he wants discounts
+	Extensions:     6a Actor confirms that he wants a discount
 						1. System asks for how much discount he wants
 						2. Actor inserts a percentage
 						3. System reduces the final price by the percentage and returns to step 7
 							
 	Exceptions: none
+
+## Storing customer information //should this be before or during a booking?!
 	
+Name: Storing customer information
+Actor: Agent
+Description:  Storing all necessary information about the customer
+Precondition: Agent is logged in
+Scenario: 
+	1. System shows option to register a new customer
+	2. Agent chooses option to register a new customer
+	3. System shows fields for entering personal information and shows a confirm option //should this be detailed? entering  first and last name, address, email address and ... is *and* //typically a new step?
+	4. Agent enters personal information
+	5. Agent clicks confirm
+	6. System confirms the new registration of a customer
+Result: A new customer is registered in the system.
+Extensions: 4a. Agent clicks confirm //are these extensions or exceptions?
+			1. System shows error because no information is inserted
+			2. Back to step 3
+		   5a. System shows an error, because of missing or incorrect information
+			1. back to step 3
+Exceptions: none
 ## Use Case
 	
-	Name: 
-	Actor: 
-	Description:  
-	Precondition: 
-	Scenario: 1.
-
-	Result:
-	Extensions: 
-	Exceptions:
+Name: 
+Actor: 
+Description:  
+Precondition: 
+Scenario: 
+	1.
+Result:
+Extensions: 
+Exceptions:
 
