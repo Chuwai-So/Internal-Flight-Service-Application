@@ -24,7 +24,7 @@
 
 ### Accounting:
 
-- [ ] view dashboard
+- [x] view dashboard
 
 ### General Use Cases
 
@@ -297,6 +297,18 @@ Scenario: 1. Actor shows interest in setting price for each flight per KM
           6. Systems asks for confirmation
           7. Actor confirms
 Result: Price per KM is set by the actor
+Exception: none
+Extension: none
+
+### View Dashboard
+
+Name: View Dashboard
+Actor: Accounting manager
+Description: Accounting manager views the dashboard
+Precondition: Accounting manager logged in
+Scenario: 1. Actor shows interest in viewing the dashboard
+		2.System shows the Dashboard
+Result: Accounting manager sees the dashboard
 Exception: none
 Extension: none
 
