@@ -13,8 +13,8 @@
 
 ### Sales:
 
-- [ ] set global discounts
-- [ ] set price per kilometer
+- [x] set global discounts
+- [x] set price per kilometer
 
 ### Admin:
 
@@ -182,6 +182,7 @@ Extensions:
 			2. Back to step 3
 		   5a. System shows an error, because of missing or incorrect information
 			1. back to step 3
+<<<<<<< Updated upstream
 Exceptions: 5a. Agent confirms information
 				5.1 System shows error, because the passenger already exists in the system
 				5.2 <u>edit passenger info</u>
@@ -260,6 +261,47 @@ Extensions: none
 		   
 Exceptions: 4a. System displays that no matching results where found
 				4.1 return to step 3
+=======
+Exceptions: none
+
+### Sales Manager
+ 
+1.Name: Sales manager set global discounts
+ Actor: Sales Manager
+  Description: Sales Manager sets a global discount on all flights
+  Precondition: Sales manager logged in
+  Scenario: 1. Actor shows interest in setting a global discount
+    2. System shows two types of discount for the actor to choose, early bird and last minute
+    3. Actor choose early bird discount type
+    4. System asks for timeframe to be set to define the early bird
+    5. Actor gives the timeframe
+    6. System asks for the discount percentage to be set
+    7. Actor gives the percentage
+    8. System ask for confirmation 
+    9. Actor confirms.
+  Result: Global Discount being set by the actor
+  Extension: 2a System shows two types of discount for the actor to choose, early bird and last minute
+2a.1 Actor choose last minute
+2a.2 go to step 4
+Exceptions: None
+
+2.Name: Sales manager set price per KM
+  Actor: Sales manager
+  Description: Sales manager set price for every flight per KM
+  Precondition: Sales manager logged in
+Scenario: 1. Actor shows interest in setting price for each flight per KM
+          2. System asks for the price to be set
+          3. Actor gives the price
+          4. System asks for the timeframe
+          5. Actor gives the timeframe
+          6. Systems asks for confirmation
+          7. Actor confirms
+Result: Price per KM is set by the actor
+Exception: none
+Extension: none
+
+
+>>>>>>> Stashed changes
 ## Use Case
 	
 Name: 
