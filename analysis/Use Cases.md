@@ -18,13 +18,11 @@
 
 ### Admin:
 
-- [ ] create account
-- [ ] modify accounts(delete/change(e.g. give roles))
-- [ ] search employee
-
+- [x] create account
+- [x] modify accounts(delete/change(e.g. give roles))
 ### Accounting:
 
-- [ ] view dashboard
+- [x] view dashboard
 
 ### General Use Cases
 
@@ -301,16 +299,47 @@ Exception: none
 Extension: none
 
 
->>>>>>> Stashed changes
-## Use Case
-	
-Name: 
-Actor: 
-Description:  
-Precondition: 
-Scenario: 
-	1.
-Result:
-Extensions: 
-Exceptions:
+### Admin
+ 
+1.Name: create account
+ Actor: Admin
+  Description: Admin creates a new account with specific user roles
+  Precondition: Admin has to be logged in 
+  Scenario: 
+    1. Admin wants to create a new account
+    2. System asks for all the account information including the user roles // should that be possible?
+    3. Admin fills in the information 
+    4. Systems aks for confirm 
+    5. Admin confirms
+    6. System stores the account data
+
+  Result: A new account has been created
+  
+  Extension:  None
+  Exceptions: None
+
+
+1.Name: modify accounts
+ Actor: Admin
+  Description: Admin changes information for a already existing account
+  Precondition: Admin has to be logged in 
+  Scenario: 
+    1. Actor wants to edit account data
+    2. System displays all the accounts
+    3. Actor searches trough them by the Employee_Id
+    4. System displays the selected employee
+    5. Actor selects that employee
+    6. System display all related information
+    7. Actor edits informations he wants to change
+    8. System asks for a confirmation
+    9. Actor confirms
+    10. System stores the changes
+    
+  Result: The data for an already existing account has been changed
+  
+  Extension:  None
+  Exceptions: None
+
+
+
 
