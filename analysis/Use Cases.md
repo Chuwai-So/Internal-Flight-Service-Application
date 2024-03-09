@@ -1,12 +1,15 @@
 
 ### Agent:
 
-- [ ] create booking (stops?) (giving trip discounts as extensions)
+- [x] create booking (stops?) (giving trip discounts as extensions)
 - [x] search trips
 - [x] filter trips (maybe an extensions)
-- [ ] cancelling
-- [ ] storing passenger info
-- [ ] storing customer info
+- [x] cancel booking
+- [x] storing new passenger info
+- [x] storing new customer info
+- [x] edit customer info
+- [x] edit passenger info
+- [ ] update booking info ???
 
 ### Sales:
 
@@ -70,11 +73,11 @@
 	Name: Search trip
 	Actor: Agent
 	Description:  The agent searches for a trip and sees various trips to choose.
-	Precondition: The agent person is logged in.
+	Precondition: The agent is logged in.
 	Scenario: 
 		1. System shows option to enter the airport for arrival and destination and 
 		shows a search option
-		3. Agent enters start airport and destination //either he simply cannot enter //the same airport twice or it needs to be an extension 
+		3. Agent enters start point and destination  
 		4. System shows option to enter arrival date
 		5. Agent enters the date for arrival 
 		6. Agent chooses the search option
@@ -92,7 +95,7 @@
 	Precondition: Agent is logged in
 	Scenario: 
 	1. <u>search trip</u>
-	2. System shows option to filter the search by time of travel and by price
+	2. System shows options to filter the search by time of travel and by price
 	3. Agent filters by fastest trips
 	4. System shows the trips ascending by time of travel
 	Result: System shows the trips ascending by the selected parameter
@@ -107,14 +110,16 @@
 	Name: create booking
 	Actor: Agent
 	Description:  Agent creates a booking out of a trip 
-	Precondition: Log In //referring to a use case or a "situation"? log in or Agent //needs to be logged in
+	Precondition: Actor is logged in
 	Scenario:     1. <u>Actor searches trips</u>
 			   2. Actor selects one trip based on the users preferences 
 			   3. System displays the selected trip and asks for the extra information
 			   4. Actor inserts all the extra information that the customer prefers.
 			   5. System asks if the Actor wants to add a trip discount
-			   6. Actor says no and confirms the booking //maybe add the "storing customer information" and or creating passenger list ...
-			   7. System saves all this information in the database creating a booking
+			   6. Actor says no and confirms the booking 
+			   7. <u>Actor storing customer info</u>
+			   8. <u>Actor storing passenger info</u>
+			   9. System saves all this information in the database creating a booking
 			   
 			    
 	Result: A booking was created
@@ -125,26 +130,136 @@
 							
 	Exceptions: none
 
-## Storing customer information //should this be before or during a booking?!
+## Storing new customer information 
 	
-Name: Storing customer information
+Name: Storing new customer information
 Actor: Agent
 Description:  Storing all necessary information about the customer
-Precondition: Agent is logged in
+Precondition: Agent is logged in and in the booking process
 Scenario: 
-	1. System shows option to register a new customer
+	1. System shows option to register a new customer or pick an already existing customer
 	2. Agent chooses option to register a new customer
-	3. System shows fields for entering personal information and shows a confirm option //should this be detailed? entering  first and last name, address, email address and ... is *and* //typically a new step?
+	3. System shows fields for entering personal information 
 	4. Agent enters personal information
-	5. Agent clicks confirm
-	6. System confirms the new registration of a customer
+	5. Agent confirms information
+	6. System stores the customer information
 Result: A new customer is registered in the system.
-Extensions: 4a. Agent clicks confirm //are these extensions or exceptions?
+Extensions:
+		   2a. Agent chooses option to pick an already existing customer
+			   2.1 The system shows an option to search for a customer
+			   2.2 use case ends
+		   4a. Agent clicks confirm 
 			1. System shows error because no information is inserted
 			2. Back to step 3
 		   5a. System shows an error, because of missing or incorrect information
 			1. back to step 3
-Exceptions: none
+Exceptions: 5a. Agent confirms information
+				5.1 System shows error, because the customer already exists in the system
+				5.2 <u>edit customer info</u>
+
+
+
+### Storing new passenger information 
+	
+Name: Storing passenger information
+Actor: Agent
+Description:  Storing all necessary information about the passengers
+Precondition: Agent is logged in and in the booking process
+Scenario: 
+	1. System shows option to register a new passenger or pick an already existing passenger
+	2. Agent chooses option to register a new passenger
+	3. System shows fields for entering personal information 
+	4. Agent enters personal information
+	5. Agent confirms information
+	6. System stores the passenger information
+Result: A new passenger is registered in the system.
+Extensions:
+		   2a. Agent chooses option to pick an already existing passenger
+			   2.1 The system shows an option to search for a passenger
+			   2.2 use case ends
+		   4a. Agent clicks confirm 
+			1. System shows error because no information is inserted
+			2. Back to step 3
+		   5a. System shows an error, because of missing or incorrect information
+			1. back to step 3
+Exceptions: 5a. Agent confirms information
+				5.1 System shows error, because the passenger already exists in the system
+				5.2 <u>edit passenger info</u>
+
+
+## edit customer information
+	
+Name: edit customer information
+Actor: Agent
+Description:  changing already existing information about a customer
+Precondition: Agent is logged in
+Scenario: 
+	1. Actor indicates interest to edit customer information
+	2. System shows all customers
+	3. Actor searches trough them by name
+	4. System displayes matching results
+	5. Actor chooses the right result
+	6. System displays all related information
+	7. Actor updates the information he wants to change
+	8. System asks for a confirmation
+	9. Actor confirms changes
+	10. System updates the information for the specific customer
+	
+Result: The customer information is updated
+Extensions: none
+		   
+Exceptions: 4a. System displays that no matching results where found
+				4.1 return to step 3
+
+
+## edit passenger information
+	
+Name: edit passenger information
+Actor: Agent
+Description:  changing already existing information about a passenger
+Precondition: Agent is logged in
+Scenario: 
+	1. Actor indicates interest to edit passenger information
+	2. System shows all passenger
+	3. Actor searches trough them by name
+	4. System displayes matching results
+	5. Actor chooses the right result
+	6. System displays all related information
+	7. Actor updates the information he wants to change
+	8. System asks for a confirmation
+	9. Actor confirms changes
+	10. System updates the information for the specific passenger
+	
+Result: The passenger information is updated
+Extensions: none
+		   
+Exceptions: 4a. System displays that no matching results where found
+				4.1 return to step 3
+
+
+### cancel Booking
+	
+Name: cancel Booking
+Actor: Agent
+Description: deleting a stored booking
+Precondition: Agent is logged
+Scenario: 
+	1. Actor indicates interest to cancel a booking
+	2. System shows all bookings
+	3. Actor searches trough them by booking number
+	4. System displayes matching results
+	5. Actor chooses the result
+	6. System displays all the related information
+	7. Actor cancelles the booking
+	8. System asks for a confirmation
+	9. Actor confirms
+	10. System deletes the booking 
+	
+Result: The booking has been deleted from the system
+Extensions: none
+		   
+Exceptions: 4a. System displays that no matching results where found
+				4.1 return to step 3
 ## Use Case
 	
 Name: 
