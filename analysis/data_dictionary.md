@@ -18,6 +18,7 @@
 | **Passenger**                    | A person actually taking a flight / trip.                                                                                                                                          |
 | **Price**                        | Is based on distance and can be changed.                                                                                                                                           |
 | **Refund**                       | The return of money to a customer due to cancellation of the trip.                                                                                                                 |
+| **Time Discount (dynamic)**      | Discount based on the time of the booking. (Early Bird / Last Minute)                                                                                                              |
 | **Ticket**                       | A ticket for an individual flight for an individual passenger. Given out as part of a booking.                                                                                     |
 | **Trip**                         | A combination of multiple flights, that is only calculated but not stored.                                                                                                         |
 | **Upgrade**                      | Moving to a higher class for an additional cost.                                                                                                                                   |
