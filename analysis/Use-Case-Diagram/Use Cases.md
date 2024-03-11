@@ -9,7 +9,13 @@
 - [x] storing new customer info
 - [x] edit customer info
 - [x] edit passenger info
-- [ ] update booking info ???
+- [ ] update booking info
+- [ ] delete booking info
+- [ ] search booking
+- [ ] search passenger
+- [ ] search customer
+- [ ] (delete passenger)
+- [ ] (delete customer)
 
 ### Sales:
 
@@ -19,7 +25,10 @@
 ### Admin:
 
 - [x] create account
-- [x] modify accounts(delete/change(e.g. give roles))
+- [ ] update account
+- [ ] search account
+- [ ] delete account
+
 ### Accounting:
 
 - [x] view dashboard
