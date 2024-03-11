@@ -76,7 +76,7 @@
 
 
 ## Search Trip
-	
+	z
 	Name: Search trip
 	Actor: Agent
 	Description:  The agent searches for a trip and sees various trips to choose.
@@ -96,21 +96,21 @@
 
 ##  Filter trip search
 	
-	Name: Filter trip search
-	Actor: Agent
-	Description: Agent filter the search of trips by time of travel, 
-	Precondition: Agent is logged in
-	Scenario: 
-	1. <u>search trip</u>
-	2. System shows options to filter the search by time of travel and by price
-	3. Agent filters by fastest trips
-	4. System shows the trips ascending by time of travel
-	Result: System shows the trips ascending by the selected parameter
-	Extensions: 
-	3a. Agent filters by price
-	1. System shows the trips ascending by price
-	2. Use case ends here
-	Exceptions: none
+Name: Filter trip search
+Actor: Agent
+Description: Agent filter the search of trips by time of travel, 
+Precondition: Agent is logged in
+Scenario: 
+1. <u>search trip</u>
+2. System shows options to filter the search by time of travel and by price
+3. Agent filters by fastest trips
+4. System shows the trips ascending by time of travel
+Result: System shows the trips ascending by the selected parameter
+Extensions: 
+3a. Agent filters by price
+1. System shows the trips ascending by price
+2. Use case ends here
+Exceptions: none
 
 
 ## Create booking

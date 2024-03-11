@@ -1,2 +1,2 @@
-![[Use Case Diagram.png]]
+![[Use-Case-Diagram.png]]
 First Version!
