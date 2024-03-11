@@ -9,7 +9,7 @@
 - [x] storing new customer info
 - [x] edit customer info
 - [x] edit passenger info
-- [ ] update booking info
+- [x] update booking info
 - [ ] delete booking info
 - [ ] search booking
 - [ ] search passenger
@@ -270,6 +270,29 @@ Exceptions: 4a. System displays that no matching results where found
 				4.1 return to step 3
 =======
 Exceptions: none
+
+
+### Update Booking Information
+	
+Name: Update Booking Information
+Actor: Agent
+Description: changing specific informations for a booking
+Precondition: Agent is logged in and a booking has been created
+Scenario: 
+	1. <u>Search for a booking</u>
+	2. Actor selects the booking
+	3. System displays all information for this specific booking
+	4. Actor changes the desired informations
+	5. System asks for a confirm
+	6. Actor confirms
+	7. System stores the changes
+	
+	
+Result: The booking informations have been changed
+Extensions: none
+		   
+Exceptions:
+
 
 ### Sales Manager
  
