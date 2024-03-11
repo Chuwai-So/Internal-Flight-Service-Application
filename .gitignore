@@ -153,4 +153,6 @@ Temporary Items
 
 .obsidian/
 
-.vpp.*
+*.vpp.*
+*.vpd
+*.vpd.*
