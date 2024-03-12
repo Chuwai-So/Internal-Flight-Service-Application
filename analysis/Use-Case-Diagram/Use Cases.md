@@ -194,7 +194,20 @@ Exceptions: 5a. Agent confirms information
 				5.1 System shows error, because the passenger already exists in the system
 				5.2 <u>edit passenger info</u>
 
-
+### Search customer
+ Name: Search customer
+ Actor: Agent 
+ Description: Searching for a customer by the name and birthdate
+ Precondition: Agent is logged in
+ Scenario:
+    1. System shows option to search for customer
+    2. Actor indicates interest to search for a customer
+    3. System shows all customers
+    4. System shows option to filter through the name and birthdate
+    5. Actor enters the name and birthdate
+    6. System displays matching result
+Extension: 
+Exception:
 ## edit customer information
 	
 Name: edit customer information
@@ -203,22 +216,33 @@ Description:  changing already existing information about a customer
 Precondition: Agent is logged in
 Scenario: 
 	1. Actor indicates interest to edit customer information
-	2. System shows all customers
-	3. Actor searches trough them by name
-	4. System displayes matching results
-	5. Actor chooses the right result
-	6. System displays all related information
-	7. Actor updates the information he wants to change
-	8. System asks for a confirmation
-	9. Actor confirms changes
-	10. System updates the information for the specific customer
+	2. <u>search customer</u>
+	3. Actor chooses the right result
+	4. System displays all related information
+	5. Actor updates the information he wants to change
+	6. System asks for a confirmation
+	7. Actor confirms changes
+	8. System updates the information for the specific customer
 	
 Result: The customer information is updated
 Extensions: none
 		   
-Exceptions: 4a. System displays that no matching results where found
-				4.1 return to step 3
+Exceptions:
 
+### Search passenger
+ Name: Search passenger
+ Actor: Agent 
+ Description: Searching for a passenger
+ Precondition: Agent is logged in
+ Scenario:
+    1. System shows option to search for passenger
+    2. Actor indicates interest to search for a passenger
+    3. System shows all passengers
+    4. System shows option to filter through the name and birthdate // do we want that?
+    5. Actor enters the name and birthdate
+    6. System displays matching result
+Extension: 
+Exception:
 
 ## edit passenger information
 	
@@ -244,18 +268,30 @@ Extensions: none
 Exceptions: 4a. System displays that no matching results where found
 				4.1 return to step 3
 
-
+### Search booking
+ Name: Search booking
+ Actor: Agent 
+ Description: Searching for a booking by the booking number
+ Precondition: Agent is logged in
+ Scenario:
+    1. System shows option to search for bookings
+    2. Actor indicates interest to search for a booking
+    3. System shows all bookings
+    4. System shows option to filter through the booking number
+    5. Actor enters a booking number
+    6. System displays matching result
+Extension: 
+Exception:
+ 
 ### cancel Booking
 	
 Name: cancel Booking
 Actor: Agent
 Description: deleting a stored booking
-Precondition: Agent is logged
+Precondition: Agent is logged in
 Scenario: 
 	1. Actor indicates interest to cancel a booking
-	2. System shows all bookings
-	3. Actor searches trough them by booking number
-	4. System displayes matching results
+	2. <u>search booking</u>
 	5. Actor chooses the result
 	6. System displays all the related information
 	7. Actor cancelles the booking
@@ -282,7 +318,7 @@ Scenario:
 	1. <u>Search for a booking</u>
 	2. Actor selects the booking
 	3. System displays all information for this specific booking
-	4. Actor changes the desired informations
+	4. Actor changes the desired information
 	5. System asks for a confirm
 	6. Actor confirms
 	7. System stores the changes
@@ -292,6 +328,27 @@ Result: The booking informations have been changed
 Extensions: none
 		   
 Exceptions:
+
+### Delete booking information
+	
+Name: Delete booking information
+Actor: Agent
+Description: deleting information of a specific booking
+Precondition: Agent is logged in and a booking has been created
+Scenario: 
+	1. <u>Search for a booking</u>
+	2. Actor selects the booking
+	3. System displays an option to delete the information for the booking
+	4. Actor selects the wanted information
+	5. System asks for a confirm
+	6. Actor confirms
+	7. System deletes the information
+	
+	
+Result: The information for the booking has been deleted.
+Extensions: none  
+Exceptions: 6.a Actor denies
+     1. back to step 3
 
 
 ### Sales Manager
@@ -383,6 +440,39 @@ Extension: none
   
   Extension:  None
   Exceptions: None
+
+
+### Delete customer
+Name: Delete customer
+Actor: Agent
+Description: Actor deletes a customer
+Precondition: Actor is logged in
+Scenario:
+    1. System shows option to delete customer
+    2. Actor chooses option to delete customer
+    3. <u>search customer</u>
+    4. Actor chooses the wanted customer
+    5. System asks to confirm for a deletion
+    6. Actor confirms
+Result: The agent cannot see the customer anymore. The customer information are stored in a bin folder? //anonymise data? You want to store data if there is any problem with payment later on or //whatsoever
+Extension:
+Exception:
+
+### Delete passenger
+Name: Delete passenger
+Actor: Agent
+Description: Actor deletes a passenger
+Precondition: Actor is logged in
+Scenario:
+    1. System shows option to delete passenger
+    2. Actor chooses option to delete passenger
+    3. <u>search passenger</u>
+    4. Actor chooses the wanted passenger
+    5. System asks to confirm for a deletion
+    6. Actor confirms
+Result: The agent cannot see the passenger anymore. The passenger information are stored in a bin folder?
+Extension:
+Exception:
 
 
 
