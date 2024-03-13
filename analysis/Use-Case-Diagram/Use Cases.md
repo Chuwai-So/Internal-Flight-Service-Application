@@ -117,11 +117,11 @@ Exceptions: none
 	Actor: Agent
 	Description:  Agent creates a booking out of a trip 
 	Precondition: Actor is logged in
-	Scenario:     1. <u>Actor searches trips</u>
+	Scenario:     1. <u>searche trips</u>
 			   2. Actor selects one trip based on the users preferences 
 			   3. System displays the selected trip and asks for the extra information
 			   4. Actor inserts all the extra information that the customer prefers.
-			   5. System asks if the Actor wants to add a trip discount
+			   5. System asks if the Actor wants to add a trip discount 
 			   6. Actor says no and confirms the booking 
 			   7. <u>Actor storing customer info</u>
 			   8. <u>Actor storing passenger info</u>
@@ -151,17 +151,14 @@ Scenario:
 	6. System stores the customer information
 Result: A new customer is registered in the system.
 Extensions:
-		   2a. Agent chooses option to pick an already existing customer
-			   2.1 The system shows an option to search for a customer
-			   2.2 use case ends
-		   4a. Agent clicks confirm 
-			1. System shows error because no information is inserted
-			2. Back to step 3
-		   5a. System shows an error, because of missing or incorrect information
-			1. back to step 3
-Exceptions: 5a. Agent confirms information
+		   
+Exceptions: 
+			5a. Agent confirms information
 				5.1 System shows error, because the customer already exists in the system
 				5.2 <u>edit customer info</u>
+			5b.   Agent confirms information
+				5.1System shows an error, because of missing or incorrect information
+				5.2 back to step 3
 
 
 
@@ -183,15 +180,14 @@ Extensions:
 		   2a. Agent chooses option to pick an already existing passenger
 			   2.1 The system shows an option to search for a passenger
 			   2.2 use case ends
-		   4a. Agent clicks confirm 
+Exceptions: 4a. Agent clicks confirm 
 			1. System shows error because no information is inserted
 			2. Back to step 3
 		   5a. System shows an error, because of missing or incorrect information
 			1. back to step 3
-<<<<<<< Updated upstream
-Exceptions: 5a. Agent confirms information
-				5.1 System shows error, because the passenger already exists in the system
-				5.2 <u>edit passenger info</u>
+		   5b. Agent confirms information
+			 5.1 System shows error, because the passenger already exists in the system
+			 5.2 <u>edit passenger info</u>
 
 ### Search customer
  Name: Search customer
@@ -251,15 +247,12 @@ Description:  changing already existing information about a passenger
 Precondition: Agent is logged in
 Scenario: 
 	1. Actor indicates interest to edit passenger information
-	2. System shows all passenger
-	3. Actor searches trough them by name
-	4. System displayes matching results
-	5. Actor chooses the right result
-	6. System displays all related information
-	7. Actor updates the information he wants to change
-	8. System asks for a confirmation
-	9. Actor confirms changes
-	10. System updates the information for the specific passenger
+	2. <u>search passenger</u>
+	3. System displays all related information for the passenger
+	4. Actor updates the information he wants to change
+	5. System asks for a confirmation
+	6. Actor confirms changes
+	7. System updates the information for the specific passenger
 	
 Result: The passenger information is updated
 Extensions: none
@@ -303,7 +296,6 @@ Extensions: none
 		   
 Exceptions: 4a. System displays that no matching results where found
 				4.1 return to step 3
-=======
 Exceptions: none
 
 
