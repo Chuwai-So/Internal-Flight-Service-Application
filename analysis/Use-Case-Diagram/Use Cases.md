@@ -24,9 +24,9 @@
 ### Admin:
 
 - [x] create account
-- [ ] update account
-- [ ] search account
-- [ ] delete account
+- [x] update account
+- [x] search account
+- [x] delete account
 
 ### Accounting:
 
