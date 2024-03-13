@@ -271,8 +271,11 @@
 
 ### Accounting:
 - [x] view dashboard
+- [ ] filter dashboard info
 
 ### General Use Cases
 - [x] log in
 - [x] log out
 
+
+	Precondition: None
