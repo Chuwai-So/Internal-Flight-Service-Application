@@ -328,11 +328,10 @@ Precondition: Agent is logged in and a booking has been created
 Scenario: 
 	1. <u>Search for a booking</u>
 	2. Actor selects the booking
-	3. System displays an option to delete the information for the booking
-	4. Actor selects the wanted information
-	5. System asks for a confirm
-	6. Actor confirms
-	7. System deletes the information
+	3. System displays an option to delete the booking
+	4. System asks for a confirm
+	5. Actor confirms
+	6. System deletes the booking
 	
 	
 Result: The information for the booking has been deleted.
