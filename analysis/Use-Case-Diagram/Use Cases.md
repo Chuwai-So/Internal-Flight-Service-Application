@@ -477,6 +477,20 @@ Result: The agent cannot see the passenger anymore. The passenger information ar
 Extension:
 Exception:
 
+### Delete Account
+Name: delete account
+Actor: Admin
+Description: Admin delete selected account
+Precondition: Admin is logged in
+Scenario: 1.Search account(include)
+		2.Actor selects the desired account
+		3.System shows desired account’s details
+		4.Actor choose to delete the account
+		5. System delete the account from the storage
+Result: Admin successfully deletes the selected account
+Exception: None
+Extension: None
+
 
 
 
