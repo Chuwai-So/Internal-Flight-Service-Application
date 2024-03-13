@@ -31,6 +31,7 @@
 ### Accounting:
 
 - [x] view dashboard
+- [ ] filter dashboard info
 
 ### General Use Cases
 
@@ -117,15 +118,16 @@ Exceptions: none
 	Actor: Agent
 	Description:  Agent creates a booking out of a trip 
 	Precondition: Actor is logged in
-	Scenario:     1. <u>searche trips</u>
+	Scenario:     1. <u>search trips</u>
 			   2. Actor selects one trip based on the users preferences 
-			   3. System displays the selected trip and asks for the extra information
-			   4. Actor inserts all the extra information that the customer prefers.
-			   5. System asks if the Actor wants to add a trip discount 
-			   6. Actor says no and confirms the booking 
-			   7. <u>Actor storing customer info</u>
-			   8. <u>Actor storing passenger info</u>
-			   9. System saves all this information in the database creating a booking
+			   3. System displays the selected trip
+			   4. 3. System asks for the extra information
+			   5. Actor inserts all the extra information that the customer prefers.
+			   6. System asks if the Actor wants to add a trip discount 
+			   7. Actor says no and confirms the booking 
+			   8. <u>Actor storing customer info</u>
+			   9. <u>Actor storing passenger info</u>
+			   10. System saves all this information in the System creating a booking
 			   
 			    
 	Result: A booking was created
