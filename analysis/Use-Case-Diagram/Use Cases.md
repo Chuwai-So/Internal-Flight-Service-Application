@@ -426,20 +426,32 @@ Extension: none
   Scenario: 
     1. Actor wants to edit account data
     2. System displays all the accounts
-    3. Actor searches trough them by the Employee_Id
-    4. System displays the selected employee
-    5. Actor selects that employee
-    6. System display all related information
-    7. Actor edits informations he wants to change
-    8. System asks for a confirmation
-    9. Actor confirms
-    10. System stores the changes
+    3. <u>search account</u>
+    4. Actor chooses the wanted account
+    5. System displays all related information
+    6. Actor edits information he wants to change
+    7. System asks for a confirmation
+    8. Actor confirms
+    9. System stores the changes
     
   Result: The data for an already existing account has been changed
   
   Extension:  None
   Exceptions: None
 
+### Search account
+Name: Search account
+Actor: Admin
+Description: Admin searches for an account
+Precondition: Admin is logged in 
+Scenario: 
+    1. System shows option to search for an account
+    2. Actor enters the name of the employee
+    3. System displays all the matching employees
+  Result: System shows all the employees matching a given name.
+  Extension: 2.a Actor enters the employee's ID 
+		  1. Back to step 3
+  Exceptions: None
 
 ### Delete customer
 Name: Delete customer
@@ -453,7 +465,7 @@ Scenario:
     4. Actor chooses the wanted customer
     5. System asks to confirm for a deletion
     6. Actor confirms
-Result: The agent cannot see the customer anymore. The customer information are stored in a bin folder? //anonymise data? You want to store data if there is any problem with payment later on or //whatsoever
+Result: The chosen customer is deleted.
 Extension:
 Exception:
 
