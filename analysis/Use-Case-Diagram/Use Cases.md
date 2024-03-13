@@ -176,10 +176,7 @@ Scenario:
 	5. Agent confirms information
 	6. System stores the passenger information
 Result: A new passenger is registered in the system.
-Extensions:
-		   2a. Agent chooses option to pick an already existing passenger
-			   2.1 The system shows an option to search for a passenger
-			   2.2 use case ends
+Extensions: none
 Exceptions: 4a. Agent clicks confirm 
 			1. System shows error because no information is inserted
 			2. Back to step 3
