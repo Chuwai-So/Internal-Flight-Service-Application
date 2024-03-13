@@ -118,6 +118,7 @@ Exceptions: none
 	Actor: Agent
 	Description:  Agent creates a booking out of a trip 
 	Precondition: Actor is logged in
+<<<<<<< Updated upstream
 	Scenario:     1. <u>search trips</u>
 			   2. Actor selects one trip based on the users preferences 
 			   3. System displays the selected trip
@@ -128,10 +129,30 @@ Exceptions: none
 			   8. <u>Actor storing customer info</u>
 			   9. <u>Actor storing passenger info</u>
 			   10. System saves all this information in the System creating a booking
+=======
+	Scenario:     1. <u>searche trips</u>
+			   2. Actor selects one trip
+			   3. System asks for the classes that is prefered
+			   4. Actor chooses the prefered class
+			   5. System displays the selected trip and asks for the extra information
+			   6. Actor choose not to insert any extra information.
+			   7. System asks if the Actor wants to add a trip discount 
+			   8. Actor says no and confirms the booking 
+			   9. <u>Actor storing customer info</u>
+			   10. <u>Actor storing passenger info</u>
+			   11. System saves all this information in the database creating a booking
+>>>>>>> Stashed changes
 			   
 			    
 	Result: A booking was created
-	Extensions:     6a Actor confirms that he wants a discount
+	Extensions:      6a. Actor choose to add extra information
+						 1. System asks for the luggae room that is prefered
+						 2. Actor choose the prefered luggae room
+						 3. System asks for the legroom that is prefereed
+						 4. Actor chooeses the prefered legroom
+						 5. System asks for the prefered meal
+						  6.Actor gives the information about the meal
+					8a Actor confirms that he wants a discount
 						1. System asks for how much discount he wants
 						2. Actor inserts a percentage
 						3. System reduces the final price by the percentage and returns to step 7
