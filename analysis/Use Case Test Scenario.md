@@ -10,9 +10,9 @@ Scenario: 1. Actor opens the application 
 
   3.User provides user-name(jack123) and password(1234)
 
-  4. System verify the given information
-
-    5. If all information checks out, system allows access to the user
+4. System verify the given information
+ 
+5. If all information checks out, system allows access to the user
 
 Result: User successfully logged in.
 
@@ -109,3 +109,291 @@ Scenario: 1. <u>view dashboard</u>
         2. System shows option to filter by timeframe
         3. Actor enters the timeframe **January-February**
         4. System shows the information for the entered timeframe (**January-February, 25% of the flights are sold, Revenue/Profit: 200k€/45k€**)
+
+
+
+
+Name: create booking
+	Precondition: Actor is logged in
+	Scenario:     1. <u>search trips</u>
+			   2. Actor selects one trip based on the users preferences (shortest)
+			   3. System displays the selected trip (from Budapest to Amsterdam, beginning at 15:00 that costs 350€)
+			   4. 3. System asks for the extra information 
+			   5. Actor inserts all the extra information that the customer prefers. (extra legroom and vegan food option)
+			   6. System asks if the Actor wants to add a trip discount 
+			   7. Actor says no and confirms the booking 
+			   8. <u>Actor storing customer info</u>
+			   9. <u>Actor storing passenger info</u>
+			   10. System saves all this information in the System creating a booking
+			   
+			    
+Result: A booking was created
+Extensions:     6a Actor confirms that he wants a discount
+				1. System asks for how much discount he wants
+				2. Actor inserts a percentage (10%)
+				3. System reduces the final price by the percentage (10%) and returns to step 7 
+							
+Exceptions: none
+
+
+### Search customer
+ Name: Search customer
+ Precondition: Agent is logged in
+ Scenario:
+    1. System shows option to search for customer
+    2. Actor indicates interest to search for a customer
+    3. System shows all customers
+    4. System shows option to filter through the name and birthdate
+    5. Actor enters the name and birthdate (Gottfried, Schmidt, 26.3.1965)
+    6. System displays matching result
+Extension: 
+Exception:
+
+## edit customer information
+	
+Name: edit customer information
+Precondition: Agent is logged in
+Scenario: 
+	1. Actor indicates interest to edit customer information (for Peter Doe)
+	2. <u>search customer</u>
+	3. Actor chooses the right result (Peter Doe)
+	4. System displays all related information (Peter, Doe, 23.04.2000, Tegelsweg 5, Venlo)
+	5. Actor updates the information he wants to change (Tegelsweg 5 -> Tegelsweg 10)
+	6. System asks for a confirmation
+	7. Actor confirms changes
+	8. System updates the information for the specific customer
+	
+Result: The customer information is updated
+Extensions: none
+		   
+Exceptions:
+
+## edit passenger information
+	
+Name: edit passenger information
+Precondition: Agent is logged in
+Scenario: 
+	1. Actor indicates interest to edit passenger information (for Wilhelm Richter)
+	2. <u>search passenger</u>
+	3. System displays all related information for the passenger (Wilhelm Richter, 22.05.1977, Tegelsweg 19, Venlo)
+	4. Actor updates the information he wants to change (Tegelsweg 19, Venlo  -->  AStreet 17, Eindhoven)
+	5. System asks for a confirmation
+	6. Actor confirms changes
+	7. System updates the information for the specific passenger
+	
+Result: The passenger information is updated
+Extensions: none
+		   
+Exceptions: 4a. System displays that no matching results where found
+				4.1 return to step 3
+
+### Search passenger
+ Name: Search passenger
+ Precondition: Agent is logged in
+ Scenario:
+    1. System shows option to search for passenger 
+    2. Actor indicates interest to search for a passenger
+    3. System shows all passengers
+    4. System shows option to filter through the name and birthdate 
+    5. Actor enters the name and birthdate (Hans Doe, 20.09.1988)
+    6. System displays matching result (Displays all all the passengers that are called: Hans Doe and were born at 20.09.1988)
+Extension: 
+Exception:
+
+
+### cancel Booking
+	
+Name: cancel Booking
+Precondition: Agent is logged in
+Scenario: 
+	1. Actor indicates interest to cancel a booking (with the trip id: 632408)
+	2. <u>search booking</u> 
+	5. Actor chooses the result
+	6. System displays all the related information (632408, Peter-Doe, HL56-2hours-700€, KGB16-5hours-20€)
+	7. Actor cancelles the booking
+	8. System asks for a confirmation
+	9. Actor confirms
+	10. System deletes the booking 
+	
+Result: The booking has been deleted from the system
+Extensions: none
+		   
+Exceptions: 4a. System displays that no matching results where found
+				4.1 return to step 3
+Exceptions: none
+
+
+### Delete booking information
+	
+Name: Delete booking information
+Actor: Agent
+Description: deleting information of a specific booking
+Precondition: Agent is logged in and a booking has been created
+Scenario: 
+	1. <u>Search for a booking</u> (id: 3678240)
+	2. Actor selects the booking
+	3. System displays an option to delete the booking
+	4. System asks for a confirm
+	5. Actor confirms
+	6. System deletes the booking
+	
+	
+Result: The information for the booking has been deleted.
+Extensions: none  
+Exceptions: 6.a Actor denies
+     1. back to step 3
+
+
+##  Filter trip search
+
+Name: Filter trip search
+
+Precondition: Agent is logged in
+
+Scenario: 
+
+1. <u>search trip</u>
+
+2. System shows options to filter the search by time of travel and by price(LH726-4hours-400$, LX987-3hours-300$, JD920-2hours-200$…)
+
+3. Agent filters the results by choosing the cheapest and shortest
+
+4. System shows the trips ascending by time of travel(JD920-2hours-200$, LX986-3hours-300$, LH726-4hours-400$…)
+
+Result: System shows the trips ascending by the selected parameter
+
+Extensions: none
+
+Exceptions: none
+
+  
+
+## Storing new customer information 
+
+Name: Storing new customer information
+
+Precondition: Agent is logged in
+
+Scenario: 
+
+1. System shows option to register a new customer(create new customer…)
+
+2. Agent chooses option to register a new customer
+
+3. System shows fields for entering personal information (Name, last Name, Contact Info…)
+
+4. Agent enters “John”, “Doe”, “123@email.com”
+
+5. Agent confirms the entered information by choosing confirm
+
+6. System stores the customer information
+
+Result: A new customer is registered in the system.
+
+Extensions: none
+
+Exceptions: 5a. Agent confirms information
+
+5.1 System shows error(“This customer already exists!”), because the customer already exists in the system
+
+5.2 <u>edit customer info</u>
+
+    5b.   Agent confirms information
+
+5.1System shows an error(“Error! All fields must be interred!”), because of missing or incorrect information
+
+5.2 back to step 3
+
+  
+
+## Storing new passenger information 
+
+Name: Storing new passenger information
+
+Precondition: Agent is logged in
+
+Scenario: 
+
+1. System shows option to register a new passenger(create new passenger…)
+
+2. Agent chooses option to register a new passenger
+
+3. System shows fields for entering personal information (Name, last Name, Contact Info…)
+
+4. Agent enters “Jane”, “Doe”, “1234@email.com”
+
+5. Agent confirms the entered information by choosing confirm
+
+6. System stores the customer information
+
+Result: A new customer is registered in the system.
+
+Extensions: none
+
+Exceptions: 5a. Agent confirms information
+
+5.1 System shows error(“This passenger already exists!”), because the customer already exists in the system
+
+5.2 <u>edit customer info</u>
+
+    5b.   Agent confirms information
+
+5.1System shows an error(“Error! All fields must be intered!”), because of missing or incorrect information
+
+5.2 back to step 3
+
+  
+
+### Search booking
+
+ Name: Search booking
+
+ Precondition: Agent is logged in
+
+ Scenario:
+
+    1. System shows option to search for bookings
+
+    2. Actor indicates interest to search for a booking
+
+    3. System shows all bookings(123, 456, 789, 012…)
+
+    4. System shows option to search through a booking number 
+
+    5. Actor enters the booking number 123
+
+    6. System displays matching result(123)
+
+Extension: 
+
+Exception:
+
+  
+
+### Update Booking Information
+
+Name: Update Booking Information
+
+Precondition: Agent is logged in and a booking has been created
+
+Scenario: 
+
+1. <u>Search for a booking</u>
+
+2. Actor selects the booking with the booking id 90234
+
+3. System displays all information for this specific booking(90234-John-Doe-HL837-3hours-700$)
+
+4. Actor changes the booking information by choosing to add extra
+
+5. System asks for the extra information(luggage room: none; legroom: none; meal: none;)
+
+6. Actor gives the information that needs to be changed by stating “luggage room: yes, legroom: yes, and meal: vegan
+
+7. System stores the changes
+
+Result: The booking informations have been changed
+
+Extensions: none
+
+Exceptions: none
