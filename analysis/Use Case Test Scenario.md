@@ -211,3 +211,158 @@ Result: The information for the booking has been deleted.
 Extensions: none  
 Exceptions: 6.a Actor denies
      1. back to step 3
+
+
+##  Filter trip search
+
+Name: Filter trip search
+
+Precondition: Agent is logged in
+
+Scenario: 
+
+1. <u>search trip</u>
+
+2. System shows options to filter the search by time of travel and by price(LH726-4hours-400$, LX987-3hours-300$, JD920-2hours-200$…)
+
+3. Agent filters the results by choosing the cheapest and shortest
+
+4. System shows the trips ascending by time of travel(JD920-2hours-200$, LX986-3hours-300$, LH726-4hours-400$…)
+
+Result: System shows the trips ascending by the selected parameter
+
+Extensions: none
+
+Exceptions: none
+
+  
+
+## Storing new customer information 
+
+Name: Storing new customer information
+
+Precondition: Agent is logged in
+
+Scenario: 
+
+1. System shows option to register a new customer(create new customer…)
+
+2. Agent chooses option to register a new customer
+
+3. System shows fields for entering personal information (Name, last Name, Contact Info…)
+
+4. Agent enters “John”, “Doe”, “123@email.com”
+
+5. Agent confirms the entered information by choosing confirm
+
+6. System stores the customer information
+
+Result: A new customer is registered in the system.
+
+Extensions: none
+
+Exceptions: 5a. Agent confirms information
+
+5.1 System shows error(“This customer already exists!”), because the customer already exists in the system
+
+5.2 <u>edit customer info</u>
+
+    5b.   Agent confirms information
+
+5.1System shows an error(“Error! All fields must be interred!”), because of missing or incorrect information
+
+5.2 back to step 3
+
+  
+
+## Storing new passenger information 
+
+Name: Storing new passenger information
+
+Precondition: Agent is logged in
+
+Scenario: 
+
+1. System shows option to register a new passenger(create new passenger…)
+
+2. Agent chooses option to register a new passenger
+
+3. System shows fields for entering personal information (Name, last Name, Contact Info…)
+
+4. Agent enters “Jane”, “Doe”, “1234@email.com”
+
+5. Agent confirms the entered information by choosing confirm
+
+6. System stores the customer information
+
+Result: A new customer is registered in the system.
+
+Extensions: none
+
+Exceptions: 5a. Agent confirms information
+
+5.1 System shows error(“This passenger already exists!”), because the customer already exists in the system
+
+5.2 <u>edit customer info</u>
+
+    5b.   Agent confirms information
+
+5.1System shows an error(“Error! All fields must be intered!”), because of missing or incorrect information
+
+5.2 back to step 3
+
+  
+
+### Search booking
+
+ Name: Search booking
+
+ Precondition: Agent is logged in
+
+ Scenario:
+
+    1. System shows option to search for bookings
+
+    2. Actor indicates interest to search for a booking
+
+    3. System shows all bookings(123, 456, 789, 012…)
+
+    4. System shows option to search through a booking number 
+
+    5. Actor enters the booking number 123
+
+    6. System displays matching result(123)
+
+Extension: 
+
+Exception:
+
+  
+
+### Update Booking Information
+
+Name: Update Booking Information
+
+Precondition: Agent is logged in and a booking has been created
+
+Scenario: 
+
+1. <u>Search for a booking</u>
+
+2. Actor selects the booking with the booking id 90234
+
+3. System displays all information for this specific booking(90234-John-Doe-HL837-3hours-700$)
+
+4. Actor changes the booking information by choosing to add extra
+
+5. System asks for the extra information(luggage room: none; legroom: none; meal: none;)
+
+6. Actor gives the information that needs to be changed by stating “luggage room: yes, legroom: yes, and meal: vegan
+
+7. System stores the changes
+
+Result: The booking informations have been changed
+
+Extensions: none
+
+Exceptions: none
