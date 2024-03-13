@@ -5,6 +5,7 @@
 | **Booking**                      | A trip that was booked by a customer.                                                                                                                                              |
 | **Business class**               | A premium seating class for a higher price with extra service.                                                                                                                     |
 | **Cancellation**                 | Refers to nullifying a whole booking and getting a refund.                                                                                                                         |
+| **Client**                       | Either a customer or a passenger.                                                                                                                                                  |
 | **Customer**                     | A person that books a trip. Doesn't necessarily take it himself.                                                                                                                   |
 | **Dashboard**                    | A visual display of key performance indicators. (e.g. occupation, profit, number of passengers and tickets, flight distance, most visited locations) for a selected period of time |
 | **Early Bird**                   | A discount offered very early.                                                                                                                                                     |
