@@ -79,3 +79,33 @@ destination and the date.
 Extensions: none
 
 Exceptions: none
+
+
+
+———————————————————————————————————
+
+### Admin
+
+
+———————————————————————————————————
+
+## Accounting
+
+### View Dashboard
+
+Name: View Dashboard
+Precondition: Actor logged in
+Scenario: 1. Actor shows interest in viewing the dashboard
+		2. System shows the Dashboard (**10% of the flights are sold, Revenue/Profit: 1 Mio.€/180k€**)
+Result: Accounting manager sees the dashboard
+Exception: none
+Extension: none
+
+### Filter Dashboard
+
+Name: Filter Dashboard
+Precondition: Actor logged in
+Scenario: 1. <u>view dashboard</u>
+        2. System shows option to filter by timeframe
+        3. Actor enters the timeframe **January-February**
+        4. System shows the information for the entered timeframe (**January-February, 25% of the flights are sold, Revenue/Profit: 200k€/45k€**)

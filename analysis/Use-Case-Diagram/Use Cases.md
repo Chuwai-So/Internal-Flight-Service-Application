@@ -387,6 +387,20 @@ Result: Accounting manager sees the dashboard
 Exception: none
 Extension: none
 
+### Filter Dashboard
+
+Name: Filter Dashboard
+Actor: Accounting manager
+Description: Accounting manager filters the dashboard by time
+Precondition: logged in
+Scenario:
+   1. <u>view dashboard</u>
+   2. System shows option to filter by a timeframe
+   3. Actor chooses timeframe
+   4. System shows information within the timeframe
+Result: Actor can see the dashboard with the information within a certain timeframe
+Exceptions:
+Extensions:
 
 ### Admin
  
