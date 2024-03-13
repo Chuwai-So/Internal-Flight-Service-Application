@@ -10,12 +10,11 @@
 - [x] edit customer info
 - [x] edit passenger info
 - [x] update booking info
-- [ ] delete booking info
-- [ ] search booking
-- [ ] search passenger
-- [ ] search customer
-- [ ] (delete passenger)
-- [ ] (delete customer)
+- [x] search booking
+- [x] search passenger
+- [x] search customer
+- [x] (delete passenger)
+- [x] (delete customer)
 
 ### Sales:
 
@@ -420,9 +419,9 @@ Extension: none
   Exceptions: None
 
 
-1.Name: modify accounts
+1.Name: Update accounts
  Actor: Admin
-  Description: Admin changes information for a already existing account
+  Description: Admin update information for a already existing account
   Precondition: Admin has to be logged in 
   Scenario: 
     1. Actor wants to edit account data
