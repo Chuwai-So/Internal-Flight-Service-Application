@@ -87,6 +87,61 @@ Exceptions: none
 ### Admin
 
 
+| Name:          | Create account                                                                                                                                                                                                                                                                     |
+| -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Actor:         | Admin                                                                                                                                                                                                                                                                              |
+| Pre-condition: | Admin has to be logged in.                                                                                                                                                                                                                                                         |
+| Scenario:      | 1. Admin wants to create a new account<br>2. System asks for all the account information including the user roles <br>3. Admin fills in **Ibrahim Kouzak, 15-05-1993, 199302503, Agent** <br>4. Systems aks for confirm <br>5. Admin confirms<br>6. System stores the account data |
+| Result:        | The account for **Ibrahim Kouzak** is created.                                                                                                                                                                                                                                     |
+
+
+| Name:          | Update accounts                                                                                                                                                                                                                                                                                                                                                                                          |
+| -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Actor:         | Admin                                                                                                                                                                                                                                                                                                                                                                                                    |
+| Pre-condition: | Admin has to be logged in.                                                                                                                                                                                                                                                                                                                                                                               |
+| Scenario:      | 1. Actor indicates to want to edit account data<br>2. System displays all the accounts<br>3. <u>search account</u><br>4. Actor chooses **Ibrahim Kouzak**<br>5. System displays all related information (**Ibrahim Kouzak, 15-03-1993, 199302503, Agent)<br>6. Actor edits **Agent** to **Accounting Manager**<br>7. System asks for a confirmation<br>8. Actor confirms<br>9. System stores the changes |
+| Result:        | The data for the account of **Ibrahim Kouzak** has been changed.                                                                                                                                                                                                                                                                                                                                         |
+
+| Name:          | Search account                                                                                                                                                          |
+| -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Actor:         | Admin                                                                                                                                                                   |
+| Description:   | Admin searches for an account.                                                                                                                                          |
+| Pre-condition: | Admin is logged in.                                                                                                                                                     |
+| Scenario:      | 1. System shows option to search for an account<br>2. Actor enters the name of **Ibrahim Kouzak**<br>3. System displays all the matching employees (**Ibrahim Kouzak**) |
+| Result:        | System shows all the employees matching **Ibrahim Kouzak**.                                                                                                             |
+| Extensions:    | 2.a Actor enters the employee's ID **199302503**<br>	1. Back to step 3                                                                                                  |
+
+
+
+| Name:          | Delete account                                                                                                                                                                                                                |
+| -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Actor:         | Admin                                                                                                                                                                                                                         |
+| Pre-condition: | Admin is logged in.                                                                                                                                                                                                           |
+| Scenario:      | 1. <u>Search account</u><br>2. Actor selects the account **Ibrahim Kouzak**<br>3. System shows **Ibrahim Kouzak**'s account details<br>4. Actor choose to delete the account<br>5. System delete the account from the storage |
+| Result:        | Admin successfully deletes **Ibrahim Kouzak**'s account.                                                                                                                                                                      |
+
+
+
+
+———————————————————————————————————
+##### Sales Manager
+
+| Name:          | Set global discounts                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Actor:         | Sales Manager                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| Pre-condition: | Sales manager logged in.                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| Scenario:      | 1. Actor shows interest in setting a global discount<br>2. System shows two types of discount for the actor to choose, early bird and last minute<br>3. Actor choose early bird discount type<br>4. System asks for time frame to be set to define the early bird<br>5. Actor gives the time frame **January-March**<br>6. System asks for the discount percentage to be set<br>7. Actor gives the percentage of **10%**<br>8. System asks for confirmation <br>9. Actor confirms. |
+| Result:        | Global discount being set by the actor for the **January** to **March** by **10%**.                                                                                                                                                                                                                                                                                                                                                                                                |
+| Extensions:    | 2a. System shows two types of discount for the actor to choose, early bird and last minute<br>	1. Actor choose last minute<br>	2. go to step 4                                                                                                                                                                                                                                                                                                                                     |
+
+| Name:          | Set price per KM                                                                                                                                                                                                                                                                      |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Actor:         | Sales manager                                                                                                                                                                                                                                                                         |
+| Pre-condition: | Sales manager logged in.                                                                                                                                                                                                                                                              |
+| Scenario:      | 1. Actor shows interest in setting price for each flight per KM<br>2. System asks for the price to be set<br>3. Actor enters **0.80€**<br>4. System asks for the timeframe<br>5. Actor gives the timeframe **January-March**<br>6. Systems asks for confirmation<br>7. Actor confirms |
+| Result:        | Price per KM is set by the actor at **0.80€** for the **January** to **March**                                                                                                                                                                                                        |
+
+
 ———————————————————————————————————
 
 ## Accounting
@@ -113,7 +168,7 @@ Scenario: 1. <u>view dashboard</u>
 
 
 
-Name: create booking
+### Name: create booking
 	Precondition: Actor is logged in
 	Scenario:     1. <u>search trips</u>
 			   2. Actor selects one trip based on the users preferences (shortest)
@@ -397,3 +452,57 @@ Result: The booking informations have been changed
 Extensions: none
 
 Exceptions: none
+
+
+| Name:          | Delete customer                                                                                                                                                                                                              |
+| -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Actor:         | Agent                                                                                                                                                                                                                        |
+| Pre-condition: | Actor is logged in.                                                                                                                                                                                                          |
+| Scenario:      | 1. System shows option to delete customer<br>2. Actor chooses option to delete customer<br>3. <u>Search customer</u><br>4. Actor chooses **Ibrahim Kouzak**<br>5. System asks to confirm for a deletion<br>6. Actor confirms |
+| Result:        | The customer **Ibrahim Kouzak** is deleted.                                                                                                                                                                                  |
+
+
+| Name:          | Delete passenger                                                                                                                                                                                                                              |
+| -------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Actor:         | Agent                                                                                                                                                                                                                                         |
+| Pre-condition: | Actor is logged in.                                                                                                                                                                                                                           |
+| Scenario:      | 1. System shows option to delete passenger<br>2. Actor chooses option to delete passenger<br>3. <u>Search passenger</u><br>4. Actor chooses the passenger **Ibrahim Kouzak**<br>5. System asks to confirm for a deletion<br>6. Actor confirms |
+| Result:        | The passenger **Ibrahim Kouzak** is deleted                                                                                                                                                                                                   |
+
+
+
+
+
+### Agent:
+- [x] create booking (stops?) (giving trip discounts as extensions)
+- [x] search trips
+- [x] filter trips (maybe an extensions)
+- [x] cancel booking
+- [x] storing new passenger info
+- [x] storing new customer info
+- [x] edit customer info
+- [x] edit passenger info
+- [x] update booking info
+- [x] search booking
+- [x] search passenger
+- [x] search customer
+- [x] (delete passenger)
+- [x] (delete customer)
+
+### Sales:
+- [x] set global discounts
+- [x] set price per kilometre
+
+### Admin:
+- [x] create account
+- [x] update account
+- [x] search account
+- [x] delete account
+
+### Accounting:
+- [x] view dashboard
+- [x] filter dashboard info
+
+### General Use Cases
+- [x] log in
+- [x] log out
