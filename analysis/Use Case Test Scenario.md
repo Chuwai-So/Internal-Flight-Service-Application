@@ -509,3 +509,10 @@ Exceptions: none
 ### General Use Cases
 - [x] log in
 - [x] log out
+
+| Name:     | Log In With Unmactched Passoword                                                                                                                                                          |
+| --------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Actor:    | All user                                                                                                                                                                                  |
+| Scenario: | 1. Actor opens the application <br>2.System asks to verify actor’s user-name and password<br>3.User provides user-name jack123 and password 1235<br>4. System displays "Invalid Password" |
+| Result:   | System displays error message when encountering invalid input                                                                                                                             |
+
