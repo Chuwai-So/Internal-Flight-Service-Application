@@ -488,7 +488,10 @@ Exceptions: none
 - [x] search customer
 - [x] (delete passenger)
 - [x] (delete customer)
-
+- [ ] storing new customer info two exceptions (5a, 5b)
+- [ ] storing passenger information three exceptions (5a,5b,5c)
+- [ ] edit passenger information (4a)
+- [ ] cancel booking (4a)
 ### Sales:
 - [x] set global discounts
 - [x] set price per kilometre
