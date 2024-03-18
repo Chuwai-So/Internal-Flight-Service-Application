@@ -510,9 +510,15 @@ Exceptions: none
 - [x] log in
 - [x] log out
 
-| Name:     | Log In With Unmactched Passoword                                                                                                                                                          |
+| Name:     | Log In With Unmatched Password                                                                                                                                                            |
 | --------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Actor:    | All user                                                                                                                                                                                  |
 | Scenario: | 1. Actor opens the application <br>2.System asks to verify actor’s user-name and password<br>3.User provides user-name jack123 and password 1235<br>4. System displays "Invalid Password" |
 | Result:   | System displays error message when encountering invalid input                                                                                                                             |
+
+| Name:     | Storing new customer information but customer already exists                                                                                                                                                                                                                                                                                                                                |
+| --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Actor:    | Agent                                                                                                                                                                                                                                                                                                                                                                                       |
+| Scenario: | 1. System shows option to register a new customer <br>2. Agent chooses option to register a new customer<br>3. System shows fields for entering personal information <br>4. Agent enters personal information (Hans, Peters, Tegelsweg 5, venlo)<br>5. Agent confirms information<br>6. System shows error, because the customer already exists in the system<br> <u>edit customer info</u> |
+| Result:   | System displays error message when encountering invalid input                                                                                                                                                                                                                                                                                                                               |
 
