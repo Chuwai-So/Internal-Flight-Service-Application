@@ -1,4 +1,4 @@
-##### General Use Cases
+zz##### General Use Cases
 
 | Name:          | Log In                                                                                                                                                                                                                                              |
 | -------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -140,15 +140,7 @@
 | Extensions:    | None                                                                                                                                                                                                                                                            |
 | Exceptions:    | None                                                                                                                                                                                                                                                            |
 
-| Name:          | Delete booking information                                                                                                                                                                                                                                                    |
-| -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Actor:         | Agent                                                                                                                                                                                                                                                                         |
-| Description:   | Deleting information of a specific booking.                                                                                                                                                                                                                                   |
-| Pre-condition: | Agent is logged in and a booking has been created.                                                                                                                                                                                                                            |
-| Scenario:      | 1. <u>Search for a booking</u><br>2. Actor selects the booking<br>3. System displays an option to delete the information for the booking<br>4. Actor selects the wanted information<br>5. System asks for a confirm<br>6. Actor confirms<br>7. System deletes the information |
-| Result:        | The information for the booking has been deleted.                                                                                                                                                                                                                             |
-| Extensions:    | None                                                                                                                                                                                                                                                                          |
-| Exceptions:    | 6.a Actor denies<br>	1. back to step 3<br>                                                                                                                                                                                                                                    |
+
 ##### Sales Manager
 
 | Name:          | Set global discounts                                                                                                                                                                                                                                                                                                                                                                                                                                 |
