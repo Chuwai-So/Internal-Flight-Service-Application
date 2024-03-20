@@ -157,5 +157,5 @@ Temporary Items
 *.vpd
 *.vpd.*
 
-/implementation/.idea
+.idea
 target
