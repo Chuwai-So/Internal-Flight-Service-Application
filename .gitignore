@@ -158,4 +158,4 @@ Temporary Items
 *.vpd.*
 
 /implementation/.idea
-/implementation/app/target
+target

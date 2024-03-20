@@ -1,5 +1,8 @@
 package persistence;
 
+import org.postgresql.ds.PGSimpleDataSource;
+
+import javax.sql.DataSource;
 import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.InputStream;
@@ -8,11 +11,8 @@ import java.util.Map;
 import java.util.Properties;
 import java.util.logging.Level;
 import java.util.logging.Logger;
-import javax.sql.DataSource;
-import org.postgresql.ds.PGSimpleDataSource;
 
 /**
- *
  * @author hvd
  */
 public class DBProvider {
@@ -49,12 +49,12 @@ public class DBProvider {
 
         System.out.println("The USER DIR is " + System.getProperty("user.dir"));
 
-        
+
         // Preferred way to do it. No issues with working dir.
         // Uses the default location of resources (in src/main/java/resources dir)
         // getClassLoader() is still necessary!
         Properties p = new Properties();
-        try (InputStream dbProperties = DBProvider.class.getClassLoader().getResourceAsStream("db.properties");) {
+        try (InputStream dbProperties = DBProvider.class.getClassLoader().getResourceAsStream("db.properties")) {
             p.load(dbProperties);
             String property = p.getProperty("aisdb.username");
             System.out.println("property = " + property);
@@ -67,7 +67,7 @@ public class DBProvider {
         // must be in same folder as pom.xml file of Persistence project.
         // Better not to use.
         Properties properties = new Properties();
-        try (FileInputStream fis = new FileInputStream("../Persistence/" + propFileName);) {
+        try (FileInputStream fis = new FileInputStream("../Persistence/" + propFileName)) {
             properties.load(fis);
         } catch (IOException ignored) {
             Logger.getLogger(DBProvider.class.getName()).log(

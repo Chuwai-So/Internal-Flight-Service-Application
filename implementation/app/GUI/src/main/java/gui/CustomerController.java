@@ -1,17 +1,18 @@
 package gui;
 
-import java.net.URL;
-import java.util.ResourceBundle;
-import java.util.function.Supplier;
+import businesslogic.CustomerManager;
+import datarecords.CustomerData;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Button;
-import javafx.scene.control.TextField;
-import businesslogic.CustomerManager;
-import datarecords.CustomerData;
-import java.time.LocalDate;
-import java.util.function.Consumer;
 import javafx.scene.control.Label;
+import javafx.scene.control.TextField;
+
+import java.net.URL;
+import java.time.LocalDate;
+import java.util.ResourceBundle;
+import java.util.function.Consumer;
+import java.util.function.Supplier;
 
 /**
  * FXML Customer Controller class.
@@ -24,6 +25,8 @@ import javafx.scene.control.Label;
  */
 class CustomerController implements Initializable {
 
+    private final Supplier<SceneManager> sceneManagerSupplier;
+    private final CustomerManager customerManager;
     @FXML
     private TextField firstName;
     @FXML
@@ -36,9 +39,6 @@ class CustomerController implements Initializable {
     private Button toSecondaryButton;
     @FXML
     private Label result;
-
-    private final Supplier<SceneManager> sceneManagerSupplier;
-    private final CustomerManager customerManager;
 
     public CustomerController(Supplier<SceneManager> sceneManagerSupplier, CustomerManager customerManager) {
         this.sceneManagerSupplier = sceneManagerSupplier;
@@ -58,8 +58,8 @@ class CustomerController implements Initializable {
         CustomerData customerData = new CustomerData(0, firstName.getText(), lastName.getText(), LocalDate.parse(dob.getText()));
 
         CustomerData addedCustomer = customerManager.add(customerData);
-     
-        result.setText("Customer added: " + addedCustomer.toString() );
+
+        result.setText("Customer added: " + addedCustomer.toString());
     }
 
     /**

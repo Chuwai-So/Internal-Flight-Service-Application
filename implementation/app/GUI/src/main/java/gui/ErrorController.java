@@ -1,9 +1,10 @@
 package gui;
 
+import javafx.fxml.Initializable;
+
 import java.net.URL;
 import java.util.ResourceBundle;
 import java.util.function.Supplier;
-import javafx.fxml.Initializable;
 
 /**
  * FXML Controller class

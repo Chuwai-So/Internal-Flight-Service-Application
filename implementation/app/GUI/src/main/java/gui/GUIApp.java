@@ -2,35 +2,35 @@ package gui;
 
 import businesslogic.BusinessLogicAPI;
 import javafx.application.Application;
+import javafx.application.Platform;
 import javafx.stage.Stage;
+import javafx.util.Callback;
 
 import java.io.IOException;
-import javafx.application.Platform;
-import javafx.util.Callback;
 
 
 /**
  * Main GUI App. Gets Business Logic injected. Delegates the switching of scenes
  * to the SceneManager. The controllerFactory takes care of instantiating the
  * controllers. This enables you to use parameterized constructors and to inject
- * (as in the example below regarding the CustomerController) a link to the 
- * business logic layer. Invocation / initialization of this JavaFX app has been 
- * slightly adapted compared to a default generated JavaFX app. See documentation 
+ * (as in the example below regarding the CustomerController) a link to the
+ * business logic layer. Invocation / initialization of this JavaFX app has been
+ * slightly adapted compared to a default generated JavaFX app. See documentation
  * above show() method.
- * 
+ *
  * @author Informatics Fontys Venlo
  */
 public class GUIApp extends Application {
 
+    private static final String INITIAL_VIEW = "customerView";
     private BusinessLogicAPI businessLogicAPI;
     private SceneManager sceneManager;
-    private static final String INITIAL_VIEW = "customerView";
-
     private final Callback<Class<?>, Object> controllerFactory = (Class<?> c)
             -> {
 
         return switch (c.getName()) {
-            case "gui.CustomerController" -> new CustomerController(this::getSceneManager, businessLogicAPI.getCustomerManager());
+            case "gui.CustomerController" ->
+                    new CustomerController(this::getSceneManager, businessLogicAPI.getCustomerManager());
             case "gui.PrimaryController" -> new PrimaryController(this::getSceneManager);
             case "gui.SecondaryController" -> new SecondaryController(this::getSceneManager);
             case "gui.ErrorController" -> new ErrorController(this::getSceneManager);
@@ -47,12 +47,12 @@ public class GUIApp extends Application {
      * launch() method. Since we want to instantiate the GUIApp ourselves,
      * in order to be able to inject a link to the Business Logic, we have to
      * rewrite the initialization process. This method is meant for invocation
-     * from the assembler. It will trigger the initialization of the JavaFX 
-     * Toolkit. From a GUI test context, typically the init() method will be 
+     * from the assembler. It will trigger the initialization of the JavaFX
+     * Toolkit. From a GUI test context, typically the init() method will be
      * invoked with 'false' as parameter, since the JavaFXToolkit doesn't need
      * to be initialized in that case.
-     * 
-     * @return GUIApp 
+     *
+     * @return GUIApp
      */
     public GUIApp show() {
         return init(true);

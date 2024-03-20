@@ -1,28 +1,27 @@
 package gui;
 
-import businesslogic.CustomerManager;
 import businesslogic.BusinessLogicAPI;
+import businesslogic.CustomerManager;
 import datarecords.CustomerData;
-import java.io.IOException;
-import java.time.LocalDate;
-import java.time.Month;
 import javafx.stage.Stage;
-import static org.assertj.core.api.SoftAssertions.assertSoftly;
 import org.junit.jupiter.api.MethodOrderer;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestMethodOrder;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.ArgumentCaptor;
-import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.verify;
-import static org.mockito.Mockito.when;
 import org.testfx.api.FxRobot;
 import org.testfx.framework.junit5.ApplicationExtension;
 import org.testfx.framework.junit5.Start;
 
+import java.io.IOException;
+import java.time.LocalDate;
+import java.time.Month;
+
+import static org.assertj.core.api.SoftAssertions.assertSoftly;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.*;
+
 /**
- *
  * @author hvd/hom
  */
 @ExtendWith(ApplicationExtension.class)

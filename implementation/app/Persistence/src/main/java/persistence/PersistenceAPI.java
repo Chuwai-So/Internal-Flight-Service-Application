@@ -1,7 +1,6 @@
 package persistence;
 
 /**
- *
  * @author Informatics Fontys Venlo
  */
 public interface PersistenceAPI {
