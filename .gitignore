@@ -150,3 +150,11 @@ Icon
 Network Trash Folder
 Temporary Items
 .apdisk
+
+.obsidian/
+
+*.vpp.*
+*.vpd
+*.vpd.*
+
+/implementation/.idea
