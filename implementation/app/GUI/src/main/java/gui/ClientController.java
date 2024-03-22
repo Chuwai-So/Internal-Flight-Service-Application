@@ -1,7 +1,7 @@
 package gui;
 
-import businesslogic.CustomerManager;
-import datarecords.CustomerData;
+import businesslogic.ClientManager;
+import datarecords.Client;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Button;
@@ -15,7 +15,7 @@ import java.util.function.Consumer;
 import java.util.function.Supplier;
 
 /**
- * FXML Customer Controller class.
+ * FXML Client Controller class.
  * The controller class contains GUI-logic (no business logic!). It reacts on
  * GUI events like button clicks. It triggers the BusinessLogic layer
  * to do the real work. Furthermore the controller will trigger navigation
@@ -23,10 +23,10 @@ import java.util.function.Supplier;
  *
  * @author Informatics Fontys Venlo
  */
-class CustomerController implements Initializable {
+class ClientController implements Initializable {
 
     private final Supplier<SceneManager> sceneManagerSupplier;
-    private final CustomerManager customerManager;
+    private final ClientManager clientManager;
     @FXML
     private TextField firstName;
     @FXML
@@ -40,26 +40,26 @@ class CustomerController implements Initializable {
     @FXML
     private Label result;
 
-    public CustomerController(Supplier<SceneManager> sceneManagerSupplier, CustomerManager customerManager) {
+    public ClientController(Supplier<SceneManager> sceneManagerSupplier, ClientManager clientManager) {
         this.sceneManagerSupplier = sceneManagerSupplier;
-        this.customerManager = customerManager;
+        this.clientManager = clientManager;
     }
 
     @FXML
     private void toSecondary() {
         Consumer<SecondaryController> consumer
-                = (c) -> c.setPreviousView("Customer");
+                = (c) -> c.setPreviousView("Client");
         sceneManagerSupplier.get().changeScene("secondary", consumer);
     }
 
     @FXML
-    private void storeCustomer() {
+    private void storeClient() {
 
-        CustomerData customerData = new CustomerData(0, firstName.getText(), lastName.getText(), LocalDate.parse(dob.getText()));
+        Client client = new Client(firstName.getText(), lastName.getText(), LocalDate.parse(dob.getText()));
 
-        CustomerData addedCustomer = customerManager.add(customerData);
+        Client clientAdded = clientManager.add(client);
 
-        result.setText("Customer added: " + addedCustomer.toString());
+        result.setText("Client added: " + clientAdded.toString());
     }
 
     /**

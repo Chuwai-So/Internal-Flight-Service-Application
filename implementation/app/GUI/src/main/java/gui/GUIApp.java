@@ -13,7 +13,7 @@ import java.io.IOException;
  * Main GUI App. Gets Business Logic injected. Delegates the switching of scenes
  * to the SceneManager. The controllerFactory takes care of instantiating the
  * controllers. This enables you to use parameterized constructors and to inject
- * (as in the example below regarding the CustomerController) a link to the
+ * (as in the example below regarding the ClientController) a link to the
  * business logic layer. Invocation / initialization of this JavaFX app has been
  * slightly adapted compared to a default generated JavaFX app. See documentation
  * above show() method.
@@ -29,8 +29,8 @@ public class GUIApp extends Application {
             -> {
 
         return switch (c.getName()) {
-            case "gui.CustomerController" ->
-                    new CustomerController(this::getSceneManager, businessLogicAPI.getCustomerManager());
+            case "gui.ClientController" ->
+                    new ClientController(this::getSceneManager, businessLogicAPI.getClientManager());
             case "gui.PrimaryController" -> new PrimaryController(this::getSceneManager);
             case "gui.SecondaryController" -> new SecondaryController(this::getSceneManager);
             case "gui.ErrorController" -> new ErrorController(this::getSceneManager);

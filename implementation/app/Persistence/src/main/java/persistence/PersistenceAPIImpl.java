@@ -8,8 +8,8 @@ package persistence;
 class PersistenceAPIImpl implements PersistenceAPI {
 
     @Override
-    public CustomerStorageService getCustomerStorageService() {
-        return new CustomerStorageServiceImpl();
+    public ClientStorageService getClientStorageService() {
+        return new ClientStorageServiceImpl();
     }
 
 

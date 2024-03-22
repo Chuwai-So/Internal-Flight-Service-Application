@@ -1,8 +1,8 @@
 package gui;
 
 import businesslogic.BusinessLogicAPI;
-import businesslogic.CustomerManager;
-import datarecords.CustomerData;
+import businesslogic.ClientManager;
+import datarecords.Client;
 import javafx.stage.Stage;
 import org.junit.jupiter.api.MethodOrderer;
 import org.junit.jupiter.api.Test;
@@ -40,27 +40,27 @@ public class GUIAppTest {
         }
     }
 
-    CustomerManager customerManager;
+    ClientManager clientManager;
 
     @Start
     void start(Stage stage) throws IOException {
 
-        customerManager = mock(CustomerManager.class);
-        BusinessLogicAPI businessLogic = () -> customerManager;
+        clientManager = mock(ClientManager.class);
+        BusinessLogicAPI businessLogic = () -> clientManager;
         new GUIApp(businessLogic).init(false).start(stage);
     }
 
     //@Disabled("Think TDD")
     @Test
-    void testAddCustomer(FxRobot robot) {
+    void testAddClient(FxRobot robot) {
 
-//        when(customerManager.addCustomer(anyString(), any()))
-//                .thenReturn(new Customer(0, "Elon Musk", LocalDate.of(1971, Month.JUNE, 28)));
+//        when(clientManager.addClient(anyString(), any()))
+//                .thenReturn(new Client(0, "Elon Musk", LocalDate.of(1971, Month.JUNE, 28)));
 
-        when(customerManager.add(any()))
-                .thenReturn(new CustomerData(1, "Elon", "Musk", LocalDate.of(1971, Month.JUNE, 28)));
+        when(clientManager.add(any()))
+                .thenReturn(new Client("Elon", "Musk", LocalDate.of(1971, Month.JUNE, 28)));
 
-        ArgumentCaptor<CustomerData> customerCaptor = ArgumentCaptor.forClass(CustomerData.class);
+        ArgumentCaptor<Client> clientCaptor = ArgumentCaptor.forClass(Client.class);
 
         robot
                 .clickOn("#firstName")
@@ -71,12 +71,12 @@ public class GUIAppTest {
                 .write("1971-06-28")
                 .clickOn("#saveButton");
 
-        verify(customerManager).add(customerCaptor.capture());
+        verify(clientManager).add(clientCaptor.capture());
 
         assertSoftly(softly -> {
-            softly.assertThat(customerCaptor.getValue().firstName()).isEqualTo("Elon");
-            softly.assertThat(customerCaptor.getValue().lastName()).isEqualTo("Musk");
-            softly.assertThat(customerCaptor.getValue().dob()).isEqualTo(LocalDate.of(1971, Month.JUNE, 28));
+            softly.assertThat(clientCaptor.getValue().firstname).isEqualTo("Elon");
+            softly.assertThat(clientCaptor.getValue().lastname).isEqualTo("Musk");
+            softly.assertThat(clientCaptor.getValue().birthdate).isEqualTo(LocalDate.of(1971, Month.JUNE, 28));
         });
     }
 

@@ -16,8 +16,8 @@ class BusinessLogicAPIImpl implements BusinessLogicAPI {
     }
 
     @Override
-    public CustomerManager getCustomerManager() {
-        return new CustomerManager(persistenceAPI.getCustomerStorageService());
+    public ClientManager getClientManager() {
+        return new ClientManager(persistenceAPI.getClientStorageService());
     }
 
 }
