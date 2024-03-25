@@ -272,7 +272,6 @@
 ### Accounting:
 
 - [x] view dashboard
-- [ ] filter dashboard info
 
 ### General Use Cases
 
