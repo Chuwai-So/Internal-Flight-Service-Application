@@ -2,9 +2,6 @@ As an **admin**...
 - ... I want to be able to access everything, in order to be able to do maintenance 
 - ... I want to be able to access everything, in order assess the situation respond quickly in an emergency, for example when service degradation occurs.
 
-As a **captain**... 
-- ... I want to choose the flights that will be available to be sold in trips, in order to ensure that we clear collaboration with the agency.
-
 As a **manager**... 
 - ... I want to create employee accounts, in order to give system access new employees.
 - ... I want to manage employee accounts, in order to give higher / lower or revoke system access to employees.
