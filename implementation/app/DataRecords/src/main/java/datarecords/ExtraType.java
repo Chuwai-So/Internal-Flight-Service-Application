@@ -1,7 +1,9 @@
 package datarecords;
 
 public enum ExtraType {
-    FOOD,
+    FOOD_VEGAN,
+    FOOD_VEGETARIAN,
+    FOOD_NORMAL,
     LEGROOM,
     LUGGAGE
 }
