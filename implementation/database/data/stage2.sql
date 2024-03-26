@@ -26,6 +26,8 @@ UPDATE routes SET equipments = STRING_TO_ARRAY(equipment, ' ');
 
 ALTER TABLE routes DROP COLUMN equipment;
 
+ALTER TABLE routes ADD CONSTRAINT routes_pk PRIMARY KEY (airline, source, destination);
+
 DELETE FROM aircrafts WHERE iata IS NULL;
 
 DELETE FROM aircrafts WHERE iata IN (SELECT iata FROM aircrafts GROUP BY iata HAVING COUNT(*) > 1);

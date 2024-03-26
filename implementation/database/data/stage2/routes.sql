@@ -1,16 +1,18 @@
 create table routes
 (
-    airline     text
+    airline     text not null
         constraint routes_airlines_iata_airline_fk
             references airlines,
-    source      text
+    source      text not null
         constraint routes_airports_iata_source_fk
             references airports,
-    destination text
+    destination text not null
         constraint routes_airports_iata_destination_fk
             references airports,
     codeshare   boolean,
-    equipments  text[]
+    equipments  text[],
+    constraint routes_pk
+        primary key (airline, source, destination)
 );
 
 alter table routes
