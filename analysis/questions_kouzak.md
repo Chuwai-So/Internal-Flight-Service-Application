@@ -4,7 +4,7 @@
 We need to be able to insert airports or cities.
 
 ###### How much downtime should the application have in a year?
-(maintaneance)
+(maintenance)
 95%
 
 ###### Should it be possible to delete customers/ passenger?
