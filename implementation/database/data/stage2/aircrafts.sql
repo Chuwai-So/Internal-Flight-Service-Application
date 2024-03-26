@@ -1,4 +1,4 @@
-create table aircrafts
+create table if not exists aircrafts
 (
     icao  text,
     iata  text not null

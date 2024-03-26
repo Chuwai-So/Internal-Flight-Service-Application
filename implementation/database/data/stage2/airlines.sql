@@ -1,4 +1,4 @@
-create table airlines
+create table if not exists airlines
 (
     name     text,
     iata     text not null

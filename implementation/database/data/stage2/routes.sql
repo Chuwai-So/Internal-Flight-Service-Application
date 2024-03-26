@@ -1,4 +1,4 @@
-create table routes
+create table if not exists routes
 (
     airline     text not null
         constraint routes_airlines_iata_airline_fk

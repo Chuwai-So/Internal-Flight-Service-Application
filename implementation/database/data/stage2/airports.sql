@@ -1,4 +1,4 @@
-create table airports
+create table if not exists airports
 (
     name      text,
     city      text,
