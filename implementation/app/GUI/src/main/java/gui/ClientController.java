@@ -62,6 +62,10 @@ class ClientController implements Initializable {
         result.setText("Client added: " + clientAdded.toString());
     }
 
+ 
+
+
+
     /**
      * Initializes the controller class.
      *
