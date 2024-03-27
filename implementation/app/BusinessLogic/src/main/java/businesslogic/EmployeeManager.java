@@ -3,6 +3,7 @@ package businesslogic;
 import datarecords.Employee;
 
 import java.util.ArrayList;
+import java.util.List;
 
 public class EmployeeManager {
 
@@ -39,19 +40,29 @@ public class EmployeeManager {
         throw new EmployeeNoTFoundException("The Employee was not found!");
 
     }
-    public Employee findSpecific(String firstName, String lastName) throws EmployeeNoTFoundException{
+    public List<Employee> findSpecific(String firstName, String lastName) throws EmployeeNoTFoundException{
+
+        List<Employee> employees = new ArrayList<>();
 
         for (Employee employee : employeeList){
 
             if (employee.firstname == firstName && employee.lastname == lastName){
 
-                return employee;
+                employees.add(employee);
 
             }
 
         }
 
-        throw new EmployeeNoTFoundException("The Employee was not found!");
+        if (!employees.isEmpty()){
+
+            return employees;
+
+        }else{
+
+            throw new EmployeeNoTFoundException("The Employee was not found!");
+
+        }
 
     }
 
