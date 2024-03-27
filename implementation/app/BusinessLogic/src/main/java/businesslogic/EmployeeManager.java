@@ -22,13 +22,52 @@ public class EmployeeManager {
     }
 
 
-    //public List<Employee> getAllWorkingEmployees(){}
+    //public ArrayList<Employee> getAllWorkingEmployees(){}
 
-    //public List<Employee> findSpecific(int id){}
+    public Employee findSpecific(int id) throws EmployeeNoTFoundException{
 
-    //public List<Employee> findSpecific(String Name){}
+        for (Employee employee : employeeList){
 
-    //public void deleteEmployee(int id){}
+            if (employee.number == id){
+
+                return employee;
+
+            }
+
+        }
+
+        throw new EmployeeNoTFoundException("The Employee was not found!");
+
+    }
+    public Employee findSpecific(String firstName, String lastName) throws EmployeeNoTFoundException{
+
+        for (Employee employee : employeeList){
+
+            if (employee.firstname == firstName && employee.lastname == lastName){
+
+                return employee;
+
+            }
+
+        }
+
+        throw new EmployeeNoTFoundException("The Employee was not found!");
+
+    }
+
+    public void deleteEmployee(int id){
+
+        for (Employee employee : employeeList){
+
+            if (employee.number == id){
+
+                //TODO send a delete request to the percistence people
+
+            }
+
+        }
+
+    }
 
 
 }
