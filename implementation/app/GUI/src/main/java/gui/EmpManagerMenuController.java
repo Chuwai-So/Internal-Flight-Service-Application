@@ -40,7 +40,7 @@ class EmpManagerMenuController {
 
     @FXML
     private void switchToCreateAccount() {
-        sceneManagerSupplier.get().changeScene("createAccountMenu");
+        sceneManagerSupplier.get().changeScene("createAccount");
     }
 
     public void setPreviousView(String view) {
