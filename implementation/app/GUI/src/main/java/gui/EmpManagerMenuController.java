@@ -8,25 +8,39 @@ import java.util.function.Supplier;
 
 
 /**
- * Just for demo purposes, Controller of other view (secondary.fxml).
+ * Just for demo purposes, Controller of other view (empManagerMenu.fxml).
  *
  * @author Informatics Fontys Venlo
  */
-class SecondaryController {
+class EmpManagerMenuController {
 
     private final Supplier<SceneManager> sceneManagerSupplier;
     @FXML
     private Button secondaryButton;
     @FXML
+    private Button createAccountButton;
+    @FXML
+    private Button toEmployeeManagementMenuButton;
+    @FXML
     private Label prevLabel;
 
-    public SecondaryController(Supplier<SceneManager> sceneManagerSupplier) {
+    public EmpManagerMenuController(Supplier<SceneManager> sceneManagerSupplier) {
         this.sceneManagerSupplier = sceneManagerSupplier;
     }
 
     @FXML
     private void switchToPrimary() {
         sceneManagerSupplier.get().changeScene("customerView");
+    }
+
+    @FXML
+    private void switchToEmpManagerMenu() {
+        sceneManagerSupplier.get().changeScene("empManagerMenu");
+    }
+
+    @FXML
+    private void switchToCreateAccount() {
+        sceneManagerSupplier.get().changeScene("createAccountMenu");
     }
 
     public void setPreviousView(String view) {

@@ -19,7 +19,7 @@ class PrimaryController {
     }
 
     @FXML
-    private void switchToSecondary() throws IOException {
-        sceneManagerSupplier.get().changeScene("secondary");
+    private void switchToEmpManagerMenu() throws IOException {
+        sceneManagerSupplier.get().changeScene("empManagerMenu");
     }
 }
