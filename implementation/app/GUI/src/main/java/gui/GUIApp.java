@@ -32,7 +32,7 @@ public class GUIApp extends Application {
             case "gui.ClientController" ->
                     new ClientController(this::getSceneManager, businessLogicAPI.getClientManager());
             case "gui.PrimaryController" -> new PrimaryController(this::getSceneManager);
-            case "gui.SecondaryController" -> new SecondaryController(this::getSceneManager);
+            case "gui.EmpManagerMenuController" -> new EmpManagerMenuController(this::getSceneManager);
             case "gui.ErrorController" -> new ErrorController(this::getSceneManager);
             default -> null;
         };
