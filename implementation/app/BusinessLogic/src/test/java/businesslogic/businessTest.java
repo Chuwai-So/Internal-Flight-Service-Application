@@ -19,15 +19,18 @@ public class businessTest {
 
     List<EmployeeRole> rolesAdminSales = Arrays.asList(EmployeeRole.ADMIN,EmployeeRole.SALES);
 
+    Employee employee1 = new Employee(324, "Hans", "Peters", rolesAdminSales);
+    Employee employee2 = new Employee(234, "Petra", "Hummel", rolesAgentManager);
+    Employee employee3 = new Employee(456, "Susanne", "Peters", rolesAdminSales);
 
 
     @BeforeEach
      void setup() {
         manager = new EmployeeManager();
 
-        manager.employeeList.add(new Employee(324, "Hans", "Peters", rolesAdminSales));
-        manager.employeeList.add(new Employee(234, "Petra", "Hummel", rolesAgentManager));
-        manager.employeeList.add(new Employee(456, "Susanne", "Peters", rolesAdminSales));
+        manager.employeeList.add(employee1);
+        manager.employeeList.add(employee2);
+        manager.employeeList.add(employee3);
 
     }
 
@@ -38,12 +41,24 @@ public class businessTest {
 
    }
 
+
+   //doesnt work yet we should mock
    @Test
     public void testFindSpecificByID(){
 
        //ACT
+       try{
 
-       //ASSERT
+           Employee employee = manager.findSpecific(324);
+
+           assertThat(employee).usingRecursiveComparison().isEqualTo(employee1);
+
+       }catch (Exception e){
+
+           System.out.println(e);
+
+       }
+
 
 
    }

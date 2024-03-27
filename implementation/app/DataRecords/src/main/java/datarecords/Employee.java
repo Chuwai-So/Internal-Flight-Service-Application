@@ -14,4 +14,20 @@ public class Employee {
         this.lastname = lastname;
         this.roles = roles;
     }
+
+    public int getNumber() {
+        return number;
+    }
+
+    public String getFirstname() {
+        return firstname;
+    }
+
+    public String getLastname() {
+        return lastname;
+    }
+
+    public List<EmployeeRole> getRoles() {
+        return roles;
+    }
 }
