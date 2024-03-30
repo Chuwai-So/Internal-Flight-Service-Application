@@ -1,25 +1,79 @@
 package businesslogic;
 
 import datarecords.Client;
-import persistence.ClientStorageService;
+import persistence.ClientService;
 
-/**
- * Manages customers in the business logic.
- * Linking pin between GUI and persistence. Connected to customerStorageService
- * in order to retrieve customers and to persist changes.
- *
- * @author Informatics Fontys Venlo
- */
+import java.util.ArrayList;
+import java.util.Objects;
+
 public class ClientManager {
+    private final ClientService clientService;
+    private final ArrayList<Client> clients = new ArrayList<>();
 
-    private final ClientStorageService clientStorageService;
-
-    public ClientManager(ClientStorageService clientStorageService) {
-        this.clientStorageService = clientStorageService;
+    public ClientManager(ClientService clientService) {
+        this.clientService = clientService;
+        this.refresh();
     }
 
-    public Client add(Client client) {
-        return clientStorageService.add(client);
+    public void refresh() {
+        clients.clear();
+        clients.addAll(clientService.getAll());
     }
 
+    public ArrayList<Client> getAll() {
+        return clients;
+    }
+
+    public Client getById(int id) {
+        return clients.stream().filter(element -> element.id == id).findFirst().orElse(null);
+    }
+
+    public Client getByIdFresh(int id) {
+        Client remoteClient = clientService.getById(id);
+        clients.removeIf(element -> element.id == id);
+        clients.add(remoteClient);
+        return remoteClient;
+    }
+
+    public Client insert(Client client) {
+        Client clientRemote = clientService.insert(client);
+        clients.add(clientRemote);
+        return clientRemote;
+    }
+
+    public Client updateById(Client client) {
+        clientService.updateById(client);
+        clients.removeIf(element -> Objects.equals(element.id, client.id));
+        clients.add(client);
+        return client;
+    }
+
+    public Client updateById(Client client, Integer id) {
+        if (id != null && client.id != null) {
+            throw new IllegalArgumentException("Both ID and client ID provided");
+        }
+
+        if (id == null && client.id == null) {
+            throw new IllegalArgumentException("No ID provided");
+        }
+
+        if (id != null) {
+            client.id = id;
+        }
+
+        return this.updateById(client);
+    }
+
+    public void deleteById(int id) {
+        clientService.deleteById(id);
+        clients.removeIf(element -> element.id == id);
+    }
+
+    public void deleteById(Client client) {
+        if (client.id == null) {
+            throw new IllegalArgumentException("No ID provided");
+        }
+
+        this.deleteById(client.id);
+    }
 }

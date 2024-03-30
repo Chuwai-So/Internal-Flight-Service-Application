@@ -3,31 +3,21 @@ package datarecords;
 import java.util.List;
 
 public class Employee {
-    public final int number;
+    public Integer id;
     public final String firstname;
     public final String lastname;
     public final List<EmployeeRole> roles;
 
-    public Employee(int number, String firstname, String lastname, List<EmployeeRole> roles) {
-        this.number = number;
+    public Employee(String firstname, String lastname, List<EmployeeRole> roles) {
         this.firstname = firstname;
         this.lastname = lastname;
         this.roles = roles;
     }
 
-    public int getNumber() {
-        return number;
-    }
-
-    public String getFirstname() {
-        return firstname;
-    }
-
-    public String getLastname() {
-        return lastname;
-    }
-
-    public List<EmployeeRole> getRoles() {
-        return roles;
+    public Employee(Integer id, String firstname, String lastname, List<EmployeeRole> roles) {
+        this.id = id;
+        this.firstname = firstname;
+        this.lastname = lastname;
+        this.roles = roles;
     }
 }

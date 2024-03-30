@@ -20,11 +20,6 @@ import java.util.logging.Logger;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
-/**
- * Responsible for loading scenes (from fxml) and switching between scenes.
- *
- * @author Informatics Fontys Venlo
- */
 class SceneManager {
 
     private final Scene scene;

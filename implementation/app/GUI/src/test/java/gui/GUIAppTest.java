@@ -1,6 +1,6 @@
 package gui;
 
-import businesslogic.BusinessLogicAPI;
+import businesslogic.BusinessLogic;
 import businesslogic.ClientManager;
 import datarecords.Client;
 import javafx.stage.Stage;
@@ -21,9 +21,6 @@ import static org.assertj.core.api.SoftAssertions.assertSoftly;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
 
-/**
- * @author hvd/hom
- */
 @ExtendWith(ApplicationExtension.class)
 @TestMethodOrder(MethodOrderer.OrderAnnotation.class)
 public class GUIAppTest {
@@ -46,7 +43,7 @@ public class GUIAppTest {
     void start(Stage stage) throws IOException {
 
         clientManager = mock(ClientManager.class);
-        BusinessLogicAPI businessLogic = () -> clientManager;
+        BusinessLogic businessLogic = () -> clientManager;
         new GUIApp(businessLogic).init(false).start(stage);
     }
 

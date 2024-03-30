@@ -6,11 +6,6 @@ import java.net.URL;
 import java.util.ResourceBundle;
 import java.util.function.Supplier;
 
-/**
- * FXML Controller class
- *
- * @author Informatics Fontys Venlo
- */
 class ErrorController implements Initializable {
 
     private final Supplier<SceneManager> sceneManagerSupplier;

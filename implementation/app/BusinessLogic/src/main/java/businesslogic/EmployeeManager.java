@@ -29,7 +29,7 @@ public class EmployeeManager {
 
         for (Employee employee : employeeList){
 
-            if (employee.number == id){
+            if (employee.id == id){
 
                 return employee;
 
@@ -70,7 +70,7 @@ public class EmployeeManager {
 
         for (Employee employee : employeeList){
 
-            if (employee.number == id){
+            if (employee.id == id){
 
                 //TODO send a delete request to the percistence people
 

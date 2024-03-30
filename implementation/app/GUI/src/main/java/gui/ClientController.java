@@ -14,15 +14,6 @@ import java.util.ResourceBundle;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
 
-/**
- * FXML Client Controller class.
- * The controller class contains GUI-logic (no business logic!). It reacts on
- * GUI events like button clicks. It triggers the BusinessLogic layer
- * to do the real work. Furthermore the controller will trigger navigation
- * and update the GUI.
- *
- * @author Informatics Fontys Venlo
- */
 class ClientController implements Initializable {
 
     private final Supplier<SceneManager> sceneManagerSupplier;

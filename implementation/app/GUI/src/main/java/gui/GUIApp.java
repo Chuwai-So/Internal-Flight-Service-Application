@@ -1,6 +1,6 @@
 package gui;
 
-import businesslogic.BusinessLogicAPI;
+import businesslogic.BusinessLogic;
 import javafx.application.Application;
 import javafx.application.Platform;
 import javafx.stage.Stage;
@@ -8,29 +8,17 @@ import javafx.util.Callback;
 
 import java.io.IOException;
 
-
-/**
- * Main GUI App. Gets Business Logic injected. Delegates the switching of scenes
- * to the SceneManager. The controllerFactory takes care of instantiating the
- * controllers. This enables you to use parameterized constructors and to inject
- * (as in the example below regarding the ClientController) a link to the
- * business logic layer. Invocation / initialization of this JavaFX app has been
- * slightly adapted compared to a default generated JavaFX app. See documentation
- * above show() method.
- *
- * @author Informatics Fontys Venlo
- */
 public class GUIApp extends Application {
 
     private static final String INITIAL_VIEW = "customerView";
-    private BusinessLogicAPI businessLogicAPI;
+    private BusinessLogic businessLogic;
     private SceneManager sceneManager;
     private final Callback<Class<?>, Object> controllerFactory = (Class<?> c)
             -> {
 
         return switch (c.getName()) {
             case "gui.ClientController" ->
-                    new ClientController(this::getSceneManager, businessLogicAPI.getClientManager());
+                    new ClientController(this::getSceneManager, businessLogic.getClientManager());
             case "gui.PrimaryController" -> new PrimaryController(this::getSceneManager);
             case "gui.EmpManagerMenuController" -> new EmpManagerMenuController(this::getSceneManager);
             case "gui.ErrorController" -> new ErrorController(this::getSceneManager);
@@ -38,8 +26,8 @@ public class GUIApp extends Application {
         };
     };
 
-    public GUIApp(BusinessLogicAPI businessLogicAPI) {
-        this.businessLogicAPI = businessLogicAPI;
+    public GUIApp(BusinessLogic businessLogic) {
+        this.businessLogic = businessLogic;
     }
 
     /**

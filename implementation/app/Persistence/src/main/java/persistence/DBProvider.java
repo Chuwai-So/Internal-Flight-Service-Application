@@ -12,9 +12,6 @@ import java.util.Properties;
 import java.util.logging.Level;
 import java.util.logging.Logger;
 
-/**
- * @author hvd
- */
 public class DBProvider {
 
     static Map<String, DataSource> cache = new HashMap<>();

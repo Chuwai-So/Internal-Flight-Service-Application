@@ -13,12 +13,6 @@ import java.util.List;
 import java.util.ResourceBundle;
 import java.util.function.Supplier;
 
-
-/**
- * Just for demo purposes, Controller of other view (empManagerMenu.fxml).
- *
- * @author Informatics Fontys Venlo
- */
 class EmpManagerMenuController {
 
     private final Supplier<SceneManager> sceneManagerSupplier;

@@ -1,16 +1,11 @@
 package businesslogic;
 
-import persistence.PersistenceAPI;
+import persistence.Persistence;
 
-/**
- * Factory to provide BusinessLogicAPI implementation.
- *
- * @author Informatics Fontys Venlo
- */
 public interface BusinessLogicFactory {
 
-    static BusinessLogicAPI getImplementation(PersistenceAPI persistenceAPI) {
-        return new BusinessLogicAPIImpl(persistenceAPI);
+    static BusinessLogic getImplementation(Persistence persistence) {
+        return new BusinessLogicImpl(persistence);
     }
 
 }
