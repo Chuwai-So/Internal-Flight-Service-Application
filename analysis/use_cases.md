@@ -1,3 +1,4 @@
+#### General
 
 | Name:          | Log In                                                                                                                                                                                                                                              |
 | -------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -18,6 +19,8 @@
 | Result:        | User has left the application                                                                                                                                                             |
 | Extensions:    | None                                                                                                                                                                                      |
 | Exceptions:    | None                                                                                                                                                                                      |
+#### Agent
+
 
 | Name:          | Search trip                                                                                                                                                                                                                                                                                                        |
 | -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -75,7 +78,7 @@
 | Description:   | Searching for a customer by the name and birthdate.                                                                                                                                                                                                                                       |
 | Pre-condition: | Agent is logged in.                                                                                                                                                                                                                                                                       |
 | Scenario:      | 1. System shows option to search for customer<br>2. Actor indicates interest to search for a customer<br>3. System shows all customers<br>4. System shows option to filter through the name and birthdate<br>5. Actor enters the name and birthdate<br>6. System displays matching result |
-| Result:        |                                                                                                                                                                                                                                                                                           |
+| Result:        | The searched customer is displayed.                                                                                                                                                                                                                                                       |
 | Extensions:    | None                                                                                                                                                                                                                                                                                      |
 | Exceptions:    | None                                                                                                                                                                                                                                                                                      |
 
@@ -89,15 +92,15 @@
 | Extensions:    | None                                                                                                                                                                                                                                                                                                                                                             |
 | Exceptions:    | None                                                                                                                                                                                                                                                                                                                                                             |
 
-| Name:          | Search passenger                                                                                                                                                                                                                                                                                                 |
-| -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Actor:         | Agent                                                                                                                                                                                                                                                                                                            |
-| Description:   | Searching for a passenger.                                                                                                                                                                                                                                                                                       |
-| Pre-condition: | Agent is logged in.                                                                                                                                                                                                                                                                                              |
-| Scenario:      | 1. System shows option to search for passenger<br>2. Actor indicates interest to search for a passenger<br>3. System shows all passengers<br>4. System shows option to filter through the name and birthdate // do we want that?<br>5. Actor enters the name and birthdate<br>6. System displays matching result |
-| Result:        |                                                                                                                                                                                                                                                                                                                  |
-| Extensions:    | None                                                                                                                                                                                                                                                                                                             |
-| Exceptions:    | None                                                                                                                                                                                                                                                                                                             |
+| Name:          | Search passenger                                                                                                                                                                                                                                                                             |
+| -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Actor:         | Agent                                                                                                                                                                                                                                                                                        |
+| Description:   | Searching for a passenger.                                                                                                                                                                                                                                                                   |
+| Pre-condition: | Agent is logged in.                                                                                                                                                                                                                                                                          |
+| Scenario:      | 1. System shows option to search for passenger<br>2. Actor indicates interest to search for a passenger<br>3. System shows all passengers<br>4. System shows option to filter through the name and birthdate<br>5. Actor enters the name and birthdate<br>6. System displays matching result |
+| Result:        | The searched passenger is displayed.                                                                                                                                                                                                                                                         |
+| Extensions:    | None                                                                                                                                                                                                                                                                                         |
+| Exceptions:    | None                                                                                                                                                                                                                                                                                         |
 
 | Name:          | Edit passenger information                                                                                                                                                                                                                                                                                                                       |
 | -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -109,13 +112,33 @@
 | Extensions:    | None                                                                                                                                                                                                                                                                                                                                             |
 | Exceptions:    | 4a. System displays that no matching results where found<br>	4.1 return to step 3                                                                                                                                                                                                                                                                |
 
+| Name:          | Delete customer                                                                                                                                                                                                               |
+| -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Actor:         | Agent                                                                                                                                                                                                                         |
+| Description:   | Actor deletes a customer.                                                                                                                                                                                                     |
+| Pre-condition: | Actor is logged in.                                                                                                                                                                                                           |
+| Scenario:      | 1. System shows option to delete customer<br>2. Actor chooses option to delete customer<br>3. <u>Search customer</u><br>4. Actor chooses the wanted customer<br>5. System asks to confirm for a deletion<br>6. Actor confirms |
+| Result:        | The chosen customer is deleted.                                                                                                                                                                                               |
+| Extensions:    | None                                                                                                                                                                                                                          |
+| Exceptions:    | None                                                                                                                                                                                                                          |
+
+| Name:          | Delete passenger                                                                                                                                                                                                                  |
+| -------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Actor:         | Agent                                                                                                                                                                                                                             |
+| Description:   | Actor deletes a passenger.                                                                                                                                                                                                        |
+| Pre-condition: | Actor is logged in.                                                                                                                                                                                                               |
+| Scenario:      | 1. System shows option to delete passenger<br>2. Actor chooses option to delete passenger<br>3. <u>Search passenger</u><br>4. Actor chooses the wanted passenger<br>5. System asks to confirm for a deletion<br>6. Actor confirms |
+| Result:        | The agent cannot see the passenger anymore. The passenger information are stored in a bin folder?                                                                                                                                 |
+| Extensions:    | None                                                                                                                                                                                                                              |
+| Exceptions:    | None                                                                                                                                                                                                                              |
+
 | Name:          | Search booking                                                                                                                                                                                                                                                                |
 | -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Actor:         | Agent                                                                                                                                                                                                                                                                         |
 | Description:   | Searching for a booking by the booking number.                                                                                                                                                                                                                                |
 | Pre-condition: | Agent is logged in.                                                                                                                                                                                                                                                           |
 | Scenario:      | 1. System shows option to search for bookings<br>2. Actor indicates interest to search for a booking<br>3. System shows all bookings<br>4. System shows option to filter through the booking number<br>5. Actor enters a booking number<br>6. System displays matching result |
-| Result:        |                                                                                                                                                                                                                                                                               |
+| Result:        | The booking with the searched number is displayed.                                                                                                                                                                                                                            |
 | Extensions:    | None                                                                                                                                                                                                                                                                          |
 | Exceptions:    | None                                                                                                                                                                                                                                                                          |
 
@@ -148,6 +171,7 @@
 | Result:        | The information for the booking has been deleted.                                                                                                                                                                                                                             |
 | Extensions:    | None                                                                                                                                                                                                                                                                          |
 | Exceptions:    | 6.a Actor denies<br>	1. back to step 3<br>                                                                                                                                                                                                                                    |
+#### Sales
 
 | Name:          | Set global discounts                                                                                                                                                                                                                                                                                                                                                                                                                                 |
 | -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -168,6 +192,7 @@
 | Result:        | Price per KM is set by the actor                                                                                                                                                                                                                                   |
 | Extensions:    | None                                                                                                                                                                                                                                                               |
 | Exceptions:    | None                                                                                                                                                                                                                                                               |
+#### Accounting manager
 
 | Name:          | View Dashboard                                                                   |
 | -------------- | -------------------------------------------------------------------------------- |
@@ -178,6 +203,17 @@
 | Result:        | Accounting manager sees the dashboard.                                           |
 | Extensions:    | None                                                                             |
 | Exceptions:    | None                                                                             |
+
+| Name:          | Filter Dashboard                                                                                                                                                        |
+| -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Actor:         | Accounting manager                                                                                                                                                      |
+| Description:   | Accounting manager filters the dashboard.                                                                                                                               |
+| Pre-condition: | Accounting manager logged in.                                                                                                                                           |
+| Scenario:      | 1. <u>View dashboard</u><br>2. System shows option to filter by timeframe<br>3. Actor enters the timeframe<br>4. System shows the information for the entered timeframe |
+| Result:        | Accounting manager sees the dashboard for a certain timeframe.                                                                                                          |
+| Extensions:    | None                                                                                                                                                                    |
+| Exceptions:    | None                                                                                                                                                                    |
+
 ##### Admin
 
 | Name:          | Create account                                                                                                                                                                                                                                                               |
@@ -210,26 +246,6 @@
 | Extensions:    | 2.a Actor enters the employee's ID <br>	1. Back to step 3                                                                                    |
 | Exceptions:    | None                                                                                                                                         |
 
-| Name:          | Delete customer                                                                                                                                                                                                               |
-| -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Actor:         | Agent                                                                                                                                                                                                                         |
-| Description:   | Actor deletes a customer.                                                                                                                                                                                                     |
-| Pre-condition: | Actor is logged in.                                                                                                                                                                                                           |
-| Scenario:      | 1. System shows option to delete customer<br>2. Actor chooses option to delete customer<br>3. <u>Search customer</u><br>4. Actor chooses the wanted customer<br>5. System asks to confirm for a deletion<br>6. Actor confirms |
-| Result:        | The chosen customer is deleted.                                                                                                                                                                                               |
-| Extensions:    | None                                                                                                                                                                                                                          |
-| Exceptions:    | None                                                                                                                                                                                                                          |
-
-| Name:          | Delete passenger                                                                                                                                                                                                                  |
-| -------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Actor:         | Agent                                                                                                                                                                                                                             |
-| Description:   | Actor deletes a passenger.                                                                                                                                                                                                        |
-| Pre-condition: | Actor is logged in.                                                                                                                                                                                                               |
-| Scenario:      | 1. System shows option to delete passenger<br>2. Actor chooses option to delete passenger<br>3. <u>Search passenger</u><br>4. Actor chooses the wanted passenger<br>5. System asks to confirm for a deletion<br>6. Actor confirms |
-| Result:        | The agent cannot see the passenger anymore. The passenger information are stored in a bin folder?                                                                                                                                 |
-| Extensions:    | None                                                                                                                                                                                                                              |
-| Exceptions:    | None                                                                                                                                                                                                                              |
-
 | Name:          | Delete account                                                                                                                                                                                          |
 | -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Actor:         | Admin                                                                                                                                                                                                   |
@@ -240,6 +256,11 @@
 | Extensions:    | None                                                                                                                                                                                                    |
 | Exceptions:    | None                                                                                                                                                                                                    |
 
+
+### General Use Cases
+
+- [x] log in
+- [x] log out
 ### Agent:
 
 - [x] create booking (stops?) (giving trip discounts as extensions)
@@ -272,8 +293,6 @@
 ### Accounting:
 
 - [x] view dashboard
+- [x] filter dashboard
 
-### General Use Cases
 
-- [x] log in
-- [x] log out
