@@ -31,6 +31,7 @@ public class businessTest {
     Employee employee1 = new Employee(324, "Hans", "Peters", rolesAdminSales);
     Employee employee2 = new Employee(234, "Petra", "Hummel", rolesAgentManager);
     Employee employee3 = new Employee(456, "Susanne", "Peters", rolesAdminSales);
+    Employee employee4 = new Employee(177, "Hdolf","Atler", rolesAdminSales);
     List<Employee> employees = Arrays.asList(employee1, employee2, employee3);
 
     @Mock
@@ -40,13 +41,13 @@ public class businessTest {
      void setup() {
         MockitoAnnotations.openMocks(this);
         manager = new EmployeeManager(employeeService);
-        when(employeeService.getAll()).thenReturn(employees);
 
 
     }
 
    @Test
     public void testFindAll() {
+        when(employeeService.getAll()).thenReturn(employees);
        assertThat(manager.findAll()).isEqualTo(employees);
    }
 
@@ -71,5 +72,16 @@ public class businessTest {
 
 
    }
+   @Test
+    public void testFindSpecifcByName() {
+        try {
+           List<Employee> result = manager.findSpecific("Hans", "Peters");
+           assertThat(result.size()).isEqualTo(1);
+           assertThat(result).containsExactly(employee1);
+        }catch (Exception e) {
+            System.out.println(e);
+        }
+   }
+
 
 }
