@@ -1,25 +1,29 @@
 package businesslogic;
 
 import datarecords.Employee;
+import persistence.EmployeeService;
 
 import java.util.ArrayList;
 import java.util.List;
 
 public class EmployeeManager {
 
-    ArrayList<Employee> employeeList;
+    private final ArrayList<Employee> employeeList = new ArrayList<>();
+    private final EmployeeService employeeService;
 
-    public EmployeeManager(){
-
-        employeeList = findAll();
+    public EmployeeManager(EmployeeService employeeService){
+        this.employeeService = employeeService;
+        this.refresh();
 
     }
 
-
+    public void refresh() {
+        employeeList.clear();
+        employeeList.addAll(employeeService.getAll());
+    }
     public ArrayList<Employee> findAll(){
-
-        return null;
-
+        this.refresh();
+        return employeeList;
     }
 
 
