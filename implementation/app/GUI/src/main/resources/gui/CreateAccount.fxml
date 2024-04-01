@@ -20,7 +20,7 @@
       <Label layoutX="66.0" layoutY="37.0" prefHeight="17.0" prefWidth="216.0" text="Create Account" />
       <Label fx:id="result" layoutX="31.0" layoutY="303.0" prefHeight="17.0" prefWidth="216.0" text="Result:" />
 
-      <Button fx:id="saveButton" layoutX="194.0" layoutY="248.0" mnemonicParsing="false" onAction="#storeClient" text="Create Account" />
+      <Button fx:id="saveButton" layoutX="194.0" layoutY="248.0" mnemonicParsing="false"  text="Create Account" />
 
    </children>
 </AnchorPane>

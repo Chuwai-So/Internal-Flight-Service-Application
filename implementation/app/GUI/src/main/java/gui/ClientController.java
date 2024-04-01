@@ -43,15 +43,15 @@ class ClientController implements Initializable {
         sceneManagerSupplier.get().changeScene("empManagerMenu", consumer);
     }
 
-    @FXML
-    private void storeClient() {
-
-        Client client = new Client(firstName.getText(), lastName.getText(), LocalDate.parse(dob.getText()));
-
-        Client clientAdded = clientManager.add(client);
-
-        result.setText("Client added: " + clientAdded.toString());
-    }
+//    @FXML
+//    private void storeClient() {
+//
+//        Client client = new Client(firstName.getText(), lastName.getText(), LocalDate.parse(dob.getText()));
+//
+//        Client clientAdded = clientManager.add(client);
+//
+//        result.setText("Client added: " + clientAdded.toString());
+//    }
 
  
 
