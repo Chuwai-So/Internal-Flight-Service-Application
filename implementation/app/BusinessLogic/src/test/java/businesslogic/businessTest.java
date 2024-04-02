@@ -83,5 +83,20 @@ public class businessTest {
         }
    }
 
+   @Test
+    public void testInsertEmployee() {
+        //For the moment, this tests that when the insert() from manager is called,
+       // the insert() from the employeeService is also called successfully
+        manager.insert(employee4);
+        verify(employeeService).insert(employee4);
+   }
+
+    @Test
+    public void testInsertEmployeeWithNonNullId() {
+        Employee employeeWithId = new Employee(324, "Hans", "Peters", rolesAdminSales);
+        when(employeeService.insert(any(Employee.class))).thenThrow(IllegalArgumentException.class);
+        assertThatThrownBy(() -> manager.insert(employeeWithId)).isInstanceOf(IllegalArgumentException.class);
+    }
+
 
 }
