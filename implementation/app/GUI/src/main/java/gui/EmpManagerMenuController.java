@@ -37,7 +37,7 @@ class EmpManagerMenuController {
     @FXML private TableColumn<Employee, String> tableColumnLastName;
     @FXML private TableColumn<Employee, String> tableColumnRoles;
 
-    ArrayList<Employee> listDummy = new ArrayList<>();
+    public static ArrayList<Employee> listDummy = new ArrayList<>();
     ObservableList<Employee> employeesObservableList = FXCollections.observableArrayList();
 
     @FXML

@@ -15,4 +15,9 @@ class BusinessLogicImpl implements BusinessLogic {
         return new ClientManager(persistence.getClientService());
     }
 
+    @Override
+    public EmployeeManager getEmployeeManager() {
+        return null;
+    }
+
 }

@@ -17,8 +17,8 @@ public class GUIApp extends Application {
             -> {
 
         return switch (c.getName()) {
-            case "gui.ClientController" ->
-                    new ClientController(this::getSceneManager, businessLogic.getClientManager());
+            case "gui.ClientController" -> new ClientController(this::getSceneManager, businessLogic.getClientManager());
+            case "gui.EmployeeController" -> new EmployeeController(this::getSceneManager, businessLogic.getEmployeeManager());
             case "gui.PrimaryController" -> new PrimaryController(this::getSceneManager);
             case "gui.EmpManagerMenuController" -> new EmpManagerMenuController(this::getSceneManager);
             case "gui.ErrorController" -> new ErrorController(this::getSceneManager);
