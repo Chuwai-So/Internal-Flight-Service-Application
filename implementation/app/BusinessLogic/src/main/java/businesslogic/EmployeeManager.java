@@ -56,22 +56,11 @@ public class EmployeeManager {
 
     }
 
-<<<<<<< HEAD
     public Employee insert(Employee employee) {
         Employee newEmployee = employeeService.insert(employee);
         employeeList.add(newEmployee);
         return newEmployee;
     }
-
-  
-
-    public void deleteEmployee(int id){
-
-        for (Employee employee : employeeList){
-
-            if (employee.id == id){
-=======
->>>>>>> 7cbeaff054a195c5e2b6a9c238e99d40e21f0410
 
     public void deleteEmployee(int id) {
         for (Employee employee : employeeList) {

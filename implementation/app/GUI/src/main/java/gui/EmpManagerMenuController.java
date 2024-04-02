@@ -1,5 +1,6 @@
 package gui;
 
+import businesslogic.EmployeeManager;
 import datarecords.Employee;
 import datarecords.EmployeeRole;
 import javafx.collections.FXCollections;
@@ -17,6 +18,7 @@ import java.util.function.Supplier;
 class EmpManagerMenuController {
 
     private final Supplier<SceneManager> sceneManagerSupplier;
+    private final EmployeeManager employeeManager;
     @FXML
     private Button secondaryButton;
     @FXML
@@ -51,7 +53,7 @@ class EmpManagerMenuController {
         listDummy.add(new Employee(2, "Felix", "Bfgrr", List.of(EmployeeRole.SALES)));
         listDummy.add(new Employee(3, "Louis", "Cgegs", List.of(EmployeeRole.SALES)));
 
-        employeesObservableList.addAll(listDummy);
+        employeesObservableList.addAll(employeeManager.findAll());
         employeeTableView.setItems(employeesObservableList);
     }
 
@@ -84,7 +86,8 @@ class EmpManagerMenuController {
         //prevLabel.setText(view);
     }
 
-    public EmpManagerMenuController(Supplier<SceneManager> sceneManagerSupplier) {
+    public EmpManagerMenuController(Supplier<SceneManager> sceneManagerSupplier, EmployeeManager employeeManager) {
         this.sceneManagerSupplier = sceneManagerSupplier;
+        this.employeeManager = employeeManager;
     }
 }
