@@ -6,6 +6,7 @@ import datarecords.Employee;
 import datarecords.EmployeeRole;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
+import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.TextField;
 import javafx.scene.text.Text;
 
@@ -23,9 +24,11 @@ public class EmployeeController implements Initializable {
     @FXML private TextField inputFirstName;
     @FXML private TextField inputLastName;
     @FXML private TextField inputRoles;
+    @FXML private ChoiceBox<EmployeeRole> inputRoleChoiceBox;
+
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
-
+        inputRoleChoiceBox.getItems().addAll(EmployeeRole.values());
     }
 
     public EmployeeController(Supplier<SceneManager> sceneManagerSupplier, EmployeeManager employeeManager) {
@@ -35,7 +38,8 @@ public class EmployeeController implements Initializable {
 
     @FXML
     private void storeEmployee() {
-        Employee emp = new Employee(inputFirstName.getText(), inputLastName.getText(), List.of(EmployeeRole.AGENT));
+        Employee emp = new Employee(inputFirstName.getText(), inputLastName.getText(), List.of(inputRoleChoiceBox.getValue()));
+        EmpManagerMenuController.listDummy.clear();
         EmpManagerMenuController.listDummy.add(emp);
     }
 
