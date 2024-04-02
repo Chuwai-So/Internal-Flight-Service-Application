@@ -1,5 +1,5 @@
-# Implementation
+This directory is for all the implementation artefacts.
 
-Put all project sources in this folder.
-
-**Make sure to update documentation on how to build/run application**
+#### Structure
+- `database` - Contains all database-related configuration files
+- `app` - Contains the Java Application
