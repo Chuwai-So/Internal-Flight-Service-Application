@@ -38,8 +38,6 @@ class EmpManagerMenuController {
     @FXML private TableColumn<Employee, String> tableColumnFirstName;
     @FXML private TableColumn<Employee, String> tableColumnLastName;
     @FXML private TableColumn<Employee, String> tableColumnRoles;
-
-    public static ArrayList<Employee> listDummy = new ArrayList<>();
     ObservableList<Employee> employeesObservableList = FXCollections.observableArrayList();
 
     @FXML
@@ -48,10 +46,6 @@ class EmpManagerMenuController {
         tableColumnFirstName.setCellValueFactory(new PropertyValueFactory<>("firstname"));
         tableColumnLastName.setCellValueFactory(new PropertyValueFactory<>("lastname"));
         tableColumnRoles.setCellValueFactory(new PropertyValueFactory<>("roles"));
-
-        listDummy.add(new Employee(1, "Jan", "Afwfw", List.of(EmployeeRole.SALES)));
-        listDummy.add(new Employee(2, "Felix", "Bfgrr", List.of(EmployeeRole.SALES)));
-        listDummy.add(new Employee(3, "Louis", "Cgegs", List.of(EmployeeRole.SALES)));
 
         employeesObservableList.addAll(employeeManager.findAll());
         employeeTableView.setItems(employeesObservableList);
@@ -74,12 +68,15 @@ class EmpManagerMenuController {
 
     @FXML
     private void searchEmp() {
-        employeeTableView.getItems().clear();
-        for (Employee e : listDummy) {
-            if (e.getFirstname().contains(searchTextField.getText())) {
-                employeeTableView.getItems().add(e);
+        String searchText = searchTextField.getText().toLowerCase();
+        ObservableList<Employee> filteredList = FXCollections.observableArrayList();
+
+        for (Employee e : employeesObservableList) {
+            if (e.getFirstname().toLowerCase().contains(searchText) || e.getLastname().toLowerCase().contains(searchText)) {
+                filteredList.add(e);
             }
         }
+        employeeTableView.setItems(filteredList);
     }
 
     public void setPreviousView(String view) {
