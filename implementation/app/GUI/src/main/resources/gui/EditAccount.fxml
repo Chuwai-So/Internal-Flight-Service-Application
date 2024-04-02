@@ -11,15 +11,15 @@
 
         <Button layoutX="435.0" layoutY="287.0" mnemonicParsing="false" onAction="#toSecondary" text="Back to Menu" />
 
-        <TextField fx:id="inputFirstName" layoutX="195.0" layoutY="96.0" promptText="First Name" />
-        <TextField fx:id="inputLastName" layoutX="195.0" layoutY="140.0" promptText="Last Name:" />
+        <TextField fx:id="inputFirstName" layoutX="260.0" layoutY="105.0" promptText="Enter new" />
+        <TextField fx:id="inputLastName" layoutX="260.0" layoutY="140.0" promptText="Enter new" />
 
         <Label layoutX="26.0" layoutY="192.0" prefHeight="17.0" prefWidth="216.0" text="Role:" />
-        <Label layoutX="27.0" layoutY="153.0" prefHeight="17.0" prefWidth="216.0" text="Last Name:" />
-        <Label layoutX="25.0" layoutY="109.0" prefHeight="17.0" prefWidth="216.0" text="First Name:" />
-        <Label layoutX="66.0" layoutY="37.0" prefHeight="17.0" prefWidth="216.0" text="Create Account" />
+        <Label layoutX="27.0" layoutY="153.0" prefHeight="17.0" prefWidth="216.0" text="CurrentLast Name:" />
+        <Label layoutX="25.0" layoutY="109.0" prefHeight="17.0" prefWidth="216.0" text="CurrentFirst Name:" />
+        <Label layoutX="66.0" layoutY="37.0" prefHeight="17.0" prefWidth="216.0" text="Edit Account" />
 
-        <Button fx:id="saveButton" layoutX="194.0" layoutY="287.0" mnemonicParsing="false" onAction="#storeEmployee" text="Create Account" />
+        <Button fx:id="saveButton" layoutX="194.0" layoutY="287.0" mnemonicParsing="false" onAction="#storeEmployee" text="Save Account" />
 
         <CheckBox fx:id="inputCheckBoxRoleAgent" layoutX="197.0" layoutY="192.0" mnemonicParsing="false" text="AGENT" />
         <CheckBox fx:id="inputCheckBoxRoleSales" layoutX="270.0" layoutY="192.0" mnemonicParsing="false" text="SALES" />
