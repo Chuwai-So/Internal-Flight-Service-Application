@@ -1,18 +1,25 @@
 package persistence;
 
 import datarecords.Employee;
+import datarecords.EmployeeRole;
 
 import java.util.List;
 
-public class EmployeeServiceImpl implements EmployeeService{
+public class EmployeeServiceImpl implements EmployeeService {
+    private List<Employee> dummy = List.of(
+            new Employee(1, "John", "Doe", List.of(EmployeeRole.AGENT, EmployeeRole.SALES)),
+            new Employee(2, "Jane", "Doe", List.of(EmployeeRole.ADMIN)),
+            new Employee(3, "Jack", "Doe", List.of(EmployeeRole.AGENT))
+    );
+
     @Override
     public List<Employee> getAll() {
-        return null;
+        return List.copyOf(dummy);
     }
 
     @Override
     public Employee getById(int id) {
-        return null;
+        return dummy.stream().filter(element -> element.id.equals(id)).findFirst().orElse(null);
     }
 
     @Override
@@ -21,7 +28,9 @@ public class EmployeeServiceImpl implements EmployeeService{
             throw new IllegalArgumentException("ID provided");
         }
 
-        return null;
+        Employee insert = new Employee(dummy.size() + 1, employee.firstname, employee.lastname, employee.roles);
+        dummy.add(insert);
+        return insert;
     }
 
     @Override
@@ -30,10 +39,20 @@ public class EmployeeServiceImpl implements EmployeeService{
             throw new IllegalArgumentException("No ID provided");
         }
 
+        if (dummy.stream().noneMatch(element -> element.id.equals(employee.id))) {
+            throw new IllegalArgumentException("Employee does not exist");
+        }
+
+        dummy.removeIf(element -> element.id.equals(employee.id));
+        dummy.add(employee);
     }
 
     @Override
     public void deleteById(int id) {
+        if (dummy.stream().noneMatch(element -> element.id.equals(id))) {
+            throw new IllegalArgumentException("Employee does not exist");
+        }
 
+        dummy.removeIf(element -> element.id.equals(id));
     }
 }
