@@ -2,11 +2,11 @@ package gui;
 
 import datarecords.Employee;
 import datarecords.EmployeeRole;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
-import javafx.scene.control.Button;
-import javafx.scene.control.Label;
-import javafx.scene.control.ListView;
-import javafx.scene.control.TextField;
+import javafx.scene.control.*;
+import javafx.scene.control.cell.PropertyValueFactory;
 
 import java.net.URL;
 import java.util.ArrayList;
@@ -30,23 +30,29 @@ class EmpManagerMenuController {
     @FXML
     private Button searchButton;
     @FXML
-    private ListView<String> employeeList;
+    private TableView<Employee> employeeTableView;
+
+    @FXML private TableColumn<Employee, String> tableColumnID;
+    @FXML private TableColumn<Employee, String> tableColumnFirstName;
+    @FXML private TableColumn<Employee, String> tableColumnLastName;
+    @FXML private TableColumn<Employee, String> tableColumnRoles;
 
     ArrayList<Employee> listDummy = new ArrayList<>();
-
-    public EmpManagerMenuController(Supplier<SceneManager> sceneManagerSupplier) {
-        this.sceneManagerSupplier = sceneManagerSupplier;
-    }
+    ObservableList<Employee> employeesObservableList = FXCollections.observableArrayList();
 
     @FXML
     public void initialize() {
-        listDummy.add(new Employee(1, "Jan", "A", List.of(EmployeeRole.SALES)));
-        listDummy.add(new Employee(1, "Felix", "A", List.of(EmployeeRole.SALES)));
-        listDummy.add(new Employee(1, "Louis", "A", List.of(EmployeeRole.SALES)));
-        for (Employee e : listDummy) {
-            employeeList.getItems().add(e.getFirstname());
-        }
-        //employeeList.getItems().addAll(listDummy);
+        tableColumnID.setCellValueFactory(new PropertyValueFactory<>("id"));
+        tableColumnFirstName.setCellValueFactory(new PropertyValueFactory<>("firstname"));
+        tableColumnLastName.setCellValueFactory(new PropertyValueFactory<>("lastname"));
+        tableColumnRoles.setCellValueFactory(new PropertyValueFactory<>("roles"));
+
+        listDummy.add(new Employee(1, "Jan", "Afwfw", List.of(EmployeeRole.SALES)));
+        listDummy.add(new Employee(2, "Felix", "Bfgrr", List.of(EmployeeRole.SALES)));
+        listDummy.add(new Employee(3, "Louis", "Cgegs", List.of(EmployeeRole.SALES)));
+
+        employeesObservableList.addAll(listDummy);
+        employeeTableView.setItems(employeesObservableList);
     }
 
     @FXML
@@ -66,15 +72,19 @@ class EmpManagerMenuController {
 
     @FXML
     private void searchEmp() {
-        employeeList.getItems().clear();
+        employeeTableView.getItems().clear();
         for (Employee e : listDummy) {
             if (e.getFirstname().contains(searchTextField.getText())) {
-                employeeList.getItems().add(e.getFirstname());
+                employeeTableView.getItems().add(e);
             }
         }
     }
 
     public void setPreviousView(String view) {
         //prevLabel.setText(view);
+    }
+
+    public EmpManagerMenuController(Supplier<SceneManager> sceneManagerSupplier) {
+        this.sceneManagerSupplier = sceneManagerSupplier;
     }
 }

@@ -24,4 +24,16 @@ public class Employee {
     public String getFirstname() {
         return this.firstname;
     }
+
+    public Integer getId() {
+        return id;
+    }
+
+    public String getLastname() {
+        return lastname;
+    }
+
+    public List<EmployeeRole> getRoles() {
+        return roles;
+    }
 }
