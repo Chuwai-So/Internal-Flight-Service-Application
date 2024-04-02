@@ -13,7 +13,6 @@
 
       <TextField fx:id="inputFirstName" layoutX="195.0" layoutY="96.0" promptText="First Name" />
       <TextField fx:id="inputLastName" layoutX="195.0" layoutY="140.0" promptText="Last Name:" />
-      <TextField fx:id="inputRoles" layoutX="195.0" layoutY="187.0" promptText="Role:" />
 
       <Label layoutX="26.0" layoutY="192.0" prefHeight="17.0" prefWidth="216.0" text="Role:" />
       <Label layoutX="27.0" layoutY="153.0" prefHeight="17.0" prefWidth="216.0" text="Last Name:" />
@@ -22,7 +21,7 @@
       <Label fx:id="result" layoutX="31.0" layoutY="303.0" prefHeight="17.0" prefWidth="216.0" text="Result:" />
 
       <Button fx:id="saveButton" layoutX="194.0" layoutY="248.0" mnemonicParsing="false" onAction="#storeEmployee" text="Create Account" />
-      <ChoiceBox fx:id="inputRoleChoiceBox" layoutX="394.0" layoutY="187.0" prefWidth="150.0" />
+      <ChoiceBox fx:id="inputRoleChoiceBox" layoutX="195.0" layoutY="187.0" prefWidth="150.0" />
 
    </children>
 </AnchorPane>
