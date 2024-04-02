@@ -58,7 +58,7 @@ public class EmployeeManager {
 
     public Employee insert(Employee employee) {
         Employee newEmployee = employeeService.insert(employee);
-        employeeList.add(newEmployee);
+        refresh();
         return newEmployee;
     }
 
