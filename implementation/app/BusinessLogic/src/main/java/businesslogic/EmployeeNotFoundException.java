@@ -1,11 +1,9 @@
 package businesslogic;
 
-class EmployeeNoTFoundException  extends Exception
-{
-    public EmployeeNoTFoundException (String str)
-    {
+class EmployeeNotFoundException extends Exception {
+    public EmployeeNotFoundException(String message) {
         // calling the constructor of parent Exception
-        super(str);
+        super(message);
     }
 }
 
