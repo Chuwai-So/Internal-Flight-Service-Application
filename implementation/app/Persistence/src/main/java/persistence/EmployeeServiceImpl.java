@@ -3,14 +3,15 @@ package persistence;
 import datarecords.Employee;
 import datarecords.EmployeeRole;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class EmployeeServiceImpl implements EmployeeService {
-    private List<Employee> dummy = List.of(
-            new Employee(1, "John", "Doe", List.of(EmployeeRole.AGENT, EmployeeRole.SALES)),
-            new Employee(2, "Jane", "Doe", List.of(EmployeeRole.ADMIN)),
-            new Employee(3, "Jack", "Doe", List.of(EmployeeRole.AGENT))
-    );
+    private List<Employee> dummy = new ArrayList<>(List.of(
+            new Employee(1, "John", "Doe", new ArrayList<>(List.of(EmployeeRole.AGENT, EmployeeRole.SALES))),
+            new Employee(2, "Jane", "Doe", new ArrayList<>(List.of(EmployeeRole.ADMIN))),
+            new Employee(3, "Jack", "Doe", new ArrayList<>(List.of(EmployeeRole.AGENT)))
+    ));
 
     @Override
     public List<Employee> getAll() {
