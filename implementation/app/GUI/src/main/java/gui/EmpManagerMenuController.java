@@ -6,6 +6,7 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.ListView;
+import javafx.scene.control.TextField;
 
 import java.net.URL;
 import java.util.ArrayList;
@@ -25,7 +26,11 @@ class EmpManagerMenuController {
     @FXML
     private Label prevLabel;
     @FXML
-    private ListView<Employee> employeeList;
+    private TextField searchTextField;
+    @FXML
+    private Button searchButton;
+    @FXML
+    private ListView<String> employeeList;
 
     ArrayList<Employee> listDummy = new ArrayList<>();
 
@@ -38,7 +43,10 @@ class EmpManagerMenuController {
         listDummy.add(new Employee(1, "Jan", "A", List.of(EmployeeRole.SALES)));
         listDummy.add(new Employee(1, "Felix", "A", List.of(EmployeeRole.SALES)));
         listDummy.add(new Employee(1, "Louis", "A", List.of(EmployeeRole.SALES)));
-        employeeList.getItems().addAll(listDummy);
+        for (Employee e : listDummy) {
+            employeeList.getItems().add(e.getFirstname());
+        }
+        //employeeList.getItems().addAll(listDummy);
     }
 
     @FXML
@@ -56,7 +64,17 @@ class EmpManagerMenuController {
         sceneManagerSupplier.get().changeScene("createAccount");
     }
 
+    @FXML
+    private void searchEmp() {
+        employeeList.getItems().clear();
+        for (Employee e : listDummy) {
+            if (e.getFirstname().contains(searchTextField.getText())) {
+                employeeList.getItems().add(e.getFirstname());
+            }
+        }
+    }
+
     public void setPreviousView(String view) {
-        prevLabel.setText(view);
+        //prevLabel.setText(view);
     }
 }

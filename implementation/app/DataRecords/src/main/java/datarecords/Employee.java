@@ -20,4 +20,8 @@ public class Employee {
         this.lastname = lastname;
         this.roles = roles;
     }
+
+    public String getFirstname() {
+        return this.firstname;
+    }
 }

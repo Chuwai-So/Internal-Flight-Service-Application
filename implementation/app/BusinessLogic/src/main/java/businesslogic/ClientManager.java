@@ -17,7 +17,11 @@ public class ClientManager {
 
     public void refresh() {
         clients.clear();
-        clients.addAll(clientService.getAll());
+        try {
+            clients.addAll(clientService.getAll());
+        } catch (Exception e) {
+            System.out.println(e);
+        }
     }
 
     public ArrayList<Client> getAll() {
