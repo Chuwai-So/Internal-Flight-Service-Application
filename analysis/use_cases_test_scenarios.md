@@ -1,4 +1,5 @@
-### General:
+
+### General
 
 | Name:          | Log In as Agent                                                                                                                                                                                                                                                       |
 | -------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -13,18 +14,6 @@
 | Result:         | User has left the application.                                                                                                                                                              |
 
 ———————————————————————————————————
-
-
-### Sales Employee:
-
-| Name:           | Agent Searches Trip                                                                                                                                                                                                                                                                                                                     |
-| --------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Pre-conditions: | The agent is logged in.                                                                                                                                                                                                                                                                                                                 |
-| Scenario:       | 1. System shows option to enter the airport for arrival and destination<br>2. Agent enters start point(Berlin) and destination(Amsterdam)<br>3. System shows option to enter arrival date<br>4. Agent enters the date for arrival(09.05.2024)<br>5. Agent chooses the search option<br>6. System shows trips(Berlin to Shanghai LH726…) |
-| Result:         | The system shows the trips according the given airport for arrival and destination and the date.                                                                                                                                                                                                                                        |
-
-———————————————————————————————————
-
 ### Admin
 
 
@@ -65,7 +54,7 @@
 
 
 ———————————————————————————————————
-##### Sales Manager
+### Sales Manager
 
 | Name:          | Set global discounts                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
 | -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -84,20 +73,17 @@
 
 
 ———————————————————————————————————
+### Accounting
 
-## Accounting
-
-### View Dashboard
+#### View Dashboard
 
 Name: View Dashboard
 Precondition: Actor logged in
 Scenario: 1. Actor shows interest in viewing the dashboard
 		2. System shows the Dashboard (**10% of the flights are sold, Revenue/Profit: 1 Mio.€/180k€**)
 Result: Accounting manager sees the dashboard
-Exception: none
-Extension: none
 
-### Filter Dashboard
+#### Filter Dashboard
 
 Name: Filter Dashboard
 Precondition: Actor logged in
@@ -107,9 +93,10 @@ Scenario: 1. <u>view dashboard</u>
         4. System shows the information for the entered timeframe (**January-February, 25% of the flights are sold, Revenue/Profit: 200k€/45k€**)
 
 
+———————————————————————————————————
+### Agent
 
-
-### Name: create booking
+#### Name: create booking
 	Precondition: Actor is logged in
 	Scenario:     1. <u>search trips</u>
 			   2. Actor selects one trip based on the users preferences (shortest)
@@ -127,12 +114,11 @@ Result: A booking was created
 Extensions:     6a Actor confirms that he wants a discount
 				1. System asks for how much discount he wants
 				2. Actor inserts a percentage (10%)
-				3. System reduces the final price by the percentage (10%) and returns to step 7 
+				3. System reduces the final price by the percentage (10%) and returns to step 7
 							
-Exceptions: none
 
 
-### Search customer
+#### Search customer
  Name: Search customer
  Precondition: Agent is logged in
  Scenario:
@@ -142,10 +128,9 @@ Exceptions: none
     4. System shows option to filter through the name and birthdate
     5. Actor enters the name and birthdate (Gottfried, Schmidt, 26.3.1965)
     6. System displays matching result
-Extension: 
-Exception:
 
-## edit customer information
+
+#### edit customer information
 	
 Name: edit customer information
 Precondition: Agent is logged in
@@ -160,11 +145,9 @@ Scenario:
 	8. System updates the information for the specific customer
 	
 Result: The customer information is updated
-Extensions: none
-		   
-Exceptions:
 
-## edit passenger information
+
+#### edit passenger information
 	
 Name: edit passenger information
 Precondition: Agent is logged in
@@ -178,12 +161,11 @@ Scenario:
 	7. System updates the information for the specific passenger
 	
 Result: The passenger information is updated
-Extensions: none
 		   
 Exceptions: 4a. System displays that no matching results where found
 				4.1 return to step 3
 
-### Search passenger
+#### Search passenger
  Name: Search passenger
  Precondition: Agent is logged in
  Scenario:
@@ -193,11 +175,9 @@ Exceptions: 4a. System displays that no matching results where found
     4. System shows option to filter through the name and birthdate 
     5. Actor enters the name and birthdate (Hans Doe, 20.09.1988)
     6. System displays matching result (Displays all all the passengers that are called: Hans Doe and were born at 20.09.1988)
-Extension: 
-Exception:
 
 
-### cancel Booking
+#### cancel Booking
 	
 Name: cancel Booking
 Precondition: Agent is logged in
@@ -212,14 +192,13 @@ Scenario:
 	10. System deletes the booking 
 	
 Result: The booking has been deleted from the system
-Extensions: none
 		   
 Exceptions: 4a. System displays that no matching results where found
 				4.1 return to step 3
-Exceptions: none
 
 
-### Delete booking information
+
+#### Delete booking information
 	
 Name: Delete booking information
 Actor: Agent
@@ -235,7 +214,6 @@ Scenario:
 	
 	
 Result: The information for the booking has been deleted.
-Extensions: none  
 Exceptions: 6.a Actor denies
      1. back to step 3
 
@@ -258,13 +236,10 @@ Scenario: 
 
 Result: System shows the trips ascending by the selected parameter
 
-Extensions: none
-
-Exceptions: none
 
   
 
-## Storing new customer information 
+#### Storing new customer information 
 
 Name: Storing new customer information
 
@@ -296,13 +271,13 @@ Exceptions: 5a. Agent confirms information
 
     5b.   Agent confirms information
 
-5.1System shows an error(“Error! All fields must be interred!”), because of missing or incorrect information
+5.1System shows an error(“Error! All fields must be entered!”), because of missing or incorrect information
 
 5.2 back to step 3
 
   
 
-## Storing new passenger information 
+#### Storing new passenger information 
 
 Name: Storing new passenger information
 
@@ -324,8 +299,6 @@ Scenario: 
 
 Result: A new customer is registered in the system.
 
-Extensions: none
-
 Exceptions: 5a. Agent confirms information
 
 5.1 System shows error(“This passenger already exists!”), because the customer already exists in the system
@@ -340,7 +313,7 @@ Exceptions: 5a. Agent confirms information
 
   
 
-### Search booking
+#### Search booking
 
  Name: Search booking
 
@@ -360,13 +333,11 @@ Exceptions: 5a. Agent confirms information
 
     6. System displays matching result(123)
 
-Extension: 
 
-Exception:
 
   
 
-### Update Booking Information
+#### Update Booking Information
 
 Name: Update Booking Information
 
@@ -388,11 +359,15 @@ Scenario: 
 
 7. System stores the changes
 
-Result: The booking informations have been changed
+Result: The booking information has been changed
 
-Extensions: none
 
-Exceptions: none
+
+| Name:           | Agent Searches Trip                                                                                                                                                                                                                                                                                                                     |
+| --------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Pre-conditions: | The agent is logged in.                                                                                                                                                                                                                                                                                                                 |
+| Scenario:       | 1. System shows option to enter the airport for arrival and destination<br>2. Agent enters start point(Berlin) and destination(Amsterdam)<br>3. System shows option to enter arrival date<br>4. Agent enters the date for arrival(09.05.2024)<br>5. Agent chooses the search option<br>6. System shows trips(Berlin to Shanghai LH726…) |
+| Result:         | The system shows the trips according the given airport for arrival and destination and the date.                                                                                                                                                                                                                                        |
 
 
 | Name:          | Delete customer                                                                                                                                                                                                              |
@@ -410,46 +385,6 @@ Exceptions: none
 | Scenario:      | 1. System shows option to delete passenger<br>2. Actor chooses option to delete passenger<br>3. <u>Search passenger</u><br>4. Actor chooses the passenger **Ibrahim Kouzak**<br>5. System asks to confirm for a deletion<br>6. Actor confirms |
 | Result:        | The passenger **Ibrahim Kouzak** is deleted                                                                                                                                                                                                   |
 
-
-
-
-
-### Agent:
-- [x] create booking (stops?) (giving trip discounts as extensions)
-- [x] search trips
-- [x] filter trips (maybe an extensions)
-- [x] cancel booking
-- [x] storing new passenger info
-- [x] storing new customer info
-- [x] edit customer info
-- [x] edit passenger info
-- [x] update booking info
-- [x] search booking
-- [x] search passenger
-- [x] search customer
-- [x] (delete passenger)
-- [x] (delete customer)
-- [ ] storing new customer info two exceptions (5a, 5b)
-- [ ] storing passenger information three exceptions (5a,5b,5c)
-- [ ] edit passenger information (4a)
-- [ ] cancel booking (4a)
-### Sales:
-- [x] set global discounts
-- [x] set price per kilometre
-
-### Admin:
-- [x] create account
-- [x] update account
-- [x] search account
-- [x] delete account
-
-### Accounting:
-- [x] view dashboard
-- [x] filter dashboard info
-
-### General Use Cases
-- [x] log in
-- [x] log out
 
 | Name:     | Log In With Unmatched Password                                                                                                                                                            |
 | --------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -497,3 +432,41 @@ Exceptions: none
 | Scenario: | 1. System shows option to search for a cpassenger<br>2. Agent indicates interest to search for a passenger<br>3. System shows all passenger<br>4. Agent enters the Ibrahim Kouzak and 2020-3-30<br>5. Agent confirms information<br>6. System shows error, because the passenger do not exist<br> <u>edit customer info</u> |     |
 | Result:   | System displays error message when encountering non-exist passenger                                                                                                                                                                                                                                                         |     |
 |           |                                                                                                                                                                                                                                                                                                                             |     |
+
+
+
+
+
+### General Use Cases
+- [x] log in
+- [x] log out
+### Accounting:
+- [x] view dashboard
+- [x] filter dashboard info
+### Admin:
+- [x] create account
+- [x] update account
+- [x] search account
+- [x] delete account
+### Sales:
+- [x] set global discounts
+- [x] set price per kilometre
+### Agent:
+- [x] create booking (stops?) (giving trip discounts as extensions)
+- [x] search trips
+- [x] filter trips (maybe an extensions)
+- [x] cancel booking
+- [x] storing new passenger info
+- [x] storing new customer info
+- [x] edit customer info
+- [x] edit passenger info
+- [x] update booking info
+- [x] search booking
+- [x] search passenger
+- [x] search customer
+- [x] (delete passenger)
+- [x] (delete customer)
+- [x] storing new customer info two exceptions (5a, 5b)
+- [x] storing passenger information three exceptions (5a,5b,5c)
+- [x] edit passenger information (4a)
+- [x] cancel booking (4a)
