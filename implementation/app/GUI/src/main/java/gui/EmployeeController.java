@@ -1,16 +1,15 @@
 package gui;
 
-import businesslogic.ClientManager;
 import businesslogic.EmployeeManager;
 import datarecords.Employee;
 import datarecords.EmployeeRole;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
-import javafx.scene.control.ChoiceBox;
+import javafx.scene.control.CheckBox;
 import javafx.scene.control.TextField;
-import javafx.scene.text.Text;
 
 import java.net.URL;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.ResourceBundle;
 import java.util.function.Consumer;
@@ -23,12 +22,14 @@ public class EmployeeController implements Initializable {
 
     @FXML private TextField inputFirstName;
     @FXML private TextField inputLastName;
-    @FXML private TextField inputRoles;
-    @FXML private ChoiceBox<EmployeeRole> inputRoleChoiceBox;
+
+    @FXML private CheckBox inputCheckBoxRoleAgent;
+    @FXML private CheckBox inputCheckBoxRoleSales;
+    @FXML private CheckBox inputCheckBoxRoleManager;
+    @FXML private CheckBox inputCheckBoxRoleAdmin;
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
-        inputRoleChoiceBox.getItems().addAll(EmployeeRole.values());
     }
 
     public EmployeeController(Supplier<SceneManager> sceneManagerSupplier, EmployeeManager employeeManager) {
@@ -38,7 +39,7 @@ public class EmployeeController implements Initializable {
 
     @FXML
     private void storeEmployee() {
-        Employee emp = new Employee(inputFirstName.getText(), inputLastName.getText(), List.of(inputRoleChoiceBox.getValue()));
+        Employee emp = new Employee(inputFirstName.getText(), inputLastName.getText(), getRoles());
         EmpManagerMenuController.listDummy.clear();
         EmpManagerMenuController.listDummy.add(emp);
     }
@@ -48,5 +49,22 @@ public class EmployeeController implements Initializable {
         Consumer<EmpManagerMenuController> consumer
                 = (c) -> c.setPreviousView("Client");
         sceneManagerSupplier.get().changeScene("empManagerMenu", consumer);
+    }
+
+    private List<EmployeeRole> getRoles() {
+        List<EmployeeRole> list = new ArrayList<>();
+        if (inputCheckBoxRoleAgent.isSelected()) {
+            list.add(EmployeeRole.AGENT);
+        }
+        if (inputCheckBoxRoleSales.isSelected()) {
+            list.add(EmployeeRole.SALES);
+        }
+        if (inputCheckBoxRoleManager.isSelected()) {
+            list.add(EmployeeRole.MANAGER);
+        }
+        if (inputCheckBoxRoleAdmin.isSelected()) {
+            list.add(EmployeeRole.ADMIN);
+        }
+        return list;
     }
 }
