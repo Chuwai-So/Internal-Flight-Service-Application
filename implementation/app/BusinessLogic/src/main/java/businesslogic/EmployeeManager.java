@@ -57,9 +57,21 @@ public class EmployeeManager {
     }
 
     public Employee insert(Employee employee) {
-        Employee newEmployee = employeeService.insert(employee);
-        refresh();
-        return newEmployee;
+        try {
+            Employee newEmployee = employeeService.insert(employee);
+            return newEmployee;
+        }catch (IllegalArgumentException e){
+
+            System.out.println(e.getMessage());
+
+        }finally{
+
+            refresh();
+
+        }
+
+        return null;
+
     }
 
     public void deleteEmployee(int id) {
