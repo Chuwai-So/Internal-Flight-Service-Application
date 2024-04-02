@@ -8,6 +8,7 @@ This directory is for all the analysis artefacts.
 - [**System Requirement Specification**](system_requirement_specification.pdf) - Guidelines on what the customer wants the application to be able to deliver
 - [**Domain Model**](domain_model.svg) - Visualizing the structure of the applications' entities and their relation
 - [**Use Cases**](use_cases) - All use cases and user groups that need to be accounted for
+- [**Use Cases Test Scenarios**](use_cases_test_scenarios) - Test scenarios for the described use cases
 - [**Use Case Diagram**](use_case_diagram.svg) - All use cases and user groups organized in a Diagram to display their relations
 - [**Activity Diagram**](activity_diagram.svg) - Visualizing the user flow and use cases being traversed
 - [**Questions Notes**](questions_kouzak.md) - Notes on what is still unclear and needs to brought up to the project coach
