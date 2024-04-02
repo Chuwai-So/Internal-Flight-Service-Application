@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.scene.control.Button?>
-<?import javafx.scene.control.ChoiceBox?>
+<?import javafx.scene.control.CheckBox?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.AnchorPane?>
@@ -18,10 +18,19 @@
       <Label layoutX="27.0" layoutY="153.0" prefHeight="17.0" prefWidth="216.0" text="Last Name:" />
       <Label layoutX="25.0" layoutY="109.0" prefHeight="17.0" prefWidth="216.0" text="First Name:" />
       <Label layoutX="66.0" layoutY="37.0" prefHeight="17.0" prefWidth="216.0" text="Create Account" />
-      <Label fx:id="result" layoutX="31.0" layoutY="303.0" prefHeight="17.0" prefWidth="216.0" text="Result:" />
+      <Label fx:id="result" layoutX="31.0" layoutY="331.0" prefHeight="17.0" prefWidth="216.0" text="Result:" />
 
+<<<<<<< HEAD
       <Button fx:id="saveButton" layoutX="194.0" layoutY="248.0" mnemonicParsing="false" onAction="#storeEmployee" text="Create Account" />
       <ChoiceBox fx:id="inputRoleChoiceBox" layoutX="195.0" layoutY="187.0" prefWidth="150.0" />
+=======
+      <Button fx:id="saveButton" layoutX="194.0" layoutY="287.0" mnemonicParsing="false" onAction="#storeEmployee" text="Create Account" />
+
+      <CheckBox fx:id="inputCheckBoxRoleAgent" layoutX="197.0" layoutY="192.0" mnemonicParsing="false" text="AGENT" />
+      <CheckBox fx:id="inputCheckBoxRoleSales" layoutX="270.0" layoutY="192.0" mnemonicParsing="false" text="SALES" />
+      <CheckBox fx:id="inputCheckBoxRoleManager" layoutX="340.0" layoutY="192.0" mnemonicParsing="false" text="MANAGER" />
+      <CheckBox fx:id="inputCheckBoxRoleAdmin" layoutX="431.0" layoutY="192.0" mnemonicParsing="false" text="ADMIN" />
+>>>>>>> 9701eb3a8b7c61a81a87f4dceb32fb5065981560
 
    </children>
 </AnchorPane>
