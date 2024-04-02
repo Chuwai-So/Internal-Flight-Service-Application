@@ -12,7 +12,7 @@
         <Label layoutX="58.0" layoutY="144.0" prefHeight="17.0" prefWidth="233.0" text="You are currently in administrator view" />
       <Label layoutX="58.0" layoutY="347.0" prefHeight="17.0" prefWidth="457.0" text="If you are not an administrator, please close the application and contact support" />
 
-        <Button fx:id="toSecondaryButton" layoutX="397.0" layoutY="102.0" mnemonicParsing="false" onAction="#toSecondary" text="Manage Accounts" />
+        <Button fx:id="toSecondaryButton" layoutX="58.0" layoutY="200.0" mnemonicParsing="false" onAction="#toSecondary" text="Manage Accounts" />
 
     </children>
 </AnchorPane>

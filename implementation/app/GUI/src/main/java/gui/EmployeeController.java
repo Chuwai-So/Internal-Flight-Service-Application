@@ -40,8 +40,7 @@ public class EmployeeController implements Initializable {
     @FXML
     private void storeEmployee() {
         Employee emp = new Employee(inputFirstName.getText(), inputLastName.getText(), getRoles());
-        EmpManagerMenuController.listDummy.clear();
-        EmpManagerMenuController.listDummy.add(emp);
+        employeeManager.insert(emp);
     }
 
     @FXML
