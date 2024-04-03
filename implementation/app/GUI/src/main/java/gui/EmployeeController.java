@@ -28,6 +28,10 @@ public class EmployeeController implements Initializable {
     @FXML private CheckBox inputCheckBoxRoleManager;
     @FXML private CheckBox inputCheckBoxRoleAdmin;
 
+    private Employee EmployeeToChange ;
+
+
+
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
     }
@@ -68,4 +72,6 @@ public class EmployeeController implements Initializable {
         }
         return list;
     }
+
+
 }

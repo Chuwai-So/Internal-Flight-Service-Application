@@ -10,6 +10,7 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 
+
 <VBox alignment="CENTER" prefHeight="322.0" prefWidth="584.0" spacing="20.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="gui.EmpManagerMenuController">
     <children>
         <Label text="Employee Management Menu" />
@@ -37,7 +38,7 @@
                   <HBox prefHeight="75.0" prefWidth="270.0">
                      <children>
                         <Button fx:id="editAccountButton" mnemonicParsing="false" text="Edit" onAction="#switchToEditAccountScene"  />
-                        <Button mnemonicParsing="false" text="Delete" />
+                        <Button fx:id="deleteAccountButton" mnemonicParsing="false" text="Delete" onAction="#deleteEmployeeInMenu" />
                      </children>
                   </HBox>
                </children>
