@@ -55,7 +55,6 @@ class EmpManagerMenuController {
         employeeTableView.setItems(employeesObservableList);
         setupEmployeeSelectionOnClick();
 
-
     }
 
     @FXML
