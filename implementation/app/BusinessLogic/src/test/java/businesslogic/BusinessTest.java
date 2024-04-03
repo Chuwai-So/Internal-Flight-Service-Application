@@ -4,6 +4,8 @@ import datarecords.Employee;
 import datarecords.EmployeeRole;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.mockito.ArgumentCaptor;
+import org.mockito.Captor;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
 import persistence.EmployeeService;
@@ -12,8 +14,7 @@ import java.util.Arrays;
 import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.mockito.Mockito.verify;
-import static org.mockito.Mockito.when;
+import static org.mockito.Mockito.*;
 
 
 public class BusinessTest {
@@ -28,6 +29,9 @@ public class BusinessTest {
     Employee employee3 = new Employee(456, "Susanne", "Peters", rolesAdminSales);
     Employee employee4 = new Employee(177, "Hdolf", "Atler", rolesAdminSales);
     List<Employee> employees = Arrays.asList(employee1, employee2, employee3);
+
+    @Captor
+    ArgumentCaptor<Integer> idCaptor;
 
     @Mock
     EmployeeService employeeService;
@@ -89,6 +93,13 @@ public class BusinessTest {
     @Test
     public void testDeleteEmployee() {
 
+        //ACT
+        doNothing().when(employeeService).deleteById(idCaptor.capture());
+        manager.delete(234);
+
+        //ASSERT
+        
+        assertThat(idCaptor.getValue()).isEqualTo(234);
 
     }
 
