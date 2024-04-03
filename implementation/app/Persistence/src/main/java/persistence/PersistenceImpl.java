@@ -1,14 +1,17 @@
 package persistence;
 
 class PersistenceImpl implements Persistence {
+    private final ClientService clientService = new ClientServiceImpl();
+    private final EmployeeService employeeService = new EmployeeServiceImpl();
+
 
     @Override
     public ClientService getClientService() {
-        return new ClientServiceImpl();
+        return clientService;
     }
 
     @Override
     public EmployeeService getEmployeeService() {
-        return new EmployeeServiceImpl();
+        return employeeService;
     }
 }
