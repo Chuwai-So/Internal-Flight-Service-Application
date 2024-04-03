@@ -59,14 +59,11 @@ public class EmployeeManager {
     public Employee insert(Employee employee) {
         try {
             Employee newEmployee = employeeService.insert(employee);
+            employeeList.add(newEmployee);
             return newEmployee;
         } catch (IllegalArgumentException e) {
 
             System.out.println(e.getMessage());
-
-        } finally {
-
-            refresh();
 
         }
 
@@ -76,6 +73,16 @@ public class EmployeeManager {
 
     public void delete(int id) {
         employeeService.deleteById(id);
-        refresh();
+        employeeList.removeIf(employee -> employee.id == id);
     }
+
+    public void update(Employee employee) {
+
+        employeeService.updateById(employee);
+        employeeList.removeIf(employeeList -> employeeList.id == employee.id); //remove old version of the employee
+        employeeList.add(employee); //add the new version of the employee
+        
+
+    }
+
 }

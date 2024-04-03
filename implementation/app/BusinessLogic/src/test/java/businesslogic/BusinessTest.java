@@ -32,6 +32,8 @@ public class BusinessTest {
 
     @Captor
     ArgumentCaptor<Integer> idCaptor;
+    @Captor
+    ArgumentCaptor<Employee> employeeCaptor;
 
     @Mock
     EmployeeService employeeService;
@@ -98,8 +100,22 @@ public class BusinessTest {
         manager.delete(234);
 
         //ASSERT
-        
+
         assertThat(idCaptor.getValue()).isEqualTo(234);
+
+    }
+
+    @Test
+    public void testUpdateEmployee() {
+
+        //ACT
+        doNothing().when(employeeService).updateById(employeeCaptor.capture());
+
+        manager.update(new Employee(324, "HArtmut", "Bismarck", rolesAgentManager));
+
+        //ASSERT
+
+        assertThat(employeeCaptor.getValue().id).isEqualTo(324);
 
     }
 
