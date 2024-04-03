@@ -111,7 +111,17 @@ public class BusinessTest {
         //ACT
         doNothing().when(employeeService).updateById(employeeCaptor.capture());
 
+        manager.insert(employee1);
         manager.update(new Employee(324, "HArtmut", "Bismarck", rolesAgentManager));
+        manager.insert(employee4);
+        manager.insert(employee2);
+        manager.insert(employee3);
+
+        for (Employee employee : manager.getCurrentList()) {
+
+            System.out.println(employee.getId());
+
+        }
 
         //ASSERT
 

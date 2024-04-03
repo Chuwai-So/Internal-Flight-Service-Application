@@ -4,9 +4,11 @@ import datarecords.Employee;
 import persistence.EmployeeService;
 
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
 import java.util.List;
 
-public class EmployeeManager {
+public class EmployeeManager implements Comparator<Employee> {
 
     private final ArrayList<Employee> employeeList = new ArrayList<>();
     private final EmployeeService employeeService;
@@ -81,8 +83,31 @@ public class EmployeeManager {
         employeeService.updateById(employee);
         employeeList.removeIf(employeeList -> employeeList.id == employee.id); //remove old version of the employee
         employeeList.add(employee); //add the new version of the employee
-        
+        Collections.sort(employeeList, this);
 
     }
 
+    public ArrayList<Employee> getCurrentList() {
+
+        return employeeList;
+
+    }
+
+
+    @Override
+    public int compare(Employee o1, Employee o2) {
+        if (o1.getId() == o2.getId()) {
+
+            return 0;
+
+        } else if (o1.getId() > o2.getId()) {
+
+            return 1;
+
+        } else {
+
+            return -1;
+
+        }
+    }
 }
