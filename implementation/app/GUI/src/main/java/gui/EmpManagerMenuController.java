@@ -2,17 +2,12 @@ package gui;
 
 import businesslogic.EmployeeManager;
 import datarecords.Employee;
-import datarecords.EmployeeRole;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 
-import java.net.URL;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.ResourceBundle;
 import java.util.function.Supplier;
 
 class EmpManagerMenuController {
@@ -56,7 +51,7 @@ class EmpManagerMenuController {
         tableColumnLastName.setCellValueFactory(new PropertyValueFactory<>("lastname"));
         tableColumnRoles.setCellValueFactory(new PropertyValueFactory<>("roles"));
 
-        employeesObservableList.addAll(employeeManager.findAll());
+        employeesObservableList.addAll(employeeManager.getAll());
         employeeTableView.setItems(employeesObservableList);
         setupEmployeeSelectionOnClick();
 

@@ -22,7 +22,7 @@ public class EmployeeManager {
         employeeList.addAll(employeeService.getAll());
     }
 
-    public ArrayList<Employee> findAll() {
+    public ArrayList<Employee> getAll() {
         this.refresh();
         return employeeList;
     }
@@ -30,7 +30,7 @@ public class EmployeeManager {
 
     //public ArrayList<Employee> getAllWorkingEmployees(){}
 
-    public Employee findSpecific(int id) throws EmployeeNotFoundException {
+    public Employee getSpecific(int id) throws EmployeeNotFoundException {
         for (Employee employee : employeeList) {
             if (employee.id == id) {
                 return employee;
@@ -40,7 +40,7 @@ public class EmployeeManager {
         throw new EmployeeNotFoundException("The Employee was not found!");
     }
 
-    public List<Employee> findSpecific(String firstName, String lastName) throws EmployeeNotFoundException {
+    public List<Employee> getSpecific(String firstName, String lastName) throws EmployeeNotFoundException {
         List<Employee> employees = new ArrayList<>();
         for (Employee employee : employeeList) {
             if (employee.firstname.equals(firstName) && employee.lastname.equals(lastName)) {
@@ -60,11 +60,11 @@ public class EmployeeManager {
         try {
             Employee newEmployee = employeeService.insert(employee);
             return newEmployee;
-        }catch (IllegalArgumentException e){
+        } catch (IllegalArgumentException e) {
 
             System.out.println(e.getMessage());
 
-        }finally{
+        } finally {
 
             refresh();
 
@@ -74,7 +74,7 @@ public class EmployeeManager {
 
     }
 
-    public void deleteEmployee(int id) {
+    public void delete(int id) {
         employeeService.deleteById(id);
         refresh();
     }
