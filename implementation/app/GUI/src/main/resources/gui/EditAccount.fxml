@@ -15,8 +15,10 @@
         <TextField fx:id="inputLastName" layoutX="260.0" layoutY="140.0" promptText="Enter new" />
 
         <Label layoutX="26.0" layoutY="192.0" prefHeight="17.0" prefWidth="216.0" text="Role:" />
-        <Label layoutX="27.0" layoutY="153.0" prefHeight="17.0" prefWidth="216.0" text="CurrentLast Name:" />
-        <Label layoutX="25.0" layoutY="109.0" prefHeight="17.0" prefWidth="216.0" text="CurrentFirst Name:" />
+        <Label layoutX="25.0" layoutY="109.0" prefHeight="17.0" prefWidth="216.0" text="Current First Name:" />
+        <Label layoutX="179.0" layoutY="109.0" text="Label" />
+        <Label layoutX="27.0" layoutY="153.0" prefHeight="17.0" prefWidth="216.0" text="Current Last Name:" />
+        <Label layoutX="179.0" layoutY="153.0" text="Label" />
         <Label layoutX="66.0" layoutY="37.0" prefHeight="17.0" prefWidth="216.0" text="Edit Account" />
 
         <Button fx:id="saveButton" layoutX="194.0" layoutY="287.0" mnemonicParsing="false" onAction="#storeEmployee" text="Save Account" />
@@ -25,6 +27,8 @@
         <CheckBox fx:id="inputCheckBoxRoleSales" layoutX="270.0" layoutY="192.0" mnemonicParsing="false" text="SALES" />
         <CheckBox fx:id="inputCheckBoxRoleManager" layoutX="340.0" layoutY="192.0" mnemonicParsing="false" text="MANAGER" />
         <CheckBox fx:id="inputCheckBoxRoleAdmin" layoutX="431.0" layoutY="192.0" mnemonicParsing="false" text="ADMIN" />
+      <Label layoutX="179.0" layoutY="109.0" text="Label" />
+      <Label layoutX="179.0" layoutY="153.0" text="Label" />
 
     </children>
 </AnchorPane>
