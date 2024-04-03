@@ -37,8 +37,8 @@
                   </TableView>
                   <HBox prefHeight="75.0" prefWidth="270.0">
                      <children>
-                        <Button fx:id="editAccountButton" mnemonicParsing="false" onAction="#switchToEditAccountScene" text="Edit" />
-                        <Button mnemonicParsing="false" text="Delete" />
+                        <Button fx:id="editAccountButton" mnemonicParsing="false" text="Edit" onAction="#switchToEditAccountScene"  />
+                        <Button fx:id="deleteAccountButton" mnemonicParsing="false" text="Delete" onAction="#deleteEmployeeInMenu" />
                      </children>
                   </HBox>
                </children>

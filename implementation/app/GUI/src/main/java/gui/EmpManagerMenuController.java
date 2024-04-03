@@ -29,6 +29,8 @@ class EmpManagerMenuController {
     @FXML
     private Button editAccountButton;
     @FXML
+    private Button deleteAccountButton;
+    @FXML
     private TableView<Employee> employeeTableView;
 
     private Employee selectedEmployee;
@@ -82,13 +84,22 @@ class EmpManagerMenuController {
     private void setupEmployeeSelectionOnClick() {
         employeeTableView.setOnMouseClicked(event -> {
             if (event.getClickCount() == 1) {
-                TablePosition pos = employeeTableView.getSelectionModel().getSelectedCells().get(0);
-                int row = pos.getRow();
+                TablePosition position = employeeTableView.getSelectionModel().getSelectedCells().get(0);
+                int row = position.getRow();
                 selectedEmployee = employeeTableView.getItems().get(row);
                 System.out.println("Employee selected");
             }
         });
     }
+
+    @FXML
+    private void deleteEmployeeInMenu(){
+       employeeManager.delete(selectedEmployee.getId());
+       employeesObservableList.remove(selectedEmployee);
+       employeeTableView.refresh();
+    }
+
+
 
     @FXML
     private void searchEmp() {
