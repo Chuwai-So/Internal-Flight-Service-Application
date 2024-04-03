@@ -50,6 +50,8 @@ public class EmployeeController implements Initializable {
         sceneManagerSupplier.get().changeScene("empManagerMenu", consumer);
     }
 
+
+
     private List<EmployeeRole> getRoles() {
         List<EmployeeRole> list = new ArrayList<>();
         if (inputCheckBoxRoleAgent.isSelected()) {

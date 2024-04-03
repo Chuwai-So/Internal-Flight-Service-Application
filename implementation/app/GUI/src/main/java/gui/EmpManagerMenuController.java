@@ -32,12 +32,21 @@ class EmpManagerMenuController {
     @FXML
     private Button searchButton;
     @FXML
+    private Button editAccountButton;
+    @FXML
     private TableView<Employee> employeeTableView;
 
-    @FXML private TableColumn<Employee, String> tableColumnID;
-    @FXML private TableColumn<Employee, String> tableColumnFirstName;
-    @FXML private TableColumn<Employee, String> tableColumnLastName;
-    @FXML private TableColumn<Employee, String> tableColumnRoles;
+    private Employee selectedEmployee;
+
+
+    @FXML
+    private TableColumn<Employee, String> tableColumnID;
+    @FXML
+    private TableColumn<Employee, String> tableColumnFirstName;
+    @FXML
+    private TableColumn<Employee, String> tableColumnLastName;
+    @FXML
+    private TableColumn<Employee, String> tableColumnRoles;
     ObservableList<Employee> employeesObservableList = FXCollections.observableArrayList();
 
     @FXML
@@ -49,6 +58,9 @@ class EmpManagerMenuController {
 
         employeesObservableList.addAll(employeeManager.findAll());
         employeeTableView.setItems(employeesObservableList);
+        setupEmployeeSelectionOnClick();
+
+
     }
 
     @FXML
@@ -64,6 +76,24 @@ class EmpManagerMenuController {
     @FXML
     private void switchToCreateAccount() {
         sceneManagerSupplier.get().changeScene("createAccount");
+    }
+
+    @FXML
+    private void switchToEditAccountScene() {
+        if (!(selectedEmployee == null)) {
+            sceneManagerSupplier.get().changeScene("EditAccount");
+        }
+    }
+
+    private void setupEmployeeSelectionOnClick() {
+        employeeTableView.setOnMouseClicked(event -> {
+            if (event.getClickCount() == 1) {
+                TablePosition pos = employeeTableView.getSelectionModel().getSelectedCells().get(0);
+                int row = pos.getRow();
+                selectedEmployee = employeeTableView.getItems().get(row);
+                System.out.println("Employee selected");
+            }
+        });
     }
 
     @FXML

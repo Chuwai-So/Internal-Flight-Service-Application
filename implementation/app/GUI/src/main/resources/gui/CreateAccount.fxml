@@ -19,7 +19,7 @@
       <Label layoutX="25.0" layoutY="109.0" prefHeight="17.0" prefWidth="216.0" text="First Name:" />
       <Label layoutX="66.0" layoutY="37.0" prefHeight="17.0" prefWidth="216.0" text="Create Account" />
 
-      <Button fx:id="saveButton" layoutX="194.0" layoutY="287.0" mnemonicParsing="false" onAction="#storeEmployee" text="Create Account" />
+      <Button fx:id="createButton" layoutX="194.0" layoutY="287.0" mnemonicParsing="false" onAction="#storeEmployee" text="Create Account" />
 
       <CheckBox fx:id="inputCheckBoxRoleAgent" layoutX="197.0" layoutY="192.0" mnemonicParsing="false" text="AGENT" />
       <CheckBox fx:id="inputCheckBoxRoleSales" layoutX="270.0" layoutY="192.0" mnemonicParsing="false" text="SALES" />
