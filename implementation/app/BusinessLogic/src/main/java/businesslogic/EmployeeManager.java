@@ -75,10 +75,7 @@ public class EmployeeManager {
     }
 
     public void deleteEmployee(int id) {
-        for (Employee employee : employeeList) {
-            if (employee.id == id) {
-                //TODO send a delete request to the percistence people
-            }
-        }
+        employeeService.deleteById(id);
+        refresh();
     }
 }

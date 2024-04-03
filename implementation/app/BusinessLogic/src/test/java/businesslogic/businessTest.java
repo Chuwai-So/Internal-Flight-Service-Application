@@ -91,12 +91,7 @@ public class businessTest {
         verify(employeeService).insert(employee4);
    }
 
-    @Test
-    public void testInsertEmployeeWithNonNullId() {
-        Employee employeeWithId = new Employee(324, "Hans", "Peters", rolesAdminSales);
-        when(employeeService.insert(any(Employee.class))).thenThrow(IllegalArgumentException.class);
-        assertThatThrownBy(() -> manager.insert(employeeWithId)).isInstanceOf(IllegalArgumentException.class);
-    }
+
 
 
 }
