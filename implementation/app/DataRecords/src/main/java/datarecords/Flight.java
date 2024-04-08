@@ -8,25 +8,22 @@ public class Flight {
     public final int length;
     public final LocalDate start;
     public final LocalDate end;
-    public final Airport departure;
-    public final Airport arrival;
+    public final Route route;
 
-    public Flight(String gate, int length, LocalDate start, LocalDate end, Airport departure, Airport arrival) {
+    public Flight(String gate, int length, LocalDate start, LocalDate end, Route route) {
         this.gate = gate;
         this.length = length;
         this.start = start;
         this.end = end;
-        this.departure = departure;
-        this.arrival = arrival;
+        this.route = route;
     }
 
-    public Flight(Integer id, String gate, int length, LocalDate start, LocalDate end, Airport departure, Airport arrival) {
+    public Flight(Integer id, String gate, int length, LocalDate start, LocalDate end, Route route) {
         this.id = id;
         this.gate = gate;
         this.length = length;
         this.start = start;
         this.end = end;
-        this.departure = departure;
-        this.arrival = arrival;
+        this.route = route;
     }
 }

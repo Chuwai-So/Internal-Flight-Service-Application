@@ -1,6 +1,7 @@
 package gui;
 
 
+import businesslogic.EmployeeManager;
 import businesslogic.RouteManager;
 import datarecords.Employee;
 import datarecords.Route;
@@ -20,10 +21,12 @@ import javafx.scene.layout.Pane;
 import javafx.event.ActionEvent;
 
 import java.util.Date;
+import java.util.function.Supplier;
 
 
 public class SearchTripController {
 
+    private final Supplier<SceneManager> sceneManagerSupplier;
 
     @FXML private Pane rootPane;
     @FXML private Label titleLabel;
@@ -33,8 +36,9 @@ public class SearchTripController {
     @FXML private TableColumn<Route, String> departureColumn;
     @FXML private TableColumn<Route, String> destinationColumn;
     @FXML private TableColumn<Route, String> priceColumn;
+    @FXML private TableColumn<Route, String> departureTimeColumn;
     @FXML private TableColumn<Route, Date> dateColumn;
-    @FXML private TableColumn<Route, String> timeColumn;
+    @FXML private TableColumn<Route, String> durationColumn;
 
     ObservableList<Employee> TripObservableList = FXCollections.observableArrayList();
 
@@ -43,11 +47,13 @@ public class SearchTripController {
 
     @FXML private TextField inputDepartureTextField;
     @FXML private TextField inputDestinationTextField;
-    @FXML private TextField inputFilterTextField;
+    @FXML private DatePicker dateDatePicker;
+
+
     @FXML private CheckBox priceCheckBox;
     @FXML private CheckBox durationCheckBox;
+
     @FXML private Button searchButton;
-    @FXML private DatePicker dateDatePicker;
     @FXML private Button backToMenuButton;
     @FXML private Button selectTripButton;
 
@@ -57,11 +63,7 @@ public class SearchTripController {
     @FXML
     public void initialize() {
         airlineColumn.setCellValueFactory(new PropertyValueFactory<>("airline"));
-
-
-
-
-
+        
     }
 
     @FXML
@@ -80,5 +82,15 @@ public class SearchTripController {
     }
 
     // Weitere Methoden und Felder können hier hinzugefügt werden
+
+
+    @FXML
+    private void switchToMenu() {
+        sceneManagerSupplier.get().changeScene("customerView");
+    }
+
+    public SearchTripController(Supplier<SceneManager> sceneManagerSupplier) {
+        this.sceneManagerSupplier = sceneManagerSupplier;
+    }
 
 }
