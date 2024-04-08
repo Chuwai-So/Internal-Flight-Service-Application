@@ -74,12 +74,10 @@ public class SearchTripController {
 
     @FXML
     private void handleBackToMenuButton(ActionEvent event) {
-        // Implementieren Sie hier die Logik für die Rückkehr zum Menü
     }
 
     @FXML
     private void handleSelectTripButton(ActionEvent event) {
-        // Implementieren Sie hier die Logik für die Auswahl einer Reise
     }
 
     @FXML
