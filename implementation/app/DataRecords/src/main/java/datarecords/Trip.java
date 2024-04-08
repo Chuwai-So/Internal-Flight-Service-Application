@@ -8,4 +8,6 @@ public class Trip {
     public Trip(List<Flight> flights) {
         this.flights = flights;
     }
+
+
 }
