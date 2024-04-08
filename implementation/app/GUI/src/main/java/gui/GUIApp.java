@@ -79,7 +79,7 @@ public class GUIApp extends Application {
     @Override
     public void start(Stage stage) throws IOException {
         stage.setTitle("Demo Airline Information System");
-        sceneManager.displayOn(stage, 640, 480);
+        sceneManager.displayOn(stage, 615, 430);
     }
 
     public SceneManager getSceneManager() {

@@ -82,6 +82,14 @@ class SceneManager {
         stage.setWidth(width);
         stage.setHeight(height);
         stage.setResizable(false);
+
+        //make window size fit to content
+        scene.rootProperty().addListener((observable, oldValue, newValue) -> {
+            if (newValue != null) {
+                stage.sizeToScene();
+            }
+        });
+
         stage.show();
     }
 
