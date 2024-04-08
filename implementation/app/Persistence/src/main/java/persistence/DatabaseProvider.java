@@ -39,13 +39,13 @@ public class DatabaseProvider {
         }
     }
 
-    private static Properties properties() {
+    private static Properties properties() throws PersistenceDatabaseConnectionException {
         Properties properties = new Properties();
 
         try (FileInputStream fileInputStream = new FileInputStream("../../../../../application.properties")) {
             properties.load(fileInputStream);
         } catch (IOException exception) {
-            Logger.getLogger(DatabaseProvider.class.getName()).log(Level.SEVERE, "Connection to database could not be established.", exception);
+            throw PersistenceDatabaseConnectionException.connectionConfiguration();
         }
 
         return properties;
