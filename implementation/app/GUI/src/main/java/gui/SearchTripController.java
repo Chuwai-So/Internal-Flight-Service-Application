@@ -63,11 +63,7 @@ public class SearchTripController {
     @FXML
     public void initialize() {
         airlineColumn.setCellValueFactory(new PropertyValueFactory<>("airline"));
-
-
-
-
-
+        
     }
 
     @FXML
