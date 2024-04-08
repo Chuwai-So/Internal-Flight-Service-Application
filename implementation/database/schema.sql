@@ -1,8 +1,16 @@
-drop type if exists discount_timeframe;
+set search_path to ais;
 
-create type discount_timeframe as enum ('AFTER', 'BEFORE');
+drop schema if exists public cascade;
 
-create table if not exists public.aircrafts
+drop schema if exists ais cascade;
+
+create schema if not exists ais;
+
+drop type if exists ais.discount_timeframe;
+
+create type ais.discount_timeframe as enum ('AFTER', 'BEFORE');
+
+create table if not exists ais.aircrafts
 (
     icao  text,
     iata  text not null
@@ -11,10 +19,10 @@ create table if not exists public.aircrafts
     model text
 );
 
-alter table public.aircrafts
+alter table ais.aircrafts
     owner to postgres;
 
-create table if not exists public.airlines
+create table if not exists ais.airlines
 (
     name     text,
     iata     text not null
@@ -25,10 +33,10 @@ create table if not exists public.airlines
     country  text
 );
 
-alter table public.airlines
+alter table ais.airlines
     owner to postgres;
 
-create table if not exists public.airports
+create table if not exists ais.airports
 (
     name      text,
     city      text,
@@ -43,20 +51,20 @@ create table if not exists public.airports
     timezone  double precision
 );
 
-alter table public.airports
+alter table ais.airports
     owner to postgres;
 
-create table if not exists public.routes
+create table if not exists ais.routes
 (
     airline     text not null
     constraint routes_airlines_iata_airline_fk
-    references public.airlines,
+    references ais.airlines,
     source      text not null
     constraint routes_airports_iata_source_fk
-    references public.airports,
+    references ais.airports,
     destination text not null
     constraint routes_airports_iata_destination_fk
-    references public.airports,
+    references ais.airports,
     codeshare   boolean,
     equipments  text[],
     id          serial
@@ -66,26 +74,26 @@ create table if not exists public.routes
     unique (airline, source, destination)
     );
 
-alter table public.routes
+alter table ais.routes
     owner to postgres;
 
-create table if not exists public.flights
+create table if not exists ais.flights
 (
     id    serial
     constraint flights_pk
     primary key,
     route integer                  not null
     constraint flights_routes_id_fk
-    references public.routes,
+    references ais.routes,
     gate  text,
     start timestamp with time zone not null,
     "end" timestamp with time zone not null
 );
 
-alter table public.flights
+alter table ais.flights
     owner to postgres;
 
-create table if not exists public.clients
+create table if not exists ais.clients
 (
     id        serial
     constraint clients_pk
@@ -95,10 +103,10 @@ create table if not exists public.clients
     birthdate date
 );
 
-alter table public.clients
+alter table ais.clients
     owner to postgres;
 
-create table if not exists public.employees
+create table if not exists ais.employees
 (
     id        serial
     constraint employees_pk
@@ -108,10 +116,10 @@ create table if not exists public.employees
     birthdate date
 );
 
-alter table public.employees
+alter table ais.employees
     owner to postgres;
 
-create table if not exists public.bookings
+create table if not exists ais.bookings
 (
     id       serial
     constraint bookings_pk
@@ -119,32 +127,32 @@ create table if not exists public.bookings
     price    double precision not null,
     employee integer
     constraint bookings_employees_id_fk
-    references public.employees,
+    references ais.employees,
     discount double precision,
     customer integer          not null
     constraint bookings_clients_id_fk
-    references public.clients
+    references ais.clients
 );
 
-alter table public.bookings
+alter table ais.bookings
     owner to postgres;
 
-create table if not exists public.booking_passengers
+create table if not exists ais.booking_passengers
 (
     booking   integer not null
     constraint booking_passengers_bookings_id_fk
-    references public.bookings,
+    references ais.bookings,
     passenger integer not null
     constraint booking_passengers_clients_id_fk
-    references public.clients,
+    references ais.clients,
     constraint booking_passengers_pk
     primary key (booking, passenger)
     );
 
-alter table public.booking_passengers
+alter table ais.booking_passengers
     owner to postgres;
 
-create table if not exists public.discounts_global
+create table if not exists ais.discounts_global
 (
     id         serial
     constraint discounts_global_pk
@@ -154,28 +162,28 @@ create table if not exists public.discounts_global
     until      timestamp with time zone not null,
     employee   integer
     constraint discounts_global_employees_id_fk
-    references public.employees
+    references ais.employees
 );
 
-alter table public.discounts_global
+alter table ais.discounts_global
     owner to postgres;
 
-create table public.discounts_timed
+create table ais.discounts_timed
 (
     id        serial
         constraint discounts_timed_pk
             primary key,
     delta     integer            not null,
-    timeframe discount_timeframe not null,
+    timeframe ais.discount_timeframe not null,
     employee  integer
         constraint discounts_timed_employees_id_fk
             references employees
 );
 
-alter table public.discounts_timed
+alter table ais.discounts_timed
     owner to postgres;
 
-create table if not exists public.extras
+create table if not exists ais.extras
 (
     name  text             not null
     constraint extras_pk
@@ -183,10 +191,10 @@ create table if not exists public.extras
     price double precision not null
 );
 
-alter table public.extras
+alter table ais.extras
     owner to postgres;
 
-create table if not exists public.tickets
+create table if not exists ais.tickets
 (
     id        serial
     constraint tickets_pk
@@ -195,29 +203,29 @@ create table if not exists public.tickets
     upgraded  boolean default false not null,
     passenger integer               not null
     constraint tickets_clients_id_fk
-    references public.clients,
+    references ais.clients,
     booking   integer               not null
     constraint tickets_bookings_id_fk
-    references public.bookings,
+    references ais.bookings,
     flight    integer               not null
     constraint tickets_flights_id_fk
-    references public.flights
+    references ais.flights
 );
 
-alter table public.tickets
+alter table ais.tickets
     owner to postgres;
 
-create table if not exists public.ticket_extras
+create table if not exists ais.ticket_extras
 (
     extra  text    not null
     constraint ticket_extras_extras_name_fk
-    references public.extras,
+    references ais.extras,
     ticket integer not null
     constraint ticket_extras_tickets_id_fk
-    references public.tickets,
+    references ais.tickets,
     constraint ticket_extras_pk
     primary key (extra, ticket)
     );
 
-alter table public.ticket_extras
+alter table ais.ticket_extras
     owner to postgres;
