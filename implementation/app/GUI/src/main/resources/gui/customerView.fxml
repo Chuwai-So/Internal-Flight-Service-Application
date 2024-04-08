@@ -48,7 +48,7 @@
                      </image>
                   </ImageView>
                </graphic></Button>
-            <Button fx:id="toSearchTripsButton" contentDisplay="TOP" mnemonicParsing="false" onAction="#toSearchTrip" prefHeight="100.0" prefWidth="150.0" text="Search Trips" GridPane.columnIndex="1">
+            <Button fx:id="toSearchTripsButton" contentDisplay="TOP" mnemonicParsing="false" onAction="#toSearchTrip" prefHeight="100.0" prefWidth="150.0" text="Create Booking" GridPane.columnIndex="1">
                <graphic>
                   <ImageView fitHeight="47.0" fitWidth="33.0" pickOnBounds="true" preserveRatio="true">
                      <image>
@@ -57,8 +57,8 @@
                   </ImageView>
                </graphic></Button>
             <Button disable="true" mnemonicParsing="false" prefHeight="100.0" prefWidth="150.0" text="View Dashboard" GridPane.columnIndex="2" />
-            <Button disable="true" mnemonicParsing="false" prefHeight="100.0" prefWidth="150.0" text="Register Customer" GridPane.rowIndex="1" />
-            <Button disable="true" mnemonicParsing="false" prefHeight="100.0" prefWidth="150.0" text="Register Passenger" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+            <Button disable="true" mnemonicParsing="false" prefHeight="100.0" prefWidth="150.0" text="Finance Menu" GridPane.rowIndex="1" />
+            <Button disable="true" mnemonicParsing="false" prefHeight="100.0" prefWidth="150.0" text="Customer Data" GridPane.columnIndex="1" GridPane.rowIndex="1" />
             <Button contentDisplay="TOP" mnemonicParsing="false" onAction="#switchToLogin" prefHeight="100.0" prefWidth="150.0" text="Log Out" GridPane.columnIndex="2" GridPane.rowIndex="1">
                <graphic>
                   <ImageView fitHeight="47.0" fitWidth="33.0" pickOnBounds="true" preserveRatio="true">
