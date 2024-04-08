@@ -9,13 +9,7 @@ import datarecords.Trip;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
-import javafx.scene.control.Button;
-import javafx.scene.control.CheckBox;
-import javafx.scene.control.DatePicker;
-import javafx.scene.control.Label;
-import javafx.scene.control.TableView;
-import javafx.scene.control.TableColumn;
-import javafx.scene.control.TextField;
+import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.Pane;
 import javafx.event.ActionEvent;
@@ -27,6 +21,7 @@ import java.util.function.Supplier;
 public class SearchTripController {
 
     private final Supplier<SceneManager> sceneManagerSupplier;
+
 
     @FXML private Pane rootPane;
     @FXML private Label titleLabel;
@@ -48,6 +43,8 @@ public class SearchTripController {
     @FXML private TextField inputDepartureTextField;
     @FXML private TextField inputDestinationTextField;
     @FXML private DatePicker dateDatePicker;
+    @FXML private TextField inputStopAmount;
+    @FXML private ComboBox<String> airlineSelect;
 
 
     @FXML private CheckBox priceCheckBox;
@@ -63,13 +60,17 @@ public class SearchTripController {
     @FXML
     public void initialize() {
         airlineColumn.setCellValueFactory(new PropertyValueFactory<>("airline"));
+        ObservableList<String> OBL = FXCollections.observableArrayList("1","2","3" );
+        airlineSelect.setItems(OBL);
         
     }
 
     @FXML
     private void handleSearchButton(ActionEvent event) {
-        // Implementieren Sie hier die Logik für die Suche nach Reisen
+
     }
+
+
 
     @FXML
     private void handleBackToMenuButton(ActionEvent event) {
