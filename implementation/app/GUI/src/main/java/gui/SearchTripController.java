@@ -54,8 +54,7 @@ public class SearchTripController {
     @FXML private Button backToMenuButton;
     @FXML private Button selectTripButton;
 
-    // Hier können Sie die Logik für die Interaktionen mit der Benutzeroberfläche implementieren
-    // Zum Beispiel können Sie hier die Aktionen für die Buttons definieren
+
 
     @FXML
     public void initialize() {
@@ -74,15 +73,12 @@ public class SearchTripController {
 
     @FXML
     private void handleBackToMenuButton(ActionEvent event) {
-        // Implementieren Sie hier die Logik für die Rückkehr zum Menü
     }
 
     @FXML
     private void handleSelectTripButton(ActionEvent event) {
-        // Implementieren Sie hier die Logik für die Auswahl einer Reise
     }
 
-    // Weitere Methoden und Felder können hier hinzugefügt werden
 
 
     @FXML
