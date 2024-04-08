@@ -160,13 +160,16 @@ create table if not exists public.discounts_global
 alter table public.discounts_global
     owner to postgres;
 
-create table if not exists public.discounts_timed
+create table public.discounts_timed
 (
     id        serial
-    constraint discounts_timed_pk
-    primary key,
+        constraint discounts_timed_pk
+            primary key,
     delta     integer            not null,
-    timeframe discount_timeframe not null
+    timeframe discount_timeframe not null,
+    employee  integer
+        constraint discounts_timed_employees_id_fk
+            references employees
 );
 
 alter table public.discounts_timed
