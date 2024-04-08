@@ -35,10 +35,15 @@ class ClientController implements Initializable {
     }
 
     @FXML
-    private void toSecondary() {
+    private void toEmployeeManagerMenu() {
         Consumer<EmployeeManagerMenuController> consumer
                 = (c) -> c.setPreviousView("Client");
         sceneManagerSupplier.get().changeScene("employeeManagerMenu", consumer);
+    }
+
+    @FXML
+    private void toSearchTrip() {
+        sceneManagerSupplier.get().changeScene("searchTripView");
     }
 
 //    @FXML

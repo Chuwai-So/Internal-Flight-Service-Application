@@ -20,13 +20,13 @@ public class DBProvider {
 
         return cache.computeIfAbsent(sourceName,
                 (s) -> {
-                    Properties props = properties("application.properties");
+                    Properties props = properties("db.properties");
 
                     PGSimpleDataSource source = new PGSimpleDataSource();
 
                     String prefix = sourceName + ".";
 
-                    String[] serverNames = {props.getProperty(prefix + "dbhost")};
+                    String[] serverNames = {props.getProperty(prefix +   "dbhost")};
                     source.setServerNames(serverNames);
 
                     int[] portNumbers = {Integer.parseInt(props.getProperty(prefix + "port"))};
@@ -53,7 +53,7 @@ public class DBProvider {
         Properties p = new Properties();
         try (InputStream dbProperties = DBProvider.class.getClassLoader().getResourceAsStream("db.properties")) {
             p.load(dbProperties);
-            String property = p.getProperty("aisdb.username");
+            String property = p.getProperty("flightsystem.username");
             System.out.println("property = " + property);
         } catch (IOException ex) {
             Logger.getLogger(DBProvider.class.getName()).log(Level.SEVERE, null, ex);
