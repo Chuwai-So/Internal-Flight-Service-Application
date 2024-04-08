@@ -25,6 +25,7 @@ import java.util.Date;
 public class SearchTripController {
 
 
+
     @FXML private Pane rootPane;
     @FXML private Label titleLabel;
     @FXML private TableView<?> tripTableView;
@@ -33,8 +34,9 @@ public class SearchTripController {
     @FXML private TableColumn<Route, String> departureColumn;
     @FXML private TableColumn<Route, String> destinationColumn;
     @FXML private TableColumn<Route, String> priceColumn;
+    @FXML private TableColumn<Route, String> departureTimeColumn;
     @FXML private TableColumn<Route, Date> dateColumn;
-    @FXML private TableColumn<Route, String> timeColumn;
+    @FXML private TableColumn<Route, String> durationColumn;
 
     ObservableList<Employee> TripObservableList = FXCollections.observableArrayList();
 
@@ -43,11 +45,13 @@ public class SearchTripController {
 
     @FXML private TextField inputDepartureTextField;
     @FXML private TextField inputDestinationTextField;
-    @FXML private TextField inputFilterTextField;
+    @FXML private DatePicker dateDatePicker;
+
+
     @FXML private CheckBox priceCheckBox;
     @FXML private CheckBox durationCheckBox;
+
     @FXML private Button searchButton;
-    @FXML private DatePicker dateDatePicker;
     @FXML private Button backToMenuButton;
     @FXML private Button selectTripButton;
 
