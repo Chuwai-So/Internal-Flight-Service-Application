@@ -129,5 +129,10 @@ public class BusinessTest {
 
     }
 
+    @Test
+    public void testInsert2() {
+
+    }
+
 
 }
