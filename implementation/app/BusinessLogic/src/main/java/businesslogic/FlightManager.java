@@ -31,8 +31,8 @@ public class FlightManager {
         result.clear();
         result.addAll(allFlights.stream()
                 .filter(e -> e.start.equals(startDate) &&
-                        e.departure.equals(departure) &&
-                        e.arrival.equals(arrival))
+                        e.route.source.equals(departure) &&
+                        e.route.destination.equals(arrival))
                 .toList());
         return result;
     }
