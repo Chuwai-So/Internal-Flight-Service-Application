@@ -1,7 +1,6 @@
 package gui;
 
 import businesslogic.ClientManager;
-import datarecords.Client;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.Button;
@@ -9,7 +8,6 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 
 import java.net.URL;
-import java.time.LocalDate;
 import java.util.ResourceBundle;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
@@ -37,10 +35,20 @@ class ClientController implements Initializable {
     }
 
     @FXML
-    private void toSecondary() {
-        Consumer<EmpManagerMenuController> consumer
+    private void toEmployeeManagerMenu() {
+        Consumer<EmployeeManagerMenuController> consumer
                 = (c) -> c.setPreviousView("Client");
-        sceneManagerSupplier.get().changeScene("empManagerMenu", consumer);
+        sceneManagerSupplier.get().changeScene("employeeManagerMenu", consumer);
+    }
+
+    @FXML
+    private void toSearchTrip() {
+        sceneManagerSupplier.get().changeScene("searchTripView");
+    }
+
+    @FXML
+    private void switchToLogin() {
+        sceneManagerSupplier.get().changeScene("loginView");
     }
 
 //    @FXML
