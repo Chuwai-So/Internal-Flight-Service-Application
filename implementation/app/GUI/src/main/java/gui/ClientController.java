@@ -46,6 +46,11 @@ class ClientController implements Initializable {
         sceneManagerSupplier.get().changeScene("searchTripView");
     }
 
+    @FXML
+    private void switchToLogin() {
+        sceneManagerSupplier.get().changeScene("loginView");
+    }
+
 //    @FXML
 //    private void storeClient() {
 //
