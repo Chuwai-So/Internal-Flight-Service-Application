@@ -1,5 +1,12 @@
 package gui;
 
+
+import businesslogic.RouteManager;
+import datarecords.Employee;
+import datarecords.Route;
+import datarecords.Trip;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.CheckBox;
@@ -8,19 +15,32 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TextField;
+import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.Pane;
 import javafx.event.ActionEvent;
 
+import java.util.Date;
+
+
 public class SearchTripController {
+
+
     @FXML private Pane rootPane;
     @FXML private Label titleLabel;
     @FXML private TableView<?> tripTableView;
-    @FXML private TableColumn<?, ?> airlineColumn;
-    @FXML private TableColumn<?, ?> departureColumn;
-    @FXML private TableColumn<?, ?> destinationColumn;
-    @FXML private TableColumn<?, ?> priceColumn;
-    @FXML private TableColumn<?, ?> dateColumn;
-    @FXML private TableColumn<?, ?> timeColumn;
+
+    @FXML private TableColumn<Route, String> airlineColumn;
+    @FXML private TableColumn<Route, String> departureColumn;
+    @FXML private TableColumn<Route, String> destinationColumn;
+    @FXML private TableColumn<Route, String> priceColumn;
+    @FXML private TableColumn<Route, Date> dateColumn;
+    @FXML private TableColumn<Route, String> timeColumn;
+
+    ObservableList<Employee> TripObservableList = FXCollections.observableArrayList();
+
+
+
+
     @FXML private TextField inputDepartureTextField;
     @FXML private TextField inputDestinationTextField;
     @FXML private TextField inputFilterTextField;
@@ -33,6 +53,16 @@ public class SearchTripController {
 
     // Hier können Sie die Logik für die Interaktionen mit der Benutzeroberfläche implementieren
     // Zum Beispiel können Sie hier die Aktionen für die Buttons definieren
+
+    @FXML
+    public void initialize() {
+        airlineColumn.setCellValueFactory(new PropertyValueFactory<>("airline"));
+
+
+
+
+
+    }
 
     @FXML
     private void handleSearchButton(ActionEvent event) {
