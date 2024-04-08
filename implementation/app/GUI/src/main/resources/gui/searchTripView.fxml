@@ -5,6 +5,8 @@
 <?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.DatePicker?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.MenuButton?>
+<?import javafx.scene.control.MenuItem?>
 <?import javafx.scene.control.TableColumn?>
 <?import javafx.scene.control.TableView?>
 <?import javafx.scene.control.TextField?>
@@ -14,10 +16,11 @@
 <Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="449.0" prefWidth="730.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="gui.SearchTripController">
     <children>
 
-                          <Label layoutX="13.0" layoutY="10.0" prefHeight="23.0" prefWidth="122.0" text="SearchTrip">
-         <font>
-            <Font size="18.0" />
-         </font></Label>
+        <Label layoutX="13.0" layoutY="10.0" prefHeight="23.0" prefWidth="122.0" text="SearchTrip">
+            <font>
+                <Font size="18.0" />
+            </font>
+        </Label>
         <TableView layoutX="15.0" layoutY="234.0" prefHeight="175.0" prefWidth="701.0">
             <columns>
                 <TableColumn fx:id="airlineColumn" prefWidth="100.0" text="Airline" />
@@ -26,18 +29,18 @@
                 <TableColumn fx:id="dateColumn" prefWidth="100.0" text="Date" />
                 <TableColumn fx:id="departureTimeColumn" prefWidth="100.0" text="Departure Time" />
                 <TableColumn fx:id="priceColumn" prefWidth="100.0" text="Price" />
-            <TableColumn fx:id="durationColumn" prefWidth="100.0" text="Duration" />
+                <TableColumn fx:id="durationColumn" prefWidth="100.0" text="Duration" />
             </columns>
         </TableView>
 
         <Label layoutX="13.0" layoutY="50.0" text="Departure:" />
         <TextField fx:id="inputDepartureTextField" layoutX="105.0" layoutY="50.0" prefHeight="26.0" prefWidth="159.0" promptText="Enter Airport Code" />
 
-                  
-                          <Label layoutX="13.0" layoutY="85.0" text="Destination:" />
+
+        <Label layoutX="13.0" layoutY="85.0" text="Destination:" />
         <TextField fx:id="inputDestinationTextField" layoutX="105.0" layoutY="85.0" prefHeight="26.0" prefWidth="159.0" promptText="Enter Airport Code" />
 
-                          <Label layoutX="13.0" layoutY="120.0" text="Date:" />
+        <Label layoutX="13.0" layoutY="120.0" text="Date:" />
         <DatePicker fx:id="dateDatePicker" layoutX="105.0" layoutY="120.0" prefHeight="26.0" prefWidth="159.0" promptText="Select Date" />
 
 
@@ -45,13 +48,18 @@
         <CheckBox fx:id="priceCheckBox" layoutX="405.0" layoutY="50.0" mnemonicParsing="false" text="Price" />
         <CheckBox fx:id="durationCheckBox" layoutX="405.0" layoutY="70.0" mnemonicParsing="false" text="Duartion" />
 
-                          <Button fx:id="searchButton" layoutX="405.0" layoutY="120.0" mnemonicParsing="false" text="Search" />
+        <Button fx:id="searchButton" layoutX="405.0" layoutY="120.0" mnemonicParsing="false" onAction="#handleSearchButton" text="Search" />
 
-      <Button fx:id="backToMenuButton" layoutX="405.0" layoutY="190.0" mnemonicParsing="false" onAction="#switchToMenu" text="Back to Menu" />
-      <Button fx:id="selectTripButton" layoutX="405.0" layoutY="155.0" mnemonicParsing="false" text="Select Trip " />
-      <ComboBox fx:id="airlineSelect" layoutX="105.0" layoutY="190.0" prefHeight="26.0" prefWidth="159.0" promptText="Optional" />
-      <TextField fx:id="inputStopAmount" layoutX="105.0" layoutY="155.0" promptText="Enter accepted stops" />
-      <Label layoutX="13.0" layoutY="155.0" text="Max Stops:" />
-      <Label layoutX="13.0" layoutY="190.0" text="Airline:" />
+        <Button fx:id="backToMenuButton" layoutX="405.0" layoutY="190.0" mnemonicParsing="false" onAction="#switchToMenu" text="Back to Menu" />
+        <Button fx:id="selectTripButton" layoutX="405.0" layoutY="155.0" mnemonicParsing="false" text="Select Trip " />
+        <Label layoutX="13.0" layoutY="155.0" text="Max Stops:" />
+        <Label layoutX="13.0" layoutY="190.0" text="Airline:" />
+      <MenuButton fx:id="choices" layoutX="105.0" layoutY="190.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="159.0" text="Select Airline">
+        <items>
+          <MenuItem mnemonicParsing="false" text="Action 1" />
+          <MenuItem mnemonicParsing="false" text="Action 2" />
+        </items>
+      </MenuButton>
+      <ComboBox fx:id="inputMaxStops" layoutX="105.0" layoutY="155.0" prefHeight="25.0" prefWidth="159.0" promptText="Select max stops..." />
     </children>
 </Pane>

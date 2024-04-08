@@ -14,14 +14,16 @@ import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.Pane;
 import javafx.event.ActionEvent;
 
+import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Date;
+import java.util.List;
 import java.util.function.Supplier;
 
 
 public class SearchTripController {
 
     private final Supplier<SceneManager> sceneManagerSupplier;
-
 
     @FXML private Pane rootPane;
     @FXML private Label titleLabel;
@@ -37,15 +39,10 @@ public class SearchTripController {
 
     ObservableList<Employee> TripObservableList = FXCollections.observableArrayList();
 
-
-
-
     @FXML private TextField inputDepartureTextField;
     @FXML private TextField inputDestinationTextField;
     @FXML private DatePicker dateDatePicker;
     @FXML private TextField inputStopAmount;
-    @FXML private ComboBox<String> airlineSelect;
-
 
     @FXML private CheckBox priceCheckBox;
     @FXML private CheckBox durationCheckBox;
@@ -54,23 +51,26 @@ public class SearchTripController {
     @FXML private Button backToMenuButton;
     @FXML private Button selectTripButton;
 
-    // Hier können Sie die Logik für die Interaktionen mit der Benutzeroberfläche implementieren
-    // Zum Beispiel können Sie hier die Aktionen für die Buttons definieren
+    final List<String> selectedAirports = new ArrayList<>();
+    @FXML private MenuButton choices;
+
+    @FXML private ComboBox<Integer> inputMaxStops;
 
     @FXML
     public void initialize() {
         airlineColumn.setCellValueFactory(new PropertyValueFactory<>("airline"));
-        ObservableList<String> OBL = FXCollections.observableArrayList("1","2","3" );
-        airlineSelect.setItems(OBL);
-        
+
+        inputMaxStops.getItems().addAll(List.of(1,2,3,4,5));
+        initializeAirportSelection();
     }
 
     @FXML
     private void handleSearchButton(ActionEvent event) {
-
+        for (String s : selectedAirports) {
+            System.out.println(s);
+        }
+        System.out.println(inputMaxStops.getValue());
     }
-
-
 
     @FXML
     private void handleBackToMenuButton(ActionEvent event) {
@@ -82,9 +82,6 @@ public class SearchTripController {
         // Implementieren Sie hier die Logik für die Auswahl einer Reise
     }
 
-    // Weitere Methoden und Felder können hier hinzugefügt werden
-
-
     @FXML
     private void switchToMenu() {
         sceneManagerSupplier.get().changeScene("customerView");
@@ -92,6 +89,27 @@ public class SearchTripController {
 
     public SearchTripController(Supplier<SceneManager> sceneManagerSupplier) {
         this.sceneManagerSupplier = sceneManagerSupplier;
+    }
+
+    private void initializeAirportSelection() {
+        choices.getItems().clear();
+        final List<CheckMenuItem> items = Arrays.asList(
+                new CheckMenuItem("Lufthansa"),
+                new CheckMenuItem("Emirates"),
+                new CheckMenuItem("British Airways"),
+                new CheckMenuItem("Delta Air Lines")
+        );
+        choices.getItems().addAll(items);
+
+        for (final CheckMenuItem item : items) {
+            item.selectedProperty().addListener((observableValue, oldValue, newValue) -> {
+                if (newValue) {
+                    selectedAirports.add(item.getText());
+                } else {
+                    selectedAirports.remove(item.getText());
+                }
+            });
+        }
     }
 
 }
