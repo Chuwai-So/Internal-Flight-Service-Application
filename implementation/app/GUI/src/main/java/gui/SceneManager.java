@@ -81,6 +81,7 @@ class SceneManager {
         stage.setScene(scene);
         stage.setWidth(width);
         stage.setHeight(height);
+        stage.setResizable(false);
         stage.show();
     }
 
