@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.text.Font?>
+
+<Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="427.0" prefWidth="913.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="gui.SearchTripController" >
+    <children>
+
+        <Label layoutX="13.0" layoutY="10.0" prefHeight="21.0" prefWidth="80.0" text="SearchTrip">
+         <font>
+            <Font size="14.0" />
+         </font></Label>
+        <TableView layoutX="13.0" layoutY="211.0" prefHeight="175.0" prefWidth="889.0">
+            <columns>
+                <TableColumn fx:id="airlineColumn" prefWidth="150.0" text="Airline" />
+                <TableColumn fx:id="departureColumn" prefWidth="100.0" text="Departure" />
+                <TableColumn fx:id="destinationColumn" prefWidth="100.0" text="Destination" />
+                <TableColumn fx:id="priceColumn" prefWidth="100.0" text="Price" />
+                <TableColumn fx:id="dateColumn" prefWidth="100.0" text="Date" />
+                <TableColumn fx:id="timeColumn" prefWidth="100.0" text="Time" />
+            </columns>
+        </TableView>
+
+        <Label  layoutX="13.0" layoutY="50.0" text="Departure:" />
+        <TextField fx:id="inputDepartureTextField" layoutX="105.0" layoutY="50.0" prefHeight="26.0" prefWidth="159.0" promptText="Enter Airport Code" />
+
+
+        <Label layoutX="13.0" layoutY="85.0" text="Destination:" />
+        <TextField fx:id="inputDestinationTextField" layoutX="105.0" layoutY="85.0" prefHeight="26.0" prefWidth="159.0" promptText="Enter Airport Code" />
+
+        <Label layoutX="13.0" layoutY="120.0" text="Date:" />
+        <DatePicker fx:id="dateDatePicker" layoutX="105.0" layoutY="120.0" prefHeight="26.0" prefWidth="159.0" promptText="Select Date" />
+
+
+        <Label layoutX="330.0" layoutY="50.0" text="Filter for:" />
+        <CheckBox fx:id="priceCheckBox" layoutX="405.0" layoutY="50.0" mnemonicParsing="false" text="Price" />
+        <CheckBox fx:id="durationCheckBox" layoutX="405.0" layoutY="70.0" mnemonicParsing="false" text="Duartion" />
+
+        <Button fx:id="searchButton" layoutX="405.0" layoutY="120.0" mnemonicParsing="false" text="Search" />
+
+      <Button fx:id="backToMenuButton" layoutX="499.0" layoutY="120.0" mnemonicParsing="false" text="Back to Menu"  />
+      <Button fx:id="selectTripButton" layoutX="824.0" layoutY="386.0" mnemonicParsing="false" text="Select Trip " />
+    </children>
+</Pane>

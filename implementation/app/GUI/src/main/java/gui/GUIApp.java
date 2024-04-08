@@ -10,7 +10,7 @@ import java.io.IOException;
 
 public class GUIApp extends Application {
 
-    private static final String INITIAL_VIEW = "customerView";
+    private static final String INITIAL_VIEW = "loginView";
     private BusinessLogic businessLogic;
     private SceneManager sceneManager;
     private final Callback<Class<?>, Object> controllerFactory = (Class<?> c)
@@ -20,7 +20,8 @@ public class GUIApp extends Application {
             case "gui.ClientController" -> new ClientController(this::getSceneManager, businessLogic.getClientManager());
             case "gui.EmployeeController" -> new EmployeeController(this::getSceneManager, businessLogic.getEmployeeManager());
             case "gui.PrimaryController" -> new PrimaryController(this::getSceneManager);
-            case "gui.EmpManagerMenuController" -> new EmpManagerMenuController(this::getSceneManager, businessLogic.getEmployeeManager());
+            case "gui.LoginController" -> new LoginController(this::getSceneManager, businessLogic.getEmployeeManager());
+            case "gui.EmployeeManagerMenuController" -> new EmployeeManagerMenuController(this::getSceneManager, businessLogic.getEmployeeManager());
             case "gui.ErrorController" -> new ErrorController(this::getSceneManager);
             default -> null;
         };
