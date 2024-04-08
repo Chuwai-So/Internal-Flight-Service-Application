@@ -1,6 +1,7 @@
 package gui;
 
 
+import businesslogic.EmployeeManager;
 import businesslogic.RouteManager;
 import datarecords.Employee;
 import datarecords.Route;
@@ -20,11 +21,12 @@ import javafx.scene.layout.Pane;
 import javafx.event.ActionEvent;
 
 import java.util.Date;
+import java.util.function.Supplier;
 
 
 public class SearchTripController {
 
-
+    private final Supplier<SceneManager> sceneManagerSupplier;
 
     @FXML private Pane rootPane;
     @FXML private Label titleLabel;
@@ -84,5 +86,15 @@ public class SearchTripController {
     }
 
     // Weitere Methoden und Felder können hier hinzugefügt werden
+
+
+    @FXML
+    private void switchToMenu() {
+        sceneManagerSupplier.get().changeScene("customerView");
+    }
+
+    public SearchTripController(Supplier<SceneManager> sceneManagerSupplier) {
+        this.sceneManagerSupplier = sceneManagerSupplier;
+    }
 
 }

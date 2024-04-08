@@ -46,7 +46,7 @@
 
                           <Button fx:id="searchButton" layoutX="405.0" layoutY="120.0" mnemonicParsing="false" text="Search" />
 
-      <Button fx:id="backToMenuButton" layoutX="499.0" layoutY="120.0" mnemonicParsing="false" text="Back to Menu" />
+      <Button fx:id="backToMenuButton" layoutX="499.0" layoutY="120.0" mnemonicParsing="false" onAction="#switchToMenu" text="Back to Menu" />
       <Button fx:id="selectTripButton" layoutX="638.0" layoutY="386.0" mnemonicParsing="false" text="Select Trip " />
     </children>
 </Pane>
