@@ -28,7 +28,7 @@ public class EmployeeController implements Initializable {
     @FXML private CheckBox inputCheckBoxRoleManager;
     @FXML private CheckBox inputCheckBoxRoleAdmin;
 
-    private Employee EmployeeToChange ;
+    private Employee EmployeeToChange;
 
 
 

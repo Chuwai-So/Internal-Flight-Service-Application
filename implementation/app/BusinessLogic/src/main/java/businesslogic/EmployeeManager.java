@@ -4,9 +4,11 @@ import datarecords.Employee;
 import persistence.EmployeeService;
 
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
 import java.util.List;
 
-public class EmployeeManager {
+public class EmployeeManager implements Comparator<Employee> {
 
     private final ArrayList<Employee> employeeList = new ArrayList<>();
     private final EmployeeService employeeService;
@@ -59,14 +61,11 @@ public class EmployeeManager {
     public Employee insert(Employee employee) {
         try {
             Employee newEmployee = employeeService.insert(employee);
+            employeeList.add(newEmployee);
             return newEmployee;
         } catch (IllegalArgumentException e) {
 
             System.out.println(e.getMessage());
-
-        } finally {
-
-            refresh();
 
         }
 
@@ -76,6 +75,39 @@ public class EmployeeManager {
 
     public void delete(int id) {
         employeeService.deleteById(id);
-        refresh();
+        employeeList.removeIf(employee -> employee.id == id);
+    }
+
+    public void update(Employee employee) {
+
+        employeeService.updateById(employee);
+        employeeList.removeIf(employeeList -> employeeList.id == employee.id); //remove old version of the employee
+        employeeList.add(employee); //add the new version of the employee
+        Collections.sort(employeeList, this);
+
+    }
+
+    public ArrayList<Employee> getCurrentList() {
+
+        return employeeList;
+
+    }
+
+
+    @Override
+    public int compare(Employee o1, Employee o2) {
+        if (o1.getId() == o2.getId()) {
+
+            return 0;
+
+        } else if (o1.getId() > o2.getId()) {
+
+            return 1;
+
+        } else {
+
+            return -1;
+
+        }
     }
 }
