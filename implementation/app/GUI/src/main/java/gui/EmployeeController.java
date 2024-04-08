@@ -49,9 +49,9 @@ public class EmployeeController implements Initializable {
 
     @FXML
     private void toSecondary() {
-        Consumer<EmpManagerMenuController> consumer
+        Consumer<EmployeeManagerMenuController> consumer
                 = (c) -> c.setPreviousView("Client");
-        sceneManagerSupplier.get().changeScene("empManagerMenu", consumer);
+        sceneManagerSupplier.get().changeScene("employeeManagerMenu", consumer);
     }
 
 
