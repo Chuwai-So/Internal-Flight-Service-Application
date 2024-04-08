@@ -10,7 +10,7 @@ import javafx.scene.control.cell.PropertyValueFactory;
 
 import java.util.function.Supplier;
 
-class EmpManagerMenuController {
+class EmployeeManagerMenuController {
 
     private final Supplier<SceneManager> sceneManagerSupplier;
     private final EmployeeManager employeeManager;
@@ -66,7 +66,7 @@ class EmpManagerMenuController {
 
     @FXML
     private void switchToEmpManagerMenu() {
-        sceneManagerSupplier.get().changeScene("empManagerMenu");
+        sceneManagerSupplier.get().changeScene("employeeManagerMenu");
     }
 
     @FXML
@@ -77,7 +77,7 @@ class EmpManagerMenuController {
     @FXML
     private void switchToEditAccountScene() {
         if (!(selectedEmployee == null)) {
-            sceneManagerSupplier.get().changeScene("EditAccount");
+            sceneManagerSupplier.get().changeScene("editAccount");
         }
     }
 
@@ -118,7 +118,7 @@ class EmpManagerMenuController {
         //prevLabel.setText(view);
     }
 
-    public EmpManagerMenuController(Supplier<SceneManager> sceneManagerSupplier, EmployeeManager employeeManager) {
+    public EmployeeManagerMenuController(Supplier<SceneManager> sceneManagerSupplier, EmployeeManager employeeManager) {
         this.sceneManagerSupplier = sceneManagerSupplier;
         this.employeeManager = employeeManager;
     }
