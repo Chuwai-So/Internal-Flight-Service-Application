@@ -6,31 +6,29 @@
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.AnchorPane?>
 
-<AnchorPane prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="gui.EmployeeController">
+<AnchorPane prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="gui.EmployeeController">
     <children>
 
-        <Button layoutX="435.0" layoutY="287.0" mnemonicParsing="false" onAction="#toSecondary" text="Back to Menu"/>
+        <Button layoutX="435.0" layoutY="287.0" mnemonicParsing="false" onAction="#toSecondary" text="Back to Menu" />
 
-        <TextField fx:id="inputNewFirstName" layoutX="260.0" layoutY="105.0" promptText="Enter new"/>
-        <TextField fx:id="inputNewLastName" layoutX="260.0" layoutY="140.0" promptText="Enter new"/>
+        <TextField fx:id="inputFirstName" layoutX="260.0" layoutY="105.0" promptText="Enter new" />
+        <TextField fx:id="inputLastName" layoutX="260.0" layoutY="140.0" promptText="Enter new" />
 
-        <Label layoutX="26.0" layoutY="192.0" prefHeight="17.0" prefWidth="216.0" text="Role:"/>
-        <Label layoutX="25.0" layoutY="109.0" prefHeight="17.0" prefWidth="216.0" text="First Name:"/>
+        <Label layoutX="26.0" layoutY="192.0" prefHeight="17.0" prefWidth="216.0" text="Role:" />
+        <Label layoutX="25.0" layoutY="109.0" prefHeight="17.0" prefWidth="216.0" text="Current First Name:" />
+        <Label layoutX="179.0" layoutY="109.0" text="Label" />
+        <Label layoutX="27.0" layoutY="153.0" prefHeight="17.0" prefWidth="216.0" text="Current Last Name:" />
+        <Label layoutX="179.0" layoutY="153.0" text="Label" />
+        <Label layoutX="66.0" layoutY="37.0" prefHeight="17.0" prefWidth="216.0" text="Edit Account" />
 
-        <Label layoutX="27.0" layoutY="153.0" prefHeight="17.0" prefWidth="216.0" text="Last Name:"/>
+        <Button fx:id="saveButton" layoutX="194.0" layoutY="287.0" mnemonicParsing="false" onAction="#storeEmployee" text="Save Account" />
 
-        <Label layoutX="66.0" layoutY="37.0" prefHeight="17.0" prefWidth="216.0" text="Edit Account"/>
-
-        <Button fx:id="saveButton" layoutX="194.0" layoutY="287.0" mnemonicParsing="false"
-                onAction="#editSelectedEmployee" text="Save Account"/>
-
-        <CheckBox fx:id="inputCheckBoxRoleAgent" layoutX="197.0" layoutY="192.0" mnemonicParsing="false" text="AGENT"/>
-        <CheckBox fx:id="inputCheckBoxRoleSales" layoutX="270.0" layoutY="192.0" mnemonicParsing="false" text="SALES"/>
-        <CheckBox fx:id="inputCheckBoxRoleManager" layoutX="340.0" layoutY="192.0" mnemonicParsing="false"
-                  text="MANAGER"/>
-        <CheckBox fx:id="inputCheckBoxRoleAdmin" layoutX="431.0" layoutY="192.0" mnemonicParsing="false" text="ADMIN"/>
-
+        <CheckBox fx:id="inputCheckBoxRoleAgent" layoutX="197.0" layoutY="192.0" mnemonicParsing="false" text="AGENT" />
+        <CheckBox fx:id="inputCheckBoxRoleSales" layoutX="270.0" layoutY="192.0" mnemonicParsing="false" text="SALES" />
+        <CheckBox fx:id="inputCheckBoxRoleManager" layoutX="340.0" layoutY="192.0" mnemonicParsing="false" text="MANAGER" />
+        <CheckBox fx:id="inputCheckBoxRoleAdmin" layoutX="431.0" layoutY="192.0" mnemonicParsing="false" text="ADMIN" />
+      <Label layoutX="179.0" layoutY="109.0" text="Label" />
+      <Label layoutX="179.0" layoutY="153.0" text="Label" />
 
     </children>
 </AnchorPane>
