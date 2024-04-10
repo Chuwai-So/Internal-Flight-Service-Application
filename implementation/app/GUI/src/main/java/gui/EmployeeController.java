@@ -6,9 +6,7 @@ import datarecords.EmployeeRole;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.CheckBox;
-import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
-
 import java.net.URL;
 import java.util.ArrayList;
 import java.util.List;
@@ -27,12 +25,9 @@ public class EmployeeController implements Initializable {
     private TextField inputLastName;
 
     @FXML
-    private TextField inputNewFirstName;
+    private TextField inputNewFirstName = new TextField();
     @FXML
-    private TextField inputNewLastName;
-
-
-
+    private TextField inputNewLastName = new TextField();
 
     @FXML
     private CheckBox inputCheckBoxRoleAgent;
@@ -43,41 +38,33 @@ public class EmployeeController implements Initializable {
     @FXML
     private CheckBox inputCheckBoxRoleAdmin;
 
-
     private Employee selectedEmployee;
-
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
-
         if (selectedEmployee != null) {
             displaySelectedEmployee();
         }
-
     }
 
     public EmployeeController(Supplier<SceneManager> sceneManagerSupplier, EmployeeManager employeeManager) {
         this.sceneManagerSupplier = sceneManagerSupplier;
         this.employeeManager = employeeManager;
         this.selectedEmployee = employeeManager.getSelectedEmployee();
-
-
     }
 
     @FXML
     private void storeEmployee() {
         Employee emp = new Employee(inputFirstName.getText(), inputLastName.getText(), getRoles());
         employeeManager.insert(emp);
+        toSecondary();
     }
 
     @FXML
     private void editSelectedEmployee() {
-
         Employee emp = new Employee(selectedEmployee.getId() ,inputNewFirstName.getText(), inputNewLastName.getText(), getRoles() );
         employeeManager.update(emp);
         toSecondary();
-
-
     }
 
     @FXML
@@ -106,7 +93,6 @@ public class EmployeeController implements Initializable {
     }
 
     public void displaySelectedEmployee() {
-
         this.inputNewFirstName.setText(selectedEmployee.getFirstname());
         this.inputNewLastName.setText(selectedEmployee.getLastname());
 
@@ -122,9 +108,6 @@ public class EmployeeController implements Initializable {
         if (selectedEmployee.getRoles().contains(EmployeeRole.MANAGER)) {
             inputCheckBoxRoleManager.setSelected(true);
         }
-
-
     }
-
 
 }

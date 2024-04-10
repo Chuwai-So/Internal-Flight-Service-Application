@@ -74,6 +74,8 @@ class EmployeeManagerMenuController {
 
     @FXML
     private void switchToCreateAccount() {
+        selectedEmployee = null;
+        System.out.println(selectedEmployee);
         sceneManagerSupplier.get().changeScene("createAccount");
     }
 
