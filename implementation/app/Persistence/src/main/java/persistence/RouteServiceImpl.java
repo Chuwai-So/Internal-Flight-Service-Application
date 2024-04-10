@@ -15,8 +15,8 @@ public class RouteServiceImpl implements RouteService {
 
     @Override
     public List<Route> getRoutes() {
-        String selectRoutes = "SELECT id, source, destination, airline, codeshare, equipments FROM Routes";
-        String selectAirports = "SELECT source, destination, airline FROM Airports";
+        String selectRoutes = "SELECT id, source, destination, airline, codeshare FROM ais.routes";
+
         try {
             Connection connection = DatabaseProvider.getConnection();
             Statement statement = connection.createStatement();
@@ -24,17 +24,20 @@ public class RouteServiceImpl implements RouteService {
             AirportServiceImpl airportsServiceImpl = new AirportServiceImpl();
             List<Airport> airports = airportsServiceImpl.getAirports();
 
-            List<Route> routes = new ArrayList();
+            List<Route> routes = new ArrayList<>();
             AirlineServiceImpl airlineServiceImpl = new AirlineServiceImpl();
 
             List<Airline> airlines = airlineServiceImpl.getAirlines();
-            ResultSet rs = statement.executeQuery(selectRoutes);
-            while (rs.next()) {
-                String iata = rs.getString(1);
-                String iada = rs.getString(3);
-                Airport airport = airports.stream().filter((a) -> a.iata.equals(iata)).findFirst().orElse(null);
-                Airline airline = airlines.stream().filter(a -> a.aida.equals(iada)).findFirst().orElse(null);
-                routes.add(new Route(rs.getInt(0), airport, airport, airline, rs.getBoolean(4), (List) rs.getArray(5)));
+            ResultSet resultSet = statement.executeQuery(selectRoutes);
+
+            while (resultSet.next()) {
+                String airportIATA = resultSet.getString(1);
+                String airlineIATA = resultSet.getString(3);
+
+                Airport airport = airports.stream().filter((e) -> e.iata.equals(airportIATA)).findFirst().orElse(null);
+                Airline airline = airlines.stream().filter((e) -> e.iata.equals(airlineIATA)).findFirst().orElse(null);
+
+                routes.add(new Route(resultSet.getInt(0), airport, airport, airline, resultSet.getBoolean(4)));
             }
             return routes;
         } catch (SQLException e) {

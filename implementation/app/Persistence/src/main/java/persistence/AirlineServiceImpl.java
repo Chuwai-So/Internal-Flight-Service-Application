@@ -13,24 +13,16 @@ public class AirlineServiceImpl implements AirlineService {
 
     @Override
     public List<Airline> getAirlines() {
-        String selectAirlines = "SELECT aida, name, icao, callsign, country FROM Airlines";
+        String selectAirlines = "SELECT iata, name, icao, callsign, country FROM ais.airlines";
         try {
-            Connection con = DatabaseProvider.getConnection();
-            Statement stmt = con.createStatement();
+            Connection connection = DatabaseProvider.getConnection();
+            Statement statement = connection.createStatement();
 
             List<Airline> airlines = new ArrayList<>();
-            ResultSet rs = stmt.executeQuery(selectAirlines);
+            ResultSet resultSet = statement.executeQuery(selectAirlines);
 
-            while (rs.next()) {
-                airlines.add(
-                        new Airline(
-                                rs.getString(0),
-                                rs.getString(1),
-                                rs.getString(2),
-                                rs.getString(3),
-                                rs.getString(4)
-                        )
-                );
+            while (resultSet.next()) {
+                airlines.add(new Airline(resultSet.getString(0), resultSet.getString(1), resultSet.getString(2), resultSet.getString(3), resultSet.getString(4)));
             }
 
             return airlines;
