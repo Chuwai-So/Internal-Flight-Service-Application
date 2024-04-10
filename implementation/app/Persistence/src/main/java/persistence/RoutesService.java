@@ -4,6 +4,6 @@ import datarecords.Route;
 
 import java.util.List;
 
-public interface FlightService {
+public interface RoutesService {
     public List<Route> getRoutes();
 }
