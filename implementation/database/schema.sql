@@ -85,9 +85,11 @@ create table if not exists ais.flights
     route integer                  not null
     constraint flights_routes_id_fk
     references ais.routes,
-    gate  text,
     start timestamp with time zone not null,
-    "end" timestamp with time zone not null
+    "end" timestamp with time zone not null,
+    aircraft text
+    constraint flights_aircrafts_iata_fk
+    references ais.aircrafts
 );
 
 alter table ais.flights
