@@ -41,6 +41,7 @@ aircrafts = cursor.fetchall()
 cursor.execute("SELECT id, airline, source, destination, equipments FROM ais.routes")
 routes = cursor.fetchall()
 routes_length = str(len(routes))
+routes_last = routes[-1][0]
 
 cursor.execute("SELECT iata, latitude, longitude FROM ais.airports")
 airports = cursor.fetchall()
@@ -52,8 +53,20 @@ def airport_find(iata):
             return airport
 
 
-connection.commit()
+connection.close()
 
+file = open("flights.sql", "w")
+file.write("INSERT INTO ais.flights (route, \"start\", \"end\", aircraft)\nVALUES ")
+
+
+# @exclude-aircraft-null
+# def format_none(value):
+#     if value is None:
+#         return "null"
+#     return "'" + value + "'"
+
+
+index = 0
 for route in routes:
     source = airport_find(route[2])
     destination = airport_find(route[3])
@@ -64,36 +77,48 @@ for route in routes:
         for equipment in route[4]:
             for aircraft in aircrafts:
                 if equipment == aircraft[0]:
-                    flight_aircrafts.append(aircraft)
+                    flight_aircrafts.append(aircraft[0])
                     break
 
-    for day in range(range_day_start, range_day_end):
-        flights_per_day = flights_per_day_min + randrange(flights_per_day_max - flights_per_day_min)
+    for day in range(range_day_start, range_day_end + 1):
+        flights_per_day = flights_per_day_min + randrange(flights_per_day_max - flights_per_day_min + 1)
 
-        for flight in range(1, flights_per_day):
-            minute = randrange(0, 1440 - 1)
+        for flight in range(1, flights_per_day + 1):
+            minute = randrange(0, 1440)
 
-            duration = distance * (speed_range_min + randrange(speed_range_max - speed_range_min)) / 60
-            date_start = datetime.datetime(year=range_year, month=range_month, day=day, hour=minute // 60, minute=minute % 60)
+            duration = distance / (speed_range_min + randrange(speed_range_max - speed_range_min + 1)) * 60
+            date_start = datetime.datetime(year=range_year, month=range_month, day=day, hour=minute // 60,
+                                           minute=minute % 60)
             date_end = date_start + datetime.timedelta(minutes=int(duration))
 
-            if len(flight_aircrafts) > 0:
-                if len(flight_aircrafts) == 1:
-                    flight_aircraft = flight_aircrafts[0]
-                else:
-                    flight_aircraft = flight_aircrafts[randrange(0, len(flight_aircrafts) - 1)]
+            flight_aircraft = None
 
-                cursor.execute("INSERT INTO ais.flights (route, \"start\", \"end\", aircraft) VALUES (%s, %s, %s, %s)",
-                               (route[0], date_start.isoformat(), date_end.isoformat(), flight_aircraft))
+            # @exclude-aircraft-null
+            # if len(flight_aircrafts) > 0:
+            #     if len(flight_aircrafts) == 1:
+            #         flight_aircraft = flight_aircrafts[0]
+            #     else:
+            #         flight_aircraft = flight_aircrafts[randrange(0, len(flight_aircrafts))]
 
-            cursor.execute("INSERT INTO ais.flights (route, \"start\", \"end\") VALUES (%s, %s, %s)",
-                           (route[0], date_start.isoformat(), date_end.isoformat()))
+            if flight_aircrafts is None or len(flight_aircrafts) == 0:
+                continue
+
+            if len(flight_aircrafts) == 1:
+                flight_aircraft = flight_aircrafts[0]
+            else:
+                flight_aircraft = flight_aircrafts[randrange(0, len(flight_aircrafts))]
+
+            file.write(f"({route[0]}, '{date_start.isoformat()}', '{date_end.isoformat()}', '{flight_aircraft}')")
+            # @exclude-aircraft-null
+            # file.write(f"({route[0]}, '{date_start.isoformat()}', '{date_end.isoformat()}', {format_none(flight_aircraft)})")
+
+            if routes_last == route[0] and day == range_day_end and flight == flights_per_day:
+                file.write(";\n")
+            elif index > 0 and index % 10000 == 0:
+                file.write(";\n\nINSERT INTO ais.flights (route, \"start\", \"end\", aircraft)\nVALUES ")
+            else:
+                file.write(",\n       ")
+
+            index += 1
 
     print("Route ", str(route[0]) + " / " + routes_length + " generated")
-
-    if route[0] % 100 == 0:
-        connection.commit()
-        print("Last 100 flights commited.")
-
-connection.commit()
-print("All flights generated.")
