@@ -50,7 +50,6 @@ public class EmployeeController implements Initializable {
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
 
-
         if (selectedEmployee != null) {
             displaySelectedEmployee();
         }

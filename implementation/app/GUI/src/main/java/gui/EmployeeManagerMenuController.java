@@ -9,6 +9,7 @@ import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 
+import java.util.Comparator;
 import java.util.function.Supplier;
 
 class EmployeeManagerMenuController {
@@ -55,6 +56,7 @@ class EmployeeManagerMenuController {
         tableColumnRoles.setCellValueFactory(new PropertyValueFactory<>("roles"));
 
         employeesObservableList.addAll(employeeManager.getAll());
+        employeesObservableList.sort(Comparator.comparing(Employee::getId));
         employeeTableView.setItems(employeesObservableList);
         setupEmployeeSelectionOnClick();
 
