@@ -29,11 +29,13 @@ public class EmployeeController implements Initializable {
     @FXML private CheckBox inputCheckBoxRoleAdmin;
 
     private Employee EmployeeToChange;
-
+    private Employee selectedEmployee;
 
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
+        selectedEmployee = employeeManager.getSelectedEmployee();
+        System.out.println(selectedEmployee.getFirstname() + " " + selectedEmployee.getLastname());
     }
 
     public EmployeeController(Supplier<SceneManager> sceneManagerSupplier, EmployeeManager employeeManager) {
