@@ -13,6 +13,8 @@ public class EmployeeManager implements Comparator<Employee> {
     private final ArrayList<Employee> employeeList = new ArrayList<>();
     private final EmployeeService employeeService;
 
+    Employee selectedEmployee;
+
     public EmployeeManager(EmployeeService employeeService) {
         this.employeeService = employeeService;
         this.refresh();
@@ -109,5 +111,13 @@ public class EmployeeManager implements Comparator<Employee> {
             return -1;
 
         }
+    }
+
+    public Employee getSelectedEmployee() {
+        return selectedEmployee;
+    }
+
+    public void setSelectedEmployee(Employee e) {
+        this.selectedEmployee = e;
     }
 }

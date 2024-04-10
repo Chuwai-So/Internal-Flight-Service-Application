@@ -29,7 +29,7 @@ public class EmployeeController implements Initializable {
     @FXML private CheckBox inputCheckBoxRoleAdmin;
 
     private Employee EmployeeToChange;
-
+    private Employee selectedEmployee;
 
 
     @Override
@@ -39,6 +39,7 @@ public class EmployeeController implements Initializable {
     public EmployeeController(Supplier<SceneManager> sceneManagerSupplier, EmployeeManager employeeManager) {
         this.sceneManagerSupplier = sceneManagerSupplier;
         this.employeeManager = employeeManager;
+        selectedEmployee = employeeManager.getSelectedEmployee();
     }
 
     @FXML

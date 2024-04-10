@@ -1,6 +1,7 @@
 package gui;
 
 import businesslogic.EmployeeManager;
+import businesslogic.EmployeeNotFoundException;
 import datarecords.Employee;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -87,7 +88,8 @@ class EmployeeManagerMenuController {
                 TablePosition position = employeeTableView.getSelectionModel().getSelectedCells().get(0);
                 int row = position.getRow();
                 selectedEmployee = employeeTableView.getItems().get(row);
-                System.out.println("Employee selected");
+                employeeManager.setSelectedEmployee(selectedEmployee);
+                System.out.println("Employee selected: " + selectedEmployee.getFirstname() + " " + selectedEmployee.getLastname());
             }
         });
     }
