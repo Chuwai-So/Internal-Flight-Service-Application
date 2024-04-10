@@ -11,21 +11,24 @@ import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.List;
 
-public class RouteServiceImpl implements RoutesService {
+public class RouteServiceImpl implements RouteService {
 
     @Override
     public List<Route> getRoutes() {
         String selectRoutes = "SELECT id, source, destination, airline, codeshare, equipments FROM Routes";
         String selectAirports = "SELECT source, destination, airline FROM Airports";
         try {
-            Connection con = DatabaseProvider.getConnection();
-            Statement stmt = con.createStatement();
+            Connection connection = DatabaseProvider.getConnection();
+            Statement statement = connection.createStatement();
+
             AirportServiceImpl airportsServiceImpl = new AirportServiceImpl();
             List<Airport> airports = airportsServiceImpl.getAirports();
+
             List<Route> routes = new ArrayList();
             AirlineServiceImpl airlineServiceImpl = new AirlineServiceImpl();
+
             List<Airline> airlines = airlineServiceImpl.getAirlines();
-            ResultSet rs = stmt.executeQuery(selectRoutes);
+            ResultSet rs = statement.executeQuery(selectRoutes);
             while (rs.next()) {
                 String iata = rs.getString(1);
                 String iada = rs.getString(3);
