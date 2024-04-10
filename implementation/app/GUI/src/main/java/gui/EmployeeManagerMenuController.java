@@ -1,6 +1,7 @@
 package gui;
 
 import businesslogic.EmployeeManager;
+import businesslogic.EmployeeNotFoundException;
 import datarecords.Employee;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
