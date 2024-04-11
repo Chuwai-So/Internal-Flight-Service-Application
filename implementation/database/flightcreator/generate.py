@@ -31,6 +31,9 @@ speed_range_max = 926
 flights_per_day_min = 2
 flights_per_day_max = 8
 
+flight_extra_time_delta = 35
+flight_extra_distance_factor = 1.1
+
 connection = psycopg2.connect(host="127.0.0.1", port="5432", database="postgres", user="postgres", password="postgres")
 
 cursor = connection.cursor()
@@ -86,10 +89,10 @@ for route in routes:
         for flight in range(1, flights_per_day + 1):
             minute = randrange(0, 1440)
 
-            duration = distance / (speed_range_min + randrange(speed_range_max - speed_range_min + 1)) * 60
+            duration = (distance * flight_extra_distance_factor) / (speed_range_min + randrange(speed_range_max - speed_range_min + 1)) * 60
             date_start = datetime.datetime(year=range_year, month=range_month, day=day, hour=minute // 60,
                                            minute=minute % 60)
-            date_end = date_start + datetime.timedelta(minutes=int(duration))
+            date_end = date_start + datetime.timedelta(minutes=(int(duration) + flight_extra_time_delta))
 
             flight_aircraft = None
 
