@@ -30,13 +30,22 @@ public class EmployeeController implements Initializable {
     private TextField inputNewLastName = new TextField();
 
     @FXML
-    private CheckBox inputCheckBoxRoleAgent;
+    private CheckBox inputCheckBoxRoleAgent = new CheckBox();
     @FXML
-    private CheckBox inputCheckBoxRoleSales;
+    private CheckBox inputCheckBoxRoleSales = new CheckBox();
     @FXML
-    private CheckBox inputCheckBoxRoleManager;
+    private CheckBox inputCheckBoxRoleManager = new CheckBox();
     @FXML
-    private CheckBox inputCheckBoxRoleAdmin;
+    private CheckBox inputCheckBoxRoleAdmin = new CheckBox();
+
+    @FXML
+    private CheckBox inputCheckBoxNewRoleAgent = new CheckBox();
+    @FXML
+    private CheckBox inputCheckBoxNewRoleSales = new CheckBox();
+    @FXML
+    private CheckBox inputCheckBoxNewRoleManager = new CheckBox();
+    @FXML
+    private CheckBox inputCheckBoxNewRoleAdmin = new CheckBox();
 
     private Employee selectedEmployee;
 
@@ -97,16 +106,16 @@ public class EmployeeController implements Initializable {
         this.inputNewLastName.setText(selectedEmployee.getLastname());
 
         if (selectedEmployee.getRoles().contains(EmployeeRole.ADMIN)) {
-            inputCheckBoxRoleAdmin.setSelected(true);
+            inputCheckBoxNewRoleAdmin.setSelected(true);
         }
         if (selectedEmployee.getRoles().contains(EmployeeRole.SALES)) {
-            inputCheckBoxRoleSales.setSelected(true);
+            inputCheckBoxNewRoleSales.setSelected(true);
         }
         if (selectedEmployee.getRoles().contains(EmployeeRole.AGENT)) {
-            inputCheckBoxRoleAgent.setSelected(true);
+            inputCheckBoxNewRoleAgent.setSelected(true);
         }
         if (selectedEmployee.getRoles().contains(EmployeeRole.MANAGER)) {
-            inputCheckBoxRoleManager.setSelected(true);
+            inputCheckBoxNewRoleManager.setSelected(true);
         }
     }
 

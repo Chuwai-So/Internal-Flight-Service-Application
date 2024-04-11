@@ -25,11 +25,10 @@
         <Button fx:id="saveButton" layoutX="194.0" layoutY="287.0" mnemonicParsing="false"
                 onAction="#editSelectedEmployee" text="Save Account"/>
 
-        <CheckBox fx:id="inputCheckBoxRoleAgent" layoutX="197.0" layoutY="192.0" mnemonicParsing="false" text="AGENT"/>
-        <CheckBox fx:id="inputCheckBoxRoleSales" layoutX="270.0" layoutY="192.0" mnemonicParsing="false" text="SALES"/>
-        <CheckBox fx:id="inputCheckBoxRoleManager" layoutX="340.0" layoutY="192.0" mnemonicParsing="false"
-                  text="MANAGER"/>
-        <CheckBox fx:id="inputCheckBoxRoleAdmin" layoutX="431.0" layoutY="192.0" mnemonicParsing="false" text="ADMIN"/>
+        <CheckBox fx:id="inputCheckBoxNewRoleAgent" layoutX="197.0" layoutY="192.0" mnemonicParsing="false" text="AGENT"/>
+        <CheckBox fx:id="inputCheckBoxNewRoleSales" layoutX="270.0" layoutY="192.0" mnemonicParsing="false" text="SALES"/>
+        <CheckBox fx:id="inputCheckBoxNewRoleManager" layoutX="340.0" layoutY="192.0" mnemonicParsing="false" text="MANAGER"/>
+        <CheckBox fx:id="inputCheckBoxNewRoleAdmin" layoutX="431.0" layoutY="192.0" mnemonicParsing="false" text="ADMIN"/>
 
 
     </children>
