@@ -90,6 +90,7 @@ public class GUIAppTest {
 
     @Test
     void testAddEmployee(FxRobot robot) {
+
         List<EmployeeRole> roles = new ArrayList<>();
         roles.add(EmployeeRole.AGENT);
 
@@ -130,7 +131,7 @@ public class GUIAppTest {
                 .write("Elon")
                 .clickOn("#inputLastName")
                 .write("Musk")
-                .clickOn("inputCheckBoxRoleAgent")
+                .clickOn("#inputCheckBoxRoleAgent")
                 .clickOn("#createButton");
 
 
