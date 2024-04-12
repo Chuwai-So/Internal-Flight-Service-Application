@@ -3,6 +3,7 @@ package businesslogic;
 import datarecords.Airport;
 import datarecords.Route;
 import datarecords.RouteTrips;
+import persistence.RouteService;
 
 import java.util.ArrayList;
 
@@ -11,75 +12,46 @@ public class RouteManager {
     ArrayList<Route> allRoutes;
     ArrayList<Route> disctinctRoutes;
 
-    // private final RoutService routService;
+    private final RouteService routeService;
 
-    public RouteManager() { // param: RouteService routService
-
-        // this.routService = routeService;
+    public RouteManager(RouteService routeService) { // param: RouteService routService
+        this.routeService = routeService;
         this.refresh();
 
     }
 
     public void refresh() {
 
-        // allRoutes.clear();
-        // allRoutes.addAll(routeService.getAll());
+         allRoutes.clear();
+        allRoutes.addAll(routeService.getRoutes());
 
     }
 
-//    public void filterDistinctRoutes() {
-//
-//        ArrayList<String> startEndTmp = new ArrayList<>();
-//
-//        for (Route route : allRoutes) {
-//
-//            if (!route.codeshare) {
-//
-//                disctinctRoutes.add(new Route(route.id, route.source, route.destination, route.codeshare, route.equipments));
-//
-//            } else {
-//
-//                if (!startEndTmp.contains(route.source + "" + route.destination))
-//
-//                    startEndTmp.add(route.source + "" + route.destination);
-//                disctinctRoutes.add(new Route(route.id, route.source, route.destination, route.codeshare, route.equipments));
-//
-//            }
-//
-//        }
-//
-//    }
 
-    /*
-    // from to maxStops
-    public ArrayList<RouteTrips> searchRoutes(Airport source, Airport destination, int maxStops) {
+    public void filterDistinctRoutes() {
 
-        //All the routes that start at the right spot
-        ArrayList<Route> startRoutes = getSourceRoutes(source);
+        ArrayList<String> startEndTmp = new ArrayList<>();
 
-        // what we return at the end
-        ArrayList<RouteTrips> trips = new ArrayList<>();
+        for (Route route : allRoutes) {
 
-        ArrayList<RouteTrips> path = new ArrayList<>();
+            if (!route.codeshare) {
 
-        for (int i = 0; i <= maxStops; i++) {
-            // magic
+                disctinctRoutes.add(new Route(route.id, route.source, route.destination, route.codeshare));
 
-            for (Route route : startRoutes) {
+            } else {
 
-                if (route.destination == destination) {
+                if (!startEndTmp.contains(route.source + "" + route.destination))
 
-                    trips.add(new RouteTrips());
+                    startEndTmp.add(route.source + "" + route.destination);
+                disctinctRoutes.add(new Route(route.id, route.source, route.destination, route.codeshare));
 
-                }
             }
+
         }
 
-
-        return trips;
-
     }
-     */
+    
+
 
     ArrayList<RouteTrips> trips = new ArrayList<>();
 
