@@ -4,6 +4,8 @@ import businesslogic.BusinessLogic;
 import businesslogic.ClientManager;
 import businesslogic.EmployeeManager;
 import datarecords.Client;
+import datarecords.Employee;
+import datarecords.EmployeeRole;
 import javafx.stage.Stage;
 import org.junit.jupiter.api.MethodOrderer;
 import org.junit.jupiter.api.Test;
@@ -17,6 +19,8 @@ import org.testfx.framework.junit5.Start;
 import java.io.IOException;
 import java.time.LocalDate;
 import java.time.Month;
+import java.util.ArrayList;
+import java.util.List;
 
 import static org.assertj.core.api.SoftAssertions.assertSoftly;
 import static org.mockito.ArgumentMatchers.any;
@@ -44,52 +48,106 @@ public class GUIAppTest {
     @Start
     void start(Stage stage) throws IOException {
 
-        clientManager = mock(ClientManager.class);
-        BusinessLogic businessLogic = (BusinessLogic) clientManager;
-        new GUIApp(businessLogic).init(false).start(stage);
+//        clientManager = mock(ClientManager.class);
+//        BusinessLogic businessLogic = () -> clientManager;
+//        new GUIApp(businessLogic).init(false).start(stage);
 
+        // employee manager test setup
         employeeManager = mock(EmployeeManager.class);
-        BusinessLogic businessLogicEmployee = (BusinessLogic) employeeManager;
-        new GUIApp(businessLogic).init(false).start(stage);
+        BusinessLogic businessLogic1 = () -> employeeManager;
+        new GUIApp(businessLogic1).init(false).start(stage);
+
+
     }
 
     //@Disabled("Think TDD")
+//    @Test
+//    void testAddClient(FxRobot robot) {
+//
+////        when(clientManager.addClient(anyString(), any()))
+////                .thenReturn(new Client(0, "Elon Musk", LocalDate.of(1971, Month.JUNE, 28)));
+//
+//        when(clientManager.add(any()))
+//                .thenReturn(new Client("Elon", "Musk", LocalDate.of(1971, Month.JUNE, 28)));
+//
+//        ArgumentCaptor<Client> clientCaptor = ArgumentCaptor.forClass(Client.class);
+//
+//        robot
+//                .clickOn("#firstName")
+//                .write("Elon")
+//                .clickOn("#lastName")
+//                .write("Musk")
+//                .clickOn("#dob")
+//                .write("1971-06-28")
+//                .clickOn("#saveButton");
+//
+//        verify(clientManager).add(clientCaptor.capture());
+//
+//        assertSoftly(softly -> {
+//            softly.assertThat(clientCaptor.getValue().firstname).isEqualTo("Elon");
+//            softly.assertThat(clientCaptor.getValue().lastname).isEqualTo("Musk");
+//            softly.assertThat(clientCaptor.getValue().birthdate).isEqualTo(LocalDate.of(1971, Month.JUNE, 28));
+//        });
+//    }
+
+
     @Test
-    void testAddClient(FxRobot robot) {
+    void testAddEmployee(FxRobot robot) {
 
-//        when(clientManager.addClient(anyString(), any()))
-//                .thenReturn(new Client(0, "Elon Musk", LocalDate.of(1971, Month.JUNE, 28)));
 
-        when(clientManager.insert(any()))
-                .thenReturn(new Client("Elon", "Musk", LocalDate.of(1971, Month.JUNE, 28)));
+        List<EmployeeRole> roles = new ArrayList<>();
+        roles.add(EmployeeRole.AGENT);
 
-        ArgumentCaptor<Client> clientCaptor = ArgumentCaptor.forClass(Client.class);
+
+        Employee ElonMusk = new Employee("Elon", "Musk", roles);
+
+        when(employeeManager.insert(any()))
+                .thenReturn(ElonMusk);
+
+        ArgumentCaptor<Employee> employeeCaptor = ArgumentCaptor.forClass(Employee.class);
 
         robot
-                .clickOn("#firstName")
+                .clickOn("#loginInputUsername")
                 .write("Elon")
-                .clickOn("#lastName")
+                .clickOn("#loginInputPassword")
                 .write("Musk")
-                .clickOn("#dob")
-                .write("1971-06-28")
-                .clickOn("#saveButton");
+                .clickOn("#loginSubmitButton");
 
-        verify(clientManager).add(clientCaptor.capture());
+        switch ("gui.ClientController") {
+            case "gui.ClientController" -> {
+            }
+        }
+        robot
+                .clickOn("#toEmployeeManagerButton");
+
+        switch ("gui.EmployeeManagerMenuController") {
+            case "gui.EmployeeManagerMenuController" -> {
+            }
+        }
+        robot
+
+                .clickOn("#createAccountButton");
+        switch ("gui.EmployeeController") {
+            case "gui.EmployeeController" -> {
+            }
+        }
+        robot
+                .clickOn("#inputFirstName")
+                .write("Elon")
+                .clickOn("#inputLastName")
+                .write("Musk")
+                .clickOn("inputCheckBoxRoleAgent")
+                .clickOn("#createButton");
+
+
+        verify(employeeManager).insert(employeeCaptor.capture());
 
         assertSoftly(softly -> {
-            softly.assertThat(clientCaptor.getValue().firstname).isEqualTo("Elon");
-            softly.assertThat(clientCaptor.getValue().lastname).isEqualTo("Musk");
-            softly.assertThat(clientCaptor.getValue().birthdate).isEqualTo(LocalDate.of(1971, Month.JUNE, 28));
+            softly.assertThat(employeeCaptor.getValue().firstname).isEqualTo("Elon");
+            softly.assertThat(employeeCaptor.getValue().lastname).isEqualTo("Musk");
+            softly.assertThat(employeeCaptor.getValue().roles).isEqualTo(ElonMusk.roles);
         });
     }
 
-    @Test
-    void testLogin(FxRobot robot) {
-        robot
-                .clickOn("#loginInputUsername")
-                .write("Username")
-                .clickOn("#loginInputPassword")
-                .write("Password")
-                .clickOn("#loginSubmitButton");
-    }
+
 }

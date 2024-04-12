@@ -130,9 +130,24 @@ public class BusinessTest {
     }
 
     @Test
-    public void testInsert2() {
-
+    public void testFilterByName() {
+        when(employeeService.getAll()).thenReturn(employees);
+        manager.getAll();
+        manager.filterByName();
+        System.out.println(manager.getCurrentList());
+        assertThat(manager.getCurrentList()).containsExactly(employee2, employee1, employee3);
     }
+
+    @Test
+    public void testFilterById() {
+        when(employeeService.getAll()).thenReturn(employees);
+        manager.getAll();
+        manager.filterById();
+        System.out.println(manager.getCurrentList());
+        assertThat(manager.getCurrentList()).containsExactly(employee2, employee1, employee3);
+    }
+
+
 
 
 }

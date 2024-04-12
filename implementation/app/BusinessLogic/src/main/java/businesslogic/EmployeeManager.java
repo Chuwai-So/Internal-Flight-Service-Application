@@ -95,6 +95,17 @@ public class EmployeeManager implements Comparator<Employee> {
 
     }
 
+    public void filterByName() {
+       employeeList.sort(Comparator.comparing(Employee::getLastname).thenComparing(Employee::getFirstname));
+    }
+
+    public void filterById() {
+        employeeList.sort(Comparator.comparing(Employee::getId));
+    }
+
+
+
+
 
     @Override
     public int compare(Employee o1, Employee o2) {
