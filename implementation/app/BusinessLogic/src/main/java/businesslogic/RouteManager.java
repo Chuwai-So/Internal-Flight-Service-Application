@@ -52,9 +52,7 @@ public class RouteManager {
     }
 
 
-    ArrayList<RouteTrips> trips = new ArrayList<>();
-
-    public void searchRoutes(Airport source, Airport destination, RouteTrips previous, int maxStopsLeft) {
+    public void searchRoutes(Airport source, Airport destination, RouteTrips previous, int maxStopsLeft, ArrayList<RouteTrips> trips) {
         ArrayList<Route> startRoutes = getSourceRoutes(source);
 
         for (Route route : startRoutes) {
@@ -65,14 +63,14 @@ public class RouteManager {
                 trips.add(path);
             } else if (maxStopsLeft > 0) {
                 path.addRoutes(route);
-                searchRoutes(route.destination, destination, path, maxStopsLeft - 1); // Update maxStopsLeft for recursive call
+                searchRoutes(route.destination, destination, path, maxStopsLeft - 1, trips); // Update maxStopsLeft for recursive call
             }
         }
     }
 
     public ArrayList<RouteTrips> searchRoutes(Airport source, Airport destination, int maxStops) {
 
-        trips.clear();
+        ArrayList<RouteTrips> trips = new ArrayList<>();
 
         //All the routes that start at the right spot
         ArrayList<Route> startRoutes = getSourceRoutes(source);
@@ -91,7 +89,7 @@ public class RouteManager {
                 int maxStopsLeft = maxStops;
                 if (maxStopsLeft > 0) {
 
-                    searchRoutes(route.destination, destination, path, maxStopsLeft -= 1);
+                    searchRoutes(route.destination, destination, path, maxStopsLeft -= 1, trips);
 
                 }
             }
