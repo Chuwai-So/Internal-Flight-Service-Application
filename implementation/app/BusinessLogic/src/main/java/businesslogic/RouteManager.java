@@ -70,6 +70,7 @@ public class RouteManager {
 
     public ArrayList<RouteTrips> searchRoutes(Airport source, Airport destination, int maxStops) {
 
+        //final trips that will be returned
         ArrayList<RouteTrips> trips = new ArrayList<>();
 
         //All the routes that start at the right spot
