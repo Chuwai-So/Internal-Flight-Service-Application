@@ -5,8 +5,13 @@ import datarecords.Route;
 import datarecords.RouteTrips;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.mockito.Mock;
+import org.mockito.MockitoAnnotations;
+import persistence.RouteService;
 
 import java.util.ArrayList;
+
+import static org.mockito.Mockito.when;
 
 public class RouteManagerTest {
 
@@ -15,10 +20,15 @@ public class RouteManagerTest {
 
     Airport A, B, C, D, E, F;
 
+    @Mock
+    RouteService routeService;
+
     @BeforeEach
     public void init() {
 
-        manager = new RouteManager();
+        MockitoAnnotations.openMocks(this);
+        manager = new RouteManager(routeService);
+        when(routeService.getRoutes()).thenReturn(routes);
 
         A = new Airport("A");
         B = new Airport("B");

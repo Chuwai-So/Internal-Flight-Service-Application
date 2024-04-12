@@ -9,7 +9,7 @@ import java.util.ArrayList;
 
 public class RouteManager {
 
-    ArrayList<Route> allRoutes;
+    ArrayList<Route> allRoutes = new ArrayList<>();
     ArrayList<Route> disctinctRoutes;
 
     private final RouteService routeService;
@@ -22,7 +22,7 @@ public class RouteManager {
 
     public void refresh() {
 
-         allRoutes.clear();
+        allRoutes.clear();
         allRoutes.addAll(routeService.getRoutes());
 
     }
@@ -50,7 +50,6 @@ public class RouteManager {
         }
 
     }
-    
 
 
     ArrayList<RouteTrips> trips = new ArrayList<>();
