@@ -21,9 +21,16 @@ public class EmployeeManager implements Comparator<Employee> {
 
     }
 
+    // need to fix later
     public void refresh() {
-        employeeList.clear();
-        employeeList.addAll(employeeService.getAll());
+        List<Employee> allEmployees = employeeService.getAll();
+        if (allEmployees != null) {
+            employeeList.clear();
+            employeeList.addAll(allEmployees);
+        } else {
+            // Handle the case where getAll() returns null
+            // Maybe log a message or throw an exception
+        }
     }
 
     public ArrayList<Employee> getAll() {
@@ -96,15 +103,12 @@ public class EmployeeManager implements Comparator<Employee> {
     }
 
     public void filterByName() {
-       employeeList.sort(Comparator.comparing(Employee::getLastname).thenComparing(Employee::getFirstname));
+        employeeList.sort(Comparator.comparing(Employee::getLastname).thenComparing(Employee::getFirstname));
     }
 
     public void filterById() {
         employeeList.sort(Comparator.comparing(Employee::getId));
     }
-
-
-
 
 
     @Override
