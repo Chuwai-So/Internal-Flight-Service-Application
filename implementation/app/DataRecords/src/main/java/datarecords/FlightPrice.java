@@ -3,7 +3,7 @@ package datarecords;
 import java.time.LocalDate;
 
 public class FlightPrice {
-    public final int id;
+    public Integer id;
     public final double price_per_km;
     public final LocalDate from;
     public final LocalDate until;
