@@ -184,6 +184,22 @@ create table ais.discounts_timed
 alter table ais.discounts_timed
     owner to postgres;
 
+create table if not exists ais.flight_prices
+(
+    id            serial
+    constraint    flight_prices_pk
+    primary key,
+    price_per_km double precision         not null,
+    "from"       timestamp with time zone not null,
+    until        timestamp with time zone not null,
+    employee     integer
+    constraint   flight_prices_employees_id_fk
+    references   ais.employees
+);
+
+alter table ais.flight_prices
+    owner to postgres;
+
 create table if not exists ais.extras
 (
     name  text             not null
