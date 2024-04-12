@@ -13,7 +13,8 @@ public class EmployeeServiceImpl implements EmployeeService {
 
     @Override
     public List<Employee> getAll() {
-        String selectEmployees = "SELECT id, firstname, lastname, birthdate FROM ais.employee";
+        String selectEmployees = "SELECT id, firstname, lastname FROM ais.employee";
+        String selectEmployeeRoles = "";
         try {
             Connection connection = DatabaseProvider.getConnection();
             Statement statement = connection.createStatement();
@@ -44,6 +45,10 @@ public class EmployeeServiceImpl implements EmployeeService {
             Connection connection = DatabaseProvider.getConnection();
             Statement statement = connection.createStatement();
             String insertEmployee = "INSERT INTO ais.employee (firstname, lastname) VALUES(employee.getFirstname(), employee.getLastname())"; // roles missing
+            //        String grantRoles = "";
+            //        for (EmployeeRole role : employee.getRoles()) {
+            //            grantRole += "GRANT "+role+ "TO " + employee.;
+            //        }
             if (statement.executeUpdate(insertEmployee) == 0) { //is there -1 oder smth possible?
                 throw new IllegalArgumentException("Insert not successful");
             }
