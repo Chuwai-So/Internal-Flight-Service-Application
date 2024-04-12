@@ -29,7 +29,6 @@ public class Route {
         this.source = source;
         this.destination = destination;
         this.codeshare = false;
-        this.equipments = null;
         this.airline = null;
     }
 
