@@ -71,7 +71,7 @@ public class EmployeeController implements Initializable {
 
     @FXML
     private void editSelectedEmployee() {
-        Employee emp = new Employee(selectedEmployee.getId() ,inputNewFirstName.getText(), inputNewLastName.getText(), getRoles() );
+        Employee emp = new Employee(selectedEmployee.getId() ,inputNewFirstName.getText(), inputNewLastName.getText(), getNewRoles() );
         employeeManager.update(emp);
         toSecondary();
     }
@@ -96,6 +96,23 @@ public class EmployeeController implements Initializable {
             list.add(EmployeeRole.MANAGER);
         }
         if (inputCheckBoxRoleAdmin.isSelected()) {
+            list.add(EmployeeRole.ADMIN);
+        }
+        return list;
+    }
+
+    private List<EmployeeRole> getNewRoles() {
+        List<EmployeeRole> list = new ArrayList<>();
+        if (inputCheckBoxNewRoleAgent.isSelected()) {
+            list.add(EmployeeRole.AGENT);
+        }
+        if (inputCheckBoxNewRoleSales.isSelected()) {
+            list.add(EmployeeRole.SALES);
+        }
+        if (inputCheckBoxNewRoleManager.isSelected()) {
+            list.add(EmployeeRole.MANAGER);
+        }
+        if (inputCheckBoxNewRoleAdmin.isSelected()) {
             list.add(EmployeeRole.ADMIN);
         }
         return list;
