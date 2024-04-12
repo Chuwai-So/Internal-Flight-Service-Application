@@ -1,5 +1,7 @@
 package datarecords;
 
+import java.util.Objects;
+
 public class Airport {
     public final String iata;
     public final String name;
@@ -13,5 +15,34 @@ public class Airport {
         this.country = country;
         this.latitude = latitude;
         this.longitude = longitude;
+    }
+
+    //for testing purposes
+    public Airport(String name) {
+
+        this.name = name;
+        this.iata = null;
+        this.country = null;
+        this.latitude = 0.0;
+        this.longitude = 0.0;
+    }
+
+    @Override
+    public String toString() {
+        return "Airport{" +
+                ", name='" + name + '}';
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        Airport airport = (Airport) o;
+        return Objects.equals(name, airport.name);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(iata, name, country, latitude, longitude);
     }
 }

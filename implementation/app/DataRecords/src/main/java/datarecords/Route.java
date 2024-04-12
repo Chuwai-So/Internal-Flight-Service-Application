@@ -23,4 +23,21 @@ public class Route {
         this.airline = null;
     }
 
+    public Route(Integer id, Airport source, Airport destination) {
+
+        this.id = id;
+        this.source = source;
+        this.destination = destination;
+        this.codeshare = false;
+        this.airline = null;
+    }
+
+    @Override
+    public String toString() {
+        return "Route{" +
+                "id=" + id +
+                ", source=" + source +
+                ", destination=" + destination +
+                '}';
+    }
 }
