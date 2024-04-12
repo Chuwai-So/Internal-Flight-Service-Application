@@ -2,6 +2,7 @@ package gui;
 
 import businesslogic.BusinessLogic;
 import businesslogic.ClientManager;
+import businesslogic.EmployeeManager;
 import datarecords.Client;
 import javafx.stage.Stage;
 import org.junit.jupiter.api.MethodOrderer;
@@ -38,12 +39,17 @@ public class GUIAppTest {
     }
 
     ClientManager clientManager;
+    EmployeeManager employeeManager;
 
     @Start
     void start(Stage stage) throws IOException {
 
         clientManager = mock(ClientManager.class);
-        BusinessLogic businessLogic = () -> clientManager;
+        BusinessLogic businessLogic = (BusinessLogic) clientManager;
+        new GUIApp(businessLogic).init(false).start(stage);
+
+        employeeManager = mock(EmployeeManager.class);
+        BusinessLogic businessLogicEmployee = (BusinessLogic) employeeManager;
         new GUIApp(businessLogic).init(false).start(stage);
     }
 
@@ -54,7 +60,7 @@ public class GUIAppTest {
 //        when(clientManager.addClient(anyString(), any()))
 //                .thenReturn(new Client(0, "Elon Musk", LocalDate.of(1971, Month.JUNE, 28)));
 
-        when(clientManager.add(any()))
+        when(clientManager.insert(any()))
                 .thenReturn(new Client("Elon", "Musk", LocalDate.of(1971, Month.JUNE, 28)));
 
         ArgumentCaptor<Client> clientCaptor = ArgumentCaptor.forClass(Client.class);
@@ -77,4 +83,13 @@ public class GUIAppTest {
         });
     }
 
+    @Test
+    void testLogin(FxRobot robot) {
+        robot
+                .clickOn("#loginInputUsername")
+                .write("Username")
+                .clickOn("#loginInputPassword")
+                .write("Password")
+                .clickOn("#loginSubmitButton");
+    }
 }

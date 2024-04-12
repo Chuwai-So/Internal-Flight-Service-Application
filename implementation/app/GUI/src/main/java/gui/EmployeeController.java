@@ -119,4 +119,14 @@ public class EmployeeController implements Initializable {
         }
     }
 
+    @FXML
+    private void resetCreateAccountFields() {
+        inputFirstName.clear();
+        inputLastName.clear();
+        inputCheckBoxRoleAgent.setSelected(false);
+        inputCheckBoxRoleSales.setSelected(false);
+        inputCheckBoxRoleManager.setSelected(false);
+        inputCheckBoxRoleAdmin.setSelected(false);
+    }
+
 }
