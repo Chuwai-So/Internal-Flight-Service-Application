@@ -1,6 +1,5 @@
 package datarecords;
 
-import java.util.Date;
 import java.util.List;
 
 public class Employee {
@@ -8,21 +7,20 @@ public class Employee {
     public final String firstname;
     public final String lastname;
     public final List<EmployeeRole> roles;
-    public final Date birthdate;
 
-    public Employee(String firstname, String lastname, List<EmployeeRole> roles, Date birthdate) {
+
+    public Employee(String firstname, String lastname, List<EmployeeRole> roles) {
         this.firstname = firstname;
         this.lastname = lastname;
         this.roles = roles;
-        this.birthdate = birthdate;
+
     }
 
-    public Employee(Integer id, String firstname, String lastname, List<EmployeeRole> roles, Date birthdate) {
+    public Employee(Integer id, String firstname, String lastname, List<EmployeeRole> roles) {
         this.id = id;
         this.firstname = firstname;
         this.lastname = lastname;
         this.roles = roles;
-        this.birthdate = birthdate;
     }
 
     public String getFirstname() {
@@ -39,9 +37,5 @@ public class Employee {
 
     public List<EmployeeRole> getRoles() {
         return roles;
-    }
-
-    public Date getBirthdate() {
-        return birthdate;
     }
 }
