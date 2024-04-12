@@ -1,26 +1,38 @@
 package persistence;
 
 import datarecords.Employee;
-import datarecords.EmployeeRole;
 
+import java.sql.Connection;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.List;
 
 public class EmployeeServiceImpl implements EmployeeService {
-    private List<Employee> dummy = new ArrayList<>(List.of(
-            new Employee(1, "John", "Doe", new ArrayList<>(List.of(EmployeeRole.AGENT, EmployeeRole.SALES))),
-            new Employee(2, "Jane", "Doe", new ArrayList<>(List.of(EmployeeRole.ADMIN))),
-            new Employee(3, "Jack", "Doe", new ArrayList<>(List.of(EmployeeRole.AGENT)))
-    ));
 
     @Override
     public List<Employee> getAll() {
-        return List.copyOf(dummy);
+        String selectEmployees = "SELECT id, firstname, lastname, birthdate FROM ais.employee";
+        try {
+            Connection connection = DatabaseProvider.getConnection();
+            Statement statement = connection.createStatement();
+            List<Employee> employees = new ArrayList<>();
+            ResultSet resultSet = statement.executeQuery(selectEmployees);
+            while (resultSet.next()) {
+                employees.add(new Employee(resultSet.getInt(0), resultSet.getString(1), resultSet.getString(2), null));//getEmployeeRoles
+            }
+            return employees;
+        } catch (PersistenceDatabaseConnectionException e) {
+            return null;
+        } catch (SQLException e) {
+            return null;
+        }
     }
 
     @Override
     public Employee getById(int id) {
-        return dummy.stream().filter(element -> element.id.equals(id)).findFirst().orElse(null);
+        return getAll().stream().filter(element -> element.id.equals(id)).findFirst().orElse(null); //Optional.empty()?
     }
 
     @Override
@@ -28,10 +40,21 @@ public class EmployeeServiceImpl implements EmployeeService {
         if (employee.id != null) {
             throw new IllegalArgumentException("ID provided");
         }
+        try {
+            Connection connection = DatabaseProvider.getConnection();
+            Statement statement = connection.createStatement();
+            String insertEmployee = "INSERT INTO ais.employee (firstname, lastname) VALUES(employee.getFirstname(), employee.getLastname())"; // roles missing
+            if (statement.executeUpdate(insertEmployee) == 0) { //is there -1 oder smth possible?
+                throw new IllegalArgumentException("Insert not successful");
+            }
+            // do we want to receive the inserted employee (with the auto-created id)?
+            return employee;
+        } catch (PersistenceDatabaseConnectionException e) {
+            return null;
+        } catch (SQLException e) {
+            return null;
+        }
 
-        Employee insert = new Employee(dummy.size() + 1, employee.firstname, employee.lastname, employee.roles);
-        dummy.add(insert);
-        return insert;
     }
 
     @Override
@@ -39,21 +62,33 @@ public class EmployeeServiceImpl implements EmployeeService {
         if (employee.id == null) {
             throw new IllegalArgumentException("No ID provided");
         }
+        try {
+            Connection connection = DatabaseProvider.getConnection();
+            Statement statement = connection.createStatement();
+            String updateById = "UPDATE employee.ais SET firstname = '" + employee.getFirstname() + "', lastname = '" + employee.getLastname() + "' WHERE id=" + employee.getId() + ";";
+            if (statement.executeUpdate(updateById) == 0) {
+                throw new IllegalArgumentException("Nothing updated");
+            }
+        } catch (PersistenceDatabaseConnectionException e) {
 
-        if (dummy.stream().noneMatch(element -> element.id.equals(employee.id))) {
-            throw new IllegalArgumentException("Employee does not exist");
+        } catch (SQLException e) {
+
         }
-
-        dummy.removeIf(element -> element.id.equals(employee.id));
-        dummy.add(employee);
     }
 
     @Override
     public void deleteById(int id) {
-        if (dummy.stream().noneMatch(element -> element.id.equals(id))) {
-            throw new IllegalArgumentException("Employee does not exist");
-        }
+        try {
+            Connection connection = DatabaseProvider.getConnection();
+            Statement statement = connection.createStatement();
+            String deleteById = "DELETE employee.ais WHERE id= " + id + ";";
+            if (!(statement.executeUpdate(deleteById) > 0)) { //alternatively ==0
+                throw new IllegalArgumentException("Nothing deleted");
+            }
+        } catch (PersistenceDatabaseConnectionException e) {
 
-        dummy.removeIf(element -> element.id.equals(id));
+        } catch (SQLException e) {
+
+        }
     }
 }
