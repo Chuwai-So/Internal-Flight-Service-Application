@@ -7,7 +7,6 @@ import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.TextField;
-
 import java.net.URL;
 import java.util.ArrayList;
 import java.util.List;
@@ -20,31 +19,61 @@ public class EmployeeController implements Initializable {
     private final Supplier<SceneManager> sceneManagerSupplier;
     private final EmployeeManager employeeManager;
 
-    @FXML private TextField inputFirstName;
-    @FXML private TextField inputLastName;
+    @FXML
+    private TextField inputFirstName;
+    @FXML
+    private TextField inputLastName;
 
-    @FXML private CheckBox inputCheckBoxRoleAgent;
-    @FXML private CheckBox inputCheckBoxRoleSales;
-    @FXML private CheckBox inputCheckBoxRoleManager;
-    @FXML private CheckBox inputCheckBoxRoleAdmin;
+    @FXML
+    private TextField inputNewFirstName = new TextField();
+    @FXML
+    private TextField inputNewLastName = new TextField();
 
-    private Employee EmployeeToChange;
+    @FXML
+    private CheckBox inputCheckBoxRoleAgent = new CheckBox();
+    @FXML
+    private CheckBox inputCheckBoxRoleSales = new CheckBox();
+    @FXML
+    private CheckBox inputCheckBoxRoleManager = new CheckBox();
+    @FXML
+    private CheckBox inputCheckBoxRoleAdmin = new CheckBox();
 
+    @FXML
+    private CheckBox inputCheckBoxNewRoleAgent = new CheckBox();
+    @FXML
+    private CheckBox inputCheckBoxNewRoleSales = new CheckBox();
+    @FXML
+    private CheckBox inputCheckBoxNewRoleManager = new CheckBox();
+    @FXML
+    private CheckBox inputCheckBoxNewRoleAdmin = new CheckBox();
 
+    private Employee selectedEmployee;
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
+        if (selectedEmployee != null) {
+            displaySelectedEmployee();
+        }
     }
 
     public EmployeeController(Supplier<SceneManager> sceneManagerSupplier, EmployeeManager employeeManager) {
         this.sceneManagerSupplier = sceneManagerSupplier;
         this.employeeManager = employeeManager;
+        this.selectedEmployee = employeeManager.getSelectedEmployee();
     }
 
     @FXML
     private void storeEmployee() {
         Employee emp = new Employee(inputFirstName.getText(), inputLastName.getText(), getRoles());
         employeeManager.insert(emp);
+        toSecondary();
+    }
+
+    @FXML
+    private void editSelectedEmployee() {
+        Employee emp = new Employee(selectedEmployee.getId() ,inputNewFirstName.getText(), inputNewLastName.getText(), getNewRoles() );
+        employeeManager.update(emp);
+        toSecondary();
     }
 
     @FXML
@@ -53,7 +82,6 @@ public class EmployeeController implements Initializable {
                 = (c) -> c.setPreviousView("Client");
         sceneManagerSupplier.get().changeScene("employeeManagerMenu", consumer);
     }
-
 
 
     private List<EmployeeRole> getRoles() {
@@ -73,5 +101,49 @@ public class EmployeeController implements Initializable {
         return list;
     }
 
+    private List<EmployeeRole> getNewRoles() {
+        List<EmployeeRole> list = new ArrayList<>();
+        if (inputCheckBoxNewRoleAgent.isSelected()) {
+            list.add(EmployeeRole.AGENT);
+        }
+        if (inputCheckBoxNewRoleSales.isSelected()) {
+            list.add(EmployeeRole.SALES);
+        }
+        if (inputCheckBoxNewRoleManager.isSelected()) {
+            list.add(EmployeeRole.MANAGER);
+        }
+        if (inputCheckBoxNewRoleAdmin.isSelected()) {
+            list.add(EmployeeRole.ADMIN);
+        }
+        return list;
+    }
+
+    public void displaySelectedEmployee() {
+        this.inputNewFirstName.setText(selectedEmployee.getFirstname());
+        this.inputNewLastName.setText(selectedEmployee.getLastname());
+
+        if (selectedEmployee.getRoles().contains(EmployeeRole.ADMIN)) {
+            inputCheckBoxNewRoleAdmin.setSelected(true);
+        }
+        if (selectedEmployee.getRoles().contains(EmployeeRole.SALES)) {
+            inputCheckBoxNewRoleSales.setSelected(true);
+        }
+        if (selectedEmployee.getRoles().contains(EmployeeRole.AGENT)) {
+            inputCheckBoxNewRoleAgent.setSelected(true);
+        }
+        if (selectedEmployee.getRoles().contains(EmployeeRole.MANAGER)) {
+            inputCheckBoxNewRoleManager.setSelected(true);
+        }
+    }
+
+    @FXML
+    private void resetCreateAccountFields() {
+        inputFirstName.clear();
+        inputLastName.clear();
+        inputCheckBoxRoleAgent.setSelected(false);
+        inputCheckBoxRoleSales.setSelected(false);
+        inputCheckBoxRoleManager.setSelected(false);
+        inputCheckBoxRoleAdmin.setSelected(false);
+    }
 
 }

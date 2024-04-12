@@ -13,24 +13,16 @@ public class AirportServiceImpl implements AirportService {
 
     @Override
     public List<Airport> getAirports() {
-        String selectAirports = "SELECT iata, name, country, longitude, latitude FROM Airports";
+        String selectAirports = "SELECT iata, name, country, longitude, latitude FROM ais.airports";
         try {
-            Connection con = DatabaseProvider.getConnection();
-            Statement stmt = con.createStatement();
+            Connection connection = DatabaseProvider.getConnection();
+            Statement statement = connection.createStatement();
 
             List<Airport> airports = new ArrayList<>();
-            ResultSet rs = stmt.executeQuery(selectAirports);
+            ResultSet resultSet = statement.executeQuery(selectAirports);
 
-            while (rs.next()) {
-                airports.add(
-                        new Airport(
-                                rs.getString(0),
-                                rs.getString(1),
-                                rs.getString(2),
-                                rs.getDouble(3),
-                                rs.getDouble(4)
-                        )
-                );
+            while (resultSet.next()) {
+                airports.add(new Airport(resultSet.getString(0), resultSet.getString(1), resultSet.getString(2), resultSet.getDouble(3), resultSet.getDouble(4)));
             }
 
             return airports;

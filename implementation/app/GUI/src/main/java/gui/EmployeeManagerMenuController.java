@@ -1,6 +1,7 @@
 package gui;
 
 import businesslogic.EmployeeManager;
+import businesslogic.EmployeeNotFoundException;
 import datarecords.Employee;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -8,6 +9,7 @@ import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 
+import java.util.Comparator;
 import java.util.function.Supplier;
 
 class EmployeeManagerMenuController {
@@ -54,6 +56,7 @@ class EmployeeManagerMenuController {
         tableColumnRoles.setCellValueFactory(new PropertyValueFactory<>("roles"));
 
         employeesObservableList.addAll(employeeManager.getAll());
+        employeesObservableList.sort(Comparator.comparing(Employee::getId));
         employeeTableView.setItems(employeesObservableList);
         setupEmployeeSelectionOnClick();
 
@@ -71,6 +74,8 @@ class EmployeeManagerMenuController {
 
     @FXML
     private void switchToCreateAccount() {
+        selectedEmployee = null;
+        System.out.println(selectedEmployee);
         sceneManagerSupplier.get().changeScene("createAccount");
     }
 
@@ -87,7 +92,8 @@ class EmployeeManagerMenuController {
                 TablePosition position = employeeTableView.getSelectionModel().getSelectedCells().get(0);
                 int row = position.getRow();
                 selectedEmployee = employeeTableView.getItems().get(row);
-                System.out.println("Employee selected");
+                employeeManager.setSelectedEmployee(selectedEmployee);
+                System.out.println("Employee selected: " + selectedEmployee.getFirstname() + " " + selectedEmployee.getLastname());
             }
         });
     }

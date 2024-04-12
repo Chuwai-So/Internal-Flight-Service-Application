@@ -44,7 +44,7 @@ public class SearchTripController {
     @FXML private DatePicker dateDatePicker;
     @FXML private TextField inputStopAmount;
 
-    
+
 
     @FXML private Button searchButton;
     @FXML private Button backToMenuButton;
