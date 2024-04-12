@@ -71,7 +71,7 @@ public class EmployeeController implements Initializable {
 
     @FXML
     private void editSelectedEmployee() {
-        Employee emp = new Employee(selectedEmployee.getId() ,inputNewFirstName.getText(), inputNewLastName.getText(), getRoles() );
+        Employee emp = new Employee(selectedEmployee.getId() ,inputNewFirstName.getText(), inputNewLastName.getText(), getNewRoles() );
         employeeManager.update(emp);
         toSecondary();
     }
@@ -101,6 +101,23 @@ public class EmployeeController implements Initializable {
         return list;
     }
 
+    private List<EmployeeRole> getNewRoles() {
+        List<EmployeeRole> list = new ArrayList<>();
+        if (inputCheckBoxNewRoleAgent.isSelected()) {
+            list.add(EmployeeRole.AGENT);
+        }
+        if (inputCheckBoxNewRoleSales.isSelected()) {
+            list.add(EmployeeRole.SALES);
+        }
+        if (inputCheckBoxNewRoleManager.isSelected()) {
+            list.add(EmployeeRole.MANAGER);
+        }
+        if (inputCheckBoxNewRoleAdmin.isSelected()) {
+            list.add(EmployeeRole.ADMIN);
+        }
+        return list;
+    }
+
     public void displaySelectedEmployee() {
         this.inputNewFirstName.setText(selectedEmployee.getFirstname());
         this.inputNewLastName.setText(selectedEmployee.getLastname());
@@ -117,6 +134,16 @@ public class EmployeeController implements Initializable {
         if (selectedEmployee.getRoles().contains(EmployeeRole.MANAGER)) {
             inputCheckBoxNewRoleManager.setSelected(true);
         }
+    }
+
+    @FXML
+    private void resetCreateAccountFields() {
+        inputFirstName.clear();
+        inputLastName.clear();
+        inputCheckBoxRoleAgent.setSelected(false);
+        inputCheckBoxRoleSales.setSelected(false);
+        inputCheckBoxRoleManager.setSelected(false);
+        inputCheckBoxRoleAdmin.setSelected(false);
     }
 
 }

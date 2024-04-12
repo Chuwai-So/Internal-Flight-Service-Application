@@ -2,7 +2,7 @@ package datarecords;
 
 import java.util.List;
 
-public class Employee {
+public class Employee{
     public Integer id;
     public final String firstname;
     public final String lastname;
@@ -37,5 +37,16 @@ public class Employee {
 
     public List<EmployeeRole> getRoles() {
         return roles;
+    }
+
+
+    @Override
+    public String toString() {
+        return "Employee{" +
+                "id=" + id +
+                ", firstname='" + firstname + '\'' +
+                ", lastname='" + lastname + '\'' +
+                ", roles=" + roles +
+                '}';
     }
 }
