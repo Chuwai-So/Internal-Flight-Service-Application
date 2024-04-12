@@ -3,6 +3,7 @@ package gui;
 import businesslogic.BusinessLogic;
 import javafx.application.Application;
 import javafx.application.Platform;
+import javafx.scene.image.Image;
 import javafx.stage.Stage;
 import javafx.util.Callback;
 
@@ -79,7 +80,8 @@ public class GUIApp extends Application {
 
     @Override
     public void start(Stage stage) throws IOException {
-        stage.setTitle("Demo Airline Information System");
+        stage.setTitle("Airline Information System");
+        stage.getIcons().add(new Image("https://static-00.iconduck.com/assets.00/airplane-icon-2048x2048-q1curgv0.png"));
         sceneManager.displayOn(stage, 615, 430);
     }
 

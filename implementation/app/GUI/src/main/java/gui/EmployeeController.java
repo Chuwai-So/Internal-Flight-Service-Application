@@ -146,4 +146,9 @@ public class EmployeeController implements Initializable {
         inputCheckBoxRoleAdmin.setSelected(false);
     }
 
+    @FXML
+    private void resetEditAccountFields() {
+        displaySelectedEmployee();
+    }
+
 }
