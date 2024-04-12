@@ -14,6 +14,12 @@ class BusinessLogicImpl implements BusinessLogic {
         this.employeeManager = new EmployeeManager(persistence.getEmployeeService());
     }
 
+    BusinessLogicImpl(Persistence persistence, ClientManager clientManager, EmployeeManager employeeManager) {
+        this.persistence = persistence;
+        this.clientManager = clientManager;
+        this.employeeManager = employeeManager;
+    }
+
     @Override
     public ClientManager getClientManager() {
         return clientManager;
