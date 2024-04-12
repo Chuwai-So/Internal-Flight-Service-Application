@@ -66,7 +66,7 @@ public class RouteManagerTest {
     public void testCreateRoute() {
 
         //ACT
-        ArrayList<RouteTrips> trips = manager.searchRoutes(A, F, 2);
+        ArrayList<RouteTrips> trips = manager.searchRoutes(A, F, 4);
 
         for (RouteTrips routeTrips : trips) {
 

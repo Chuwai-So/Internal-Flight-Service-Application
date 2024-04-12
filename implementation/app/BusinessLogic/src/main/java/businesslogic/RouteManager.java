@@ -146,4 +146,43 @@ public class RouteManager {
         return result;
 
     }
+
+    /*
+
+    Alex seine Idee :D
+
+    public ArrayList<Airport> alexMethode(ArrayList<Airport> source, int maxLength) {
+        //1. get all neighbouring airports
+        if (source.size() > maxLength) {
+            return null;
+        }
+
+        ArrayList<Airport> result = new ArrayList<>();
+
+        for (Route route : disctinctRoutes) {
+
+            if (route.source.equals(source)) {
+                //add filtering for layover time
+                result.add(route);
+            }
+        }
+
+        //sort routes by distance here
+        for (Route route : result) {
+            Airport porty = route.destination;
+            ArrayList<Airport> modifiedList = source;
+            modifiedList.add(porty);
+
+            ArrayList<Airport> methodCallResult = alexMethode(modifiedList, maxLength);
+
+            if (methodCallResult != null) {
+                return methodCallResult;
+            }
+        }
+
+        return null;
+    }
+
+     */
+
 }
