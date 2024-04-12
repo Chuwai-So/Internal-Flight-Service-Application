@@ -15,8 +15,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-
-<AnchorPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="gui.EmployeeManagerMenuController">
+<AnchorPane stylesheets="@css/main-style.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="gui.EmployeeManagerMenuController">
    <children>
       <Pane prefHeight="100.0" prefWidth="678.0" style="-fx-background-color: #3e81ed;">
          <children>
@@ -26,7 +25,7 @@
                   <Font name="System Bold" size="20.0" />
                </font>
             </Label>
-              <Button fx:id="secondaryButton" layoutX="555.0" layoutY="38.0" onAction="#switchToPrimary" text="Back to menu" />
+              <Button fx:id="secondaryButton" layoutX="555.0" layoutY="38.0" onAction="#switchToPrimary" text="Back to Menu" />
          </children>
       </Pane>
       <VBox alignment="CENTER" fillWidth="false" layoutY="99.0" prefHeight="289.0" prefWidth="678.0" spacing="20.0">
@@ -44,8 +43,8 @@
                         <TableView fx:id="employeeTableView" prefHeight="200.0" prefWidth="505.0">
                           <columns>
                               <TableColumn fx:id="tableColumnID" prefWidth="75.0" text="ID" />
-                            <TableColumn fx:id="tableColumnFirstName" prefWidth="75.0" text="First name" />
-                            <TableColumn fx:id="tableColumnLastName" prefWidth="75.0" text="Last name" />
+                            <TableColumn fx:id="tableColumnFirstName" prefWidth="75.0" text="First Name" />
+                            <TableColumn fx:id="tableColumnLastName" prefWidth="75.0" text="Last Name" />
                               <TableColumn fx:id="tableColumnRoles" prefWidth="75.0" text="Roles" />
                           </columns>
                            <columnResizePolicy>

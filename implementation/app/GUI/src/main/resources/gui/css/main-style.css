@@ -28,3 +28,16 @@
 .check-box:selected .box {
     -fx-background-color: #0A66C2;
 }
+
+/*TABLEVIEW*/
+
+.table-view .column-header,
+.table-view .column-header .filler,
+.table-view .column-header-background .filler {
+    /*-fx-background-color: #0A66C2;*/
+    -fx-stroke: transparent;
+}
+.table-view:row-selection {
+    -fx-background-color: transparent;
+    -fx-text-fill: #ffffff;
+}
