@@ -8,10 +8,12 @@ public class Employee{
     public final String lastname;
     public final List<EmployeeRole> roles;
 
+
     public Employee(String firstname, String lastname, List<EmployeeRole> roles) {
         this.firstname = firstname;
         this.lastname = lastname;
         this.roles = roles;
+
     }
 
     public Employee(Integer id, String firstname, String lastname, List<EmployeeRole> roles) {
