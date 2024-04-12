@@ -1,6 +1,7 @@
 package gui;
 
 import businesslogic.BusinessLogic;
+import businesslogic.BusinessLogicFactory;
 import businesslogic.ClientManager;
 import businesslogic.EmployeeManager;
 import datarecords.Client;
@@ -15,6 +16,7 @@ import org.mockito.ArgumentCaptor;
 import org.testfx.api.FxRobot;
 import org.testfx.framework.junit5.ApplicationExtension;
 import org.testfx.framework.junit5.Start;
+import persistence.Persistence;
 
 import java.io.IOException;
 import java.time.LocalDate;
@@ -44,20 +46,15 @@ public class GUIAppTest {
 
     ClientManager clientManager;
     EmployeeManager employeeManager;
+    Persistence persistence;
 
     @Start
     void start(Stage stage) throws IOException {
-
-//        clientManager = mock(ClientManager.class);
-//        BusinessLogic businessLogic = () -> clientManager;
-//        new GUIApp(businessLogic).init(false).start(stage);
-
-        // employee manager test setup
+        clientManager = mock(ClientManager.class);
         employeeManager = mock(EmployeeManager.class);
-        BusinessLogic businessLogic1 = () -> employeeManager;
+
+        BusinessLogic businessLogic1 = BusinessLogicFactory.getFakeImplementation(persistence, clientManager, employeeManager);
         new GUIApp(businessLogic1).init(false).start(stage);
-
-
     }
 
     //@Disabled("Think TDD")
@@ -93,11 +90,8 @@ public class GUIAppTest {
 
     @Test
     void testAddEmployee(FxRobot robot) {
-
-
         List<EmployeeRole> roles = new ArrayList<>();
         roles.add(EmployeeRole.AGENT);
-
 
         Employee ElonMusk = new Employee("Elon", "Musk", roles);
 
@@ -148,6 +142,5 @@ public class GUIAppTest {
             softly.assertThat(employeeCaptor.getValue().roles).isEqualTo(ElonMusk.roles);
         });
     }
-
 
 }
