@@ -9,6 +9,7 @@ public class Route {
     public final Airline airline;
     public final boolean codeshare;
     public final List<String> equipments;
+    public Route previousRoute;
 
     public Route(Integer id, Airport source, Airport destination, Airline airline, boolean codeshare, List<String> equipments) {
         this.id = id;
@@ -28,4 +29,22 @@ public class Route {
         this.airline = null;
     }
 
+    public Route(Integer id, Airport source, Airport destination) {
+
+        this.id = id;
+        this.source = source;
+        this.destination = destination;
+        this.codeshare = false;
+        this.equipments = null;
+        this.airline = null;
+    }
+
+    @Override
+    public String toString() {
+        return "Route{" +
+                "id=" + id +
+                ", source=" + source +
+                ", destination=" + destination +
+                '}';
+    }
 }

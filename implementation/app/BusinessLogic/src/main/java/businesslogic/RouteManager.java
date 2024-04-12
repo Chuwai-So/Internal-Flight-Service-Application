@@ -50,15 +50,9 @@ public class RouteManager {
 
     }
 
-    public ArrayList<RouteTrips> searchRoutes(Airport source, Airport destination) {
-
-        return searchRoutes(source, destination, 2);
-
-    }
-
+    /*
     // from to maxStops
     public ArrayList<RouteTrips> searchRoutes(Airport source, Airport destination, int maxStops) {
-
 
         //All the routes that start at the right spot
         ArrayList<Route> startRoutes = getSourceRoutes(source);
@@ -66,15 +60,71 @@ public class RouteManager {
         // what we return at the end
         ArrayList<RouteTrips> trips = new ArrayList<>();
 
+        ArrayList<RouteTrips> path = new ArrayList<>();
 
         for (int i = 0; i <= maxStops; i++) {
-
-
             // magic
 
+            for (Route route : startRoutes) {
 
+                if (route.destination == destination) {
+
+                    trips.add(new RouteTrips());
+
+                }
+            }
         }
 
+
+        return trips;
+
+    }
+     */
+
+    ArrayList<RouteTrips> trips = new ArrayList<>();
+
+    public void searchRoutes(Airport source, Airport destination, RouteTrips previous, int maxStopsLeft) {
+        ArrayList<Route> startRoutes = getSourceRoutes(source);
+
+        for (Route route : startRoutes) {
+            RouteTrips path = new RouteTrips(previous); // Create a new path based on the previous one
+
+            if (route.destination.equals(destination)) {
+                path.addRoutes(route);
+                trips.add(path);
+            } else if (maxStopsLeft > 0) {
+                path.addRoutes(route);
+                searchRoutes(route.destination, destination, path, maxStopsLeft - 1); // Update maxStopsLeft for recursive call
+            }
+        }
+    }
+
+    public ArrayList<RouteTrips> searchRoutes(Airport source, Airport destination, int maxStops) {
+
+        trips.clear();
+
+        //All the routes that start at the right spot
+        ArrayList<Route> startRoutes = getSourceRoutes(source);
+
+        // what we return at the end
+        for (Route route : startRoutes) {
+
+            RouteTrips path = new RouteTrips(route);
+
+            if (route.destination.equals(destination)) {
+
+                trips.add(new RouteTrips(route));
+
+            } else {
+
+                int maxStopsLeft = maxStops;
+                if (maxStopsLeft > 0) {
+
+                    searchRoutes(route.destination, destination, path, maxStopsLeft -= 1);
+
+                }
+            }
+        }
 
         return trips;
 
@@ -91,11 +141,9 @@ public class RouteManager {
                 result.add(route);
 
             }
-
         }
 
         return result;
 
     }
-
 }
