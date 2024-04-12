@@ -1,12 +1,16 @@
 package gui;
 
 import javafx.fxml.FXML;
+import javafx.fxml.Initializable;
 import javafx.scene.control.Button;
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 
-public class BookingController {
+import java.net.URL;
+import java.util.ResourceBundle;
+
+public class BookingController implements Initializable {
 
 
     @FXML
@@ -57,6 +61,10 @@ public class BookingController {
     @FXML
     private CheckBox VegetarianMealCheckBox;
 
+    @Override
+    public void initialize(URL url, ResourceBundle resourceBundle) {
+
+    }
 }
 
 
