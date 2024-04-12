@@ -27,28 +27,28 @@ public class RouteManager {
 
     }
 
-    public void filterDistinctRoutes() {
-
-        ArrayList<String> startEndTmp = new ArrayList<>();
-
-        for (Route route : allRoutes) {
-
-            if (!route.codeshare) {
-
-                //disctinctRoutes.add(new Route(route.id, route.source, route.destination, route.codeshare, route.equipments));
-
-            } else {
-
-                if (!startEndTmp.contains(route.source + "" + route.destination))
-
-                    startEndTmp.add(route.source + "" + route.destination);
-                //disctinctRoutes.add(new Route(route.id, route.source, route.destination, route.codeshare, route.equipments));
-
-            }
-
-        }
-
-    }
+//    public void filterDistinctRoutes() {
+//
+//        ArrayList<String> startEndTmp = new ArrayList<>();
+//
+//        for (Route route : allRoutes) {
+//
+//            if (!route.codeshare) {
+//
+//                disctinctRoutes.add(new Route(route.id, route.source, route.destination, route.codeshare, route.equipments));
+//
+//            } else {
+//
+//                if (!startEndTmp.contains(route.source + "" + route.destination))
+//
+//                    startEndTmp.add(route.source + "" + route.destination);
+//                disctinctRoutes.add(new Route(route.id, route.source, route.destination, route.codeshare, route.equipments));
+//
+//            }
+//
+//        }
+//
+//    }
 
     public ArrayList<RouteTrips> searchRoutes(Airport source, Airport destination) {
 
