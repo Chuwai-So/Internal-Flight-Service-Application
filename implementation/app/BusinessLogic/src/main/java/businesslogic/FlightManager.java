@@ -38,7 +38,7 @@ public class FlightManager {
     }
 
     public void filterCheap() {
-        result.sort(Comparator.comparingInt(f -> f.length));
+        //result.sort(Comparator.comparingInt(f -> f.length));
     }
 
     public void filterFast() {
