@@ -24,6 +24,13 @@ public class RouteManager {
 
     }
 
+    public RouteManager(RouteService routeService) { // param: RouteService routService
+        this.businessLogic = null;
+        this.routeService = routeService;
+        this.refresh();
+
+    }
+
     public void refresh() {
 
         allRoutes.clear();
@@ -174,4 +181,4 @@ public class RouteManager {
 
      */
 
-    }
+}
