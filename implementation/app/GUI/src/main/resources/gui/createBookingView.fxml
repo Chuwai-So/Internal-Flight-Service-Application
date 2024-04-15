@@ -97,7 +97,7 @@
                   </AnchorPane>
             </content>
           </Tab>
-          <Tab fx:id="registerPassengerTab" text="Register Passenger">
+          <Tab fx:id="registerPassengerTab" disable="true" text="Register Passenger">
             <content>
               <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
                      <children>
