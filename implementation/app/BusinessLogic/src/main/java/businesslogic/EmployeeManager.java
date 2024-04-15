@@ -18,7 +18,6 @@ public class EmployeeManager implements Comparator<Employee> {
     public EmployeeManager(EmployeeService employeeService) {
         this.employeeService = employeeService;
         this.refresh();
-
     }
 
     // need to fix later
@@ -35,7 +34,6 @@ public class EmployeeManager implements Comparator<Employee> {
     }
 
     public ArrayList<Employee> getAll() {
-        this.refresh();
         return employeeList;
     }
 
