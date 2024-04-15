@@ -50,6 +50,9 @@ public class CreateBookingController {
     @FXML private Tab registerCustomerTab;
     @FXML private Tab bookingOverviewTab;
 
+    @FXML private Pane passengerOverviewPane;
+    @FXML private Pane addMorePassengerPane;
+
     final List<String> selectedAirports = new ArrayList<>();
     @FXML private MenuButton choices;
 
@@ -86,6 +89,12 @@ public class CreateBookingController {
 
     @FXML
     private void handleSelectPassengerButton() {
+        addMorePassengerPane.setVisible(false);
+        passengerOverviewPane.setVisible(true);
+    }
+
+    @FXML
+    private void handleFinalizePassengerButton() {
         registerCustomerTab.setDisable(false);
         bookingTabPane.getSelectionModel().selectNext();
     }
@@ -94,6 +103,12 @@ public class CreateBookingController {
     private void handleSelectCustomerButton() {
         bookingOverviewTab.setDisable(false);
         bookingTabPane.getSelectionModel().selectNext();
+    }
+
+    @FXML
+    private void switchPassengerPane() {
+        addMorePassengerPane.setVisible(true);
+        passengerOverviewPane.setVisible(false);
     }
 
     @FXML

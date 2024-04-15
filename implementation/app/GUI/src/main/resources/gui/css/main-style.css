@@ -1,4 +1,4 @@
-#createButton, #saveButton, #selectTripButton, #selectPassengerButton, #selectCustomerButton {
+#createButton, #saveButton, #selectTripButton, #selectPassengerButton, #selectCustomerButton, #finalizePassengersButton {
     -fx-background-color: #0A66C2;
     -fx-border: 0;
     -fx-border-radius: 5px;
@@ -6,7 +6,7 @@
     -fx-text-fill: #ffffff;
 }
 
-#resetButton, #searchButton {
+#resetButton, #searchButton, #addPassengerButton {
     -fx-background-color: #ffffff;
     -fx-border: 0;
     -fx-border-color: #0A66C2;
