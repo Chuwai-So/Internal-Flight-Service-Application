@@ -15,6 +15,8 @@ import java.util.Arrays;
 import java.util.Date;
 import java.util.List;
 import java.util.function.Supplier;
+import org.controlsfx.control.*;
+import org.controlsfx.control.textfield.TextFields;
 
 
 public class CreateBookingController {
@@ -62,6 +64,9 @@ public class CreateBookingController {
 
         inputMaxStops.getItems().addAll(List.of(1,2,3,4,5));
         initializeAirportSelection();
+
+        String[] autoComplete = {"Hello", "Welcome"};
+        TextFields.bindAutoCompletion(inputDepartureTextField, autoComplete);
     }
 
     @FXML
