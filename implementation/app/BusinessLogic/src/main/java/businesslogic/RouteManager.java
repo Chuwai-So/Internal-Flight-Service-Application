@@ -5,9 +5,7 @@ import datarecords.Route;
 import datarecords.RouteTrips;
 import persistence.RouteService;
 
-import java.nio.DoubleBuffer;
 import java.util.ArrayList;
-import java.util.Collections;
 import java.util.Comparator;
 
 public class RouteManager {
@@ -16,9 +14,11 @@ public class RouteManager {
     ArrayList<Route> allRoutes = new ArrayList<>();
     ArrayList<Route> disctinctRoutes;
 
+    private final BusinessLogic businessLogic;
     private final RouteService routeService;
 
-    public RouteManager(RouteService routeService) { // param: RouteService routService
+    public RouteManager(BusinessLogic businessLogic, RouteService routeService) { // param: RouteService routService
+        this.businessLogic = businessLogic;
         this.routeService = routeService;
         this.refresh();
 
@@ -26,9 +26,8 @@ public class RouteManager {
 
     public void refresh() {
 
-         allRoutes.clear();
+        allRoutes.clear();
         allRoutes.addAll(routeService.getRoutes());
-
     }
 
 
@@ -123,20 +122,17 @@ public class RouteManager {
     //double lat1, double lon1, double lat2, double lon2
 
 
-
-   public ArrayList<RouteTrips> getFiveBest(Airport source, Airport end, int maxStops) {
-        ArrayList<RouteTrips>  allTargetRouteTrips = this.searchRoutes(source, end, maxStops);
+    public ArrayList<RouteTrips> getFiveBest(Airport source, Airport end, int maxStops) {
+        ArrayList<RouteTrips> allTargetRouteTrips = this.searchRoutes(source, end, maxStops);
         ArrayList<RouteTrips> result = new ArrayList<>();
-       allTargetRouteTrips.sort(Comparator.comparingDouble(RouteTrips::sumOfDistances));
-       int limit = Math.min(5, allTargetRouteTrips.size());
-       for (int i = 0; i < limit; i++) {
-           result.add(allTargetRouteTrips.get(i));
-       }
+        allTargetRouteTrips.sort(Comparator.comparingDouble(RouteTrips::sumOfDistances));
+        int limit = Math.min(5, allTargetRouteTrips.size());
+        for (int i = 0; i < limit; i++) {
+            result.add(allTargetRouteTrips.get(i));
+        }
 
-       return result;
-
-
-   }
+        return result;
+    }
 
 
 
@@ -178,4 +174,4 @@ public class RouteManager {
 
      */
 
-}
+    }

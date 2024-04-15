@@ -9,6 +9,7 @@ import datarecords.Employee;
 import datarecords.EmployeeRole;
 import javafx.stage.Stage;
 import org.junit.jupiter.api.MethodOrderer;
+import org.junit.jupiter.api.Order;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestMethodOrder;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -62,6 +63,7 @@ public class GUIAppTest {
 
 
     @Test
+    @Order(2)
     void testAddEmployeeWithTwoRoles(FxRobot robot) {
 
         List<EmployeeRole> roles = new ArrayList<>();
@@ -121,14 +123,15 @@ public class GUIAppTest {
 
     @ParameterizedTest
     @CsvSource({
-            "Elon,Musk is Sales,#inputCheckBoxRoleSales",
-            "Elon,Musk is Manager,#inputCheckBoxRoleManager",
-            "Elon,Musk is Admin,#inputCheckBoxRoleAdmin",
-            "Elon,Musk is Agent,#inputCheckBoxRoleAgent"
+            "Elon,Musk is Sales,#inputCheckBoxRoleSales,password123",
+            "Elon,Musk is Manager,#inputCheckBoxRoleManager,password321",
+            "Elon,Musk is Admin,#inputCheckBoxRoleAdmin,password007",
+            "Elon,Musk is Agent,#inputCheckBoxRoleAgent,password187"
 
 
     })
-    void testAddEmployee(String fName, String lName, String role) {
+    @Order(1)
+    void testAddEmployee(String fName, String lName, String role, String password) {
         // arrange
         FxRobot robot = new FxRobot();
         List<EmployeeRole> roles = new ArrayList<>();
@@ -142,7 +145,7 @@ public class GUIAppTest {
         } else if (role.equalsIgnoreCase("#inputCheckBoxRoleManager")) {
             roles.add(EmployeeRole.MANAGER);
         }
-        Employee ElonMusk = new Employee("Elon", "Musk", roles);
+        Employee ElonMusk = new Employee(fName, lName, roles, password);
 
         when(employeeManager.insert(any()))
                 .thenReturn(ElonMusk);
@@ -180,6 +183,8 @@ public class GUIAppTest {
                 .write(fName)
                 .clickOn("#inputLastName")
                 .write(lName)
+                .clickOn("#inputPassword")
+                .write(password)
                 .clickOn(role)
                 .clickOn("#createButton");
 
@@ -188,18 +193,20 @@ public class GUIAppTest {
         verify(employeeManager).insert(employeeCaptor.capture());
 
         assertSoftly(softly -> {
-            softly.assertThat(employeeCaptor.getValue().firstname).isEqualTo(fName);
-            softly.assertThat(employeeCaptor.getValue().lastname).isEqualTo(lName);
+            softly.assertThat(employeeCaptor.getValue().firstname).isEqualTo(ElonMusk.firstname);
+            softly.assertThat(employeeCaptor.getValue().lastname).isEqualTo(ElonMusk.lastname);
+            softly.assertThat(employeeCaptor.getValue().password).isEqualTo(ElonMusk.password);
             softly.assertThat(employeeCaptor.getValue().roles).isEqualTo(ElonMusk.roles);
         });
     }
 
     @Test
+    @Order(3)
     void testEditEmployeeWithTwoRoles(FxRobot robot) {
         //setup
         List<EmployeeRole> roles = new ArrayList<>();
         roles.add(EmployeeRole.AGENT);
-        Employee ElonMusk = new Employee("Elon", "Musk", roles);
+        Employee ElonMusk = new Employee("Elon", "Musk", roles, "password123");
 
         //arrange
         employeeManager.setSelectedEmployee(ElonMusk);
@@ -241,6 +248,8 @@ public class GUIAppTest {
                 .write("i")
                 .clickOn("#inputNewLastName")
                 .write("i")
+                .clickOn("#inputNewPassword")
+                .write("4")
                 .clickOn("#inputCheckBoxNewRoleAgent")
                 .clickOn("#inputCheckBoxNewRoleSales")
                 .clickOn("#inputCheckBoxNewRoleManager")
@@ -257,24 +266,26 @@ public class GUIAppTest {
         assertSoftly(softly -> {
             softly.assertThat(employeeCaptor.getValue().firstname).isEqualTo("Eloni");
             softly.assertThat(employeeCaptor.getValue().lastname).isEqualTo("Muski");
+            softly.assertThat(employeeCaptor.getValue().password).isEqualTo("password1234");
             softly.assertThat(employeeCaptor.getValue().roles).isEqualTo(ElonMusk.roles);
         });
     }
 
     @ParameterizedTest
     @CsvSource({
-            "s,s,#inputCheckBoxNewRoleSales",
-            "m,m,#inputCheckBoxNewRoleManager",
-            "a,a,#inputCheckBoxNewRoleAdmin",
-            "a,a,#inputCheckBoxNewRoleAgent"
+            "s,s,#inputCheckBoxNewRoleSales,2",
+            "m,m,#inputCheckBoxNewRoleManager,9",
+            "a,a,#inputCheckBoxNewRoleAdmin,5",
+            "a,a,#inputCheckBoxNewRoleAgent,4"
 
     })
-    void testEditEmployee(String newfName, String newlName, String role) {
+    @Order(4)
+    void testEditEmployee(String newfName, String newlName, String role, String password) {
         //setup
         FxRobot robot = new FxRobot();
         List<EmployeeRole> roles = new ArrayList<>();
         roles.add(EmployeeRole.AGENT);
-        Employee ElonMusk = new Employee("Elon", "Musk", roles);
+        Employee ElonMusk = new Employee("Elon", "Musk", roles, "password123");
 
         //arrange
         employeeManager.setSelectedEmployee(ElonMusk);
@@ -316,6 +327,8 @@ public class GUIAppTest {
                 .write(newfName)
                 .clickOn("#inputNewLastName")
                 .write(newlName)
+                .clickOn("#inputNewPassword")
+                .write(password)
                 .clickOn("#inputCheckBoxNewRoleAgent")
                 .clickOn(role)
                 .clickOn("#saveButton");
@@ -338,6 +351,7 @@ public class GUIAppTest {
         assertSoftly(softly -> {
             softly.assertThat(employeeCaptor.getValue().firstname).isEqualTo("Elon" + newfName);
             softly.assertThat(employeeCaptor.getValue().lastname).isEqualTo("Musk" + newlName);
+            softly.assertThat(employeeCaptor.getValue().password).isEqualTo("password123" + password);
             softly.assertThat(employeeCaptor.getValue().roles).isEqualTo(ElonMusk.roles);
         });
     }
