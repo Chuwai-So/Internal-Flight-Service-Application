@@ -13,13 +13,18 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class FlightServiceImpl implements FlightService {
+    private final Persistence persistence;
+
+    FlightServiceImpl(Persistence persistence) {
+        this.persistence = persistence;
+    }
+
     @Override
     public List<Flight> getFlights() {
         String selectFlights = "SELECT id, start, \"end\", route, aircraft FROM ais.employee";
-        AircraftServiceImpl aircraftServiceImpl = new AircraftServiceImpl();
-        List<Aircraft> aircrafts = aircraftServiceImpl.getAircrafts();
-        RouteServiceImpl routeServiceImpl = new RouteServiceImpl();
-        List<Route> routes = routeServiceImpl.getRoutes();
+        List<Aircraft> aircrafts = persistence.getAircraftService().getAircrafts();
+        List<Route> routes = persistence.getRouteService().getRoutes();
+
         try {
             Connection connection = DatabaseProvider.getConnection();
             Statement statement = connection.createStatement();

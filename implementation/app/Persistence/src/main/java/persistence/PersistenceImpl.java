@@ -5,7 +5,8 @@ class PersistenceImpl implements Persistence {
     private final EmployeeService employeeService = new EmployeeServiceImpl();
     private final AirportService airportService = new AirportServiceImpl();
     private final AirlineService airlineService = new AirlineServiceImpl();
-    private final FlightService flightService = new FlightServiceImpl();
+    private final AircraftService aircraftService = new AircraftServiceImpl();
+    private final FlightService flightService = new FlightServiceImpl(this);
     private final RouteService routeService = new RouteServiceImpl();
 
 
@@ -37,5 +38,10 @@ class PersistenceImpl implements Persistence {
     @Override
     public AirlineService getAirlineService() {
         return airlineService;
+    }
+
+    @Override
+    public AircraftService getAircraftService() {
+        return aircraftService;
     }
 }

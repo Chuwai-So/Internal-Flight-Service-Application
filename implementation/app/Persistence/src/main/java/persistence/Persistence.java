@@ -24,4 +24,8 @@ public interface Persistence {
     default AirlineService getAirlineService() {
         return null;
     }
+
+    default AircraftService getAircraftService() {
+        return null;
+    }
 }
