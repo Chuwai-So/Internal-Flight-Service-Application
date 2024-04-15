@@ -28,8 +28,9 @@ public class EmployeeManager implements Comparator<Employee> {
             employeeList.clear();
             employeeList.addAll(allEmployees);
         } else {
-            // Handle the case where getAll() returns null
-            // Maybe log a message or throw an exception
+
+            System.out.println("epstein didnt kill himself");
+
         }
     }
 
