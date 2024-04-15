@@ -41,6 +41,7 @@ public class EmployeeManagerTest {
     @BeforeEach
     void setup() {
         MockitoAnnotations.openMocks(this);
+        when(employeeService.getAll()).thenReturn(employees);
         manager = new EmployeeManager(employeeService);
 
 
@@ -48,7 +49,6 @@ public class EmployeeManagerTest {
 
     @Test
     public void testFindAll() {
-        when(employeeService.getAll()).thenReturn(employees);
         assertThat(manager.getAll()).isEqualTo(employees);
     }
 
@@ -110,18 +110,7 @@ public class EmployeeManagerTest {
 
         //ACT
         doNothing().when(employeeService).updateById(employeeCaptor.capture());
-
-        manager.insert(employee1);
         manager.update(new Employee(324, "HArtmut", "Bismarck", rolesAgentManager));
-        manager.insert(employee4);
-        manager.insert(employee2);
-        manager.insert(employee3);
-
-        for (Employee employee : manager.getCurrentList()) {
-
-            System.out.println(employee.getId());
-
-        }
 
         //ASSERT
 

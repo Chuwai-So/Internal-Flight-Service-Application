@@ -47,12 +47,8 @@ public class GUIAppTest {
     ClientManager clientManager;
     EmployeeManager employeeManager;
     Persistence persistence;
-
     RouteManager routeManager;
-
     FlightManager flightManager;
-
-
 
 
     @Start
@@ -76,7 +72,7 @@ public class GUIAppTest {
         roles.add(EmployeeRole.AGENT);
         roles.add(EmployeeRole.MANAGER);
 
-        Employee ElonMusk = new Employee("Elon", "Musk", roles);
+        Employee ElonMusk = new Employee("Elon", "Musk", roles, "password123");
 
         when(employeeManager.insert(any()))
                 .thenReturn(ElonMusk);
@@ -110,9 +106,11 @@ public class GUIAppTest {
         }
         robot
                 .clickOn("#inputFirstName")
-                .write("Elon")
+                .write(ElonMusk.firstname)
                 .clickOn("#inputLastName")
-                .write("Musk")
+                .write(ElonMusk.lastname)
+                .clickOn("#inputPassword")
+                .write(ElonMusk.password)
                 .clickOn("#inputCheckBoxRoleAgent")
                 .clickOn("#inputCheckBoxRoleManager")
                 .clickOn("#createButton");
@@ -121,8 +119,9 @@ public class GUIAppTest {
         verify(employeeManager).insert(employeeCaptor.capture());
 
         assertSoftly(softly -> {
-            softly.assertThat(employeeCaptor.getValue().firstname).isEqualTo("Elon");
-            softly.assertThat(employeeCaptor.getValue().lastname).isEqualTo("Musk");
+            softly.assertThat(employeeCaptor.getValue().firstname).isEqualTo(ElonMusk.firstname);
+            softly.assertThat(employeeCaptor.getValue().lastname).isEqualTo(ElonMusk.lastname);
+            softly.assertThat(employeeCaptor.getValue().password).isEqualTo(ElonMusk.password);
             softly.assertThat(employeeCaptor.getValue().roles).isEqualTo(ElonMusk.roles);
         });
     }
@@ -361,7 +360,150 @@ public class GUIAppTest {
             softly.assertThat(employeeCaptor.getValue().roles).isEqualTo(ElonMusk.roles);
         });
     }
+
+    @Test
+    @Order(5)
+    void testEditEmployeeResetButton(FxRobot robot) {
+        //setup
+        List<EmployeeRole> roles = new ArrayList<>();
+        roles.add(EmployeeRole.AGENT);
+        Employee ElonMusk = new Employee("Elon", "Musk", roles, "password123");
+
+        //arrange
+        employeeManager.setSelectedEmployee(ElonMusk);
+        when(employeeManager.getSelectedEmployee()).thenReturn(ElonMusk);
+        ArgumentCaptor<Employee> employeeCaptor = ArgumentCaptor.forClass(Employee.class);
+
+        //act
+        robot
+                .clickOn("#loginInputUsername")
+                .write("Elon")
+                .clickOn("#loginInputPassword")
+                .write("Musk")
+                .clickOn("#loginSubmitButton");
+
+        switch ("gui.ClientController") {
+            case "gui.ClientController" -> {
+            }
+        }
+        robot
+                .clickOn("#toEmployeeManagerButton");
+
+        switch ("gui.EmployeeManagerMenuController") {
+            case "gui.EmployeeManagerMenuController" -> {
+            }
+        }
+
+
+        robot
+
+                .clickOn("#editAccountButton");
+        switch ("gui.EmployeeController") {
+            case "gui.EmployeeController" -> {
+            }
+        }
+
+        robot
+
+                .clickOn("#inputNewFirstName")
+                .write("i")
+                .clickOn("#inputNewLastName")
+                .write("i")
+                .clickOn("#inputNewPassword")
+                .write("4")
+                .clickOn("#inputCheckBoxNewRoleAgent")
+                .clickOn("#inputCheckBoxNewRoleSales")
+                .clickOn("#inputCheckBoxNewRoleManager")
+                .clickOn("#resetButton")
+                .clickOn("#saveButton");
+
+
+        verify(employeeManager).update(employeeCaptor.capture());
+
+
+        //assert
+        assertSoftly(softly -> {
+            softly.assertThat(employeeCaptor.getValue().firstname).isEqualTo("Elon");
+            softly.assertThat(employeeCaptor.getValue().lastname).isEqualTo("Musk");
+            softly.assertThat(employeeCaptor.getValue().password).isEqualTo("password123");
+            softly.assertThat(employeeCaptor.getValue().roles).isEqualTo(ElonMusk.roles);
+        });
+    }
+
+    @Test
+    @Order(6)
+    void testAddEmployeeResetButton(FxRobot robot) {
+
+        List<EmployeeRole> roles = new ArrayList<>();
+        roles.add(EmployeeRole.AGENT);
+        roles.add(EmployeeRole.MANAGER);
+
+        Employee ElonMusk = new Employee("Elon", "Musk", roles, "password123");
+
+        when(employeeManager.insert(any()))
+                .thenReturn(ElonMusk);
+
+        ArgumentCaptor<Employee> employeeCaptor = ArgumentCaptor.forClass(Employee.class);
+
+        robot
+                .clickOn("#loginInputUsername")
+                .write("Elon")
+                .clickOn("#loginInputPassword")
+                .write("Musk")
+                .clickOn("#loginSubmitButton");
+
+        switch ("gui.ClientController") {
+            case "gui.ClientController" -> {
+            }
+        }
+        robot
+                .clickOn("#toEmployeeManagerButton");
+
+        switch ("gui.EmployeeManagerMenuController") {
+            case "gui.EmployeeManagerMenuController" -> {
+            }
+        }
+        robot
+
+                .clickOn("#createAccountButton");
+        switch ("gui.EmployeeController") {
+            case "gui.EmployeeController" -> {
+            }
+        }
+        robot
+                .clickOn("#inputFirstName")
+                .write("Hello")
+                .clickOn("#inputLastName")
+                .write("World")
+                .clickOn("#inputPassword")
+                .write("bad password")
+                .clickOn("#inputCheckBoxRoleSales")
+                .clickOn("#inputCheckBoxRoleAdmin")
+                .clickOn("#resetButton")
+                .clickOn("#inputFirstName")
+                .write(ElonMusk.firstname)
+                .clickOn("#inputLastName")
+                .write(ElonMusk.lastname)
+                .clickOn("#inputPassword")
+                .write(ElonMusk.password)
+                .clickOn("#inputCheckBoxRoleAgent")
+                .clickOn("#inputCheckBoxRoleManager")
+                .clickOn("#createButton");
+
+
+        verify(employeeManager).insert(employeeCaptor.capture());
+
+        assertSoftly(softly -> {
+            softly.assertThat(employeeCaptor.getValue().firstname).isEqualTo(ElonMusk.firstname);
+            softly.assertThat(employeeCaptor.getValue().lastname).isEqualTo(ElonMusk.lastname);
+            softly.assertThat(employeeCaptor.getValue().password).isEqualTo(ElonMusk.password);
+            softly.assertThat(employeeCaptor.getValue().roles).isEqualTo(ElonMusk.roles);
+        });
+    }
+
 }
+
+
 
 
 
