@@ -36,6 +36,6 @@ class PersistenceImpl implements Persistence {
 
     @Override
     public AirlineService getAirlineService() {
-        return airlineService
+        return airlineService;
     }
 }
