@@ -2,7 +2,7 @@ package businesslogic;
 
 import datarecords.Airport;
 import datarecords.Flight;
-//import persistence.FlightService;
+import persistence.FlightService;
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
@@ -15,16 +15,17 @@ public class FlightManager {
     private final ArrayList<Flight> allFlights = new ArrayList();
     private final ArrayList<Flight> result = new ArrayList<>();
 
+    FlightService flightService;
 
-    public FlightManager() {//param: FlightService flightService
-        //this.flightService = flightService;
-     this.refresh();
+
+    public FlightManager(FlightService flightService) {//param: FlightService flightService
+        this.flightService = flightService;
+        this.refresh();
     }
 
     public void refresh() {
         allFlights.clear();
 
-        //allFlights.addAll(flightService.getAll());
     }
     //ONLY RETURNS DIRECT!!!
     private ArrayList<Flight> getSpecific(Airport departure, Airport arrival, LocalDate startDate) {
@@ -37,9 +38,8 @@ public class FlightManager {
         return result;
     }
 
-//    public void filterCheap() {
-//        result.sort(Comparator.comparingInt(f -> f.length));
-//    }
+
+
 
     public void filterFast() {
         result.sort((f1, f2) -> {
