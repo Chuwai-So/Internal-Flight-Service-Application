@@ -48,7 +48,7 @@
                      </image>
                   </ImageView>
                </graphic></Button>
-            <Button fx:id="toSearchTripsButton" contentDisplay="TOP" mnemonicParsing="false" onAction="#toSearchTrip" prefHeight="100.0" prefWidth="150.0" text="Create Booking" GridPane.columnIndex="1">
+            <Button fx:id="toSearchTripsButton" contentDisplay="TOP" mnemonicParsing="false" onAction="#toCreateBooking" prefHeight="100.0" prefWidth="150.0" text="Create Booking" GridPane.columnIndex="1">
                <graphic>
                   <ImageView fitHeight="47.0" fitWidth="33.0" pickOnBounds="true" preserveRatio="true">
                      <image>

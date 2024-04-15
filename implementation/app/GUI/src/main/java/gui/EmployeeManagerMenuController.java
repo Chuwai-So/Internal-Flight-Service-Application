@@ -81,7 +81,8 @@ class EmployeeManagerMenuController {
 
     @FXML
     private void switchToEditAccountScene() {
-        if (!(selectedEmployee == null)) {
+        Employee emp = employeeManager.getSelectedEmployee();
+        if (!(emp == null)) {
             sceneManagerSupplier.get().changeScene("editAccount");
         }
     }
@@ -128,4 +129,6 @@ class EmployeeManagerMenuController {
         this.sceneManagerSupplier = sceneManagerSupplier;
         this.employeeManager = employeeManager;
     }
+
+
 }

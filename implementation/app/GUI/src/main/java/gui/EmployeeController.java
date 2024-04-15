@@ -23,11 +23,15 @@ public class EmployeeController implements Initializable {
     private TextField inputFirstName;
     @FXML
     private TextField inputLastName;
+    @FXML
+    private TextField inputPassword;
 
     @FXML
     private TextField inputNewFirstName = new TextField();
     @FXML
     private TextField inputNewLastName = new TextField();
+    @FXML
+    private TextField inputNewPassword = new TextField();
 
     @FXML
     private CheckBox inputCheckBoxRoleAgent = new CheckBox();
@@ -64,14 +68,14 @@ public class EmployeeController implements Initializable {
 
     @FXML
     private void storeEmployee() {
-        Employee emp = new Employee(inputFirstName.getText(), inputLastName.getText(), getRoles());
+        Employee emp = new Employee(inputFirstName.getText(), inputLastName.getText(), getRoles(), inputPassword.getText());
         employeeManager.insert(emp);
         toSecondary();
     }
 
     @FXML
     private void editSelectedEmployee() {
-        Employee emp = new Employee(selectedEmployee.getId() ,inputNewFirstName.getText(), inputNewLastName.getText(), getNewRoles() );
+        Employee emp = new Employee(selectedEmployee.getId() ,inputNewFirstName.getText(), inputNewLastName.getText(), getNewRoles(), inputNewPassword.getText() );
         employeeManager.update(emp);
         toSecondary();
     }

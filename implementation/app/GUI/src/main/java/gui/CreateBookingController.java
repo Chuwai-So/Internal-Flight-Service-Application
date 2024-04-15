@@ -1,18 +1,14 @@
 package gui;
 
 
-import businesslogic.EmployeeManager;
-import businesslogic.RouteManager;
 import datarecords.Employee;
 import datarecords.Route;
-import datarecords.Trip;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.Pane;
-import javafx.event.ActionEvent;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -21,7 +17,7 @@ import java.util.List;
 import java.util.function.Supplier;
 
 
-public class SearchTripController {
+public class CreateBookingController {
 
     private final Supplier<SceneManager> sceneManagerSupplier;
 
@@ -42,18 +38,20 @@ public class SearchTripController {
     @FXML private TextField inputDepartureTextField;
     @FXML private TextField inputDestinationTextField;
     @FXML private DatePicker dateDatePicker;
-    @FXML private TextField inputStopAmount;
-
-
 
     @FXML private Button searchButton;
     @FXML private Button backToMenuButton;
     @FXML private Button selectTripButton;
+    @FXML private ComboBox<Integer> inputMaxStops;
+
+    @FXML private TabPane bookingTabPane;
+    @FXML private Tab tripSelectionTab;
+    @FXML private Tab registerPassengerTab;
+    @FXML private Tab registerCustomerTab;
+    @FXML private Tab bookingOverviewTab;
 
     final List<String> selectedAirports = new ArrayList<>();
     @FXML private MenuButton choices;
-
-    @FXML private ComboBox<Integer> inputMaxStops;
 
     @FXML
     public void initialize() {
@@ -64,19 +62,38 @@ public class SearchTripController {
     }
 
     @FXML
-    private void handleSearchButton(ActionEvent event) {
-        for (String s : selectedAirports) {
-            System.out.println(s);
+    private void handleSearchButton() {
+        if (!inputDepartureTextField.getText().isBlank()) {
+            if (!inputDestinationTextField.getText().isBlank()) {
+                if (dateDatePicker.getValue() != null) {
+                    selectTripButton.setDisable(false);
+                } else {
+                    System.out.println("Please choose a date!");
+                }
+            } else {
+                System.out.println("Please enter a destination!");
+            }
+        } else {
+            System.out.println("Please enter a departure!");
         }
-        System.out.println(inputMaxStops.getValue());
     }
 
     @FXML
-    private void handleBackToMenuButton(ActionEvent event) {
+    private void handleSelectTripButton() {
+        registerPassengerTab.setDisable(false);
+        bookingTabPane.getSelectionModel().selectNext();
     }
 
     @FXML
-    private void handleSelectTripButton(ActionEvent event) {
+    private void handleSelectPassengerButton() {
+        registerCustomerTab.setDisable(false);
+        bookingTabPane.getSelectionModel().selectNext();
+    }
+
+    @FXML
+    private void handleSelectCustomerButton() {
+        bookingOverviewTab.setDisable(false);
+        bookingTabPane.getSelectionModel().selectNext();
     }
 
     @FXML
@@ -84,7 +101,7 @@ public class SearchTripController {
         sceneManagerSupplier.get().changeScene("customerView");
     }
 
-    public SearchTripController(Supplier<SceneManager> sceneManagerSupplier) {
+    public CreateBookingController(Supplier<SceneManager> sceneManagerSupplier) {
         this.sceneManagerSupplier = sceneManagerSupplier;
     }
 
