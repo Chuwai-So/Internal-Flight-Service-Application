@@ -8,4 +8,20 @@ public interface Persistence {
     default EmployeeService getEmployeeService() {
         return null;
     }
+
+    default FlightService getFlightService() {
+        return null;
+    }
+
+    default RouteService getRouteService() {
+        return null;
+    }
+
+    default AirportService getAirportService() {
+        return null;
+    }
+
+    default AirlineService getAirlineService() {
+        return null;
+    }
 }
