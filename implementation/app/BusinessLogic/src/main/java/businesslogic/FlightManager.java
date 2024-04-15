@@ -2,13 +2,13 @@ package businesslogic;
 
 import datarecords.Airport;
 import datarecords.Flight;
+import datarecords.FlightPlan;
+import datarecords.RouteTrips;
 import persistence.FlightService;
+
 import java.time.LocalDate;
 import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
-import java.util.Collections;
-import java.util.Comparator;
-import java.util.stream.Collectors;
 
 // For the moment this is only for direct fllight!!!!
 public class FlightManager {
@@ -16,9 +16,11 @@ public class FlightManager {
     private final ArrayList<Flight> result = new ArrayList<>();
 
     FlightService flightService;
+    private final BusinessLogic businessLogic;
 
 
-    public FlightManager(FlightService flightService) {//param: FlightService flightService
+    public FlightManager(BusinessLogic businessLogic, FlightService flightService) {//param: FlightService flightService
+        this.businessLogic = businessLogic;
         this.flightService = flightService;
         this.refresh();
     }
@@ -27,6 +29,7 @@ public class FlightManager {
         allFlights.clear();
 
     }
+
     //ONLY RETURNS DIRECT!!!
     private ArrayList<Flight> getSpecific(Airport departure, Airport arrival, LocalDate startDate) {
         result.clear();
@@ -39,8 +42,6 @@ public class FlightManager {
     }
 
 
-
-
     public void filterFast() {
         result.sort((f1, f2) -> {
             long diff1 = ChronoUnit.DAYS.between(f1.start, f1.end);
@@ -48,6 +49,17 @@ public class FlightManager {
             return Long.compare(diff1, diff2);
         });
     }
-    
+
+
+    public ArrayList<FlightPlan> getFiveBestFlightPlans(Airport from, Airport to, int maxStops) {
+
+        // get RouteTrips from the Route manager
+        ArrayList<RouteTrips> fiveBest = businessLogic.getRouteManager().getFiveBest(from, to, maxStops);
+
+        //for now
+        return null;
+
+    }
+
 
 }

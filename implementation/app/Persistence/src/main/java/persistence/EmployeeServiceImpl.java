@@ -3,10 +3,7 @@ package persistence;
 import datarecords.Employee;
 import datarecords.EmployeeRole;
 
-import java.sql.Connection;
-import java.sql.ResultSet;
-import java.sql.SQLException;
-import java.sql.Statement;
+import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -38,23 +35,37 @@ public class EmployeeServiceImpl implements EmployeeService {
     }
 
     @Override
-    public Employee insert(Employee employee) {
+    public Employee insert(Employee employee, String password) {
         if (employee.id != null) {
             throw new IllegalArgumentException("ID provided");
         }
         try {
             Connection connection = DatabaseProvider.getConnection();
-            Statement statement = connection.createStatement();
-            String insertEmployee = "INSERT INTO ais.employee (firstname, lastname) VALUES(employee.getFirstname(), employee.getLastname())";
-            String createRole = "CREATE ROLE employee_" + employee.getId() + "WITH PASSWORD employee_" + employee.getId() + ";";
-            String grantRoles = "";
-            for (EmployeeRole role : employee.getRoles()) {
-                grantRoles += "GRANT ais_" + role.name().toLowerCase() + " TO employee_" + employee.getId() + ";";
+            String preparedInsertEmployee = "INSERT INTO ais.employee (firstname, lastname) VALUES(?, ?)";
+            PreparedStatement insertEmployee = connection.prepareStatement(preparedInsertEmployee);
+            insertEmployee.setString(1, employee.getFirstname());
+            insertEmployee.setString(2, employee.getLastname());
+
+            String preparedCreateRole = "CREATE ROLE ? WITH PASSWORD ?";
+            PreparedStatement createRole = connection.prepareStatement(preparedCreateRole);
+            createRole.setString(1, "employee_" + employee.getId());
+            createRole.setString(2, password);
+            PreparedStatement grantRoles = connection.prepareStatement(preparedCreateRole);
+            String preparedGrantRoles = "";
+            for (int i = 0; i < employee.getRoles().size(); i++) {
+                preparedGrantRoles += "GRANT ? TO ? ; ";
             }
-            if (statement.executeUpdate(createRole + grantRoles) == 0) {
+            int index = 1;
+            for (EmployeeRole role : employee.getRoles()) {
+                grantRoles.setString(index, "ais_" + role.name().toLowerCase());
+                index++;
+                grantRoles.setString(index, "employee_" + employee.getId());
+                index++;
+            }
+            if (createRole.executeUpdate() == 0 || grantRoles.executeUpdate() == 0) {
                 throw new IllegalArgumentException("Creating role and granting roles not successful");
             }
-            if (statement.executeUpdate(insertEmployee) == 0) { //is there -1 oder smth possible?
+            if (insertEmployee.executeUpdate() == 0) { //is there -1 oder smth possible?
                 throw new IllegalArgumentException("Insert not successful");
             }
             // do we want to receive the inserted employee (with the auto-created id)?
@@ -74,9 +85,12 @@ public class EmployeeServiceImpl implements EmployeeService {
         }
         try {
             Connection connection = DatabaseProvider.getConnection();
-            Statement statement = connection.createStatement();
-            String updateById = "UPDATE employee.ais SET firstname = '" + employee.getFirstname() + "', lastname = '" + employee.getLastname() + "' WHERE id=" + employee.getId() + ";";
-            if (statement.executeUpdate(updateById) == 0) {
+            String preparedUpdateById = "UPDATE employee.ais SET firstname = ?, lastname = ? WHERE id = ?;";
+            PreparedStatement updateById = connection.prepareStatement(preparedUpdateById);
+            updateById.setString(1, employee.getFirstname());
+            updateById.setString(2, employee.getLastname());
+            updateById.setInt(3, employee.getId());
+            if (updateById.executeUpdate() == 0) {
                 throw new IllegalArgumentException("Nothing updated");
             }
         } catch (PersistenceDatabaseConnectionException e) {
@@ -90,9 +104,10 @@ public class EmployeeServiceImpl implements EmployeeService {
     public void deleteById(int id) {
         try {
             Connection connection = DatabaseProvider.getConnection();
-            Statement statement = connection.createStatement();
-            String deleteById = "DELETE employee.ais WHERE id= " + id + ";";
-            if (!(statement.executeUpdate(deleteById) > 0)) { //alternatively ==0
+            String preparedDeleteById = "DELETE employee.ais WHERE id= ?;";
+            PreparedStatement deleteById = connection.prepareStatement(preparedDeleteById);
+            deleteById.setInt(1, id);
+            if (!(deleteById.executeUpdate() == 0)) {
                 throw new IllegalArgumentException("Nothing deleted");
             }
         } catch (PersistenceDatabaseConnectionException e) {

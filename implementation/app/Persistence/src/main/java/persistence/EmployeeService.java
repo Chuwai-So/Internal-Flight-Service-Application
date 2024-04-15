@@ -9,7 +9,7 @@ public interface EmployeeService {
 
     Employee getById(int id);
 
-    Employee insert(Employee employee);
+    Employee insert(Employee employee, String password);
 
     void updateById(Employee employee);
 

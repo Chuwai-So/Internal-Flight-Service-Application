@@ -1,18 +1,14 @@
 package gui;
 
 
-import businesslogic.EmployeeManager;
-import businesslogic.RouteManager;
 import datarecords.Employee;
 import datarecords.Route;
-import datarecords.Trip;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.Pane;
-import javafx.event.ActionEvent;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -21,7 +17,7 @@ import java.util.List;
 import java.util.function.Supplier;
 
 
-public class SearchTripController {
+public class CreateBookingController {
 
     private final Supplier<SceneManager> sceneManagerSupplier;
 
@@ -105,7 +101,7 @@ public class SearchTripController {
         sceneManagerSupplier.get().changeScene("customerView");
     }
 
-    public SearchTripController(Supplier<SceneManager> sceneManagerSupplier) {
+    public CreateBookingController(Supplier<SceneManager> sceneManagerSupplier) {
         this.sceneManagerSupplier = sceneManagerSupplier;
     }
 

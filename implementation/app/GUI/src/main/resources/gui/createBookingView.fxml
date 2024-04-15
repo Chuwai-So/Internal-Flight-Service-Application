@@ -24,7 +24,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane prefHeight="512.0" prefWidth="730.0" stylesheets="@css/main-style.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="gui.SearchTripController">
+<AnchorPane prefHeight="512.0" prefWidth="730.0" stylesheets="@css/main-style.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="gui.CreateBookingController">
     <children>
         <Pane prefHeight="100.0" prefWidth="730.0" style="-fx-background-color: #3e81ed;">
             <children>

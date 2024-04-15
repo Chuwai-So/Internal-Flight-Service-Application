@@ -42,8 +42,8 @@ class ClientController implements Initializable {
     }
 
     @FXML
-    private void toSearchTrip() {
-        sceneManagerSupplier.get().changeScene("searchTripView");
+    private void toCreateBooking() {
+        sceneManagerSupplier.get().changeScene("createBookingView");
     }
 
     @FXML
