@@ -41,6 +41,7 @@ public class EmployeeManagerTest {
     @BeforeEach
     void setup() {
         MockitoAnnotations.openMocks(this);
+        when(employeeService.getAll()).thenReturn(employees);
         manager = new EmployeeManager(employeeService);
 
 
@@ -48,7 +49,6 @@ public class EmployeeManagerTest {
 
     @Test
     public void testFindAll() {
-        when(employeeService.getAll()).thenReturn(employees);
         assertThat(manager.getAll()).isEqualTo(employees);
     }
 
