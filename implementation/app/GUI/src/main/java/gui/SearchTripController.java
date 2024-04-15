@@ -42,18 +42,20 @@ public class SearchTripController {
     @FXML private TextField inputDepartureTextField;
     @FXML private TextField inputDestinationTextField;
     @FXML private DatePicker dateDatePicker;
-    @FXML private TextField inputStopAmount;
-
-
 
     @FXML private Button searchButton;
     @FXML private Button backToMenuButton;
     @FXML private Button selectTripButton;
+    @FXML private ComboBox<Integer> inputMaxStops;
+
+    @FXML private TabPane bookingTabPane;
+    @FXML private Tab tripSelectionTab;
+    @FXML private Tab registerPassengerTab;
+    @FXML private Tab registerCustomerTab;
+    @FXML private Tab bookingOverviewTab;
 
     final List<String> selectedAirports = new ArrayList<>();
     @FXML private MenuButton choices;
-
-    @FXML private ComboBox<Integer> inputMaxStops;
 
     @FXML
     public void initialize() {
@@ -64,19 +66,38 @@ public class SearchTripController {
     }
 
     @FXML
-    private void handleSearchButton(ActionEvent event) {
-        for (String s : selectedAirports) {
-            System.out.println(s);
+    private void handleSearchButton() {
+        if (!inputDepartureTextField.getText().isBlank()) {
+            if (!inputDestinationTextField.getText().isBlank()) {
+                if (dateDatePicker.getValue() != null) {
+                    selectTripButton.setDisable(false);
+                } else {
+                    System.out.println("Please choose a date!");
+                }
+            } else {
+                System.out.println("Please enter a destination!");
+            }
+        } else {
+            System.out.println("Please enter a departure!");
         }
-        System.out.println(inputMaxStops.getValue());
     }
 
     @FXML
-    private void handleBackToMenuButton(ActionEvent event) {
+    private void handleSelectTripButton() {
+        registerPassengerTab.setDisable(false);
+        bookingTabPane.getSelectionModel().selectNext();
     }
 
     @FXML
-    private void handleSelectTripButton(ActionEvent event) {
+    private void handleSelectPassengerButton() {
+        registerCustomerTab.setDisable(false);
+        bookingTabPane.getSelectionModel().selectNext();
+    }
+
+    @FXML
+    private void handleSelectCustomerButton() {
+        bookingOverviewTab.setDisable(false);
+        bookingTabPane.getSelectionModel().selectNext();
     }
 
     @FXML
