@@ -145,6 +145,7 @@ public class EmployeeController implements Initializable {
     private void resetCreateAccountFields() {
         inputFirstName.clear();
         inputLastName.clear();
+        inputPassword.clear();
         inputCheckBoxRoleAgent.setSelected(false);
         inputCheckBoxRoleSales.setSelected(false);
         inputCheckBoxRoleManager.setSelected(false);
@@ -153,7 +154,25 @@ public class EmployeeController implements Initializable {
 
     @FXML
     private void resetEditAccountFields() {
-        displaySelectedEmployee();
+        inputNewFirstName.setText(selectedEmployee.getFirstname());
+        inputNewLastName.setText(selectedEmployee.getLastname());
+        inputNewPassword.setText(selectedEmployee.password);
+
+        inputCheckBoxNewRoleAgent.setSelected(false);
+        inputCheckBoxNewRoleSales.setSelected(false);
+        inputCheckBoxNewRoleManager.setSelected(false);
+        inputCheckBoxNewRoleAdmin.setSelected(false);
+
+        if (selectedEmployee.getRoles().contains(EmployeeRole.ADMIN)){
+            inputCheckBoxNewRoleAdmin.setSelected(true);
+        } else if (selectedEmployee.getRoles().contains(EmployeeRole.MANAGER)) {
+            inputCheckBoxNewRoleManager.setSelected(true);
+        } else if (selectedEmployee.getRoles().contains(EmployeeRole.SALES)) {
+            inputCheckBoxNewRoleSales.setSelected(true);
+        } else if (selectedEmployee.getRoles().contains(EmployeeRole.AGENT)){
+            inputCheckBoxNewRoleAgent.setSelected(true);
+        }
+
     }
 
 }
