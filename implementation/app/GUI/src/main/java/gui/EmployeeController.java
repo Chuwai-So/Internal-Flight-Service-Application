@@ -125,6 +125,7 @@ public class EmployeeController implements Initializable {
     public void displaySelectedEmployee() {
         this.inputNewFirstName.setText(selectedEmployee.getFirstname());
         this.inputNewLastName.setText(selectedEmployee.getLastname());
+        this.inputNewPassword.setText(selectedEmployee.password);
 
         if (selectedEmployee.getRoles().contains(EmployeeRole.ADMIN)) {
             inputCheckBoxNewRoleAdmin.setSelected(true);
