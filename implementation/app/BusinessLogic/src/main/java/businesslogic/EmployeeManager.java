@@ -66,9 +66,9 @@ public class EmployeeManager implements Comparator<Employee> {
 
     }
 
-    public Employee insert(Employee employee, String password) {
+    public Employee insert(Employee employee) {
         try {
-            Employee newEmployee = employeeService.insert(employee, password);
+            Employee newEmployee = employeeService.insert(employee);
             employeeList.add(newEmployee);
             return newEmployee;
         } catch (IllegalArgumentException e) {

@@ -35,7 +35,7 @@ public class EmployeeServiceImpl implements EmployeeService {
     }
 
     @Override
-    public Employee insert(Employee employee, String password) {
+    public Employee insert(Employee employee) {
         if (employee.id != null) {
             throw new IllegalArgumentException("ID provided");
         }
@@ -49,7 +49,7 @@ public class EmployeeServiceImpl implements EmployeeService {
             String preparedCreateRole = "CREATE ROLE ? WITH PASSWORD ?";
             PreparedStatement createRole = connection.prepareStatement(preparedCreateRole);
             createRole.setString(1, "employee_" + employee.getId());
-            createRole.setString(2, password);
+            createRole.setString(2, employee.password);
             PreparedStatement grantRoles = connection.prepareStatement(preparedCreateRole);
             String preparedGrantRoles = "";
             for (int i = 0; i < employee.getRoles().size(); i++) {
