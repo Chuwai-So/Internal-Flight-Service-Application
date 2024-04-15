@@ -1,9 +1,6 @@
 package gui;
 
-import businesslogic.BusinessLogic;
-import businesslogic.BusinessLogicFactory;
-import businesslogic.ClientManager;
-import businesslogic.EmployeeManager;
+import businesslogic.*;
 import datarecords.Client;
 import datarecords.Employee;
 import datarecords.EmployeeRole;
@@ -51,13 +48,22 @@ public class GUIAppTest {
     EmployeeManager employeeManager;
     Persistence persistence;
 
+    RouteManager routeManager;
+
+    FlightManager flightManager;
+
+
+
 
     @Start
     void start(Stage stage) throws IOException {
         clientManager = mock(ClientManager.class);
         employeeManager = mock(EmployeeManager.class);
+        routeManager = mock(RouteManager.class);
+        flightManager = mock(FlightManager.class);
 
-        BusinessLogic businessLogic1 = BusinessLogicFactory.getFakeImplementation(persistence, clientManager, employeeManager);
+
+        BusinessLogic businessLogic1 = BusinessLogicFactory.getFakeImplementation(persistence, clientManager, employeeManager, routeManager, flightManager);
         new GUIApp(businessLogic1).init(false).start(stage);
     }
 

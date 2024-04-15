@@ -7,6 +7,7 @@ import persistence.RouteService;
 
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.List;
 
 public class RouteManager {
 
@@ -24,10 +25,21 @@ public class RouteManager {
 
     }
 
-    public void refresh() {
+    public RouteManager(RouteService routeService) { // param: RouteService routService
+        this.businessLogic = null;
+        this.routeService = routeService;
+        this.refresh();
 
-        allRoutes.clear();
-        allRoutes.addAll(routeService.getRoutes());
+    }
+
+    public void refresh() {
+       List<Route> routes = routeService.getRoutes();
+        if (routes != null) {
+            allRoutes.clear();
+            allRoutes.addAll(routes);
+        } else {
+            System.out.println("911 is an inside job");
+        }
     }
 
 
@@ -174,4 +186,4 @@ public class RouteManager {
 
      */
 
-    }
+}

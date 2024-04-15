@@ -17,7 +17,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.*;
 
 
-public class BusinessTest {
+public class EmployeeManagerTest {
     private EmployeeManager manager;
 
     List<EmployeeRole> rolesAgentManager = Arrays.asList(EmployeeRole.AGENT, EmployeeRole.MANAGER);
