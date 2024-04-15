@@ -5,10 +5,14 @@ import datarecords.Route;
 import datarecords.RouteTrips;
 import persistence.RouteService;
 
+import java.nio.DoubleBuffer;
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
 
 public class RouteManager {
 
+    private static final double EARTH_RADIUS = 6371;
     ArrayList<Route> allRoutes = new ArrayList<>();
     ArrayList<Route> disctinctRoutes;
 
@@ -22,7 +26,7 @@ public class RouteManager {
 
     public void refresh() {
 
-        allRoutes.clear();
+         allRoutes.clear();
         allRoutes.addAll(routeService.getRoutes());
 
     }
@@ -52,9 +56,7 @@ public class RouteManager {
     }
 
 
-    ArrayList<RouteTrips> trips = new ArrayList<>();
-
-    public void searchRoutes(Airport source, Airport destination, RouteTrips previous, int maxStopsLeft) {
+    public void searchRoutes(Airport source, Airport destination, RouteTrips previous, int maxStopsLeft, ArrayList<RouteTrips> trips) {
         ArrayList<Route> startRoutes = getSourceRoutes(source);
 
         for (Route route : startRoutes) {
@@ -65,14 +67,15 @@ public class RouteManager {
                 trips.add(path);
             } else if (maxStopsLeft > 0) {
                 path.addRoutes(route);
-                searchRoutes(route.destination, destination, path, maxStopsLeft - 1); // Update maxStopsLeft for recursive call
+                searchRoutes(route.destination, destination, path, maxStopsLeft - 1, trips); // Update maxStopsLeft for recursive call
             }
         }
     }
 
     public ArrayList<RouteTrips> searchRoutes(Airport source, Airport destination, int maxStops) {
 
-        trips.clear();
+        //final trips that will be returned
+        ArrayList<RouteTrips> trips = new ArrayList<>();
 
         //All the routes that start at the right spot
         ArrayList<Route> startRoutes = getSourceRoutes(source);
@@ -91,7 +94,7 @@ public class RouteManager {
                 int maxStopsLeft = maxStops;
                 if (maxStopsLeft > 0) {
 
-                    searchRoutes(route.destination, destination, path, maxStopsLeft -= 1);
+                    searchRoutes(route.destination, destination, path, maxStopsLeft -= 1, trips);
 
                 }
             }
@@ -117,6 +120,25 @@ public class RouteManager {
         return result;
 
     }
+    //double lat1, double lon1, double lat2, double lon2
+
+
+
+   public ArrayList<RouteTrips> getFiveBest(Airport source, Airport end, int maxStops) {
+        ArrayList<RouteTrips>  allTargetRouteTrips = this.searchRoutes(source, end, maxStops);
+        ArrayList<RouteTrips> result = new ArrayList<>();
+       allTargetRouteTrips.sort(Comparator.comparingDouble(RouteTrips::sumOfDistances));
+       int limit = Math.min(5, allTargetRouteTrips.size());
+       for (int i = 0; i < limit; i++) {
+           result.add(allTargetRouteTrips.get(i));
+       }
+
+       return result;
+
+
+   }
+
+
 
     /*
 
