@@ -62,7 +62,7 @@ public class GUIAppTest {
 
 
     @Test
-    void testAddEmployeeTwoRoles(FxRobot robot) {
+    void testAddEmployeeWithTwoRoles(FxRobot robot) {
 
         List<EmployeeRole> roles = new ArrayList<>();
         roles.add(EmployeeRole.AGENT);
@@ -195,7 +195,7 @@ public class GUIAppTest {
     }
 
     @Test
-    void testEditEmployeeTwoRoles(FxRobot robot) {
+    void testEditEmployeeWithTwoRoles(FxRobot robot) {
         //setup
         List<EmployeeRole> roles = new ArrayList<>();
         roles.add(EmployeeRole.AGENT);
@@ -341,8 +341,9 @@ public class GUIAppTest {
             softly.assertThat(employeeCaptor.getValue().roles).isEqualTo(ElonMusk.roles);
         });
     }
-
 }
+
+
 
 
 
