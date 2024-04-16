@@ -33,7 +33,7 @@ public class RouteManager {
     }
 
     public void refresh() {
-       List<Route> routes = routeService.getRoutes();
+        List<Route> routes = routeService.getRoutes();
         if (routes != null) {
             allRoutes.clear();
             allRoutes.addAll(routes);
@@ -45,19 +45,15 @@ public class RouteManager {
 
     public void filterDistinctRoutes() {
 
+        disctinctRoutes.clear();
+
         ArrayList<String> startEndTmp = new ArrayList<>();
 
         for (Route route : allRoutes) {
 
-            if (!route.codeshare) {
+            if (!startEndTmp.contains(route.source + "" + route.destination)) {
 
-                disctinctRoutes.add(new Route(route.id, route.source, route.destination, route.codeshare));
-
-            } else {
-
-                if (!startEndTmp.contains(route.source + "" + route.destination))
-
-                    startEndTmp.add(route.source + "" + route.destination);
+                startEndTmp.add(route.source + "" + route.destination);
                 disctinctRoutes.add(new Route(route.id, route.source, route.destination, route.codeshare));
 
             }

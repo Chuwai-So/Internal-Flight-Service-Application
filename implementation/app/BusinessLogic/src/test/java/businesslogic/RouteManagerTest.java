@@ -11,8 +11,8 @@ import persistence.RouteService;
 
 import java.util.ArrayList;
 
-import static org.mockito.Mockito.when;
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.mockito.Mockito.when;
 
 public class RouteManagerTest {
 
@@ -29,7 +29,7 @@ public class RouteManagerTest {
 
         MockitoAnnotations.openMocks(this);
         manager = new RouteManager(routeService);
-       // when(routeService.getRoutes()).thenReturn(routes);
+        // when(routeService.getRoutes()).thenReturn(routes);
 
         A = new Airport("A");
         B = new Airport("B");
@@ -113,6 +113,13 @@ public class RouteManagerTest {
         when(routeService.getRoutes()).thenReturn(routes2);
         RouteManager manager2 = new RouteManager(routeService);
         manager2.filterDistinctRoutes();
+
+        for (Route routes : manager2.disctinctRoutes) {
+
+            System.out.println(routes);
+
+        }
+
         assertThat(manager2.getDistinctRoutes().size()).isEqualTo(3);
     }
 
