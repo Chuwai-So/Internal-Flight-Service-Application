@@ -51,9 +51,6 @@ public class GUIAppTest {
     RouteManager routeManager;
     FlightManager flightManager;
 
-    
-
-
 
     @Start
     void start(Stage stage) throws IOException {
@@ -66,7 +63,6 @@ public class GUIAppTest {
         new GUIApp(businessLogic1).init(false).start(stage);
 
     }
-
 
 
     @ParameterizedTest
@@ -147,6 +143,7 @@ public class GUIAppTest {
             softly.assertThat(employeeCaptor.getValue().roles).isEqualTo(ElonMusk.roles);
         });
     }
+
     @Test
     @Order(2)
     void testAddEmployeeWithTwoRoles(FxRobot robot) {
@@ -505,23 +502,148 @@ public class GUIAppTest {
         });
     }
 
-//    @ParameterizedTest
-//    @CsvSource({})
-//    @Order(7)
-//    void testNavigationBetweenMenus (){}
+    @Test
+    @Order(7)
+    void testAddEmployeeWithMenuNavigation(FxRobot robot) {
 
-//    @Test
-//    @Order(8)
-//    void testLogInWithoutPassword(FxRobot robot){
+        List<EmployeeRole> roles = new ArrayList<>();
+        roles.add(EmployeeRole.AGENT);
+        roles.add(EmployeeRole.MANAGER);
+
+        Employee ElonMusk = new Employee("Elon", "Musk", roles, "password123");
+
+        when(employeeManager.insert(any()))
+                .thenReturn(ElonMusk);
+
+        ArgumentCaptor<Employee> employeeCaptor = ArgumentCaptor.forClass(Employee.class);
+
+        robot
+                .clickOn("#loginInputUsername")
+                .write("Elon")
+                .clickOn("#loginInputPassword")
+                .write("Musk")
+                .clickOn("#loginSubmitButton");
+
+        switch ("gui.ClientController") {
+            case "gui.ClientController" -> {
+            }
+        }
+        robot.clickOn("#backToLogInButton");
+        switch ("gui.LoginController") {
+            case "gui.LoginController" -> {
+            }
+        }
+        robot
+                .clickOn("#loginInputUsername")
+                .write("Elon")
+                .clickOn("#loginInputPassword")
+                .write("Musk")
+                .clickOn("#loginSubmitButton");
+
+        switch ("gui.ClientController") {
+            case "gui.ClientController" -> {
+            }
+        }
+
+
+//        robot.clickOn("#toSearchTripsButton");
 //
-//
-//        robot.clickOn("#loginSubmitButton");
-//
-//        assertSoftly(softly -> {
-//            softly.assertThat();
-//        });
-//
-//    }
+//        switch ("gui.CreateBookingController") {
+//            case "gui.CreateBookingController" -> {
+//            }
+//        }
+
+
+        robot.clickOn("#toEmployeeManagerButton");
+
+        switch ("gui.EmployeeManagerMenuController") {
+            case "gui.EmployeeManagerMenuController" -> {
+            }
+        }
+
+        robot.clickOn("#secondaryButton");
+
+        switch ("gui.ClientController") {
+            case "gui.ClientController" -> {
+            }
+        }
+
+        robot.clickOn("#toEmployeeManagerButton");
+
+        switch ("gui.EmployeeManagerMenuController") {
+            case "gui.EmployeeManagerMenuController" -> {
+            }
+        }
+
+
+        robot.clickOn("#createAccountButton");
+
+        switch ("gui.EmployeeController") {
+            case "gui.EmployeeController" -> {
+            }
+        }
+
+        robot.clickOn("#secondaryButton");
+
+        switch ("gui.EmployeeManagerMenuController") {
+            case "gui.EmployeeManagerMenuController" -> {
+            }
+        }
+
+        robot.clickOn("#createAccountButton");
+
+        switch ("gui.EmployeeController") {
+            case "gui.EmployeeController" -> {
+            }
+        }
+
+
+        robot
+                .clickOn("#inputFirstName")
+                .write(ElonMusk.firstname)
+                .clickOn("#inputLastName")
+                .write(ElonMusk.lastname)
+                .clickOn("#inputPassword")
+                .write(ElonMusk.password)
+                .clickOn("#inputCheckBoxRoleAgent")
+                .clickOn("#inputCheckBoxRoleManager");
+        // .clickOn("#createButton");
+
+        robot.clickOn("#secondaryButton");
+
+        switch ("gui.EmployeeManagerMenuController") {
+            case "gui.EmployeeManagerMenuController" -> {
+            }
+        }
+
+        robot.clickOn("#createAccountButton");
+
+        switch ("gui.EmployeeController") {
+            case "gui.EmployeeController" -> {
+            }
+        }
+
+        robot
+                .clickOn("#inputFirstName")
+                .write(ElonMusk.firstname)
+                .clickOn("#inputLastName")
+                .write(ElonMusk.lastname)
+                .clickOn("#inputPassword")
+                .write(ElonMusk.password)
+                .clickOn("#inputCheckBoxRoleAgent")
+                .clickOn("#inputCheckBoxRoleManager")
+                .clickOn("#createButton");
+
+
+        verify(employeeManager).insert(employeeCaptor.capture());
+
+        assertSoftly(softly -> {
+            softly.assertThat(employeeCaptor.getValue().firstname).isEqualTo(ElonMusk.firstname);
+            softly.assertThat(employeeCaptor.getValue().lastname).isEqualTo(ElonMusk.lastname);
+            softly.assertThat(employeeCaptor.getValue().password).isEqualTo(ElonMusk.password);
+            softly.assertThat(employeeCaptor.getValue().roles).isEqualTo(ElonMusk.roles);
+        });
+    }
 
 }
 
