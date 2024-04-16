@@ -13,7 +13,7 @@ public class RouteManager {
 
     private static final double EARTH_RADIUS = 6371;
     ArrayList<Route> allRoutes = new ArrayList<>();
-    ArrayList<Route> disctinctRoutes;
+    ArrayList<Route> disctinctRoutes = new ArrayList<>();
 
     private final BusinessLogic businessLogic;
     private final RouteService routeService;
@@ -64,6 +64,10 @@ public class RouteManager {
 
         }
 
+    }
+
+    public ArrayList<Route> getDistinctRoutes() {
+        return this.disctinctRoutes;
     }
 
 
