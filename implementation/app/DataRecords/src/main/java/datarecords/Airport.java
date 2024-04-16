@@ -27,6 +27,15 @@ public class Airport {
         this.longitude = 0.0;
     }
 
+    //for distance testing purposes
+    public Airport(String name, double lat, double lon) {
+        this.name = name;
+        this.iata = null;
+        this.country = null;
+        this.latitude = lat;
+        this.longitude = lon;
+    }
+
     @Override
     public String toString() {
         return "Airport{" +
