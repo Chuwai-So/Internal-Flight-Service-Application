@@ -2,6 +2,7 @@ package gui;
 
 
 import businesslogic.FlightManager;
+import datarecords.Airport;
 import datarecords.Employee;
 import datarecords.Route;
 import datarecords.Trip;
@@ -12,6 +13,7 @@ import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.Pane;
 
+import java.time.Duration;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Date;
@@ -56,13 +58,10 @@ public class CreateBookingController {
 
     @FXML
     public void initialize() {
-        tripNumberColumn.setCellValueFactory(new PropertyValueFactory<>("tripNumber"));
+        tripNumberColumn.setCellValueFactory(new PropertyValueFactory<>("id"));
         flightsColumn.setCellValueFactory(new PropertyValueFactory<>("flights"));
-        priceColumn.setCellValueFactory(new PropertyValueFactory<>("price"));
-        durationColumn.setCellValueFactory(new PropertyValueFactory<>("duration"));
-
-        tripObservableList.addAll(new Trip(null), new Trip(null));
-        tripTableView.setItems(tripObservableList);
+        priceColumn.setCellValueFactory(new PropertyValueFactory<>("totalTripPrice"));
+        durationColumn.setCellValueFactory(new PropertyValueFactory<>("totalTripDuration"));
 
         inputMaxStops.getItems().addAll(List.of(1,2,3,4,5));
         initializeAirportSelection();
@@ -70,13 +69,15 @@ public class CreateBookingController {
         String[] autoComplete = {"Hello", "Welcome"};
         //TextFields.bindAutoCompletion(inputDepartureTextField, autoComplete);
     }
-
-    @FXML
+     @FXML
     private void handleSearchButton() {
         if (!inputDepartureTextField.getText().isBlank()) {
             if (!inputDestinationTextField.getText().isBlank()) {
                 if (dateDatePicker.getValue() != null) {
                     selectTripButton.setDisable(false);
+                    tripObservableList.addAll(flightManager.getFiveBestFlightPlans(
+                            new Airport(inputDepartureTextField.getText()), new Airport(inputDestinationTextField.getText()), inputMaxStops.getValue(), dateDatePicker.getValue()));
+                    tripTableView.setItems(tripObservableList);
                 } else {
                     System.out.println("Please choose a date!");
                 }
