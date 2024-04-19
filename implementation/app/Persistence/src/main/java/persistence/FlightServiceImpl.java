@@ -48,7 +48,7 @@ public class FlightServiceImpl implements FlightService {
     @Override
     public List<Flight> getSpecificFlight(Route route, ZonedDateTime start, ZonedDateTime latestStart) {
         List<Flight> flights = getFlights();
-        flights.stream().filter(e -> e.route.equals(route) && e.start.isBefore(latestStart) && e.start.isAfter(start));
-        return null;
+        flights = flights.stream().filter(e -> e.route.equals(route) && e.start.isBefore(latestStart) && e.start.isAfter(start)).toList();
+        return flights;
     }
 }
