@@ -1,4 +1,4 @@
-CREATE OR REPLACE FUNCTION ais.get_roles_for_user(username TEXT)
+CREATE OR REPLACE FUNCTION ais.roles_for_user(username TEXT)
 RETURNS TABLE(rolename TEXT) AS
 $$
 BEGIN
@@ -17,6 +17,22 @@ END;
 $$
 LANGUAGE plpgsql;
 
+CREATE OR REPLACE FUNCTION ais.roles_for_users()
+RETURNS TABLE(username TEXT, rolename TEXT) AS
+$$
+DECLARE
+user_record RECORD;
+BEGIN
+FOR user_record IN SELECT rolname FROM pg_roles WHERE STARTS_WITH(rolname, 'employee_')
+    LOOP
+        RETURN QUERY
+        SELECT user_record.rolname::text, roles.rolename
+        FROM ais.roles_for_user(user_record.rolname) AS roles;
+    END LOOP;
+END;
+$$
+LANGUAGE plpgsql;
+
 CREATE USER employee_1 WITH PASSWORD 'employee_1';
 GRANT ais_agent TO employee_1;
 INSERT INTO ais.employees (id, firstname, lastname) VALUES (1, 'Employee', '1');
@@ -30,5 +46,5 @@ GRANT ais_manager TO employee_3;
 INSERT INTO ais.employees (id, firstname, lastname) VALUES (3, 'Employee', '3');
 
 CREATE USER employee_4 WITH PASSWORD 'employee_4';
-GRANT ais_admin TO employee_4;
+GRANT ais_admin, ais_manager, ais_sales, ais_agent TO employee_4;
 INSERT INTO ais.employees (id, firstname, lastname) VALUES (4, 'Employee', '4');
