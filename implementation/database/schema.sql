@@ -209,7 +209,7 @@ create table if not exists ais.extras
 alter table ais.extras
     owner to postgres;
 
-acreate table if not exists ais.tickets
+create table if not exists ais.tickets
 (
     id        serial
     constraint tickets_pk
