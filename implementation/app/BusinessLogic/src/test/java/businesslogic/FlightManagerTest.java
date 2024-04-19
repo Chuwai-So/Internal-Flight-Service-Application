@@ -99,21 +99,21 @@ public class FlightManagerTest {
         LocalTime clock23 = LocalTime.of(23, 0, 0);
 
 
-        Flight flight1 = new Flight(1,ZonedDateTime.of(date19, clock6, ZoneId.systemDefault()), ZonedDateTime.of(date19, clock20, ZoneId.systemDefault()), AB);
+        Flight flight1 = new Flight(1, ZonedDateTime.of(date19, clock6, ZoneId.systemDefault()), ZonedDateTime.of(date19, clock20, ZoneId.systemDefault()), AB);
         flights.add(flight1);
-        Flight flight2 = new Flight(2,ZonedDateTime.of(date19, clock12, ZoneId.systemDefault()), ZonedDateTime.of(date20, clock2, ZoneId.systemDefault()), AB);
+        Flight flight2 = new Flight(2, ZonedDateTime.of(date19, clock12, ZoneId.systemDefault()), ZonedDateTime.of(date20, clock2, ZoneId.systemDefault()), AB);
         flights.add(flight2);
-        Flight flight3 = new Flight(3,ZonedDateTime.of(date18, clock6, ZoneId.systemDefault()), ZonedDateTime.of(date19, clock20, ZoneId.systemDefault()), AD);
+        Flight flight3 = new Flight(3, ZonedDateTime.of(date18, clock6, ZoneId.systemDefault()), ZonedDateTime.of(date19, clock20, ZoneId.systemDefault()), AD);
         flights.add(flight3);
-        Flight flight4 = new Flight(4,ZonedDateTime.of(date19, clock6, ZoneId.systemDefault()), ZonedDateTime.of(date20, clock20, ZoneId.systemDefault()), AD);
+        Flight flight4 = new Flight(4, ZonedDateTime.of(date20, clock6, ZoneId.systemDefault()), ZonedDateTime.of(date20, clock20, ZoneId.systemDefault()), AD);
         flights.add(flight4);
-        Flight flight5 = new Flight(5,ZonedDateTime.of(date19, clock7, ZoneId.systemDefault()), ZonedDateTime.of(date19, clock13, ZoneId.systemDefault()), AD);
+        Flight flight5 = new Flight(5, ZonedDateTime.of(date19, clock7, ZoneId.systemDefault()), ZonedDateTime.of(date19, clock13, ZoneId.systemDefault()), AD);
         flights.add(flight5);
-        Flight flight6 = new Flight(6,ZonedDateTime.of(date19, clock14, ZoneId.systemDefault()), ZonedDateTime.of(date19, clock20, ZoneId.systemDefault()), AD);
+        Flight flight6 = new Flight(6, ZonedDateTime.of(date19, clock14, ZoneId.systemDefault()), ZonedDateTime.of(date19, clock20, ZoneId.systemDefault()), AD);
         flights.add(flight6);
-        Flight flight7 = new Flight(7,ZonedDateTime.of(date21, clock6, ZoneId.systemDefault()), ZonedDateTime.of(date19, clock20, ZoneId.systemDefault()), DB);
+        Flight flight7 = new Flight(7, ZonedDateTime.of(date21, clock6, ZoneId.systemDefault()), ZonedDateTime.of(date19, clock20, ZoneId.systemDefault()), DB);
         flights.add(flight7);
-        Flight flight8 = new Flight(8,ZonedDateTime.of(date19, clock21, ZoneId.systemDefault()), ZonedDateTime.of(date20, clock5, ZoneId.systemDefault()), DB);
+        Flight flight8 = new Flight(8, ZonedDateTime.of(date19, clock21, ZoneId.systemDefault()), ZonedDateTime.of(date20, clock5, ZoneId.systemDefault()), DB);
         flights.add(flight8);
 //        Flight flight9 = new Flight(ZonedDateTime.of(date19, clock5, ZoneId.systemDefault()), ZonedDateTime.of(date19, clock7, ZoneId.systemDefault()), AC);
 //        flights.add(flight9);
