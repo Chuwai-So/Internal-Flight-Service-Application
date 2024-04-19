@@ -100,8 +100,7 @@ create table if not exists ais.clients
     constraint clients_pk
     primary key,
     firstname text,
-    lastname  text,
-    birthdate date
+    lastname  text
 );
 
 alter table ais.clients
@@ -113,8 +112,7 @@ create table if not exists ais.employees
     constraint employees_pk
     primary key,
     firstname text,
-    lastname  text,
-    birthdate date
+    lastname  text
 );
 
 alter table ais.employees
@@ -211,7 +209,7 @@ create table if not exists ais.extras
 alter table ais.extras
     owner to postgres;
 
-create table if not exists ais.tickets
+acreate table if not exists ais.tickets
 (
     id        serial
     constraint tickets_pk
