@@ -24,6 +24,10 @@ public class RouteTrips {
 
     }
 
+    public Route get(int index) {
+        return routes.get(index);
+    }
+
     public void addRoutes(Route route) {
 
         routes.add(route);

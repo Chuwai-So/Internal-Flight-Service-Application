@@ -28,4 +28,21 @@ public class Flight {
         this.aircraft = aircraft;
         this.duration = Duration.between(start.toLocalDateTime(), end.toLocalDateTime());
     }
+
+    public Flight(ZonedDateTime start, ZonedDateTime end, Route route) {
+        this.start = start;
+        this.end = end;
+        this.route = route;
+        this.duration = Duration.between(start.toLocalDateTime(), end.toLocalDateTime());
+        this.aircraft = null;
+    }
+
+    @Override
+    public String toString() {
+        return "Flight{" +
+                "start=" + start +
+                ", end=" + end +
+                ", route=" + route +
+                '}';
+    }
 }

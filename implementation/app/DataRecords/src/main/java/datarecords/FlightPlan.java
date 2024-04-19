@@ -22,4 +22,11 @@ public class FlightPlan {
     public int getSize() {
         return list.size();
     }
+
+    @Override
+    public String toString() {
+        return "FlightPlan{" +
+                "list=" + list +
+                '}';
+    }
 }

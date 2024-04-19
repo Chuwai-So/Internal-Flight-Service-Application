@@ -32,6 +32,14 @@ public class Route {
         this.airline = null;
     }
 
+    public Route(Airport source, Airport destination) {
+        this.id = null;
+        this.source = source;
+        this.destination = destination;
+        this.codeshare = false;
+        this.airline = null;
+    }
+
 
 
     @Override
