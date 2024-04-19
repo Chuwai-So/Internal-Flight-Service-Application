@@ -1,8 +1,10 @@
 package gui;
 
 
+import businesslogic.FlightManager;
 import datarecords.Employee;
 import datarecords.Route;
+import datarecords.Trip;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
@@ -10,6 +12,7 @@ import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.Pane;
 
+import java.time.Duration;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Date;
@@ -23,26 +26,20 @@ public class CreateBookingController {
 
     private final Supplier<SceneManager> sceneManagerSupplier;
 
-    @FXML private Pane rootPane;
-    @FXML private Label titleLabel;
-    @FXML private TableView<?> tripTableView;
+    private final FlightManager flightManager;
 
-    @FXML private TableColumn<Route, String> airlineColumn;
-    @FXML private TableColumn<Route, String> departureColumn;
-    @FXML private TableColumn<Route, String> destinationColumn;
+    @FXML private TableView<Trip> tripTableView;
+    @FXML private TableColumn<Route, String> tripNumberColumn;
+    @FXML private TableColumn<Route, String> flightsColumn;
     @FXML private TableColumn<Route, String> priceColumn;
-    @FXML private TableColumn<Route, String> departureTimeColumn;
-    @FXML private TableColumn<Route, Date> dateColumn;
     @FXML private TableColumn<Route, String> durationColumn;
 
-    ObservableList<Employee> TripObservableList = FXCollections.observableArrayList();
+    ObservableList<Trip> tripObservableList = FXCollections.observableArrayList();
 
     @FXML private TextField inputDepartureTextField;
     @FXML private TextField inputDestinationTextField;
     @FXML private DatePicker dateDatePicker;
 
-    @FXML private Button searchButton;
-    @FXML private Button backToMenuButton;
     @FXML private Button selectTripButton;
     @FXML private ComboBox<Integer> inputMaxStops;
 
@@ -60,7 +57,13 @@ public class CreateBookingController {
 
     @FXML
     public void initialize() {
-        airlineColumn.setCellValueFactory(new PropertyValueFactory<>("airline"));
+        tripNumberColumn.setCellValueFactory(new PropertyValueFactory<>("id"));
+        flightsColumn.setCellValueFactory(new PropertyValueFactory<>("flights"));
+        priceColumn.setCellValueFactory(new PropertyValueFactory<>("totalTripPrice"));
+        durationColumn.setCellValueFactory(new PropertyValueFactory<>("totalTripDuration"));
+
+        tripObservableList.addAll(new Trip(1, 20.00, Duration.ofHours(2), null));
+        tripTableView.setItems(tripObservableList);
 
         inputMaxStops.getItems().addAll(List.of(1,2,3,4,5));
         initializeAirportSelection();
@@ -121,8 +124,9 @@ public class CreateBookingController {
         sceneManagerSupplier.get().changeScene("customerView");
     }
 
-    public CreateBookingController(Supplier<SceneManager> sceneManagerSupplier) {
+    public CreateBookingController(Supplier<SceneManager> sceneManagerSupplier, FlightManager flightManager) {
         this.sceneManagerSupplier = sceneManagerSupplier;
+        this.flightManager = flightManager;
     }
 
     private void initializeAirportSelection() {
