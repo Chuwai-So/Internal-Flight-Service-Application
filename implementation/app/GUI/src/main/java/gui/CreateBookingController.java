@@ -69,8 +69,7 @@ public class CreateBookingController {
         String[] autoComplete = {"Hello", "Welcome"};
         //TextFields.bindAutoCompletion(inputDepartureTextField, autoComplete);
     }
-
-    @FXML
+     @FXML
     private void handleSearchButton() {
         if (!inputDepartureTextField.getText().isBlank()) {
             if (!inputDestinationTextField.getText().isBlank()) {

@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.chart.CategoryAxis?>
+<?import javafx.scene.chart.LineChart?>
+<?import javafx.scene.chart.NumberAxis?>
+<?import javafx.scene.chart.PieChart?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.layout.AnchorPane?>
+
+<TabPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" tabClosingPolicy="UNAVAILABLE" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"  fx:controller="gui.DashboardController">
+  <tabs>
+    <Tab text="Untitled Tab 1">
+         <content>
+            <AnchorPane prefHeight="200.0" prefWidth="200.0" />
+         </content></Tab>
+    <Tab text="Untitled Tab 2">
+         <content>
+            <AnchorPane prefHeight="336.0" prefWidth="588.0">
+               <children>
+                  <LineChart fx:id="salesLineChart" prefHeight="332.0" prefWidth="600.0" title="Sales Volume">
+                    <xAxis>
+                      <CategoryAxis side="BOTTOM" />
+                    </xAxis>
+                    <yAxis>
+                      <NumberAxis side="LEFT" />
+                    </yAxis>
+                  </LineChart>
+                  <DatePicker fx:id="dashboardStart" layoutX="42.0" layoutY="320.0" promptText="Select Start " />
+                  <DatePicker fx:id="dashboardEnd" layoutX="400.0" layoutY="320.0" promptText="Select End" />
+               </children>
+            </AnchorPane>
+         </content></Tab>
+      <Tab text="Untitled Tab">
+         <content>
+            <AnchorPane prefHeight="200.0" prefWidth="200.0">
+               <children>
+                  <PieChart />
+               </children>
+            </AnchorPane>
+         </content>
+      </Tab>
+  </tabs>
+</TabPane>
