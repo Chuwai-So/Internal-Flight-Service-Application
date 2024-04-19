@@ -9,7 +9,6 @@ import persistence.FlightService;
 import java.time.LocalDate;
 import java.time.ZoneId;
 import java.time.ZonedDateTime;
-import java.time.chrono.ChronoZonedDateTime;
 import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.List;
@@ -55,7 +54,7 @@ public class FlightManager {
     }
 
 
-    public ArrayList<FlightPlan> getFiveBestFlightPlans(Airport from, Airport to, int maxStops, LocalDate date) {
+    public ArrayList<FlightPlan> getFiveBestFlightPlans(Airport from, Airport to, int maxStops, LocalDate date, int maxOverlayHours) {
 
         // get RouteTrips from the Route manager
 
@@ -66,35 +65,59 @@ public class FlightManager {
         ArrayList<RouteTrips> fiveBestRouteTrips = businessLogic.getRouteManager().getFiveBest(from, to, maxStops);
         ArrayList<FlightPlan> finalResult = new ArrayList<>();
 
-        for(RouteTrips trip : fiveBestRouteTrips) {
-//            //Direct FLight
-//            if (trip.getSize() == 1) {
-//                trip.stream().forEach(r -> {
-//                    List<Flight> flights = flightService.getSpecificFlight(r,beginOfDate, endOfDate);
-//                    for(Flight directtFlight : flights) {
-//                        FlightPlan flightPlan = new FlightPlan(directtFlight);
-//                        finalResult.add(flightPlan);
-//                    }
-//                });
-//            }
-//            trip.stream().forEach(r -> {
-//                        List<Flight> flights = flightService.getSpecificFlight(r,beginOfDate, endOfDate);
-//                        for(Flight directtFlight : flights) {
-//                            FlightPlan flightPlan = new FlightPlan(directtFlight);
-//                        }
+        for (RouteTrips routeTrip : fiveBestRouteTrips) {
 
+            List<Flight> flightsPossible = flightService.getSpecificFlight(routeTrip.getFirstRoute(), beginOfDate, endOfDate);
 
+            for (Flight flight : flightsPossible) {
 
+                FlightPlan flightPlan = new FlightPlan(flight);
 
+                if (routeTrip.getSize() == 1) {
 
+                    finalResult.add(flightPlan);
+
+                } else {
+
+                    RouteTrips newTrip = new RouteTrips(routeTrip);
+                    newTrip.removeFirst();
+
+                    ZonedDateTime beginn = flight.end.plusHours(1);
+                    ZonedDateTime end = flight.end.plusHours(maxOverlayHours);
+
+                    getFiveBestFlightPlansRecursive(flightPlan, finalResult, newTrip, beginn, end, maxOverlayHours);
+
+                }
+            }
         }
-
-
-
-
         //for now
-        return null;
+        return finalResult;
+    }
 
+    public void getFiveBestFlightPlansRecursive(FlightPlan flightPlan, ArrayList<FlightPlan> finalResult, RouteTrips consideredTrip, ZonedDateTime beginn, ZonedDateTime end, int maxOverlayHours) {
+
+        List<Flight> flightsPossible = flightService.getSpecificFlight(consideredTrip.getFirstRoute(), beginn, end);
+
+        for (Flight flight : flightsPossible) {
+
+            flightPlan.add(flight);
+
+            if (consideredTrip.getSize() == 1) {
+
+                finalResult.add(flightPlan);
+
+            } else {
+
+                RouteTrips newTrip = new RouteTrips(consideredTrip);
+                newTrip.removeFirst();
+
+                ZonedDateTime newBeginn = flight.end.plusHours(1);
+                ZonedDateTime newEnd = flight.end.plusHours(maxOverlayHours);
+
+                getFiveBestFlightPlansRecursive(flightPlan, finalResult, newTrip, newBeginn, newEnd, maxOverlayHours);
+
+            }
+        }
     }
 
 
