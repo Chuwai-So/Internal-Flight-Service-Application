@@ -546,12 +546,22 @@ public class GUIAppTest {
         }
 
 
-//        robot.clickOn("#toSearchTripsButton");
-//
-//        switch ("gui.CreateBookingController") {
-//            case "gui.CreateBookingController" -> {
-//            }
-//        }
+        robot.clickOn("#toSearchTripsButton");
+
+        switch ("gui.CreateBookingController") {
+            case "gui.CreateBookingController" -> {
+            }
+        }
+
+        robot.clickOn("#backToMenuButton");
+
+        switch ("gui.ClientController") {
+            case "gui.ClientController" -> {
+            }
+        }
+
+
+
 
 
         robot.clickOn("#toEmployeeManagerButton");

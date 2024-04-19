@@ -66,7 +66,7 @@ public class CreateBookingController {
         initializeAirportSelection();
 
         String[] autoComplete = {"Hello", "Welcome"};
-        TextFields.bindAutoCompletion(inputDepartureTextField, autoComplete);
+        //TextFields.bindAutoCompletion(inputDepartureTextField, autoComplete);
     }
 
     @FXML
