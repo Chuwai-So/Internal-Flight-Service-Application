@@ -1,5 +1,5 @@
 CREATE OR REPLACE FUNCTION ais.roles_for_user(username TEXT)
-RETURNS TABLE(rolename TEXT) AS
+RETURNS TABLE(role TEXT) AS
 $$
 BEGIN
 RETURN QUERY
@@ -12,13 +12,13 @@ RETURN QUERY
         FROM   roles_for_user
         JOIN   pg_auth_members ON pg_auth_members.member = roles_for_user.oid
     )
-SELECT REPLACE(LOWER(oid::regrole::text), 'ais_', '') AS rolename FROM roles_for_user WHERE LOWER(oid::regrole::text) != LOWER(username);
+SELECT REPLACE(LOWER(oid::regrole::text), 'ais_', '') AS role FROM roles_for_user WHERE LOWER(oid::regrole::text) != LOWER(username);
 END;
 $$
 LANGUAGE plpgsql;
 
 CREATE OR REPLACE FUNCTION ais.roles_for_users()
-RETURNS TABLE(username TEXT, rolename TEXT) AS
+RETURNS TABLE(username TEXT, role TEXT) AS
 $$
 DECLARE
 user_record RECORD;
@@ -26,15 +26,15 @@ BEGIN
 FOR user_record IN SELECT rolname FROM pg_roles WHERE STARTS_WITH(rolname, 'employee_')
     LOOP
         RETURN QUERY
-        SELECT user_record.rolname::text, roles.rolename
-        FROM ais.roles_for_user(user_record.rolname) AS roles;
-    END LOOP;
+SELECT user_record.rolname::text, roles.role
+FROM ais.roles_for_user(user_record.rolname) AS roles;
+END LOOP;
 END;
 $$
 LANGUAGE plpgsql;
 
 CREATE OR REPLACE FUNCTION ais.roles_for_employee(id INT)
-RETURNS TABLE(rolename TEXT) AS
+RETURNS TABLE(role TEXT) AS
 $$
 BEGIN
 RETURN QUERY
@@ -47,13 +47,13 @@ RETURN QUERY
         FROM   roles_for_user
         JOIN   pg_auth_members ON pg_auth_members.member = roles_for_user.oid
     )
-SELECT REPLACE(LOWER(oid::regrole::text), 'ais_', '') AS rolename FROM roles_for_user WHERE LOWER(oid::regrole::text) != LOWER(username);
+SELECT REPLACE(LOWER(oid::regrole::text), 'ais_', '') AS role FROM roles_for_user WHERE LOWER(oid::regrole::text) != LOWER('employee_' || id);
 END;
 $$
 LANGUAGE plpgsql;
 
-CREATE OR REPLACE FUNCTION ais.roles_for_users()
-RETURNS TABLE(employee INT, rolename TEXT) AS
+CREATE OR REPLACE FUNCTION ais.roles_for_employees()
+RETURNS TABLE(employee INT, role TEXT) AS
 $$
 DECLARE
 user_record RECORD;
@@ -61,7 +61,7 @@ BEGIN
 FOR user_record IN SELECT rolname FROM pg_roles WHERE STARTS_WITH(rolname, 'employee_')
     LOOP
         RETURN QUERY
-SELECT REPLACE(user_record.rolname::text, 'employee_', '')::int, roles.rolename
+SELECT REPLACE(user_record.rolname::text, 'employee_', '')::int, roles.role
 FROM ais.roles_for_user(user_record.rolname) AS roles;
 END LOOP;
 END;
