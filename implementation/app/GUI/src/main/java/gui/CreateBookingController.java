@@ -2,6 +2,7 @@ package gui;
 
 
 import businesslogic.FlightManager;
+import datarecords.Airport;
 import datarecords.Employee;
 import datarecords.Route;
 import datarecords.Trip;
@@ -62,9 +63,6 @@ public class CreateBookingController {
         priceColumn.setCellValueFactory(new PropertyValueFactory<>("totalTripPrice"));
         durationColumn.setCellValueFactory(new PropertyValueFactory<>("totalTripDuration"));
 
-        tripObservableList.addAll(new Trip(1, 20.00, Duration.ofHours(2), null));
-        tripTableView.setItems(tripObservableList);
-
         inputMaxStops.getItems().addAll(List.of(1,2,3,4,5));
         initializeAirportSelection();
 
@@ -78,6 +76,9 @@ public class CreateBookingController {
             if (!inputDestinationTextField.getText().isBlank()) {
                 if (dateDatePicker.getValue() != null) {
                     selectTripButton.setDisable(false);
+                    tripObservableList.addAll(flightManager.getFiveBestFlightPlans(
+                            new Airport(inputDepartureTextField.getText()), new Airport(inputDestinationTextField.getText()), inputMaxStops.getValue(), dateDatePicker.getValue()));
+                    tripTableView.setItems(tripObservableList);
                 } else {
                     System.out.println("Please choose a date!");
                 }
