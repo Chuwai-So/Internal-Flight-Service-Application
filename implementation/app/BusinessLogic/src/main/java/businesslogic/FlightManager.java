@@ -7,8 +7,12 @@ import datarecords.RouteTrips;
 import persistence.FlightService;
 
 import java.time.LocalDate;
+import java.time.ZoneId;
+import java.time.ZonedDateTime;
+import java.time.chrono.ChronoZonedDateTime;
 import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
+import java.util.List;
 
 // For the moment this is only for direct fllight!!!!
 public class FlightManager {
@@ -51,10 +55,42 @@ public class FlightManager {
     }
 
 
-    public ArrayList<FlightPlan> getFiveBestFlightPlans(Airport from, Airport to, int maxStops) {
+    public ArrayList<FlightPlan> getFiveBestFlightPlans(Airport from, Airport to, int maxStops, LocalDate date) {
 
         // get RouteTrips from the Route manager
-        ArrayList<RouteTrips> fiveBest = businessLogic.getRouteManager().getFiveBest(from, to, maxStops);
+
+        ZonedDateTime beginOfDate = date.atStartOfDay(ZoneId.systemDefault());
+        ZonedDateTime endOfDate = beginOfDate.plusDays(1);
+
+
+        ArrayList<RouteTrips> fiveBestRouteTrips = businessLogic.getRouteManager().getFiveBest(from, to, maxStops);
+        ArrayList<FlightPlan> finalResult = new ArrayList<>();
+
+        for(RouteTrips trip : fiveBestRouteTrips) {
+//            //Direct FLight
+//            if (trip.getSize() == 1) {
+//                trip.stream().forEach(r -> {
+//                    List<Flight> flights = flightService.getSpecificFlight(r,beginOfDate, endOfDate);
+//                    for(Flight directtFlight : flights) {
+//                        FlightPlan flightPlan = new FlightPlan(directtFlight);
+//                        finalResult.add(flightPlan);
+//                    }
+//                });
+//            }
+//            trip.stream().forEach(r -> {
+//                        List<Flight> flights = flightService.getSpecificFlight(r,beginOfDate, endOfDate);
+//                        for(Flight directtFlight : flights) {
+//                            FlightPlan flightPlan = new FlightPlan(directtFlight);
+//                        }
+
+
+
+
+
+        }
+
+
+
 
         //for now
         return null;
