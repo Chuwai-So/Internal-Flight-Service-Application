@@ -12,6 +12,7 @@ import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.Pane;
 
+import java.time.Duration;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Date;
@@ -56,12 +57,12 @@ public class CreateBookingController {
 
     @FXML
     public void initialize() {
-        tripNumberColumn.setCellValueFactory(new PropertyValueFactory<>("tripNumber"));
+        tripNumberColumn.setCellValueFactory(new PropertyValueFactory<>("id"));
         flightsColumn.setCellValueFactory(new PropertyValueFactory<>("flights"));
-        priceColumn.setCellValueFactory(new PropertyValueFactory<>("price"));
-        durationColumn.setCellValueFactory(new PropertyValueFactory<>("duration"));
+        priceColumn.setCellValueFactory(new PropertyValueFactory<>("totalTripPrice"));
+        durationColumn.setCellValueFactory(new PropertyValueFactory<>("totalTripDuration"));
 
-        tripObservableList.addAll(new Trip(null), new Trip(null));
+        tripObservableList.addAll(new Trip(1, 20.00, Duration.ofHours(2), null));
         tripTableView.setItems(tripObservableList);
 
         inputMaxStops.getItems().addAll(List.of(1,2,3,4,5));
