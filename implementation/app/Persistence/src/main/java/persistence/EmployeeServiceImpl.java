@@ -42,7 +42,30 @@ public class EmployeeServiceImpl implements EmployeeService {
 
     @Override
     public Employee getById(int id) {
-        return getAll().stream().filter(element -> element.id.equals(id)).findFirst().orElse(null); //Optional.empty()?
+        try {
+            Connection connection = DatabaseProvider.getConnection();
+            String preparedSelectEmployee = "SELECT firstname, lastname FROM ais.employee WHERE id = ?";
+            PreparedStatement selectEmployee = connection.prepareStatement(preparedSelectEmployee);
+            selectEmployee.setInt(1, id);
+            ResultSet resultSetEmployee = selectEmployee.executeQuery();
+
+            String preparedSelectEmployeeRole = "SELECT role FROM ais.roles_for_employees() WHERE employee = ?;";
+            PreparedStatement selectEmployeeRole = connection.prepareStatement(preparedSelectEmployeeRole);
+            selectEmployeeRole.setInt(1, id);
+            ResultSet resultSetRoles = selectEmployeeRole.executeQuery();
+            ArrayList<EmployeeRole> employeeRolesList = new ArrayList<EmployeeRole>();
+
+            while (resultSetRoles.next()) {
+                employeeRolesList.add(EmployeeRole.valueOf(resultSetRoles.getString(0)));
+            }
+            
+            return new Employee(id, resultSetEmployee.getString(0), resultSetEmployee.getString(1), employeeRolesList);
+
+        } catch (PersistenceDatabaseConnectionException e) {
+            return null;
+        } catch (SQLException e) {
+            return null;
+        }
     }
 
     @Override
