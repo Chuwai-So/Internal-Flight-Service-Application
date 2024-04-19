@@ -4,10 +4,7 @@ import datarecords.Aircraft;
 import datarecords.Flight;
 import datarecords.Route;
 
-import java.sql.Connection;
-import java.sql.ResultSet;
-import java.sql.SQLException;
-import java.sql.Statement;
+import java.sql.*;
 import java.time.ZonedDateTime;
 import java.util.ArrayList;
 import java.util.List;
@@ -20,20 +17,25 @@ public class FlightServiceImpl implements FlightService {
     }
 
     @Override
-    public List<Flight> getFlights() {
-        String selectFlights = "SELECT id, start, \"end\", route, aircraft FROM ais.employee";
+    public List<Flight> getSpecificFlight(Route route, ZonedDateTime start, ZonedDateTime latestStart) {
+
+
         List<Aircraft> aircrafts = persistence.getAircraftService().getAircrafts();
         List<Route> routes = persistence.getRouteService().getRoutes();
 
         try {
             Connection connection = DatabaseProvider.getConnection();
-            Statement statement = connection.createStatement();
+            String preparedSelectFlights = "SELECT id, start, \"end\", route, aircraft FROM ais.employee " +
+                    "WHERE route = ? AND start >= ? AND start <= ?";
+            PreparedStatement selectFlights = connection.prepareStatement(preparedSelectFlights);
+            selectFlights.setInt(1, route.id);
+            selectFlights.setTimestamp(2, Timestamp.from(start.toInstant()));
+            selectFlights.setTimestamp(3, Timestamp.from(latestStart.toInstant()));
             List<Flight> flights = new ArrayList<>();
-            ResultSet resultSet = statement.executeQuery(selectFlights);
+            ResultSet resultSet = selectFlights.executeQuery();
             while (resultSet.next()) {
                 int routeId = resultSet.getInt(4);
                 String aircraftModel = resultSet.getString(5);
-                Route route = routes.stream().filter((e) -> e.id.equals(routeId)).findFirst().orElse(null);
                 Aircraft aircraft = aircrafts.stream().filter((e) -> e.model.equals(aircraftModel)).findFirst().orElse(null);
                 flights.add(new Flight(resultSet.getInt(0), ZonedDateTime.parse(resultSet.getString(1)), ZonedDateTime.parse(resultSet.getString(2)), route, aircraft));
             }
@@ -43,12 +45,5 @@ public class FlightServiceImpl implements FlightService {
         } catch (SQLException e) {
             return null;
         }
-    }
-
-    @Override
-    public List<Flight> getSpecificFlight(Route route, ZonedDateTime start, ZonedDateTime latestStart) {
-        List<Flight> flights = getFlights();
-        flights = flights.stream().filter(e -> e.route.equals(route) && e.start.isBefore(latestStart) && e.start.isAfter(start)).toList();
-        return flights;
     }
 }
