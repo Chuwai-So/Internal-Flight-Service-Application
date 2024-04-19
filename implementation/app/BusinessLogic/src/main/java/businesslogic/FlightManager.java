@@ -1,6 +1,9 @@
 package businesslogic;
 
-import datarecords.*;
+import datarecords.Airport;
+import datarecords.Flight;
+import datarecords.FlightPlan;
+import datarecords.RouteTrips;
 import persistence.FlightService;
 
 import java.time.LocalDate;
@@ -51,21 +54,16 @@ public class FlightManager {
     }
 
 
-
     public ArrayList<FlightPlan> getFiveBestFlightPlans(Airport from, Airport to, int maxStops, LocalDate date, int maxOverlayHours) {
-
 
         ZonedDateTime beginOfDate = date.atStartOfDay(ZoneId.systemDefault());
         ZonedDateTime endOfDate = beginOfDate.plusDays(1);
         ArrayList<RouteTrips> fiveBestRouteTrips = businessLogic.getRouteManager().getFiveBest(from, to, maxStops);
         ArrayList<FlightPlan> finalResult = new ArrayList<>();
 
-
         for (RouteTrips routeTrip : fiveBestRouteTrips) {
 
             List<Flight> flightsPossible = flightService.getSpecificFlight(routeTrip.getFirstRoute(), beginOfDate, endOfDate);
-
-
 
             for (Flight flight : flightsPossible) {
 
@@ -122,7 +120,7 @@ public class FlightManager {
         int stops = trip.getSize();
 
         for (int i = 0; i < stops; i++) {
-            List<Flight> result = flightService.getSpecificFlight(trip.get(i),earlyStart.plusHours(1), lateStart.plusHours(layover));
+            List<Flight> result = flightService.getSpecificFlight(trip.get(i), earlyStart.plusHours(1), lateStart.plusHours(layover));
         }
         return null;
     }
