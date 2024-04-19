@@ -135,6 +135,7 @@ public class RouteManager {
 
 
     public ArrayList<RouteTrips> getFiveBest(Airport source, Airport end, int maxStops) {
+
         ArrayList<RouteTrips> allTargetRouteTrips = this.searchRoutes(source, end, maxStops);
         ArrayList<RouteTrips> result = new ArrayList<>();
         allTargetRouteTrips.sort(Comparator.comparingDouble(RouteTrips::sumOfDistances));

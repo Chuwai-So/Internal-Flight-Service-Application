@@ -123,4 +123,34 @@ public class RouteManagerTest {
         assertThat(manager2.getDistinctRoutes().size()).isEqualTo(3);
     }
 
+    @Test
+    public void testSearchRoute() {
+        ArrayList<Route> routes2 = new ArrayList<>();
+        A = new Airport("A");
+        B = new Airport("B");
+        C = new Airport("C");
+        D = new Airport("D");
+        Route route1 = new Route(1, A, B);
+        Route route2 = new Route(2, A, D);
+        Route route3 = new Route(3, D, B);
+
+        routes2.add(route1);
+        routes2.add(route2);
+        routes2.add(route3);
+
+        when(routeService.getRoutes()).thenReturn(routes2);
+
+        RouteManager manager2 = new RouteManager(routeService);
+        manager2.disctinctRoutes = routes2;
+
+        ArrayList<RouteTrips> trips = manager2.searchRoutes(A, B, 1);
+
+        for (RouteTrips routeTrips : trips) {
+
+            System.out.println(routeTrips);
+
+        }
+
+    }
+
 }

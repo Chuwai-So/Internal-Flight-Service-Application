@@ -2,12 +2,9 @@ package businesslogic;
 
 import datarecords.*;
 import org.junit.jupiter.api.BeforeEach;
-
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
-import org.mockito.internal.stubbing.defaultanswers.GloballyConfiguredAnswer;
 import persistence.FlightService;
 import persistence.RouteService;
 
@@ -20,43 +17,29 @@ import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.doReturn;
-import static org.mockito.Mockito.when;
 
 
 public class FlightManagerTest {
 
     FlightManager flightManager;
-
-
-
-
     List<Flight> flights = new ArrayList<>();
-
     Airport A, B, C, D, E;
-
     Route AB, AD, DB, AC, CE, EB;
-
-    RouteTrips trip1, trip2, trip3;
-
-
+    RouteTrips trip1, trip2;
     @Mock
     FlightService flightService;
-
     @Mock
     RouteService routeService;
-
-    @Mock
-    RouteManager routeManager;
-
     @Mock
     BusinessLogic businessLogic;
-
-
+    RouteManager routeManager;
+    ArrayList<Route> routeList;
 
     @BeforeEach
     public void setup() {
         MockitoAnnotations.openMocks(this);
         flightManager = new FlightManager(businessLogic, flightService);
+        routeManager = new RouteManager(businessLogic, routeService);
 
         A = new Airport("A");
         B = new Airport("B");
@@ -64,12 +47,17 @@ public class FlightManagerTest {
         D = new Airport("D");
         E = new Airport("E");
 
-        Route AB = new Route(A, B);
-        Route AD = new Route(A, D);
-        Route DB = new Route(D, B);
-        Route AC = new Route(A, C);
-        Route CE = new Route(C, E);
-        Route EB = new Route(E, B);
+        AB = new Route(A, B);
+        AD = new Route(A, D);
+        DB = new Route(D, B);
+        AC = new Route(A, C);
+        CE = new Route(C, E);
+        EB = new Route(E, B);
+
+        routeList = new ArrayList<>();
+        routeList.add(AB);
+        routeList.add(AD);
+        routeList.add(DB);
 
         trip1 = new RouteTrips(AB);
         trip2 = new RouteTrips(AD);
@@ -79,13 +67,9 @@ public class FlightManagerTest {
         ArrayList<RouteTrips> tripList = new ArrayList<>();
         tripList.add(trip1);
         tripList.add(trip2);
-        tripList.add(trip3);
-
-
-
 
         LocalDate date18 = LocalDate.of(2024, 4, 18);
-        LocalDate date19 = LocalDate.of(2024, 4,19);
+        LocalDate date19 = LocalDate.of(2024, 4, 19);
         LocalDate date20 = LocalDate.of(2024, 4, 20);
         LocalDate date21 = LocalDate.of(2024, 4, 21);
 
@@ -115,22 +99,21 @@ public class FlightManagerTest {
         LocalTime clock23 = LocalTime.of(23, 0, 0);
 
 
-
-        Flight flight1 = new Flight(ZonedDateTime.of(date19, clock6, ZoneId.systemDefault()), ZonedDateTime.of(date19, clock20, ZoneId.systemDefault()), AB);
+        Flight flight1 = new Flight(1, ZonedDateTime.of(date19, clock6, ZoneId.systemDefault()), ZonedDateTime.of(date19, clock20, ZoneId.systemDefault()), AB);
         flights.add(flight1);
-        Flight flight2 = new Flight(ZonedDateTime.of(date19, clock12, ZoneId.systemDefault()), ZonedDateTime.of(date20, clock2, ZoneId.systemDefault()), AB);
+        Flight flight2 = new Flight(2, ZonedDateTime.of(date19, clock12, ZoneId.systemDefault()), ZonedDateTime.of(date20, clock2, ZoneId.systemDefault()), AB);
         flights.add(flight2);
-        Flight flight3 = new Flight(ZonedDateTime.of(date18, clock6, ZoneId.systemDefault()), ZonedDateTime.of(date19, clock20, ZoneId.systemDefault()), AD);
+        Flight flight3 = new Flight(3, ZonedDateTime.of(date18, clock6, ZoneId.systemDefault()), ZonedDateTime.of(date19, clock20, ZoneId.systemDefault()), AD);
         flights.add(flight3);
-        Flight flight4 = new Flight(ZonedDateTime.of(date20, clock6, ZoneId.systemDefault()), ZonedDateTime.of(date19, clock20, ZoneId.systemDefault()), AD);
+        Flight flight4 = new Flight(4, ZonedDateTime.of(date20, clock6, ZoneId.systemDefault()), ZonedDateTime.of(date20, clock20, ZoneId.systemDefault()), AD);
         flights.add(flight4);
-        Flight flight5 = new Flight(ZonedDateTime.of(date19, clock7, ZoneId.systemDefault()), ZonedDateTime.of(date19, clock13, ZoneId.systemDefault()), AD);
+        Flight flight5 = new Flight(5, ZonedDateTime.of(date19, clock7, ZoneId.systemDefault()), ZonedDateTime.of(date19, clock13, ZoneId.systemDefault()), AD);
         flights.add(flight5);
-        Flight flight6 = new Flight(ZonedDateTime.of(date19, clock14, ZoneId.systemDefault()), ZonedDateTime.of(date19, clock20, ZoneId.systemDefault()), AD);
+        Flight flight6 = new Flight(6, ZonedDateTime.of(date19, clock14, ZoneId.systemDefault()), ZonedDateTime.of(date19, clock20, ZoneId.systemDefault()), AD);
         flights.add(flight6);
-        Flight flight7 = new Flight(ZonedDateTime.of(date21, clock6, ZoneId.systemDefault()), ZonedDateTime.of(date19, clock20, ZoneId.systemDefault()), DB);
+        Flight flight7 = new Flight(7, ZonedDateTime.of(date21, clock6, ZoneId.systemDefault()), ZonedDateTime.of(date19, clock20, ZoneId.systemDefault()), DB);
         flights.add(flight7);
-        Flight flight8 = new Flight(ZonedDateTime.of(date19, clock21, ZoneId.systemDefault()), ZonedDateTime.of(date20, clock5, ZoneId.systemDefault()), DB);
+        Flight flight8 = new Flight(8, ZonedDateTime.of(date19, clock21, ZoneId.systemDefault()), ZonedDateTime.of(date20, clock5, ZoneId.systemDefault()), DB);
         flights.add(flight8);
 //        Flight flight9 = new Flight(ZonedDateTime.of(date19, clock5, ZoneId.systemDefault()), ZonedDateTime.of(date19, clock7, ZoneId.systemDefault()), AC);
 //        flights.add(flight9);
@@ -165,19 +148,25 @@ public class FlightManagerTest {
         List<Flight> dbList = new ArrayList<>();
         dbList.add(flight8);
         doReturn(dbList).when(flightService).getSpecificFlight(DB, ZonedDateTime.of(date19, clock14, ZoneId.systemDefault()), ZonedDateTime.of(date19, clock21, ZoneId.systemDefault()));
-        doReturn(abList).when(flightService).getSpecificFlight(AB, ZonedDateTime.of(date19, clock21, ZoneId.systemDefault()), ZonedDateTime.of(date20, clock5, ZoneId.systemDefault()));
+        doReturn(dbList).when(flightService).getSpecificFlight(DB, ZonedDateTime.of(date19, clock21, ZoneId.systemDefault()), ZonedDateTime.of(date20, clock4, ZoneId.systemDefault()));
 
-
-
-
+        doReturn(routeList).when(routeService).getRoutes();
     }
 
     @Test
     public void testSearchFlight() {
+
+        routeManager.refresh();
+        routeManager.disctinctRoutes = routeList;
         LocalDate date = LocalDate.of(2024, 4, 19);
-        flightManager = new FlightManager(businessLogic, flightService);
         ArrayList<FlightPlan> result = flightManager.getFiveBestFlightPlans(A, B, 2, date, 8);
-        System.out.println("hitler");
+
+        for (FlightPlan flightPlan : result) {
+
+            System.out.println(flightPlan);
+
+        }
+
         assertThat(result.size()).isEqualTo(4);
 
     }

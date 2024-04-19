@@ -29,7 +29,8 @@ public class Flight {
         this.duration = Duration.between(start.toLocalDateTime(), end.toLocalDateTime());
     }
 
-    public Flight(ZonedDateTime start, ZonedDateTime end, Route route) {
+    public Flight(int id, ZonedDateTime start, ZonedDateTime end, Route route) {
+        this.id = id;
         this.start = start;
         this.end = end;
         this.route = route;
@@ -39,8 +40,8 @@ public class Flight {
 
     @Override
     public String toString() {
-        return "Flight{" +
-                "start=" + start +
+        return "Flight{" +"id=" + id +
+                " start=" + start +
                 ", end=" + end +
                 ", route=" + route +
                 '}';
