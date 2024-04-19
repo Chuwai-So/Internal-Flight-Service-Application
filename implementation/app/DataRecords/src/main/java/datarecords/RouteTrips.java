@@ -29,6 +29,7 @@ public class RouteTrips {
         routes.add(route);
 
     }
+
     public static double getDistance(Airport source, Airport destination) {
         final int R = 6371;
         double latDistance = Math.toRadians(destination.latitude - source.latitude);
@@ -44,6 +45,7 @@ public class RouteTrips {
     public double calculateDistance(Route route) {
         return getDistance(route.source, route.destination);
     }
+
     public double sumOfDistances() {
         return routes.stream()
                 .mapToDouble(this::calculateDistance)
@@ -65,6 +67,23 @@ public class RouteTrips {
 
         return routes.getLast().destination;
 
+    }
+
+    public Route getFirstRoute() {
+
+        return routes.get(0);
+
+    }
+
+    public ArrayList<Route> getRoutes() {
+
+        return routes;
+
+    }
+
+    public void removeFirst() {
+
+        routes.remove(0);
     }
 
     @Override
