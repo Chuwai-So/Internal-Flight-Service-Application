@@ -6,5 +6,7 @@ public interface BusinessLogic {
 
     EmployeeManager getEmployeeManager();
 
+    FlightManager getFlightManager();
+
     RouteManager getRouteManager();
 }
