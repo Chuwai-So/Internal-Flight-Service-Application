@@ -5,21 +5,32 @@ import datarecords.EmployeeRole;
 
 import java.sql.*;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 
 public class EmployeeServiceImpl implements EmployeeService {
 
     @Override
     public List<Employee> getAll() {
-        String selectEmployees = "SELECT id, firstname, lastname FROM ais.employee";
-        String selectEmployeeRoles = "";
         try {
             Connection connection = DatabaseProvider.getConnection();
             Statement statement = connection.createStatement();
+
+            HashMap<Integer, ArrayList<EmployeeRole>> rolesMap = new HashMap<>();
+            String selectEmployeeRoles = "SELECT employee, role FROM ais.roles_for_employees();";
+            ResultSet resultSetRoles = statement.executeQuery(selectEmployeeRoles);
+            while (resultSetRoles.next()) {
+                if (!rolesMap.containsKey(resultSetRoles.getInt(0))) {
+                    ArrayList<EmployeeRole> employeeRolesList = new ArrayList<EmployeeRole>();
+                    rolesMap.put(resultSetRoles.getInt(0), employeeRolesList);
+                }
+                rolesMap.get(resultSetRoles.getInt(0)).add(EmployeeRole.valueOf(resultSetRoles.getString(1)));
+            }
             List<Employee> employees = new ArrayList<>();
-            ResultSet resultSet = statement.executeQuery(selectEmployees);
-            while (resultSet.next()) {
-                employees.add(new Employee(resultSet.getInt(0), resultSet.getString(1), resultSet.getString(2), null));//getEmployeeRoles   hasRole()
+            String selectEmployees = "SELECT id, firstname, lastname FROM ais.employee";
+            ResultSet resultSetEmployee = statement.executeQuery(selectEmployees);
+            while (resultSetEmployee.next()) {
+                employees.add(new Employee(resultSetEmployee.getInt(0), resultSetEmployee.getString(1), resultSetEmployee.getString(2), rolesMap.get(resultSetEmployee.getInt(0))));
             }
             return employees;
         } catch (PersistenceDatabaseConnectionException e) {
