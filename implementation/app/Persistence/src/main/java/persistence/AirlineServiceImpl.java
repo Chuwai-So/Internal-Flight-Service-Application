@@ -25,14 +25,14 @@ public class AirlineServiceImpl implements AirlineService {
         String airlineQuery = "SELECT iata, icao, name, callsign, country FROM ais.airlines ORDER BY iata";
         try {
             Statement airlineStatement = connection.createStatement();
-            ResultSet resultSet = airlineStatement.executeQuery(airlineQuery);
+            ResultSet airlineResult = airlineStatement.executeQuery(airlineQuery);
 
-            while (resultSet.next()) {
-                String iata = resultSet.getString(1);
-                String icao = resultSet.getString(2);
-                String name = resultSet.getString(3);
-                String callsign = resultSet.getString(4);
-                String country = resultSet.getString(5);
+            while (airlineResult.next()) {
+                String iata = airlineResult.getString(1);
+                String icao = airlineResult.getString(2);
+                String name = airlineResult.getString(3);
+                String callsign = airlineResult.getString(4);
+                String country = airlineResult.getString(5);
 
                 airlines.add(new Airline(iata, name, icao, callsign, country));
             }

@@ -25,12 +25,12 @@ public class AircraftServiceImpl implements AircraftService {
         String aircraftQuery = "SELECT iata, icao, model FROM ais.aircrafts ORDER BY iata";
         try {
             Statement aircraftStatement = connection.createStatement();
-            ResultSet resultSet = aircraftStatement.executeQuery(aircraftQuery);
+            ResultSet aircraftResult = aircraftStatement.executeQuery(aircraftQuery);
 
-            while (resultSet.next()) {
-                String iata = resultSet.getString(1);
-                String icao = resultSet.getString(2);
-                String model = resultSet.getString(3);
+            while (aircraftResult.next()) {
+                String iata = aircraftResult.getString(1);
+                String icao = aircraftResult.getString(2);
+                String model = aircraftResult.getString(3);
 
                 aircrafts.add(new Aircraft(iata, icao, model));
             }

@@ -25,14 +25,14 @@ public class AirportServiceImpl implements AirportService {
         String airportQuery = "SELECT iata, name, country, latitude, longitude FROM ais.airports ORDER BY iata";
         try {
             Statement airportStatement = connection.createStatement();
-            ResultSet resultSet = airportStatement.executeQuery(airportQuery);
+            ResultSet airportResult = airportStatement.executeQuery(airportQuery);
 
-            while (resultSet.next()) {
-                String iata = resultSet.getString(1);
-                String name = resultSet.getString(2);
-                String country = resultSet.getString(3);
-                double latitude = resultSet.getDouble(4);
-                double longitude = resultSet.getDouble(5);
+            while (airportResult.next()) {
+                String iata = airportResult.getString(1);
+                String name = airportResult.getString(2);
+                String country = airportResult.getString(3);
+                double latitude = airportResult.getDouble(4);
+                double longitude = airportResult.getDouble(5);
 
                 airports.add(new Airport(iata, name, country, latitude, longitude));
             }
