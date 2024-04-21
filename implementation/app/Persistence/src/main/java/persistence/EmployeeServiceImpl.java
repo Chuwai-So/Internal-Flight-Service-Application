@@ -22,7 +22,7 @@ public class EmployeeServiceImpl implements EmployeeService {
         List<Employee> employees = new ArrayList<>();
         HashMap<Integer, List<EmployeeRole>> employeeRoles = new HashMap<>();
 
-        String roleQuery = "SELECT employee, role FROM ais.roles_for_employees() ORDER BY employee ASC";
+        String roleQuery = "SELECT employee, role FROM ais.roles_for_employees() ORDER BY employee";
         try {
             Statement roleStatement = connection.createStatement();
             ResultSet roleResult = roleStatement.executeQuery(roleQuery);
@@ -40,7 +40,7 @@ public class EmployeeServiceImpl implements EmployeeService {
             throw PersistenceDatabaseQueryException.queryError(roleQuery);
         }
 
-        String employeeQuery = "SELECT id, firstname, lastname FROM ais.employees ORDER BY id ASC";
+        String employeeQuery = "SELECT id, firstname, lastname FROM ais.employees ORDER BY id";
         try {
             Statement employeeStatement = connection.createStatement();
             ResultSet employeeResult = employeeStatement.executeQuery(employeeQuery);
@@ -84,7 +84,7 @@ public class EmployeeServiceImpl implements EmployeeService {
             throw PersistenceDatabaseQueryException.queryError(roleQuery);
         }
 
-        String employeeQuery = "SELECT firstname, lastname FROM ais.employee WHERE id = ? LIMIT 1";
+        String employeeQuery = "SELECT firstname, lastname FROM ais.employees WHERE id = ? LIMIT 1";
         try {
             PreparedStatement employeeStatement = connection.prepareStatement(employeeQuery);
             employeeStatement.setInt(1, id);
@@ -115,7 +115,7 @@ public class EmployeeServiceImpl implements EmployeeService {
 
         Connection connection = persistence.getDatabaseProvider().getConnection();
 
-        String employeeQuery = "INSERT INTO ais.employee (firstname, lastname) VALUES(?, ?)";
+        String employeeQuery = "INSERT INTO ais.employees (firstname, lastname) VALUES(?, ?)";
         try {
             PreparedStatement employeeStatement = connection.prepareStatement(employeeQuery);
             employeeStatement.setString(1, employee.getFirstname());

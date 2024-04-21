@@ -22,7 +22,7 @@ public class AirportServiceImpl implements AirportService {
 
         List<Airport> airports = new ArrayList<>();
 
-        String airportQuery = "SELECT iata, name, country, latitude, longitude FROM ais.airports ORDER BY iata ASC";
+        String airportQuery = "SELECT iata, name, country, latitude, longitude FROM ais.airports ORDER BY iata";
         try {
             Statement airportStatement = connection.createStatement();
             ResultSet resultSet = airportStatement.executeQuery(airportQuery);

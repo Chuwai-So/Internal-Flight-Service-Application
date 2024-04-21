@@ -29,7 +29,7 @@ public class RouteServiceImpl implements RouteService {
 
         List<Route> routes = new ArrayList<>();
 
-        String routeQuery = "SELECT id, source, destination, airline, codeshare FROM ais.routes ORDER BY id ASC";
+        String routeQuery = "SELECT id, source, destination, airline, codeshare FROM ais.routes ORDER BY id";
         try {
             Statement routeStatement = connection.createStatement();
             ResultSet routeResult = routeStatement.executeQuery(routeQuery);

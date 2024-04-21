@@ -22,7 +22,7 @@ public class AirlineServiceImpl implements AirlineService {
 
         List<Airline> airlines = new ArrayList<>();
 
-        String airlineQuery = "SELECT iata, icao, name, callsign, country FROM ais.airlines ORDER BY iata ASC";
+        String airlineQuery = "SELECT iata, icao, name, callsign, country FROM ais.airlines ORDER BY iata";
         try {
             Statement airlineStatement = connection.createStatement();
             ResultSet resultSet = airlineStatement.executeQuery(airlineQuery);

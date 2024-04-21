@@ -22,7 +22,7 @@ public class AircraftServiceImpl implements AircraftService {
 
         List<Aircraft> aircrafts = new ArrayList<>();
 
-        String aircraftQuery = "SELECT iata, icao, model FROM ais.aircrafts ORDER BY iata ASC";
+        String aircraftQuery = "SELECT iata, icao, model FROM ais.aircrafts ORDER BY iata";
         try {
             Statement aircraftStatement = connection.createStatement();
             ResultSet resultSet = aircraftStatement.executeQuery(aircraftQuery);

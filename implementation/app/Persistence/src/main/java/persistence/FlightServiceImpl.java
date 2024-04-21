@@ -26,7 +26,7 @@ public class FlightServiceImpl implements FlightService {
 
         List<Flight> flights = new ArrayList<>();
 
-        String flightsQuery = "SELECT id, start, \"end\", aircraft FROM ais.employee WHERE route = ? AND start >= ? AND start <= ? ORDER BY id ASC";
+        String flightsQuery = "SELECT id, start, \"end\", aircraft FROM ais.employee WHERE route = ? AND start >= ? AND start <= ? ORDER BY id";
         try {
             PreparedStatement flightsStatement = connection.prepareStatement(flightsQuery);
             flightsStatement.setInt(1, route.id);
