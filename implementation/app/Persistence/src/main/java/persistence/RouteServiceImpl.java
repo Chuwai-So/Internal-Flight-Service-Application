@@ -10,40 +10,47 @@ import java.sql.SQLException;
 import java.sql.Statement;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 public class RouteServiceImpl implements RouteService {
+    private final Persistence persistence;
+
+    RouteServiceImpl(Persistence persistence) {
+        this.persistence = persistence;
+    }
 
     @Override
-    public List<Route> getRoutes() {
-        String selectRoutes = "SELECT id, source, destination, airline, codeshare FROM ais.routes";
+    public List<Route> getRoutes(List<Airport> airports, List<Airline> airlines) {
+        if (airports == null || airlines == null) {
+            throw new IllegalArgumentException("Arguments missing");
+        }
 
+        Connection connection = persistence.getDatabaseProvider().getConnection();
+
+        List<Route> routes = new ArrayList<>();
+
+        String routeQuery = "SELECT id, source, destination, airline, codeshare FROM ais.routes ORDER BY id ASC";
         try {
-            Connection connection = DatabaseProvider.getConnection();
-            Statement statement = connection.createStatement();
+            Statement routeStatement = connection.createStatement();
+            ResultSet routeResult = routeStatement.executeQuery(routeQuery);
 
-            AirportServiceImpl airportsServiceImpl = new AirportServiceImpl();
-            List<Airport> airports = airportsServiceImpl.getAirports();
+            while (routeResult.next()) {
+                Integer id = routeResult.getInt(1);
+                String sourceIATA = routeResult.getString(2);
+                String destinationIATA = routeResult.getString(3);
+                String airlineIATA = routeResult.getString(4);
+                boolean codeshare = routeResult.getBoolean(5);
 
-            List<Route> routes = new ArrayList<>();
-            AirlineServiceImpl airlineServiceImpl = new AirlineServiceImpl();
-
-            List<Airline> airlines = airlineServiceImpl.getAirlines();
-            ResultSet resultSet = statement.executeQuery(selectRoutes);
-
-            while (resultSet.next()) {
-                String airportIATA = resultSet.getString(1);
-                String airlineIATA = resultSet.getString(3);
-
-                Airport airport = airports.stream().filter((e) -> e.iata.equals(airportIATA)).findFirst().orElse(null);
+                Airport source = airports.stream().filter((e) -> Objects.equals(e.iata, sourceIATA)).findFirst().orElse(null);
+                Airport destination = airports.stream().filter((e) -> Objects.equals(e.iata, destinationIATA)).findFirst().orElse(null);
                 Airline airline = airlines.stream().filter((e) -> e.iata.equals(airlineIATA)).findFirst().orElse(null);
 
-                routes.add(new Route(resultSet.getInt(0), airport, airport, airline, resultSet.getBoolean(4)));
+                routes.add(new Route(id, source, destination, airline, codeshare));
             }
-            return routes;
         } catch (SQLException e) {
-            return null;
-        } catch (PersistenceDatabaseConnectionException e) {
-            return null;
+            throw PersistenceDatabaseQueryException.queryError(routeQuery);
         }
+
+        return routes;
     }
 }

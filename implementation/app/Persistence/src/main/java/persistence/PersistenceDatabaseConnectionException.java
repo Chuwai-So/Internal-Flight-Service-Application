@@ -1,15 +1,19 @@
 package persistence;
 
-public class PersistenceDatabaseConnectionException extends Exception {
-    public PersistenceDatabaseConnectionException(String message) {
-        super(message);
+public class PersistenceDatabaseConnectionException extends PersistenceDatabaseException {
+    private PersistenceDatabaseConnectionException() {
+        super(null);
     }
 
-    public static PersistenceDatabaseConnectionException connectionError() {
-        return new PersistenceDatabaseConnectionException("Connection to database could not be established.");
+    public static PersistenceDatabaseException connectionError() {
+        return new PersistenceDatabaseException("Error establishing a connection to the database", new PersistenceDatabaseConnectionException());
     }
 
-    public static PersistenceDatabaseConnectionException connectionConfiguration() {
-        return new PersistenceDatabaseConnectionException("Couldnot read connection configuration.");
+    public static PersistenceDatabaseException terminationError() {
+        return new PersistenceDatabaseException("Error terminating the connection to the database", new PersistenceDatabaseConnectionException());
+    }
+
+    public static PersistenceDatabaseException configurationError() {
+        return new PersistenceDatabaseException("Error loading connection configuration", new PersistenceDatabaseConnectionException());
     }
 }

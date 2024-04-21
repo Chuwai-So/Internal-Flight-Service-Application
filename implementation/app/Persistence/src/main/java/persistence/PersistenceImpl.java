@@ -1,14 +1,20 @@
 package persistence;
 
 class PersistenceImpl implements Persistence {
-    private final ClientService clientService = new ClientServiceImpl();
-    private final EmployeeService employeeService = new EmployeeServiceImpl();
-    private final AirportService airportService = new AirportServiceImpl();
-    private final AirlineService airlineService = new AirlineServiceImpl();
-    private final AircraftService aircraftService = new AircraftServiceImpl();
-    private final FlightService flightService = new FlightServiceImpl(this);
-    private final RouteService routeService = new RouteServiceImpl();
+    private final DatabaseProvider databaseProvider = new DatabaseProviderImpl();
 
+    private final ClientService clientService = new ClientServiceImpl(this);
+    private final EmployeeService employeeService = new EmployeeServiceImpl(this);
+    private final AirportService airportService = new AirportServiceImpl(this);
+    private final AirlineService airlineService = new AirlineServiceImpl(this);
+    private final AircraftService aircraftService = new AircraftServiceImpl(this);
+    private final FlightService flightService = new FlightServiceImpl(this);
+    private final RouteService routeService = new RouteServiceImpl(this);
+
+    @Override
+    public DatabaseProvider getDatabaseProvider() {
+        return databaseProvider;
+    }
 
     @Override
     public ClientService getClientService() {

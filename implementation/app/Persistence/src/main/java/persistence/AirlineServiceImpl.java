@@ -10,26 +10,36 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class AirlineServiceImpl implements AirlineService {
+    private final Persistence persistence;
+
+    AirlineServiceImpl(Persistence persistence) {
+        this.persistence = persistence;
+    }
 
     @Override
     public List<Airline> getAirlines() {
-        String selectAirlines = "SELECT iata, name, icao, callsign, country FROM ais.airlines";
-        try {
-            Connection connection = DatabaseProvider.getConnection();
-            Statement statement = connection.createStatement();
+        Connection connection = persistence.getDatabaseProvider().getConnection();
 
-            List<Airline> airlines = new ArrayList<>();
-            ResultSet resultSet = statement.executeQuery(selectAirlines);
+        List<Airline> airlines = new ArrayList<>();
+
+        String airlineQuery = "SELECT iata, icao, name, callsign, country FROM ais.airlines ORDER BY iata ASC";
+        try {
+            Statement airlineStatement = connection.createStatement();
+            ResultSet resultSet = airlineStatement.executeQuery(airlineQuery);
 
             while (resultSet.next()) {
-                airlines.add(new Airline(resultSet.getString(0), resultSet.getString(1), resultSet.getString(2), resultSet.getString(3), resultSet.getString(4)));
-            }
+                String iata = resultSet.getString(1);
+                String icao = resultSet.getString(2);
+                String name = resultSet.getString(3);
+                String callsign = resultSet.getString(4);
+                String country = resultSet.getString(5);
 
-            return airlines;
-        } catch (PersistenceDatabaseConnectionException e) {
-            return null;
+                airlines.add(new Airline(iata, name, icao, callsign, country));
+            }
         } catch (SQLException e) {
-            return null;
+            throw PersistenceDatabaseQueryException.queryError(airlineQuery);
         }
+
+        return airlines;
     }
 }

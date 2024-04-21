@@ -1,6 +1,10 @@
 package persistence;
 
 public interface Persistence {
+    default DatabaseProvider getDatabaseProvider() {
+        return null;
+    }
+
     default ClientService getClientService() {
         return null;
     }

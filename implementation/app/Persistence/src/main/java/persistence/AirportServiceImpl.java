@@ -10,26 +10,36 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class AirportServiceImpl implements AirportService {
+    private final Persistence persistence;
+
+    AirportServiceImpl(Persistence persistence) {
+        this.persistence = persistence;
+    }
 
     @Override
     public List<Airport> getAirports() {
-        String selectAirports = "SELECT iata, name, country, longitude, latitude FROM ais.airports";
-        try {
-            Connection connection = DatabaseProvider.getConnection();
-            Statement statement = connection.createStatement();
+        Connection connection = persistence.getDatabaseProvider().getConnection();
 
-            List<Airport> airports = new ArrayList<>();
-            ResultSet resultSet = statement.executeQuery(selectAirports);
+        List<Airport> airports = new ArrayList<>();
+
+        String airportQuery = "SELECT iata, name, country, latitude, longitude FROM ais.airports ORDER BY iata ASC";
+        try {
+            Statement airportStatement = connection.createStatement();
+            ResultSet resultSet = airportStatement.executeQuery(airportQuery);
 
             while (resultSet.next()) {
-                airports.add(new Airport(resultSet.getString(0), resultSet.getString(1), resultSet.getString(2), resultSet.getDouble(3), resultSet.getDouble(4)));
-            }
+                String iata = resultSet.getString(1);
+                String name = resultSet.getString(2);
+                String country = resultSet.getString(3);
+                double latitude = resultSet.getDouble(4);
+                double longitude = resultSet.getDouble(5);
 
-            return airports;
-        } catch (PersistenceDatabaseConnectionException e) {
-            return null;
+                airports.add(new Airport(iata, name, country, latitude, longitude));
+            }
         } catch (SQLException e) {
-            return null;
+            throw PersistenceDatabaseQueryException.queryError(airportQuery);
         }
+
+        return airports;
     }
 }

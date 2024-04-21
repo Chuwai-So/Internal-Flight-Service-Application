@@ -10,22 +10,34 @@ import java.util.ArrayList;
 import java.util.List;
 
 public class AircraftServiceImpl implements AircraftService {
+    private final Persistence persistence;
+
+    AircraftServiceImpl(Persistence persistence) {
+        this.persistence = persistence;
+    }
+
     @Override
     public List<Aircraft> getAircrafts() {
-        String selectAircrafts = "SELECT icao, iata, model FROM ais.aircrafts";
+        Connection connection = persistence.getDatabaseProvider().getConnection();
+
+        List<Aircraft> aircrafts = new ArrayList<>();
+
+        String aircraftQuery = "SELECT iata, icao, model FROM ais.aircrafts ORDER BY iata ASC";
         try {
-            Connection connection = DatabaseProvider.getConnection();
-            Statement statement = connection.createStatement();
-            List<Aircraft> aircrafts = new ArrayList<>();
-            ResultSet resultSet = statement.executeQuery(selectAircrafts);
+            Statement aircraftStatement = connection.createStatement();
+            ResultSet resultSet = aircraftStatement.executeQuery(aircraftQuery);
+
             while (resultSet.next()) {
-                aircrafts.add(new Aircraft(resultSet.getString(0), resultSet.getString(1), resultSet.getString(2)));
+                String iata = resultSet.getString(1);
+                String icao = resultSet.getString(2);
+                String model = resultSet.getString(3);
+
+                aircrafts.add(new Aircraft(iata, icao, model));
             }
-            return aircrafts;
-        } catch (PersistenceDatabaseConnectionException e) {
-            return null;
         } catch (SQLException e) {
-            return null;
+            throw PersistenceDatabaseQueryException.queryError(aircraftQuery);
         }
+
+        return aircrafts;
     }
 }
