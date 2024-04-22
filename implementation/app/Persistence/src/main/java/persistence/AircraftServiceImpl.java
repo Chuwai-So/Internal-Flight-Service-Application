@@ -16,8 +16,14 @@ public class AircraftServiceImpl implements AircraftService {
         this.persistence = persistence;
     }
 
+    private List<Aircraft> aircrafts;
+
     @Override
     public List<Aircraft> getAircrafts() {
+        if (aircrafts != null) {
+            return aircrafts;
+        }
+
         Connection connection = persistence.getDatabaseProvider().getConnection();
 
         List<Aircraft> aircrafts = new ArrayList<>();
@@ -38,6 +44,7 @@ public class AircraftServiceImpl implements AircraftService {
             throw PersistenceDatabaseQueryException.queryError(aircraftQuery);
         }
 
+        this.aircrafts = aircrafts;
         return aircrafts;
     }
 }

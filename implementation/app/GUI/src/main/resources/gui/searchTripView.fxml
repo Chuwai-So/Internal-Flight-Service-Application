@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.MenuButton?>
+<?import javafx.scene.control.MenuItem?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.text.Font?>
+
+
+<AnchorPane stylesheets="@css/main-style.css" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="gui.SearchTripController">
+   <children>
+      <Pane prefHeight="100.0" prefWidth="730.0" style="-fx-background-color: #3e81ed;">
+         <children>
+            <Label alignment="CENTER" layoutX="72.0" layoutY="25.0" prefHeight="18.0" prefWidth="73.0" text="Welcome to:" textFill="WHITE" />
+            <Label layoutX="72.0" layoutY="43.0" prefHeight="30.0" prefWidth="298.0" text="Search Trip" textFill="WHITE">
+               <font>
+                  <Font name="System Bold" size="20.0" />
+               </font>
+            </Label>
+            <Button fx:id="backToMenuButton" layoutX="555.0" layoutY="38.0" onAction="#switchToMenu" text="Back to Menu" />
+         </children>
+      </Pane>
+      <Pane layoutY="100.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="386.0" prefWidth="730.0">
+          <children>
+              <TableView layoutX="15.0" layoutY="158.0" prefHeight="171.0" prefWidth="701.0">
+                  <columns>
+                      <TableColumn fx:id="airlineColumn" prefWidth="100.0" text="Airline" />
+                      <TableColumn fx:id="departureColumn" prefWidth="100.0" text="Departure" />
+                      <TableColumn fx:id="destinationColumn" prefWidth="100.0" text="Destination" />
+                      <TableColumn fx:id="dateColumn" prefWidth="100.0" text="Date" />
+                      <TableColumn fx:id="departureTimeColumn" prefWidth="100.0" text="Departure Time" />
+                      <TableColumn fx:id="priceColumn" prefWidth="100.0" text="Price" />
+                      <TableColumn fx:id="durationColumn" prefWidth="100.0" text="Duration" />
+                  </columns>
+              </TableView>
+      
+                          <Label layoutX="13.0" layoutY="25.0" text="Departure:" />
+              <TextField fx:id="inputDepartureTextField" layoutX="105.0" layoutY="14.0" prefHeight="40.0" prefWidth="298.0" promptText="Enter Airport Code" />
+      
+                  
+                          <Label layoutX="13.0" layoutY="77.0" text="Destination:" />
+              <TextField fx:id="inputDestinationTextField" layoutX="105.0" layoutY="66.0" prefHeight="40.0" prefWidth="298.0" promptText="Enter Airport Code" />
+      
+                          <Label layoutX="13.0" layoutY="122.0" text="Date:" />
+              <DatePicker fx:id="dateDatePicker" layoutX="105.0" layoutY="117.0" prefHeight="26.0" prefWidth="159.0" promptText="Select Date" />
+      
+                          <Button fx:id="searchButton" layoutX="446.0" layoutY="115.0" mnemonicParsing="false" onAction="#handleSearchButton" prefHeight="30.0" prefWidth="246.0" text="Search" />
+              <Button fx:id="selectTripButton" disable="true" layoutX="15.0" layoutY="339.0" mnemonicParsing="false" prefHeight="30.0" prefWidth="701.0" text="Select Trip " />
+              <Label layoutX="446.0" layoutY="26.0" text="Max Stops:" />
+              <Label layoutX="446.0" layoutY="69.0" text="Airline:" />
+            <MenuButton fx:id="choices" layoutX="530.0" layoutY="65.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="159.0" text="Select Airline">
+              <items>
+                <MenuItem mnemonicParsing="false" text="Action 1" />
+                <MenuItem mnemonicParsing="false" text="Action 2" />
+              </items>
+            </MenuButton>
+            <ComboBox fx:id="inputMaxStops" layoutX="530.0" layoutY="22.0" prefHeight="25.0" prefWidth="159.0" promptText="Select Max Stops" />
+          </children>
+      </Pane>
+   </children>
+</AnchorPane>

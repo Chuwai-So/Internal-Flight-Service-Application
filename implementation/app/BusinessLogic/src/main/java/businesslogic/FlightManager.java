@@ -87,6 +87,14 @@ public class FlightManager {
             }
         }
         //for now
+
+        int i = 0;
+        for (FlightPlan flightPlan : finalResult) {
+
+            flightPlan.setId(i);
+            i++;
+        }
+
         return finalResult;
     }
 

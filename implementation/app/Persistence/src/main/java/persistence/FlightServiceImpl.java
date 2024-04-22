@@ -17,13 +17,14 @@ public class FlightServiceImpl implements FlightService {
     }
 
     @Override
-    public List<Flight> getSpecificFlight(Route route, ZonedDateTime fromStart, ZonedDateTime toStart, List<Aircraft> aircrafts) throws PersistenceDatabaseException {
-        if (route == null || fromStart == null || toStart == null || aircrafts == null) {
+    public List<Flight> getSpecificFlight(Route route, ZonedDateTime fromStart, ZonedDateTime toStart) throws PersistenceDatabaseException {
+        if (route == null || fromStart == null || toStart == null) {
             throw new IllegalArgumentException("Arguments missing");
         }
 
         Connection connection = persistence.getDatabaseProvider().getConnection();
 
+        List<Aircraft> aircrafts = persistence.getAircraftService().getAircrafts();
         List<Flight> flights = new ArrayList<>();
 
         String flightsQuery = "SELECT id, start, \"end\", aircraft FROM ais.employee WHERE route = ? AND start >= ? AND start <= ? ORDER BY id";

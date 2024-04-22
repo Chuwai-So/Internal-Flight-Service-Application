@@ -20,10 +20,9 @@ public class RouteServiceImpl implements RouteService {
     }
 
     @Override
-    public List<Route> getRoutes(List<Airport> airports, List<Airline> airlines) {
-        if (airports == null || airlines == null) {
-            throw new IllegalArgumentException("Arguments missing");
-        }
+    public List<Route> getRoutes() {
+        List<Airport> airports = persistence.getAirportService().getAirports();
+        List<Airline> airlines = persistence.getAirlineService().getAirlines();
 
         Connection connection = persistence.getDatabaseProvider().getConnection();
 
