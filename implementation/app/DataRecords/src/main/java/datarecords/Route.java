@@ -40,6 +40,17 @@ public class Route {
         this.airline = null;
     }
 
+    public double getDistance() {
+        final int R = 6371;
+        double latDistance = Math.toRadians(this.destination.latitude - this.source.latitude);
+        double lonDistance = Math.toRadians(this.destination.longitude - this.source.longitude);
+        double a = Math.sin(latDistance / 2) * Math.sin(latDistance / 2)
+                + Math.cos(Math.toRadians(source.latitude)) * Math.cos(Math.toRadians(destination.latitude))
+                * Math.sin(lonDistance / 2) * Math.sin(lonDistance / 2);
+        double c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+        double distance = R * c; // Distance in kilometers
+        return distance;
+    }
 
 
     @Override
