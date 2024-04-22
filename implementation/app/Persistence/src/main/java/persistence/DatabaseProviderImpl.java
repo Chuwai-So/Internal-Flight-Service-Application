@@ -1,7 +1,7 @@
 package persistence;
 
-import java.io.FileInputStream;
 import java.io.IOException;
+import java.io.InputStream;
 import java.sql.Connection;
 import java.sql.DriverManager;
 import java.sql.SQLException;
@@ -44,8 +44,9 @@ public class DatabaseProviderImpl implements DatabaseProvider {
     private Properties properties() throws PersistenceDatabaseException {
         Properties properties = new Properties();
 
+
         try {
-            FileInputStream fileInputStream = new FileInputStream("application.properties");
+            InputStream fileInputStream = DatabaseProviderImpl.class.getClassLoader().getResourceAsStream("application.properties");
             properties.load(fileInputStream);
         } catch (IOException exception) {
             throw PersistenceDatabaseConnectionException.configurationError();
