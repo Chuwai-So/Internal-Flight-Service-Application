@@ -16,8 +16,14 @@ public class AirlineServiceImpl implements AirlineService {
         this.persistence = persistence;
     }
 
+    private List<Airline> airlines;
+
     @Override
     public List<Airline> getAirlines() {
+        if (airlines != null) {
+            return airlines;
+        }
+
         Connection connection = persistence.getDatabaseProvider().getConnection();
 
         List<Airline> airlines = new ArrayList<>();
@@ -40,6 +46,7 @@ public class AirlineServiceImpl implements AirlineService {
             throw PersistenceDatabaseQueryException.queryError(airlineQuery);
         }
 
+        this.airlines = airlines;
         return airlines;
     }
 }
