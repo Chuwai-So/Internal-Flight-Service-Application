@@ -159,7 +159,7 @@ public class FlightManagerTest {
         routeManager.refresh();
         routeManager.disctinctRoutes = routeList;
         LocalDate date = LocalDate.of(2024, 4, 19);
-        ArrayList<FlightPlan> result = flightManager.getFiveBestFlightPlans(A, B, 2, date, 8);
+        ArrayList<FlightPlan> result = flightManager.getBestFlightPlans(A, B, 2, date, 8);
 
         for (FlightPlan flightPlan : result) {
 
