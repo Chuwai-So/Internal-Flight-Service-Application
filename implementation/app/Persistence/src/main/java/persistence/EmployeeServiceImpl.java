@@ -31,10 +31,10 @@ public class EmployeeServiceImpl implements EmployeeService {
                 Integer employee = roleResult.getInt(1);
                 String role = roleResult.getString(2);
 
-                if (!employeeRoles.containsKey(roleResult.getInt(0))) {
+                if (!employeeRoles.containsKey(roleResult.getInt(1))) {
                     employeeRoles.put(employee, new ArrayList<>());
                 }
-                employeeRoles.get(employee).add(EmployeeRole.valueOf(role));
+                employeeRoles.get(employee).add(EmployeeRole.valueOf(role.toUpperCase()));
             }
         } catch (SQLException e) {
             throw PersistenceDatabaseQueryException.queryError(roleQuery);
