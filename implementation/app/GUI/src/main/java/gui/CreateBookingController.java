@@ -2,10 +2,7 @@ package gui;
 
 
 import businesslogic.FlightManager;
-import datarecords.Airport;
-import datarecords.Employee;
-import datarecords.Route;
-import datarecords.Trip;
+import datarecords.*;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
@@ -29,13 +26,13 @@ public class CreateBookingController {
 
     private final FlightManager flightManager;
 
-    @FXML private TableView<Trip> tripTableView;
+    @FXML private TableView<FlightPlan> tripTableView;
     @FXML private TableColumn<Route, String> tripNumberColumn;
     @FXML private TableColumn<Route, String> flightsColumn;
     @FXML private TableColumn<Route, String> priceColumn;
     @FXML private TableColumn<Route, String> durationColumn;
 
-    ObservableList<Trip> tripObservableList = FXCollections.observableArrayList();
+    ObservableList<FlightPlan> tripObservableList = FXCollections.observableArrayList();
 
     @FXML private TextField inputDepartureTextField;
     @FXML private TextField inputDestinationTextField;
@@ -75,8 +72,8 @@ public class CreateBookingController {
             if (!inputDestinationTextField.getText().isBlank()) {
                 if (dateDatePicker.getValue() != null) {
                     selectTripButton.setDisable(false);
-                    tripObservableList.addAll(flightManager.getFiveBestFlightPlans(
-                            new Airport(inputDepartureTextField.getText()), new Airport(inputDestinationTextField.getText()), inputMaxStops.getValue(), dateDatePicker.getValue()));
+                    tripObservableList.addAll(flightManager.getBestFlightPlans(
+                            new Airport(inputDepartureTextField.getText()), new Airport(inputDestinationTextField.getText()), inputMaxStops.getValue(), dateDatePicker.getValue(), 5));
                     tripTableView.setItems(tripObservableList);
                 } else {
                     System.out.println("Please choose a date!");
