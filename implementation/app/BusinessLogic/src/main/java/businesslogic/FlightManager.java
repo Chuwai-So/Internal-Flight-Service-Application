@@ -54,7 +54,7 @@ public class FlightManager {
     }
 
 
-    public ArrayList<FlightPlan> getFiveBestFlightPlans(Airport from, Airport to, int maxStops, LocalDate date, int maxOverlayHours) {
+    public ArrayList<FlightPlan> getBestFlightPlans(Airport from, Airport to, int maxStops, LocalDate date, int maxOverlayHours) {
 
         ZonedDateTime beginOfDate = date.atStartOfDay(ZoneId.systemDefault());
         ZonedDateTime endOfDate = beginOfDate.plusDays(1);
@@ -81,7 +81,7 @@ public class FlightManager {
                     ZonedDateTime beginn = flight.end.plusHours(1);
                     ZonedDateTime end = flight.end.plusHours(maxOverlayHours);
 
-                    getFiveBestFlightPlansRecursive(flightPlan, finalResult, newTrip, beginn, end, maxOverlayHours);
+                    getBestFlightPlansRecursive(flightPlan, finalResult, newTrip, beginn, end, maxOverlayHours);
 
                 }
             }
@@ -90,7 +90,7 @@ public class FlightManager {
         return finalResult;
     }
 
-    public void getFiveBestFlightPlansRecursive(FlightPlan flightPlan, ArrayList<FlightPlan> finalResult, RouteTrips consideredTrip, ZonedDateTime beginn, ZonedDateTime end, int maxOverlayHours) {
+    public void getBestFlightPlansRecursive(FlightPlan flightPlan, ArrayList<FlightPlan> finalResult, RouteTrips consideredTrip, ZonedDateTime beginn, ZonedDateTime end, int maxOverlayHours) {
 
         List<Flight> flightsPossible = flightService.getSpecificFlight(consideredTrip.getFirstRoute(), beginn, end);
 
@@ -110,7 +110,7 @@ public class FlightManager {
                 ZonedDateTime newBeginn = flight.end.plusHours(1);
                 ZonedDateTime newEnd = flight.end.plusHours(maxOverlayHours);
 
-                getFiveBestFlightPlansRecursive(flightPlan, finalResult, newTrip, newBeginn, newEnd, maxOverlayHours);
+                getBestFlightPlansRecursive(flightPlan, finalResult, newTrip, newBeginn, newEnd, maxOverlayHours);
 
             }
         }
