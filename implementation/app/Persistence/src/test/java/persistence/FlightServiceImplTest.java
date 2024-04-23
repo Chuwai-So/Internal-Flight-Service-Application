@@ -1,5 +1,6 @@
 package persistence;
 
+import datarecords.Airline;
 import datarecords.Airport;
 import datarecords.Flight;
 import datarecords.Route;
@@ -23,8 +24,9 @@ public class FlightServiceImplTest {
     void getSpecificFlight() {
         Airport source = new Airport("LAX", "Los Angeles International Airport", "United States", 33.94250107, -118.4079971);
         Airport destination = new Airport("SYD", "Sydney Kingsford Smith International Airport", "Australia", -33.94609833, 151.177002);
+        Airline airline = new Airline("AA", "American Airlines", "AAL", "AMERICAN", "United States");
 
-        Route route = new Route(1969, source, destination);
+        Route route = new Route(1969, source, destination, airline);
 
         ZonedDateTime start = ZonedDateTime.parse("2024-06-03T00:00:00Z");
         ZonedDateTime end = ZonedDateTime.parse("2024-06-05T00:00:00Z");
