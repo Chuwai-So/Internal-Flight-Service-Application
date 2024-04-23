@@ -5,10 +5,10 @@ import java.util.stream.Stream;
 
 public class RouteTrips {
 
-    ArrayList<Route> routes = new ArrayList<>();
+    ArrayList<RouteRaw> routes = new ArrayList<>();
 
 
-    public RouteTrips(Route route) {
+    public RouteTrips(RouteRaw route) {
 
         routes.add(route);
 
@@ -16,7 +16,7 @@ public class RouteTrips {
 
     public RouteTrips(RouteTrips routeTrips) {
 
-        for (Route route : routeTrips.routes) {
+        for (RouteRaw route : routeTrips.routes) {
 
             routes.add(route);
 
@@ -24,11 +24,11 @@ public class RouteTrips {
 
     }
 
-    public Route get(int index) {
+    public RouteRaw get(int index) {
         return routes.get(index);
     }
 
-    public void addRoutes(Route route) {
+    public void addRoutes(RouteRaw route) {
 
         routes.add(route);
 
@@ -46,7 +46,7 @@ public class RouteTrips {
         return distance;
     }
 
-    public double calculateDistance(Route route) {
+    public double calculateDistance(RouteRaw route) {
         return getDistance(route.source, route.destination);
     }
 
@@ -57,7 +57,7 @@ public class RouteTrips {
     }
 
     // Stream method to stream through all routes
-    public Stream<Route> stream() {
+    public Stream<RouteRaw> stream() {
         return routes.stream();
     }
 
@@ -73,13 +73,13 @@ public class RouteTrips {
 
     }
 
-    public Route getFirstRoute() {
+    public RouteRaw getFirstRoute() {
 
         return routes.get(0);
 
     }
 
-    public ArrayList<Route> getRoutes() {
+    public ArrayList<RouteRaw> getRoutes() {
 
         return routes;
 

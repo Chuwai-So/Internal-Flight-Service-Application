@@ -36,9 +36,8 @@ public class Route {
     @Override
     public String toString() {
         return "Route{" +
-                "id=" + id +
                 ", source=" + source +
-                ", destination=" + destination +
+                ", destination=" + destination + "; airline: " + airline +
                 '}';
     }
 }

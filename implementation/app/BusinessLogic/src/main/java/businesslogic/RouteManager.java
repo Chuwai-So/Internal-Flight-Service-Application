@@ -2,6 +2,7 @@ package businesslogic;
 
 import datarecords.Airport;
 import datarecords.Route;
+import datarecords.RouteRaw;
 import datarecords.RouteTrips;
 import persistence.RouteService;
 
@@ -12,8 +13,7 @@ import java.util.List;
 public class RouteManager {
 
     private static final double EARTH_RADIUS = 6371;
-    ArrayList<Route> allRoutes = new ArrayList<>();
-    ArrayList<Route> disctinctRoutes = new ArrayList<>();
+    ArrayList<RouteRaw> allRoutes = new ArrayList<>();
 
     private final BusinessLogic businessLogic;
     private final RouteService routeService;
@@ -33,7 +33,7 @@ public class RouteManager {
     }
 
     public void refresh() {
-        List<Route> routes = routeService.getRoutes();
+        List<RouteRaw> routes = routeService.getRoutesRaw();
         if (routes != null) {
             allRoutes.clear();
             allRoutes.addAll(routes);
@@ -43,34 +43,15 @@ public class RouteManager {
     }
 
 
-    public void filterDistinctRoutes() {
 
-        disctinctRoutes.clear();
 
-        ArrayList<String> startEndTmp = new ArrayList<>();
 
-        for (Route route : allRoutes) {
-
-            if (!startEndTmp.contains(route.source + "" + route.destination)) {
-
-                startEndTmp.add(route.source + "" + route.destination);
-                disctinctRoutes.add(new Route(route.id, route.source, route.destination));
-
-            }
-
-        }
-
-    }
-
-    public ArrayList<Route> getDistinctRoutes() {
-        return this.disctinctRoutes;
-    }
 
 
     public void searchRoutes(Airport source, Airport destination, RouteTrips previous, int maxStopsLeft, ArrayList<RouteTrips> trips) {
-        ArrayList<Route> startRoutes = getSourceRoutes(source);
+        ArrayList<RouteRaw> startRoutes = getSourceRoutes(source);
 
-        for (Route route : startRoutes) {
+        for (RouteRaw route : startRoutes) {
             RouteTrips path = new RouteTrips(previous); // Create a new path based on the previous one
 
             if (route.destination.equals(destination)) {
@@ -85,7 +66,7 @@ public class RouteManager {
 
     public ArrayList<RouteTrips> searchRoutes(Airport source, Airport destination, int maxStops) {
 
-        filterDistinctRoutes();
+
 
         System.out.println("search routes: ");
         System.out.println("from considered: " + source);
@@ -96,24 +77,12 @@ public class RouteManager {
         ArrayList<RouteTrips> trips = new ArrayList<>();
 
         //All the routes that start at the right spot
-        ArrayList<Route> startRoutes = getSourceRoutes(source);
+        ArrayList<RouteRaw> startRoutes = getSourceRoutes(source);
 
-        System.out.println("these are the source routes beginning: " + startRoutes);
-        if (disctinctRoutes.isEmpty()) {
-
-            System.out.println("distinct routes does not work");
-
-        } else {
-
-            System.out.println("distinct routes works!");
-
-        }
 
         // what we return at the end
-        for (Route route : startRoutes) {
+        for (RouteRaw route : startRoutes) {
 
-            System.out.println("start route iteration");
-            System.out.println("current final list: " + trips);
 
             RouteTrips path = new RouteTrips(route);
 
@@ -132,17 +101,17 @@ public class RouteManager {
             }
         }
 
-        System.out.println("here are the trips:");
-        System.out.println(trips);
+
+
         return trips;
 
     }
 
-    public ArrayList<Route> getSourceRoutes(Airport source) {
+    public ArrayList<RouteRaw> getSourceRoutes(Airport source) {
 
-        ArrayList<Route> result = new ArrayList<>();
+        ArrayList<RouteRaw> result = new ArrayList<>();
 
-        for (Route route : disctinctRoutes) {
+        for (RouteRaw route : allRoutes) {
 
             if (route.source.equals(source)) {
 
@@ -160,13 +129,27 @@ public class RouteManager {
     public ArrayList<RouteTrips> getFiveBest(Airport source, Airport end, int maxStops) {
 
         ArrayList<RouteTrips> allTargetRouteTrips = this.searchRoutes(source, end, maxStops);
+        //Control statement
+        if (allTargetRouteTrips.isEmpty()) {
+            System.out.println("searchRoutes has problem");
+        } else {
+            System.out.println("searchRoutes works");
+        }
         ArrayList<RouteTrips> result = new ArrayList<>();
         allTargetRouteTrips.sort(Comparator.comparingDouble(RouteTrips::sumOfDistances));
         int limit = Math.min(5, allTargetRouteTrips.size());
         for (int i = 0; i < limit; i++) {
             result.add(allTargetRouteTrips.get(i));
         }
-
+        if(result.isEmpty()) {
+            System.out.println("fiveBest has problem");
+        } else {
+            System.out.println("fiveBest works");
+        }
+        for (RouteTrips trip : result) {
+            System.out.println();
+            System.out.println(trip);
+        }
         return result;
     }
 
