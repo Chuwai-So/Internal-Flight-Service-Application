@@ -27,7 +27,6 @@ public class FlightServiceImpl implements FlightService {
         List<Aircraft> aircrafts = persistence.getAircraftService().getAircrafts();
         List<Flight> flights = new ArrayList<>();
 
-        // ist das richtig, dass ihr das alles auf einen table called den man nicht mal öffnen kann? Nur so
         String flightsQuery = "SELECT id, start, \"end\", aircraft FROM ais.flights WHERE route = ? AND start >= ? AND start <= ? ORDER BY id";
         try {
             PreparedStatement flightsStatement = connection.prepareStatement(flightsQuery);
@@ -35,16 +34,17 @@ public class FlightServiceImpl implements FlightService {
             flightsStatement.setTimestamp(2, Timestamp.from(fromStart.toInstant()));
             flightsStatement.setTimestamp(3, Timestamp.from(toStart.toInstant()));
             ResultSet flightsResults = flightsStatement.executeQuery();
-
+            
             while (flightsResults.next()) {
                 Integer id = flightsResults.getInt(1);
                 ZonedDateTime start = ZonedDateTime.parse(flightsResults.getString(2).replace(" ", "T"));
                 ZonedDateTime end = ZonedDateTime.parse(flightsResults.getString(3).replace(" ", "T"));
                 String model = flightsResults.getString(4);
-
+                System.out.println(start);
                 Aircraft aircraft = aircrafts.stream().filter((e) -> e.model.equals(model)).findFirst().orElse(null);
 
                 flights.add(new Flight(id, start, end, route, aircraft));
+
             }
         } catch (SQLException e) {
             throw PersistenceDatabaseQueryException.queryError(flightsQuery);
