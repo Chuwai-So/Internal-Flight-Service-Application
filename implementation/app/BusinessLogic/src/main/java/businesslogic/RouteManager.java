@@ -85,14 +85,35 @@ public class RouteManager {
 
     public ArrayList<RouteTrips> searchRoutes(Airport source, Airport destination, int maxStops) {
 
+        filterDistinctRoutes();
+
+        System.out.println("search routes: ");
+        System.out.println("from considered: " + source);
+        System.out.println("To considered: " + destination);
+        System.out.println("max stops recieved: " + maxStops);
+
         //final trips that will be returned
         ArrayList<RouteTrips> trips = new ArrayList<>();
 
         //All the routes that start at the right spot
         ArrayList<Route> startRoutes = getSourceRoutes(source);
 
+        System.out.println("these are the source routes beginning: " + startRoutes);
+        if (disctinctRoutes.isEmpty()) {
+
+            System.out.println("distinct routes does not work");
+
+        } else {
+
+            System.out.println("distinct routes works!");
+
+        }
+
         // what we return at the end
         for (Route route : startRoutes) {
+
+            System.out.println("start route iteration");
+            System.out.println("current final list: " + trips);
 
             RouteTrips path = new RouteTrips(route);
 
@@ -111,6 +132,8 @@ public class RouteManager {
             }
         }
 
+        System.out.println("here are the trips:");
+        System.out.println(trips);
         return trips;
 
     }

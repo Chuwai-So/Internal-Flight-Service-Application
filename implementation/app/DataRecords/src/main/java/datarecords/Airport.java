@@ -39,7 +39,12 @@ public class Airport {
     @Override
     public String toString() {
         return "Airport{" +
-                ", name='" + name + '}';
+                "iata='" + iata + '\'' +
+                ", name='" + name + '\'' +
+                ", country='" + country + '\'' +
+                ", latitude=" + latitude +
+                ", longitude=" + longitude +
+                '}';
     }
 
     @Override
