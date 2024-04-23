@@ -9,6 +9,7 @@ import java.sql.*;
 import java.time.ZonedDateTime;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 public class FlightServiceImpl implements FlightService {
     private final Persistence persistence;
@@ -41,7 +42,6 @@ public class FlightServiceImpl implements FlightService {
                 ZonedDateTime start = ZonedDateTime.parse(flightsResults.getString(2).replace(" ", "T"));
                 ZonedDateTime end = ZonedDateTime.parse(flightsResults.getString(3).replace(" ", "T"));
                 String model = flightsResults.getString(4);
-                System.out.println(start);
                 Aircraft aircraft = aircrafts.stream().filter((e) -> e.model.equals(model)).findFirst().orElse(null);
 
                 flights.add(new Flight(id, start, end, route, aircraft));
@@ -67,7 +67,7 @@ public class FlightServiceImpl implements FlightService {
         List<Flight> flights = new ArrayList<>();
 
         String flightsQuery = "SELECT id, start, \"end\", aircraft FROM ais.flights WHERE route = ? AND start >= ? AND start <= ? ORDER BY id";
-        for (Route route : routes.stream().filter((e) -> e.source.equals(routeRaw.source) && e.destination.equals(routeRaw.destination) && e.id != null).toList()) {
+        for (Route route : routes.stream().filter((e) -> Objects.equals(e.source.iata, routeRaw.source.iata) && Objects.equals(e.destination.iata, routeRaw.destination.iata)).toList()) {
             try {
                 PreparedStatement flightsStatement = connection.prepareStatement(flightsQuery);
                 flightsStatement.setInt(1, route.id);
