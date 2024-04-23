@@ -1,5 +1,6 @@
 package persistence;
 
+import datarecords.Airline;
 import datarecords.Airport;
 import datarecords.Route;
 
@@ -21,12 +22,13 @@ public class RouteServiceImpl implements RouteService {
     @Override
     public List<Route> getRoutes() {
         List<Airport> airports = persistence.getAirportService().getAirports();
+        List<Airline> airlines = persistence.getAirlineService().getAirlines();
 
         Connection connection = persistence.getDatabaseProvider().getConnection();
 
         List<Route> routes = new ArrayList<>();
 
-        String routeQuery = "SELECT id, source, destination, airline, codeshare FROM ais.routes ORDER BY id";
+        String routeQuery = "SELECT id, source, destination, airline FROM ais.routes ORDER BY id";
         try {
             Statement routeStatement = connection.createStatement();
             ResultSet routeResult = routeStatement.executeQuery(routeQuery);
@@ -35,11 +37,13 @@ public class RouteServiceImpl implements RouteService {
                 Integer id = routeResult.getInt(1);
                 String sourceIATA = routeResult.getString(2);
                 String destinationIATA = routeResult.getString(3);
+                String airlineIATA = routeResult.getString(4);
 
                 Airport source = airports.stream().filter((e) -> Objects.equals(e.iata, sourceIATA)).findFirst().orElse(null);
                 Airport destination = airports.stream().filter((e) -> Objects.equals(e.iata, destinationIATA)).findFirst().orElse(null);
+                Airline airline = airlines.stream().filter((e) -> Objects.equals(e.iata, airlineIATA)).findFirst().orElse(null);
 
-                routes.add(new Route(id, source, destination));
+                routes.add(new Route(id, source, destination, airline));
             }
         } catch (SQLException e) {
             throw PersistenceDatabaseQueryException.queryError(routeQuery);

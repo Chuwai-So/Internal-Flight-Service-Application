@@ -4,17 +4,20 @@ public class Route {
     public final Integer id;
     public final Airport source;
     public final Airport destination;
+    public final Airline airline;
 
-    public Route(Integer id, Airport source, Airport destination) {
+    public Route(Integer id, Airport source, Airport destination, Airline airline) {
         this.id = id;
         this.source = source;
         this.destination = destination;
+        this.airline = airline;
     }
 
     public Route(Airport source, Airport destination) {
         this.id = null;
         this.source = source;
         this.destination = destination;
+        this.airline = null;
     }
 
     public double getDistance() {
