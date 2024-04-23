@@ -7,12 +7,10 @@ import persistence.RouteService;
 
 import java.util.ArrayList;
 import java.util.Comparator;
-import java.util.List;
 
 public class RouteManager {
 
     private static final double EARTH_RADIUS = 6371;
-    ArrayList<RouteRaw> allRoutes = new ArrayList<>();
 
     private final BusinessLogic businessLogic;
     private final RouteService routeService;
@@ -20,25 +18,11 @@ public class RouteManager {
     public RouteManager(BusinessLogic businessLogic, RouteService routeService) { // param: RouteService routService
         this.businessLogic = businessLogic;
         this.routeService = routeService;
-        this.refresh();
-
     }
 
     public RouteManager(RouteService routeService) { // param: RouteService routService
         this.businessLogic = null;
         this.routeService = routeService;
-        this.refresh();
-
-    }
-
-    public void refresh() {
-        List<RouteRaw> routes = routeService.getRoutesRaw();
-        if (routes != null) {
-            allRoutes.clear();
-            allRoutes.addAll(routes);
-        } else {
-            System.out.println("911 is an inside job");
-        }
     }
 
 
@@ -92,56 +76,53 @@ public class RouteManager {
         System.out.println("RouteTrips" + trips.size());
 
         return trips;
-
     }
 
     public ArrayList<RouteRaw> getSourceRoutes(Airport source) {
-
         ArrayList<RouteRaw> result = new ArrayList<>();
 
-        for (RouteRaw route : allRoutes) {
-
+        for (RouteRaw route : routeService.getRoutesRaw()) {
             if (route.source.equals(source)) {
-
                 result.add(route);
-
             }
         }
 
         return result;
-
     }
     //double lat1, double lon1, double lat2, double lon2
 
 
     public ArrayList<RouteTrips> getFiveBest(Airport source, Airport end, int maxStops) {
-
         ArrayList<RouteTrips> allTargetRouteTrips = this.searchRoutes(source, end, maxStops);
+
         //Control statement
         if (allTargetRouteTrips.isEmpty()) {
             System.out.println("searchRoutes has problem");
         } else {
             System.out.println("searchRoutes works");
         }
+
         ArrayList<RouteTrips> result = new ArrayList<>();
+
         allTargetRouteTrips.sort(Comparator.comparingDouble(RouteTrips::sumOfDistances));
-        int limit = Math.min(5, allTargetRouteTrips.size());
-        for (int i = 0; i < limit; i++) {
+
+        for (int i = 0; i < Math.min(5, allTargetRouteTrips.size()); i++) {
             result.add(allTargetRouteTrips.get(i));
         }
+
         if (result.isEmpty()) {
             System.out.println("fiveBest has problem");
         } else {
             System.out.println("fiveBest works");
         }
+
         for (RouteTrips trip : result) {
             System.out.println();
             System.out.println(trip);
         }
+
         return result;
     }
-
-
 
     /*
 
