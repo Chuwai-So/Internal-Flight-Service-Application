@@ -89,6 +89,8 @@ class EmployeeManagerMenuController {
     }
 
     private void setupEmployeeSelectionOnClick() {
+        employeeManager.setSelectedEmployee(null);
+        selectedEmployee = null;
         employeeTableView.setOnMouseClicked(event -> {
             if (event.getClickCount() == 1) {
                 TablePosition position = employeeTableView.getSelectionModel().getSelectedCells().get(0);
