@@ -3,6 +3,7 @@ package persistence;
 import datarecords.Aircraft;
 import datarecords.Flight;
 import datarecords.Route;
+import datarecords.RouteRaw;
 
 import java.sql.*;
 import java.time.ZonedDateTime;
@@ -34,7 +35,7 @@ public class FlightServiceImpl implements FlightService {
             flightsStatement.setTimestamp(2, Timestamp.from(fromStart.toInstant()));
             flightsStatement.setTimestamp(3, Timestamp.from(toStart.toInstant()));
             ResultSet flightsResults = flightsStatement.executeQuery();
-            
+
             while (flightsResults.next()) {
                 Integer id = flightsResults.getInt(1);
                 ZonedDateTime start = ZonedDateTime.parse(flightsResults.getString(2).replace(" ", "T"));
@@ -48,6 +49,44 @@ public class FlightServiceImpl implements FlightService {
             }
         } catch (SQLException e) {
             throw PersistenceDatabaseQueryException.queryError(flightsQuery);
+        }
+
+        return flights;
+    }
+
+    @Override
+    public List<Flight> getSpecificFlight(RouteRaw routeRaw, ZonedDateTime fromStart, ZonedDateTime toStart) throws PersistenceDatabaseException {
+        if (routeRaw == null || fromStart == null || toStart == null) {
+            throw new IllegalArgumentException("Arguments missing");
+        }
+
+        Connection connection = persistence.getDatabaseProvider().getConnection();
+
+        List<Aircraft> aircrafts = persistence.getAircraftService().getAircrafts();
+        List<Route> routes = persistence.getRouteService().getRoutes();
+        List<Flight> flights = new ArrayList<>();
+
+        String flightsQuery = "SELECT id, start, \"end\", aircraft FROM ais.flights WHERE route = ? AND start >= ? AND start <= ? ORDER BY id";
+        for (Route route : routes.stream().filter((e) -> e.source.equals(routeRaw.source) && e.destination.equals(routeRaw.destination) && e.id != null).toList()) {
+            try {
+                PreparedStatement flightsStatement = connection.prepareStatement(flightsQuery);
+                flightsStatement.setInt(1, route.id);
+                flightsStatement.setTimestamp(2, Timestamp.from(fromStart.toInstant()));
+                flightsStatement.setTimestamp(3, Timestamp.from(toStart.toInstant()));
+                ResultSet flightsResults = flightsStatement.executeQuery();
+
+                while (flightsResults.next()) {
+                    Integer id = flightsResults.getInt(1);
+                    ZonedDateTime start = ZonedDateTime.parse(flightsResults.getString(2).replace(" ", "T"));
+                    ZonedDateTime end = ZonedDateTime.parse(flightsResults.getString(3).replace(" ", "T"));
+                    String model = flightsResults.getString(4);
+                    Aircraft aircraft = aircrafts.stream().filter((e) -> e.model.equals(model)).findFirst().orElse(null);
+
+                    flights.add(new Flight(id, start, end, route, aircraft));
+                }
+            } catch (SQLException e) {
+                throw PersistenceDatabaseQueryException.queryError(flightsQuery);
+            }
         }
 
         return flights;

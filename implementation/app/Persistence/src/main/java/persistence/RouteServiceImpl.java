@@ -3,6 +3,7 @@ package persistence;
 import datarecords.Airline;
 import datarecords.Airport;
 import datarecords.Route;
+import datarecords.RouteRaw;
 
 import java.sql.Connection;
 import java.sql.ResultSet;
@@ -19,8 +20,15 @@ public class RouteServiceImpl implements RouteService {
         this.persistence = persistence;
     }
 
+    private List<Route> routes;
+    private List<RouteRaw> routesRaw;
+
     @Override
     public List<Route> getRoutes() {
+        if (routes != null) {
+            return routes;
+        }
+
         List<Airport> airports = persistence.getAirportService().getAirports();
         List<Airline> airlines = persistence.getAirlineService().getAirlines();
 
@@ -49,6 +57,41 @@ public class RouteServiceImpl implements RouteService {
             throw PersistenceDatabaseQueryException.queryError(routeQuery);
         }
 
+        this.routes = routes;
+        return routes;
+    }
+
+    @Override
+    public List<RouteRaw> getRoutesRaw() {
+        if (routesRaw != null) {
+            return routesRaw;
+        }
+
+        List<Airport> airports = persistence.getAirportService().getAirports();
+
+        Connection connection = persistence.getDatabaseProvider().getConnection();
+
+        List<RouteRaw> routes = new ArrayList<>();
+
+        String routeQuery = "SELECT source, destination FROM ais.routes GROUP BY source, destination";
+        try {
+            Statement routeStatement = connection.createStatement();
+            ResultSet routeResult = routeStatement.executeQuery(routeQuery);
+
+            while (routeResult.next()) {
+                String sourceIATA = routeResult.getString(2);
+                String destinationIATA = routeResult.getString(3);
+
+                Airport source = airports.stream().filter((e) -> Objects.equals(e.iata, sourceIATA)).findFirst().orElse(null);
+                Airport destination = airports.stream().filter((e) -> Objects.equals(e.iata, destinationIATA)).findFirst().orElse(null);
+
+                routes.add(new RouteRaw(source, destination));
+            }
+        } catch (SQLException e) {
+            throw PersistenceDatabaseQueryException.queryError(routeQuery);
+        }
+
+        this.routesRaw = routes;
         return routes;
     }
 }
