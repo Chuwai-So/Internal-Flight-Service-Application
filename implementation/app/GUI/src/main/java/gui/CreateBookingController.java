@@ -2,7 +2,10 @@ package gui;
 
 
 import businesslogic.FlightManager;
-import datarecords.*;
+import datarecords.Airport;
+import datarecords.Flight;
+import datarecords.FlightPlan;
+import datarecords.Trip;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
@@ -11,11 +14,10 @@ import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.Pane;
 
 import java.time.Duration;
-import java.util.*;
+import java.util.ArrayList;
+import java.util.Comparator;
+import java.util.List;
 import java.util.function.Supplier;
-
-import org.controlsfx.control.*;
-import org.controlsfx.control.textfield.TextFields;
 
 
 public class CreateBookingController {
@@ -97,7 +99,7 @@ public class CreateBookingController {
                             new Airport(inputDestinationTextField.getText()),
                             inputMaxStops.getValue(),
                             dateDatePicker.getValue(),
-                            1));
+                            5));
                     tripObservableList.sort(Comparator.comparing(FlightPlan::getId));
                     tripTableView.setItems(tripObservableList);
                 } else {
