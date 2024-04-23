@@ -155,6 +155,10 @@ public class EmployeeServiceImpl implements EmployeeService {
             throw new IllegalArgumentException("No password provided");
         }
 
+        if (employee.roles == null || employee.roles.isEmpty()) {
+            throw new IllegalArgumentException("No role(s) provided");
+        }
+
         Connection connection = persistence.getDatabaseProvider().getConnection();
 
         String employeeQuery = "INSERT INTO ais.employees (firstname, lastname) VALUES(?, ?)";
