@@ -16,6 +16,7 @@ import java.util.Arrays;
 import java.util.Date;
 import java.util.List;
 import java.util.function.Supplier;
+
 import org.controlsfx.control.*;
 import org.controlsfx.control.textfield.TextFields;
 
@@ -26,48 +27,68 @@ public class CreateBookingController {
 
     private final FlightManager flightManager;
 
-    @FXML private TableView<FlightPlan> tripTableView;
-    @FXML private TableColumn<Route, String> tripNumberColumn;
-    @FXML private TableColumn<Route, String> flightsColumn;
-    @FXML private TableColumn<Route, String> priceColumn;
-    @FXML private TableColumn<Route, String> durationColumn;
+    @FXML
+    private TableView<FlightPlan> tripTableView;
+    @FXML
+    private TableColumn<Trip, String> tripNumberColumn;
+    @FXML
+    private TableColumn<Trip, String> flightsColumn;
+    @FXML
+    private TableColumn<Trip, String> priceColumn;
+    @FXML
+    private TableColumn<Trip, String> durationColumn;
 
     ObservableList<FlightPlan> tripObservableList = FXCollections.observableArrayList();
 
-    @FXML private TextField inputDepartureTextField;
-    @FXML private TextField inputDestinationTextField;
-    @FXML private DatePicker dateDatePicker;
+    @FXML
+    private TextField inputDepartureTextField;
+    @FXML
+    private TextField inputDestinationTextField;
+    @FXML
+    private DatePicker dateDatePicker;
 
-    @FXML private Button selectTripButton;
-    @FXML private ComboBox<Integer> inputMaxStops;
+    @FXML
+    private Button selectTripButton;
+    @FXML
+    private ComboBox<Integer> inputMaxStops;
 
-    @FXML private TabPane bookingTabPane;
-    @FXML private Tab tripSelectionTab;
-    @FXML private Tab registerPassengerTab;
-    @FXML private Tab registerCustomerTab;
-    @FXML private Tab bookingOverviewTab;
+    @FXML
+    private TabPane bookingTabPane;
+    @FXML
+    private Tab tripSelectionTab;
+    @FXML
+    private Tab registerPassengerTab;
+    @FXML
+    private Tab registerCustomerTab;
+    @FXML
+    private Tab bookingOverviewTab;
 
-    @FXML private Pane passengerOverviewPane;
-    @FXML private Pane addMorePassengerPane;
+    @FXML
+    private Pane passengerOverviewPane;
+    @FXML
+    private Pane addMorePassengerPane;
 
     final List<String> selectedAirports = new ArrayList<>();
-    @FXML private MenuButton choices;
+    @FXML
+    private MenuButton choices;
 
     @FXML
     public void initialize() {
+
         tripNumberColumn.setCellValueFactory(new PropertyValueFactory<>("id"));
         flightsColumn.setCellValueFactory(new PropertyValueFactory<>("flights"));
         priceColumn.setCellValueFactory(new PropertyValueFactory<>("totalTripPrice"));
         durationColumn.setCellValueFactory(new PropertyValueFactory<>("totalTripDuration"));
 
-        inputMaxStops.getItems().addAll(List.of(1,2,3,4,5));
-     //   initializeAirportSelection();
+        inputMaxStops.getItems().addAll(List.of(1, 2, 3, 4, 5));
+        //   initializeAirportSelection();
         System.out.println(tripObservableList.toString());
 
         String[] autoComplete = {"Hello", "Welcome"};
         //TextFields.bindAutoCompletion(inputDepartureTextField, autoComplete);
     }
-     @FXML
+
+    @FXML
     private void handleSearchButton() {
         if (!inputDepartureTextField.getText().isBlank()) {
             if (!inputDestinationTextField.getText().isBlank()) {
