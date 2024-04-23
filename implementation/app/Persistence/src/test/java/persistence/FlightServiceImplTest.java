@@ -22,7 +22,7 @@ public class FlightServiceImplTest {
     @Test
     void getSpecificFlight() {
         Airport source = new Airport("LAX", "Los Angeles International Airport", "United States", 33.94250107, -118.4079971);
-        Airport destination = new Airport("SYD", "Sydney Kingsford Smith International Airport", "Sydney", -33.94609833, 151.177002);
+        Airport destination = new Airport("SYD", "Sydney Kingsford Smith International Airport", "Australia", -33.94609833, 151.177002);
 
         Route route = new Route(1969, source, destination);
 
