@@ -55,7 +55,7 @@ public class FlightManager {
 
 
     public ArrayList<FlightPlan> getBestFlightPlans(Airport from, Airport to, int maxStops, LocalDate date, int maxOverlayHours) {
-
+        System.out.println("we get to flight manager");
         ZonedDateTime beginOfDate = date.atStartOfDay(ZoneId.systemDefault());
         ZonedDateTime endOfDate = beginOfDate.plusDays(1);
         ArrayList<RouteTrips> fiveBestRouteTrips = businessLogic.getRouteManager().getFiveBest(from, to, maxStops);
@@ -93,7 +93,6 @@ public class FlightManager {
 
         int i = 0;
         for (FlightPlan flightPlan : finalResult) {
-
             flightPlan.setId(i);
             i++;
         }
@@ -110,12 +109,12 @@ public class FlightManager {
         List<Flight> flightsPossible = flightService.getSpecificFlight(consideredTrip.getFirstRoute(), beginn, end);
 
         for (Flight flight : flightsPossible) {
-
-            flightPlan.add(flight);
+            FlightPlan newPlan = new FlightPlan(flightPlan);
+            newPlan.add(flight);
 
             if (consideredTrip.getSize() == 1) {
 
-                finalResult.add(flightPlan);
+                finalResult.add(newPlan);
 
             } else {
 
@@ -125,20 +124,13 @@ public class FlightManager {
                 ZonedDateTime newBeginn = flight.end.plusHours(1);
                 ZonedDateTime newEnd = flight.end.plusHours(maxOverlayHours);
 
-                getBestFlightPlansRecursive(flightPlan, finalResult, newTrip, newBeginn, newEnd, maxOverlayHours);
+                getBestFlightPlansRecursive(newPlan, finalResult, newTrip, newBeginn, newEnd, maxOverlayHours);
 
             }
         }
     }
 
-    public List<Flight> getFlights(RouteTrips trip, ZonedDateTime earlyStart, ZonedDateTime lateStart, long layover) {
-        int stops = trip.getSize();
-
-        for (int i = 0; i < stops; i++) {
-            List<Flight> result = flightService.getSpecificFlight(trip.get(i), earlyStart.plusHours(1), lateStart.plusHours(layover));
-        }
-        return null;
-    }
+  
 
 
 }
