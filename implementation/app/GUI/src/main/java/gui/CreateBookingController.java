@@ -94,10 +94,14 @@ public class CreateBookingController {
             if (!inputDestinationTextField.getText().isBlank()) {
                 if (dateDatePicker.getValue() != null) {
                     selectTripButton.setDisable(false);
+                    tripObservableList.clear();
                     tripObservableList.addAll(flightManager.getBestFlightPlans(
-                            new Airport(inputDepartureTextField.getText()), new Airport(inputDestinationTextField.getText()), inputMaxStops.getValue(), dateDatePicker.getValue(), 5));
+                            new Airport(inputDepartureTextField.getText()),
+                            new Airport(inputDestinationTextField.getText()),
+                            inputMaxStops.getValue(),
+                            dateDatePicker.getValue(),
+                            1));
                     tripTableView.setItems(tripObservableList);
-                    System.out.println(tripObservableList.toString());
                 } else {
                     System.out.println("Please choose a date!");
                 }
