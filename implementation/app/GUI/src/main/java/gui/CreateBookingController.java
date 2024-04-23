@@ -30,13 +30,13 @@ public class CreateBookingController {
     @FXML
     private TableView<FlightPlan> tripTableView;
     @FXML
-    private TableColumn<Trip, String> tripNumberColumn;
+    private TableColumn<Trip, Integer> tripNumberColumn;
     @FXML
-    private TableColumn<Trip, String> flightsColumn;
+    private TableColumn<Trip, List<Flight>> flightsColumn;
     @FXML
-    private TableColumn<Trip, String> priceColumn;
+    private TableColumn<Trip, Double> priceColumn;
     @FXML
-    private TableColumn<Trip, String> durationColumn;
+    private TableColumn<Trip, Duration> durationColumn;
 
     ObservableList<FlightPlan> tripObservableList = FXCollections.observableArrayList();
 
