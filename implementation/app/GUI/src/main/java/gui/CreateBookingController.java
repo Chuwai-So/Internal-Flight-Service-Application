@@ -99,7 +99,7 @@ public class CreateBookingController {
                             new Airport(inputDestinationTextField.getText()),
                             inputMaxStops.getValue(),
                             dateDatePicker.getValue(),
-                            5));
+                            1, 5));
                     tripObservableList.sort(Comparator.comparing(FlightPlan::getId));
                     tripTableView.setItems(tripObservableList);
                 } else {

@@ -1,7 +1,6 @@
 package businesslogic;
 
 import datarecords.Airport;
-import datarecords.Route;
 import datarecords.RouteRaw;
 import datarecords.RouteTrips;
 import persistence.RouteService;
@@ -43,30 +42,25 @@ public class RouteManager {
     }
 
 
-
-
-
-
-
     public void searchRoutes(Airport source, Airport destination, RouteTrips previous, int maxStopsLeft, ArrayList<RouteTrips> trips) {
         ArrayList<RouteRaw> startRoutes = getSourceRoutes(source);
 
         for (RouteRaw route : startRoutes) {
             RouteTrips path = new RouteTrips(previous); // Create a new path based on the previous one
+            path.addRoutes(route);
 
             if (route.destination.equals(destination)) {
-                path.addRoutes(route);
                 trips.add(path);
-            } else if (maxStopsLeft > 0) {
-                path.addRoutes(route);
+                continue;
+            }
+
+            if (maxStopsLeft > 0) {
                 searchRoutes(route.destination, destination, path, maxStopsLeft - 1, trips); // Update maxStopsLeft for recursive call
             }
         }
     }
 
     public ArrayList<RouteTrips> searchRoutes(Airport source, Airport destination, int maxStops) {
-
-
 
         System.out.println("search routes: ");
         System.out.println("from considered: " + source);
@@ -79,29 +73,23 @@ public class RouteManager {
         //All the routes that start at the right spot
         ArrayList<RouteRaw> startRoutes = getSourceRoutes(source);
 
-
         // what we return at the end
         for (RouteRaw route : startRoutes) {
-
-
             RouteTrips path = new RouteTrips(route);
 
             if (route.destination.equals(destination)) {
-
                 trips.add(new RouteTrips(route));
-
-            } else {
-
-                int maxStopsLeft = maxStops;
-                if (maxStopsLeft > 0) {
-
-                    searchRoutes(route.destination, destination, path, maxStopsLeft -= 1, trips);
-
-                }
+                continue;
             }
+
+            if (maxStops == 0) {
+                continue;
+            }
+
+            searchRoutes(route.destination, destination, path, maxStops - 1, trips);
         }
 
-
+        System.out.println("RouteTrips" + trips.size());
 
         return trips;
 
@@ -141,7 +129,7 @@ public class RouteManager {
         for (int i = 0; i < limit; i++) {
             result.add(allTargetRouteTrips.get(i));
         }
-        if(result.isEmpty()) {
+        if (result.isEmpty()) {
             System.out.println("fiveBest has problem");
         } else {
             System.out.println("fiveBest works");

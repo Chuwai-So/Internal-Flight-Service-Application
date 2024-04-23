@@ -8,4 +8,12 @@ public class RouteRaw {
         this.source = source;
         this.destination = destination;
     }
+
+    @Override
+    public String toString() {
+        return "RouteRaw{" +
+                "source=" + source +
+                ", destination=" + destination +
+                '}';
+    }
 }

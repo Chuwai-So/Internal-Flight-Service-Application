@@ -40,10 +40,7 @@ public class Flight {
 
     @Override
     public String toString() {
-        return "Flight{" +"id=" + id +
-                " start=" + start +
-                ", end=" + end +
-                ", route=" + route +
-                '}';
+        return "Flight{" + "id=" + id +
+                " }";
     }
 }
