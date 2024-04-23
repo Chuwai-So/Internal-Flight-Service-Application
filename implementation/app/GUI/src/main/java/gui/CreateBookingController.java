@@ -61,7 +61,7 @@ public class CreateBookingController {
         durationColumn.setCellValueFactory(new PropertyValueFactory<>("totalTripDuration"));
 
         inputMaxStops.getItems().addAll(List.of(1,2,3,4,5));
-        initializeAirportSelection();
+     //   initializeAirportSelection();
         System.out.println(tripObservableList.toString());
 
         String[] autoComplete = {"Hello", "Welcome"};
@@ -128,25 +128,25 @@ public class CreateBookingController {
         this.flightManager = flightManager;
     }
 
-    private void initializeAirportSelection() {
-        choices.getItems().clear();
-        final List<CheckMenuItem> items = Arrays.asList(
-                new CheckMenuItem("Lufthansa"),
-                new CheckMenuItem("Emirates"),
-                new CheckMenuItem("British Airways"),
-                new CheckMenuItem("Delta Air Lines")
-        );
-        choices.getItems().addAll(items);
-
-        for (final CheckMenuItem item : items) {
-            item.selectedProperty().addListener((observableValue, oldValue, newValue) -> {
-                if (newValue) {
-                    selectedAirports.add(item.getText());
-                } else {
-                    selectedAirports.remove(item.getText());
-                }
-            });
-        }
-    }
+//    private void initializeAirportSelection() {
+//        choices.getItems().clear();
+//        final List<CheckMenuItem> items = Arrays.asList(
+//                new CheckMenuItem("Lufthansa"),
+//                new CheckMenuItem("Emirates"),
+//                new CheckMenuItem("British Airways"),
+//                new CheckMenuItem("Delta Air Lines")
+//        );
+//        choices.getItems().addAll(items);
+//
+//        for (final CheckMenuItem item : items) {
+//            item.selectedProperty().addListener((observableValue, oldValue, newValue) -> {
+//                if (newValue) {
+//                    selectedAirports.add(item.getText());
+//                } else {
+//                    selectedAirports.remove(item.getText());
+//                }
+//            });
+//        }
+//    }
 
 }
