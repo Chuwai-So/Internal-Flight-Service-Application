@@ -1,6 +1,5 @@
 package persistence;
 
-import datarecords.Airline;
 import datarecords.Airport;
 import datarecords.Route;
 
@@ -22,7 +21,6 @@ public class RouteServiceImpl implements RouteService {
     @Override
     public List<Route> getRoutes() {
         List<Airport> airports = persistence.getAirportService().getAirports();
-        List<Airline> airlines = persistence.getAirlineService().getAirlines();
 
         Connection connection = persistence.getDatabaseProvider().getConnection();
 
@@ -37,14 +35,11 @@ public class RouteServiceImpl implements RouteService {
                 Integer id = routeResult.getInt(1);
                 String sourceIATA = routeResult.getString(2);
                 String destinationIATA = routeResult.getString(3);
-                String airlineIATA = routeResult.getString(4);
-                boolean codeshare = routeResult.getBoolean(5);
 
                 Airport source = airports.stream().filter((e) -> Objects.equals(e.iata, sourceIATA)).findFirst().orElse(null);
                 Airport destination = airports.stream().filter((e) -> Objects.equals(e.iata, destinationIATA)).findFirst().orElse(null);
-                Airline airline = airlines.stream().filter((e) -> e.iata.equals(airlineIATA)).findFirst().orElse(null);
 
-                routes.add(new Route(id, source, destination, airline, codeshare));
+                routes.add(new Route(id, source, destination));
             }
         } catch (SQLException e) {
             throw PersistenceDatabaseQueryException.queryError(routeQuery);
