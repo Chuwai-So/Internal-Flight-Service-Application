@@ -10,6 +10,13 @@ public class FlightPlan {
     private int id;
     ArrayList<Flight> list = new ArrayList<>();
 
+    public ArrayList<Integer> flights = new ArrayList<>();
+
+    public Double distance;
+    public String duration;
+
+    public Double price;
+
 
     public FlightPlan(Flight flight) {
         this.list.add(flight);
@@ -36,14 +43,17 @@ public class FlightPlan {
         for (Flight flight : list) {
             result += flight.route.getDistance();
         }
-        return result;
+        this.distance = result;
+        return this.distance;
     }
 
     public String getDuration() {
        Duration duration = Duration.between(list.getLast().end, list.getFirst().start);
         long hours = duration.toHours();
         long minutes = duration.toMinutes() % 60;
-        return hours + " hour " + minutes + " Minutes";
+
+        this.duration = hours + "H " + minutes + " Min";
+        return this.duration;
 
     }
 
@@ -58,6 +68,12 @@ public class FlightPlan {
                 '}';
     }
 
-
+    public ArrayList<Integer> getFlights() {
+        for (Flight flight : list) {
+            this.flights.add(flight.id);
+        }
+        return this.flights;
     }
+
+}
 

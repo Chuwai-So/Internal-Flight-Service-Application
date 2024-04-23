@@ -11,10 +11,7 @@ import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.Pane;
 
 import java.time.Duration;
-import java.util.ArrayList;
-import java.util.Arrays;
-import java.util.Date;
-import java.util.List;
+import java.util.*;
 import java.util.function.Supplier;
 
 import org.controlsfx.control.*;
@@ -77,8 +74,8 @@ public class CreateBookingController {
 
         tripNumberColumn.setCellValueFactory(new PropertyValueFactory<>("id"));
         flightsColumn.setCellValueFactory(new PropertyValueFactory<>("flights"));
-        priceColumn.setCellValueFactory(new PropertyValueFactory<>("totalTripPrice"));
-        durationColumn.setCellValueFactory(new PropertyValueFactory<>("totalTripDuration"));
+        priceColumn.setCellValueFactory(new PropertyValueFactory<>("distance"));
+        durationColumn.setCellValueFactory(new PropertyValueFactory<>("duration"));
 
         inputMaxStops.getItems().addAll(List.of(1, 2, 3, 4, 5));
         //   initializeAirportSelection();
@@ -101,6 +98,7 @@ public class CreateBookingController {
                             inputMaxStops.getValue(),
                             dateDatePicker.getValue(),
                             1));
+                    tripObservableList.sort(Comparator.comparing(FlightPlan::getId));
                     tripTableView.setItems(tripObservableList);
                 } else {
                     System.out.println("Please choose a date!");
