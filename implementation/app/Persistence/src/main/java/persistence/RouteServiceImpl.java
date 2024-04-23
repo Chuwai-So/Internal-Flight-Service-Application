@@ -79,8 +79,8 @@ public class RouteServiceImpl implements RouteService {
             ResultSet routeResult = routeStatement.executeQuery(routeQuery);
 
             while (routeResult.next()) {
-                String sourceIATA = routeResult.getString(2);
-                String destinationIATA = routeResult.getString(3);
+                String sourceIATA = routeResult.getString(1);
+                String destinationIATA = routeResult.getString(2);
 
                 Airport source = airports.stream().filter((e) -> Objects.equals(e.iata, sourceIATA)).findFirst().orElse(null);
                 Airport destination = airports.stream().filter((e) -> Objects.equals(e.iata, destinationIATA)).findFirst().orElse(null);
