@@ -97,18 +97,18 @@ class EmployeeManagerMenuController {
                 int row = position.getRow();
                 selectedEmployee = employeeTableView.getItems().get(row);
                 employeeManager.setSelectedEmployee(selectedEmployee);
-                System.out.println("Employee selected: " + selectedEmployee.getFirstname() + " " + selectedEmployee.getLastname());
+                System.out.println("Employee selected: " + selectedEmployee.getFirstname() + " " + selectedEmployee.getLastname() + " ID: " + employeeManager.getSelectedEmployee().getId());
             }
         });
     }
 
     @FXML
-    private void deleteEmployeeInMenu(){
-       employeeManager.delete(selectedEmployee.getId());
-       employeesObservableList.remove(selectedEmployee);
-       employeeTableView.refresh();
+    private void deleteEmployeeInMenu() {
+        int id = employeeManager.getSelectedEmployee().getId();
+        employeeManager.delete(id);
+        employeesObservableList.remove(selectedEmployee);
+        employeeTableView.refresh();
     }
-
 
 
     @FXML
