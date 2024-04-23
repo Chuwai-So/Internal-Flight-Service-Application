@@ -62,6 +62,7 @@ public class CreateBookingController {
 
         inputMaxStops.getItems().addAll(List.of(1,2,3,4,5));
         initializeAirportSelection();
+        System.out.println(tripObservableList.toString());
 
         String[] autoComplete = {"Hello", "Welcome"};
         //TextFields.bindAutoCompletion(inputDepartureTextField, autoComplete);
@@ -75,6 +76,7 @@ public class CreateBookingController {
                     tripObservableList.addAll(flightManager.getBestFlightPlans(
                             new Airport(inputDepartureTextField.getText()), new Airport(inputDestinationTextField.getText()), inputMaxStops.getValue(), dateDatePicker.getValue(), 5));
                     tripTableView.setItems(tripObservableList);
+                    System.out.println(tripObservableList.toString());
                 } else {
                     System.out.println("Please choose a date!");
                 }

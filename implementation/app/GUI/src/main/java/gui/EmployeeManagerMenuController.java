@@ -59,6 +59,7 @@ class EmployeeManagerMenuController {
         employeesObservableList.sort(Comparator.comparing(Employee::getId));
         employeeTableView.setItems(employeesObservableList);
         setupEmployeeSelectionOnClick();
+        employeeTableView.refresh();
 
     }
 
