@@ -27,6 +27,7 @@ public class FlightServiceImpl implements FlightService {
         List<Aircraft> aircrafts = persistence.getAircraftService().getAircrafts();
         List<Flight> flights = new ArrayList<>();
 
+        // ist das richtig, dass ihr das alles auf einen table called den man nicht mal öffnen kann? Nur so
         String flightsQuery = "SELECT id, start, \"end\", aircraft FROM ais.flights WHERE route = ? AND start >= ? AND start <= ? ORDER BY id";
         try {
             PreparedStatement flightsStatement = connection.prepareStatement(flightsQuery);
