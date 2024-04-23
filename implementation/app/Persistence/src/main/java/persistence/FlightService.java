@@ -8,5 +8,5 @@ import java.util.List;
 
 public interface FlightService {
 
-    public List<Flight> getSpecificFlight(Route route, ZonedDateTime start, ZonedDateTime latestEnd) throws PersistenceDatabaseException;
+    public List<Flight> getSpecificFlight(Route route, ZonedDateTime fromStart, ZonedDateTime toStart) throws PersistenceDatabaseException;
 }

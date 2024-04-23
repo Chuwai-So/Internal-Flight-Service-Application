@@ -38,8 +38,8 @@ public class FlightServiceImpl implements FlightService {
 
             while (flightsResults.next()) {
                 Integer id = flightsResults.getInt(1);
-                ZonedDateTime start = ZonedDateTime.parse(flightsResults.getString(2));
-                ZonedDateTime end = ZonedDateTime.parse(flightsResults.getString(3));
+                ZonedDateTime start = ZonedDateTime.parse(flightsResults.getString(2).replace(" ", "T"));
+                ZonedDateTime end = ZonedDateTime.parse(flightsResults.getString(3).replace(" ", "T"));
                 String model = flightsResults.getString(4);
 
                 Aircraft aircraft = aircrafts.stream().filter((e) -> e.model.equals(model)).findFirst().orElse(null);
