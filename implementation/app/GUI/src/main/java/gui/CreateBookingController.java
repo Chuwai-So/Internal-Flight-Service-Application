@@ -80,7 +80,7 @@ public class CreateBookingController {
         priceColumn.setCellValueFactory(new PropertyValueFactory<>("totalTripPrice"));
         durationColumn.setCellValueFactory(new PropertyValueFactory<>("totalTripDuration"));
 
-        inputMaxStops.getItems().addAll(List.of(1, 2, 3, 4, 5));
+        inputMaxStops.getItems().addAll(List.of(0, 1, 2, 3, 4, 5));
         //   initializeAirportSelection();
         System.out.println(tripObservableList.toString());
 
