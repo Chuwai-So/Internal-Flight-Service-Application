@@ -1,8 +1,8 @@
 package businesslogic;
 
 import datarecords.Airport;
+import datarecords.RoutePlan;
 import datarecords.RouteRaw;
-import datarecords.RouteTrips;
 import persistence.RouteService;
 
 import java.util.ArrayList;
@@ -26,11 +26,11 @@ public class RouteManager {
     }
 
 
-    public void searchRoutes(Airport source, Airport destination, RouteTrips previous, int maxStopsLeft, ArrayList<RouteTrips> trips) {
+    public void searchRoutes(Airport source, Airport destination, RoutePlan previous, int maxStopsLeft, ArrayList<RoutePlan> trips) {
         ArrayList<RouteRaw> startRoutes = getSourceRoutes(source);
 
         for (RouteRaw route : startRoutes) {
-            RouteTrips path = new RouteTrips(previous); // Create a new path based on the previous one
+            RoutePlan path = new RoutePlan(previous); // Create a new path based on the previous one
             path.addRoutes(route);
 
             if (route.destination.equals(destination)) {
@@ -44,7 +44,7 @@ public class RouteManager {
         }
     }
 
-    public ArrayList<RouteTrips> searchRoutes(Airport source, Airport destination, int maxStops) {
+    public ArrayList<RoutePlan> searchRoutes(Airport source, Airport destination, int maxStops) {
 
         System.out.println("search routes: ");
         System.out.println("from considered: " + source);
@@ -52,17 +52,17 @@ public class RouteManager {
         System.out.println("max stops recieved: " + maxStops);
 
         //final trips that will be returned
-        ArrayList<RouteTrips> trips = new ArrayList<>();
+        ArrayList<RoutePlan> trips = new ArrayList<>();
 
         //All the routes that start at the right spot
         ArrayList<RouteRaw> startRoutes = getSourceRoutes(source);
 
         // what we return at the end
         for (RouteRaw route : startRoutes) {
-            RouteTrips path = new RouteTrips(route);
+            RoutePlan path = new RoutePlan(route);
 
             if (route.destination.equals(destination)) {
-                trips.add(new RouteTrips(route));
+                trips.add(new RoutePlan(route));
                 continue;
             }
 
@@ -92,8 +92,8 @@ public class RouteManager {
     //double lat1, double lon1, double lat2, double lon2
 
 
-    public ArrayList<RouteTrips> getFiveBest(Airport source, Airport end, int maxStops) {
-        ArrayList<RouteTrips> allTargetRouteTrips = this.searchRoutes(source, end, maxStops);
+    public ArrayList<RoutePlan> getFiveBest(Airport source, Airport end, int maxStops) {
+        ArrayList<RoutePlan> allTargetRouteTrips = this.searchRoutes(source, end, maxStops);
 
         //Control statement
         if (allTargetRouteTrips.isEmpty()) {
@@ -102,9 +102,9 @@ public class RouteManager {
             System.out.println("searchRoutes works");
         }
 
-        ArrayList<RouteTrips> result = new ArrayList<>();
+        ArrayList<RoutePlan> result = new ArrayList<>();
 
-        allTargetRouteTrips.sort(Comparator.comparingDouble(RouteTrips::sumOfDistances));
+        allTargetRouteTrips.sort(Comparator.comparingDouble(RoutePlan::sumOfDistances));
 
         for (int i = 0; i < Math.min(5, allTargetRouteTrips.size()); i++) {
             result.add(allTargetRouteTrips.get(i));
@@ -116,7 +116,7 @@ public class RouteManager {
             System.out.println("fiveBest works");
         }
 
-        for (RouteTrips trip : result) {
+        for (RoutePlan trip : result) {
             System.out.println();
             System.out.println(trip);
         }

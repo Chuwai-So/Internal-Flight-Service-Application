@@ -3,7 +3,7 @@ package businesslogic;
 import datarecords.Airport;
 import datarecords.Flight;
 import datarecords.FlightPlan;
-import datarecords.RouteTrips;
+import datarecords.RoutePlan;
 import persistence.FlightService;
 
 import java.time.LocalDate;
@@ -26,10 +26,10 @@ public class FlightManager {
     public ArrayList<FlightPlan> getBestFlightPlans(Airport from, Airport to, int maxStops, LocalDate date, int minOverlayHours, int maxOverlayHours) {
         ZonedDateTime beginOfDate = date.atStartOfDay(ZoneId.systemDefault());
         ZonedDateTime endOfDate = beginOfDate.plusDays(1);
-        ArrayList<RouteTrips> fiveBestRouteTrips = businessLogic.getRouteManager().getFiveBest(from, to, maxStops);
+        ArrayList<RoutePlan> fiveBestRouteTrips = businessLogic.getRouteManager().getFiveBest(from, to, maxStops);
         ArrayList<FlightPlan> finalResult = new ArrayList<>();
 
-        for (RouteTrips routeTrip : fiveBestRouteTrips) {
+        for (RoutePlan routeTrip : fiveBestRouteTrips) {
             List<Flight> flightsPossible = flightService.getSpecificFlight(routeTrip.getFirstRoute(), beginOfDate, endOfDate);
 
             if (flightsPossible.isEmpty()) {
@@ -44,7 +44,7 @@ public class FlightManager {
                     continue;
                 }
 
-                RouteTrips newTrip = new RouteTrips(routeTrip);
+                RoutePlan newTrip = new RoutePlan(routeTrip);
                 newTrip.removeFirst();
 
                 ZonedDateTime beginn = flight.end.plusHours(minOverlayHours);
@@ -66,7 +66,7 @@ public class FlightManager {
 
     }
 
-    public void getBestFlightPlansRecursive(FlightPlan flightPlan, ArrayList<FlightPlan> finalResult, RouteTrips consideredTrip, ZonedDateTime beginn, ZonedDateTime end, int minOverlayHour, int maxOverlayHours) {
+    public void getBestFlightPlansRecursive(FlightPlan flightPlan, ArrayList<FlightPlan> finalResult, RoutePlan consideredTrip, ZonedDateTime beginn, ZonedDateTime end, int minOverlayHour, int maxOverlayHours) {
         List<Flight> flightsPossible = flightService.getSpecificFlight(consideredTrip.getFirstRoute(), beginn, end);
 
         for (Flight flight : flightsPossible) {
@@ -78,7 +78,7 @@ public class FlightManager {
                 continue;
             }
 
-            RouteTrips newTrip = new RouteTrips(consideredTrip);
+            RoutePlan newTrip = new RoutePlan(consideredTrip);
             newTrip.removeFirst();
             ZonedDateTime newBeginn = flight.end.plusHours(minOverlayHour);
             ZonedDateTime newEnd = flight.end.plusHours(maxOverlayHours);

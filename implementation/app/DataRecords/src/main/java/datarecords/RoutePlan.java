@@ -3,20 +3,20 @@ package datarecords;
 import java.util.ArrayList;
 import java.util.stream.Stream;
 
-public class RouteTrips {
+public class RoutePlan {
 
     ArrayList<RouteRaw> routes = new ArrayList<>();
 
 
-    public RouteTrips(RouteRaw route) {
+    public RoutePlan(RouteRaw route) {
 
         routes.add(route);
 
     }
 
-    public RouteTrips(RouteTrips routeTrips) {
+    public RoutePlan(RoutePlan routePlan) {
 
-        for (RouteRaw route : routeTrips.routes) {
+        for (RouteRaw route : routePlan.routes) {
 
             routes.add(route);
 

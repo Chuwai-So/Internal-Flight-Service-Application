@@ -2,7 +2,7 @@ package businesslogic;
 
 import datarecords.Airport;
 import datarecords.Route;
-import datarecords.RouteTrips;
+import datarecords.RoutePlan;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mock;
@@ -11,7 +11,6 @@ import persistence.RouteService;
 
 import java.util.ArrayList;
 
-import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.when;
 
 public class RouteManagerTest {
@@ -78,11 +77,11 @@ public class RouteManagerTest {
         when(routeService.getRoutes()).thenReturn(routes);
 
         //ACT
-        ArrayList<RouteTrips> trips = manager.searchRoutes(A, F, 4);
+        ArrayList<RoutePlan> trips = manager.searchRoutes(A, F, 4);
 
-        for (RouteTrips routeTrips : trips) {
+        for (RoutePlan routePlan : trips) {
 
-            System.out.println(routeTrips);
+            System.out.println(routePlan);
 
         }
 
@@ -143,11 +142,11 @@ public class RouteManagerTest {
         RouteManager manager2 = new RouteManager(routeService);
         manager2.disctinctRoutes = routes2;
 
-        ArrayList<RouteTrips> trips = manager2.searchRoutes(A, B, 1);
+        ArrayList<RoutePlan> trips = manager2.searchRoutes(A, B, 1);
 
-        for (RouteTrips routeTrips : trips) {
+        for (RoutePlan routePlan : trips) {
 
-            System.out.println(routeTrips);
+            System.out.println(routePlan);
 
         }
 

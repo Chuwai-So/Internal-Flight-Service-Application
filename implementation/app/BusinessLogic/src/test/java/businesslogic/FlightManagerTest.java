@@ -25,7 +25,7 @@ public class FlightManagerTest {
     List<Flight> flights = new ArrayList<>();
     Airport A, B, C, D, E;
     Route AB, AD, DB, AC, CE, EB;
-    RouteTrips trip1, trip2;
+    RoutePlan trip1, trip2;
     @Mock
     FlightService flightService;
     @Mock
@@ -59,12 +59,12 @@ public class FlightManagerTest {
         routeList.add(AD);
         routeList.add(DB);
 
-        trip1 = new RouteTrips(AB);
-        trip2 = new RouteTrips(AD);
+        trip1 = new RoutePlan(AB);
+        trip2 = new RoutePlan(AD);
         trip2.addRoutes(DB);
 
 
-        ArrayList<RouteTrips> tripList = new ArrayList<>();
+        ArrayList<RoutePlan> tripList = new ArrayList<>();
         tripList.add(trip1);
         tripList.add(trip2);
 
