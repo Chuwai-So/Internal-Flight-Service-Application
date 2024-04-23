@@ -1,16 +1,13 @@
 package datarecords;
 
-import java.lang.reflect.Array;
 import java.time.Duration;
-import java.time.ZonedDateTime;
 import java.util.ArrayList;
+import java.util.stream.Collectors;
 
 public class FlightPlan {
 
     private int id;
     ArrayList<Flight> list = new ArrayList<>();
-
-    public ArrayList<Integer> flights = new ArrayList<>();
 
     public Double distance;
     public String duration;
@@ -48,7 +45,7 @@ public class FlightPlan {
     }
 
     public String getDuration() {
-       Duration duration = Duration.between(list.getLast().end, list.getFirst().start);
+        Duration duration = Duration.between(list.getLast().end, list.getFirst().start);
         long hours = duration.toHours();
         long minutes = duration.toMinutes() % 60;
 
@@ -69,10 +66,7 @@ public class FlightPlan {
     }
 
     public ArrayList<Integer> getFlights() {
-        for (Flight flight : list) {
-            this.flights.add(flight.id);
-        }
-        return this.flights;
+        return list.stream().map((e) -> e.id).collect(Collectors.toCollection(ArrayList::new));
     }
 
 }
