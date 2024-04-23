@@ -31,7 +31,7 @@ public class EmployeeServiceImpl implements EmployeeService {
                 Integer employee = roleResult.getInt(1);
                 String role = roleResult.getString(2);
 
-                if (!employeeRoles.containsKey(roleResult.getInt(1))) {
+                if (!employeeRoles.containsKey(employee)) {
                     employeeRoles.put(employee, new ArrayList<>());
                 }
                 employeeRoles.get(employee).add(EmployeeRole.valueOf(role.toUpperCase()));
@@ -51,7 +51,7 @@ public class EmployeeServiceImpl implements EmployeeService {
                 String lastname = employeeResult.getString(3);
 
                 if (!employeeRoles.containsKey(id)) {
-                    throw PersistenceDatabaseQueryException.stateError(roleQuery);
+                    throw PersistenceDatabaseQueryException.stateError(employeeQuery);
                 }
 
                 employees.add(new Employee(id, firstname, lastname, employeeRoles.get(id)));
@@ -69,20 +69,7 @@ public class EmployeeServiceImpl implements EmployeeService {
 
         String firstname;
         String lastname;
-        ArrayList<EmployeeRole> roles = new ArrayList<>();
-
-        String roleQuery = "SELECT role FROM ais.roles_for_employee(?)";
-        try {
-            PreparedStatement roleStatement = connection.prepareStatement(roleQuery);
-            roleStatement.setInt(1, id);
-            ResultSet roleResult = roleStatement.executeQuery();
-
-            while (roleResult.next()) {
-                roles.add(EmployeeRole.valueOf(roleResult.getString(0)));
-            }
-        } catch (SQLException e) {
-            throw PersistenceDatabaseQueryException.queryError(roleQuery);
-        }
+        List<EmployeeRole> roles = new ArrayList<>();
 
         String employeeQuery = "SELECT firstname, lastname FROM ais.employees WHERE id = ? LIMIT 1";
         try {
@@ -94,10 +81,61 @@ public class EmployeeServiceImpl implements EmployeeService {
                 firstname = employeeResult.getString(1);
                 lastname = employeeResult.getString(2);
             } else {
+                return null;
+            }
+        } catch (SQLException e) {
+            throw PersistenceDatabaseQueryException.queryError(employeeQuery);
+        }
+
+        String roleQuery = "SELECT role FROM ais.roles_for_employee(" + id + ")";
+        try {
+            PreparedStatement roleStatement = connection.prepareStatement(roleQuery);
+            ResultSet roleResult = roleStatement.executeQuery();
+
+            while (roleResult.next()) {
+                roles.add(EmployeeRole.valueOf(roleResult.getString(1).toUpperCase()));
+            }
+        } catch (SQLException e) {
+            throw PersistenceDatabaseQueryException.queryError(roleQuery);
+        }
+
+        return new Employee(id, firstname, lastname, roles);
+    }
+
+    private Employee getLast() throws PersistenceDatabaseException {
+        Connection connection = persistence.getDatabaseProvider().getConnection();
+
+        int id;
+        String firstname;
+        String lastname;
+        ArrayList<EmployeeRole> roles = new ArrayList<>();
+
+        String employeeQuery = "SELECT id, firstname, lastname FROM ais.employees ORDER BY id DESC LIMIT 1";
+        try {
+            PreparedStatement employeeStatement = connection.prepareStatement(employeeQuery);
+            ResultSet employeeResult = employeeStatement.executeQuery();
+
+            if (employeeResult.next()) {
+                id = employeeResult.getInt(1);
+                firstname = employeeResult.getString(2);
+                lastname = employeeResult.getString(3);
+            } else {
                 throw PersistenceDatabaseQueryException.resultError(employeeQuery);
             }
         } catch (SQLException e) {
             throw PersistenceDatabaseQueryException.queryError(employeeQuery);
+        }
+
+        String roleQuery = "SELECT role FROM ais.roles_for_employee(" + id + ")";
+        try {
+            PreparedStatement roleStatement = connection.prepareStatement(roleQuery);
+            ResultSet roleResult = roleStatement.executeQuery();
+
+            while (roleResult.next()) {
+                roles.add(EmployeeRole.valueOf(roleResult.getString(1).toUpperCase()));
+            }
+        } catch (SQLException e) {
+            throw PersistenceDatabaseQueryException.queryError(roleQuery);
         }
 
         return new Employee(id, firstname, lastname, roles);
@@ -109,8 +147,12 @@ public class EmployeeServiceImpl implements EmployeeService {
             throw new IllegalArgumentException("Arguments missing");
         }
 
-        if (employee.id == null) {
+        if (employee.id != null) {
             throw new IllegalArgumentException("ID provided");
+        }
+
+        if (employee.password == null) {
+            throw new IllegalArgumentException("No password provided");
         }
 
         Connection connection = persistence.getDatabaseProvider().getConnection();
@@ -118,29 +160,27 @@ public class EmployeeServiceImpl implements EmployeeService {
         String employeeQuery = "INSERT INTO ais.employees (firstname, lastname) VALUES(?, ?)";
         try {
             PreparedStatement employeeStatement = connection.prepareStatement(employeeQuery);
-            employeeStatement.setString(1, employee.getFirstname());
-            employeeStatement.setString(2, employee.getLastname());
+            employeeStatement.setString(1, employee.firstname);
+            employeeStatement.setString(2, employee.lastname);
             employeeStatement.executeUpdate();
         } catch (SQLException e) {
             throw PersistenceDatabaseQueryException.queryError(employeeQuery);
         }
 
-        String userQuery = "CREATE USER ? WITH PASSWORD ?";
+        employee.id = getLast().id;
+
+        String userQuery = "CREATE USER employee_" + employee.id + " WITH PASSWORD '" + employee.password + "'";
         try {
             PreparedStatement userStatement = connection.prepareStatement(userQuery);
-            userStatement.setString(1, "employee_" + employee.getId());
-            userStatement.setString(2, employee.password);
             userStatement.executeUpdate();
         } catch (SQLException e) {
             throw PersistenceDatabaseQueryException.queryError(userQuery);
         }
 
-        String roleQuery = "GRANT ? TO ?";
         for (EmployeeRole role : employee.getRoles()) {
+            String roleQuery = "GRANT ais_" + role.name().toLowerCase() + " TO employee_" + employee.id;
             try {
                 PreparedStatement roleStatement = connection.prepareStatement(roleQuery);
-                roleStatement.setString(1, "ais_" + role.name().toLowerCase());
-                roleStatement.setString(2, "employee_" + employee.getId());
                 roleStatement.executeUpdate();
             } catch (SQLException e) {
                 throw PersistenceDatabaseQueryException.queryError(roleQuery);
@@ -165,15 +205,47 @@ public class EmployeeServiceImpl implements EmployeeService {
         String employeeQuery = "UPDATE ais.employees SET firstname = ?, lastname = ? WHERE id = ?";
         try {
             PreparedStatement employeeStatement = connection.prepareStatement(employeeQuery);
+            employeeStatement.setInt(3, employee.getId());
             employeeStatement.setString(1, employee.getFirstname());
             employeeStatement.setString(2, employee.getLastname());
-            employeeStatement.setInt(3, employee.getId());
 
-            if (employeeStatement.executeUpdate() == 0) {
+            if (employeeStatement.executeUpdate() != 1) {
                 throw PersistenceDatabaseQueryException.resultError(employeeQuery);
             }
         } catch (SQLException e) {
             throw PersistenceDatabaseQueryException.queryError(employeeQuery);
+        }
+
+        if (employee.roles != null) {
+            for (EmployeeRole role : EmployeeRole.values()) {
+                String roleRevokeQuery = "REVOKE ais_" + role.name().toLowerCase() + " FROM employee_" + employee.id;
+                try {
+                    PreparedStatement roleStatement = connection.prepareStatement(roleRevokeQuery);
+                    roleStatement.executeUpdate();
+                } catch (SQLException e) {
+                    throw PersistenceDatabaseQueryException.queryError(roleRevokeQuery);
+                }
+            }
+
+            for (EmployeeRole role : employee.roles) {
+                String roleGrantQuery = "GRANT ais_" + role.name().toLowerCase() + " TO employee_" + employee.id;
+                try {
+                    PreparedStatement roleStatement = connection.prepareStatement(roleGrantQuery);
+                    roleStatement.executeUpdate();
+                } catch (SQLException e) {
+                    throw PersistenceDatabaseQueryException.queryError(roleGrantQuery);
+                }
+            }
+        }
+
+        if (employee.password != null) {
+            String userQuery = "ALTER USER employee_" + employee.id + " WITH PASSWORD '" + employee.password + "'";
+            try {
+                PreparedStatement userStatement = connection.prepareStatement(userQuery);
+                userStatement.executeUpdate();
+            } catch (SQLException e) {
+                throw PersistenceDatabaseQueryException.queryError(userQuery);
+            }
         }
     }
 
@@ -186,7 +258,7 @@ public class EmployeeServiceImpl implements EmployeeService {
             PreparedStatement employeeStatement = connection.prepareStatement(employeeQuery);
             employeeStatement.setInt(1, id);
 
-            if (employeeStatement.executeUpdate() != 0) {
+            if (employeeStatement.executeUpdate() != 1) {
                 throw PersistenceDatabaseQueryException.resultError(employeeQuery);
             }
         } catch (SQLException e) {
