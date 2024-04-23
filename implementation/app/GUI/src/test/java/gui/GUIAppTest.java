@@ -25,6 +25,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.function.Supplier;
 
+import static org.assertj.core.api.Fail.fail;
 import static org.assertj.core.api.SoftAssertions.assertSoftly;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
@@ -561,9 +562,6 @@ public class GUIAppTest {
         }
 
 
-
-
-
         robot.clickOn("#toEmployeeManagerButton");
 
         switch ("gui.EmployeeManagerMenuController") {
@@ -653,6 +651,37 @@ public class GUIAppTest {
             softly.assertThat(employeeCaptor.getValue().password).isEqualTo(ElonMusk.password);
             softly.assertThat(employeeCaptor.getValue().roles).isEqualTo(ElonMusk.roles);
         });
+    }
+
+    @Test // doesnt work
+    @Order(8)
+    void testDeleteEmployee(FxRobot robot) {
+
+
+
+        robot
+                .clickOn("#loginInputUsername")
+                .write("Elon")
+                .clickOn("#loginInputPassword")
+                .write("Musk")
+                .clickOn("#loginSubmitButton");
+
+        switch ("gui.ClientController") {
+            case "gui.ClientController" -> {
+            }
+        }
+        robot
+                .clickOn("#toEmployeeManagerButton");
+
+        switch ("gui.EmployeeManagerMenuController") {
+            case "gui.EmployeeManagerMenuController" -> {
+            }
+        }
+        robot
+                .clickOn(600,470)
+                .clickOn("#deleteAccountButton");
+
+        fail("doesnt work yet");
     }
 
 }
