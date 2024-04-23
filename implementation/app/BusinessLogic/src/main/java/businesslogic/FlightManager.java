@@ -64,6 +64,9 @@ public class FlightManager {
         for (RouteTrips routeTrip : fiveBestRouteTrips) {
 
             List<Flight> flightsPossible = flightService.getSpecificFlight(routeTrip.getFirstRoute(), beginOfDate, endOfDate);
+            if (flightsPossible.isEmpty()) {
+                System.out.println("Persistence failed");
+            }
 
             for (Flight flight : flightsPossible) {
 
@@ -95,7 +98,11 @@ public class FlightManager {
             i++;
         }
 
+        if (finalResult.isEmpty()) {
+            System.out.println("No result");
+        }
         return finalResult;
+
     }
 
     public void getBestFlightPlansRecursive(FlightPlan flightPlan, ArrayList<FlightPlan> finalResult, RouteTrips consideredTrip, ZonedDateTime beginn, ZonedDateTime end, int maxOverlayHours) {
