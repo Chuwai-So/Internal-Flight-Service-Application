@@ -1,3 +1,5 @@
+ALTER USER postgres WITH SUPERUSER;
+
 CREATE ROLE ais_agent;
 GRANT SELECT ON ALL TABLES IN SCHEMA ais TO ais_agent;
 GRANT INSERT, UPDATE ON ais.bookings TO ais_agent;
@@ -15,5 +17,5 @@ GRANT INSERT, UPDATE ON ais.flight_prices TO ais_sales;
 CREATE ROLE ais_manager;
 GRANT SELECT ON ALL TABLES IN SCHEMA ais TO ais_manager;
 
-CREATE ROLE ais_admin;
+CREATE ROLE ais_admin WITH SUPERUSER;
 GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA ais TO ais_admin;
