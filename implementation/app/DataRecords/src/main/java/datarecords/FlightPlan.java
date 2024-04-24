@@ -46,8 +46,8 @@ public class FlightPlan {
 
     public String getDuration() {
         Duration duration = Duration.between(list.getLast().end, list.getFirst().start);
-        long hours = duration.toHours();
-        long minutes = duration.toMinutes() % 60;
+        long hours = Math.abs(duration.toHours());
+        long minutes = Math.abs(duration.toMinutes() % 60);
 
         this.duration = hours + "H " + minutes + " Min";
         return this.duration;

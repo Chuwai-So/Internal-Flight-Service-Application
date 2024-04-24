@@ -93,33 +93,15 @@ public class RouteManager {
 
     public ArrayList<RoutePlan> getFiveBest(Airport source, Airport end, int maxStops) {
         ArrayList<RoutePlan> allTargetRouteTrips = this.searchRoutes(source, end, maxStops);
-
-        //Control statement
-        if (allTargetRouteTrips.isEmpty()) {
-            System.out.println("searchRoutes has problem");
-        } else {
-            System.out.println("searchRoutes works");
-        }
-
         ArrayList<RoutePlan> result = new ArrayList<>();
-
         allTargetRouteTrips.sort(Comparator.comparingDouble(RoutePlan::sumOfDistances));
-
         for (int i = 0; i < Math.min(5, allTargetRouteTrips.size()); i++) {
             result.add(allTargetRouteTrips.get(i));
         }
-
-        if (result.isEmpty()) {
-            System.out.println("fiveBest has problem");
-        } else {
-            System.out.println("fiveBest works");
-        }
-
         for (RoutePlan trip : result) {
             System.out.println();
             System.out.println(trip);
         }
-
         return result;
     }
 
