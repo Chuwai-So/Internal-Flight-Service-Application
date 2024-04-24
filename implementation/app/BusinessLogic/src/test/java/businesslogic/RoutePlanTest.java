@@ -1,8 +1,8 @@
 package businesslogic;
 
 import datarecords.Airport;
-import datarecords.Route;
 import datarecords.RoutePlan;
+import datarecords.RouteRaw;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -10,9 +10,9 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.within;
 
 
-public class RouteTripTest {
+public class RoutePlanTest {
     Airport LHR, JFK;
-    Route route;
+    RouteRaw route;
 
     RoutePlan trip;
 
@@ -20,7 +20,7 @@ public class RouteTripTest {
     public void init() {
         LHR = new Airport("LHR", 51.47, -0.46);
         JFK = new Airport("JFK", 40.64, -73.78);
-        route = new Route(1, LHR, JFK);
+        route = new RouteRaw(LHR, JFK);
         trip = new RoutePlan(route);
     }
 

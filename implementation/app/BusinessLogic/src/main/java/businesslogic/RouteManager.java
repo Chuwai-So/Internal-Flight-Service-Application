@@ -80,7 +80,6 @@ public class RouteManager {
 
     public ArrayList<RouteRaw> getSourceRoutes(Airport source) {
         ArrayList<RouteRaw> result = new ArrayList<>();
-
         for (RouteRaw route : routeService.getRoutesRaw()) {
             if (route.source.equals(source)) {
                 result.add(route);
