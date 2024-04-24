@@ -35,6 +35,8 @@ public class FlightManagerTest {
     RouteManager routeManager;
     ArrayList<RouteRaw> routeList;
 
+    FlightPlan plan;
+
     @BeforeEach
     public void setup() {
         MockitoAnnotations.openMocks(this);
@@ -151,6 +153,8 @@ public class FlightManagerTest {
         doReturn(dbList).when(flightService).getSpecificFlight(DB, ZonedDateTime.of(date19, clock21, ZoneId.systemDefault()), ZonedDateTime.of(date20, clock4, ZoneId.systemDefault()));
 
         doReturn(routeList).when(routeService).getRoutes();
+        plan = new FlightPlan(flight1);
+        plan.add(flight8);
     }
 
     @Test
@@ -169,6 +173,10 @@ public class FlightManagerTest {
 
         assertThat(result.size()).isEqualTo(4);
 
+    }
+
+    @Test void testGetDuration() {
+        System.out.println(plan.getDuration());
     }
 
 
