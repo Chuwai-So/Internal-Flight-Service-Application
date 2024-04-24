@@ -25,6 +25,17 @@ public class AirportManager {
 
     }
 
+    public List<String> getAllAirportNames() {
+
+        ArrayList<String> airportNames = new ArrayList<>();
+
+        for (Airport airport : airports) {
+
+            airportNames.add(airport.name);
+        }
+        return airportNames;
+    }
+
     public List<Airport> getAllAirports() {
 
         return airports;
