@@ -68,7 +68,7 @@ public class DashboardController {
 
     }
 
-    public void BackToMenu(){sceneManagerSupplier.get().changeScene("customerView");}
+    public void backToMenu(){sceneManagerSupplier.get().changeScene("customerView");}
 
 
 
