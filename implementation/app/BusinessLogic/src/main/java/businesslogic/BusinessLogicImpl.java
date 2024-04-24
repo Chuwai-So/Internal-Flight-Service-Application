@@ -49,8 +49,6 @@ class BusinessLogicImpl implements BusinessLogic {
     }
 
     public AirportManager getAirportManager() {
-
         return airportManager;
-
     }
 }

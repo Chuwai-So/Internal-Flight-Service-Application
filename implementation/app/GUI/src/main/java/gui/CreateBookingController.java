@@ -1,6 +1,6 @@
 package gui;
 
-
+import businesslogic.AirportManager;
 import businesslogic.FlightManager;
 import datarecords.Airport;
 import datarecords.Flight;
@@ -12,6 +12,7 @@ import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.Pane;
+import org.controlsfx.control.textfield.TextFields;
 
 import java.time.Duration;
 import java.util.ArrayList;
@@ -25,6 +26,7 @@ public class CreateBookingController {
     private final Supplier<SceneManager> sceneManagerSupplier;
 
     private final FlightManager flightManager;
+    private final AirportManager airportManager;
 
     @FXML
     private TableView<FlightPlan> tripTableView;
@@ -80,11 +82,12 @@ public class CreateBookingController {
         durationColumn.setCellValueFactory(new PropertyValueFactory<>("duration"));
 
         inputMaxStops.getItems().addAll(List.of(0, 1, 2, 3, 4, 5));
-        //   initializeAirportSelection();
         System.out.println(tripObservableList.toString());
 
-        String[] autoComplete = {"Hello", "Welcome"};
-        //TextFields.bindAutoCompletion(inputDepartureTextField, autoComplete);
+        List<String> autoCompleteAirports = airportManager.getAllAirportNames();
+
+        TextFields.bindAutoCompletion(inputDepartureTextField, autoCompleteAirports);
+        TextFields.bindAutoCompletion(inputDestinationTextField, autoCompleteAirports);
     }
 
     @FXML
@@ -148,30 +151,10 @@ public class CreateBookingController {
         sceneManagerSupplier.get().changeScene("customerView");
     }
 
-    public CreateBookingController(Supplier<SceneManager> sceneManagerSupplier, FlightManager flightManager) {
+    public CreateBookingController(Supplier<SceneManager> sceneManagerSupplier, FlightManager flightManager, AirportManager airportManager) {
         this.sceneManagerSupplier = sceneManagerSupplier;
         this.flightManager = flightManager;
+        this.airportManager = airportManager;
     }
-
-//    private void initializeAirportSelection() {
-//        choices.getItems().clear();
-//        final List<CheckMenuItem> items = Arrays.asList(
-//                new CheckMenuItem("Lufthansa"),
-//                new CheckMenuItem("Emirates"),
-//                new CheckMenuItem("British Airways"),
-//                new CheckMenuItem("Delta Air Lines")
-//        );
-//        choices.getItems().addAll(items);
-//
-//        for (final CheckMenuItem item : items) {
-//            item.selectedProperty().addListener((observableValue, oldValue, newValue) -> {
-//                if (newValue) {
-//                    selectedAirports.add(item.getText());
-//                } else {
-//                    selectedAirports.remove(item.getText());
-//                }
-//            });
-//        }
-//    }
 
 }

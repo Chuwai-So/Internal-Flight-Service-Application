@@ -51,6 +51,7 @@ public class GUIAppTest {
     Persistence persistence;
     RouteManager routeManager;
     FlightManager flightManager;
+    AirportManager airportManager;
 
 
     @Start
@@ -59,8 +60,9 @@ public class GUIAppTest {
         employeeManager = mock(EmployeeManager.class);
         routeManager = mock(RouteManager.class);
         flightManager = mock(FlightManager.class);
+        airportManager = mock(AirportManager.class);
 
-        BusinessLogic businessLogic1 = BusinessLogicFactory.getFakeImplementation(persistence, clientManager, employeeManager, routeManager, flightManager);
+        BusinessLogic businessLogic1 = BusinessLogicFactory.getFakeImplementation(persistence, clientManager, employeeManager, routeManager, flightManager, airportManager);
         new GUIApp(businessLogic1).init(false).start(stage);
 
     }

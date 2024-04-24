@@ -9,4 +9,6 @@ public interface BusinessLogic {
     FlightManager getFlightManager();
 
     RouteManager getRouteManager();
+
+    AirportManager getAirportManager();
 }
