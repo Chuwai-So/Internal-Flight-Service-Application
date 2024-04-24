@@ -9,6 +9,8 @@ public class FlightPlan {
     private int id;
     ArrayList<Flight> list = new ArrayList<>();
 
+    ArrayList<Flight> flightsNames = new ArrayList<>();
+
     public Double distance;
     public String duration;
 
@@ -65,8 +67,18 @@ public class FlightPlan {
                 '}';
     }
 
-    public ArrayList<Integer> getFlights() {
-        return list.stream().map((e) -> e.id).collect(Collectors.toCollection(ArrayList::new));
+    public String getFlights() {
+        StringBuilder flights = new StringBuilder();
+        for (int i = 0; i < list.size(); i++) {
+            Flight flight = list.get(i);
+            flights.append(flight.route.source.city);
+            if (i < list.size() - 1) {
+                flights.append(" -> ");
+            } else {
+                flights.append(" -> ").append(flight.route.destination.city);
+            }
+        }
+        return flights.toString();
     }
 
 }

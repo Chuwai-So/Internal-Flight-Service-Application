@@ -45,8 +45,8 @@
                            <children>
                               <TableView fx:id="tripTableView" layoutX="15.0" layoutY="158.0" prefHeight="171.0" prefWidth="701.0">
                                  <columns>
-                                    <TableColumn fx:id="tripNumberColumn" prefWidth="103.99993705749512" text="Trip No." />
-                                    <TableColumn fx:id="flightsColumn" prefWidth="386.3999710083008" text="Flights" />
+                                    <TableColumn fx:id="tripNumberColumn" prefWidth="67.99996757507324" text="Trip No." />
+                                    <TableColumn fx:id="flightsColumn" prefWidth="423.2000503540039" text="Flights" />
                                     <TableColumn fx:id="priceColumn" minWidth="0.0" prefWidth="103.19998168945312" text="Price" />
                                     <TableColumn fx:id="durationColumn" minWidth="0.0" prefWidth="104.7999267578125" text="Duration" />
                                  </columns>
