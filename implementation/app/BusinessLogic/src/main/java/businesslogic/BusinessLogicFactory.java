@@ -8,8 +8,8 @@ public interface BusinessLogicFactory {
         return new BusinessLogicImpl(persistence);
     }
 
-    static BusinessLogic getFakeImplementation(Persistence persistence, ClientManager clientManager, EmployeeManager employeeManager, RouteManager routeManager, FlightManager flightManager) {
-        return new BusinessLogicImpl(persistence, clientManager, employeeManager, routeManager, flightManager);
+    static BusinessLogic getFakeImplementation(Persistence persistence, ClientManager clientManager, EmployeeManager employeeManager, RouteManager routeManager, FlightManager flightManager, AirportManager airportManager) {
+        return new BusinessLogicImpl(persistence, clientManager, employeeManager, routeManager, flightManager, airportManager);
     }
 
 }
