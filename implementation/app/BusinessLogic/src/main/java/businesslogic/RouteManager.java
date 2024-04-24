@@ -62,7 +62,7 @@ public class RouteManager {
             RoutePlan path = new RoutePlan(route);
 
             if (route.destination.equals(destination)) {
-                trips.add(new RoutePlan(route));
+                trips.add(path);
                 continue;
             }
 
