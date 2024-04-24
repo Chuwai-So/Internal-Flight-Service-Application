@@ -54,6 +54,9 @@ public class CreateBookingController {
     private ComboBox<Integer> inputMaxStops;
 
     @FXML
+    private Button buttonSwitchAirports;
+
+    @FXML
     private TabPane bookingTabPane;
     @FXML
     private Tab tripSelectionTab;
@@ -155,6 +158,14 @@ public class CreateBookingController {
         this.sceneManagerSupplier = sceneManagerSupplier;
         this.flightManager = flightManager;
         this.airportManager = airportManager;
+    }
+
+    @FXML
+    private void switchAirportsInputs() {
+        String departure = inputDepartureTextField.getText();
+        String destination = inputDestinationTextField.getText();
+        inputDepartureTextField.setText(destination);
+        inputDestinationTextField.setText(departure);
     }
 
 }
