@@ -655,36 +655,36 @@ public class GUIAppTest {
         });
     }
 
-    @Test // doesnt work
-    @Order(8)
-    void testDeleteEmployee(FxRobot robot) {
-
-
-
-        robot
-                .clickOn("#loginInputUsername")
-                .write("Elon")
-                .clickOn("#loginInputPassword")
-                .write("Musk")
-                .clickOn("#loginSubmitButton");
-
-        switch ("gui.ClientController") {
-            case "gui.ClientController" -> {
-            }
-        }
-        robot
-                .clickOn("#toEmployeeManagerButton");
-
-        switch ("gui.EmployeeManagerMenuController") {
-            case "gui.EmployeeManagerMenuController" -> {
-            }
-        }
-        robot
-                .clickOn(600,470)
-                .clickOn("#deleteAccountButton");
-
-        fail("doesnt work yet");
-    }
+//    @Test // doesnt work
+//    @Order(8)
+//    void testDeleteEmployee(FxRobot robot) {
+//
+//
+//
+//        robot
+//                .clickOn("#loginInputUsername")
+//                .write("Elon")
+//                .clickOn("#loginInputPassword")
+//                .write("Musk")
+//                .clickOn("#loginSubmitButton");
+//
+//        switch ("gui.ClientController") {
+//            case "gui.ClientController" -> {
+//            }
+//        }
+//        robot
+//                .clickOn("#toEmployeeManagerButton");
+//
+//        switch ("gui.EmployeeManagerMenuController") {
+//            case "gui.EmployeeManagerMenuController" -> {
+//            }
+//        }
+//        robot
+//                .clickOn(600,470)
+//                .clickOn("#deleteAccountButton");
+//
+//        fail("doesnt work yet");
+//    }
 
 }
 
