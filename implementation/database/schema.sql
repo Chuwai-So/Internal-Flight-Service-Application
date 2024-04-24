@@ -65,7 +65,6 @@ create table if not exists ais.routes
     destination text not null
     constraint routes_airports_iata_destination_fk
     references ais.airports,
-    codeshare   boolean,
     id          serial
     constraint routes_pk
     primary key,
