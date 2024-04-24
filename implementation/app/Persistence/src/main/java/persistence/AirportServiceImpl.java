@@ -22,7 +22,7 @@ public class AirportServiceImpl implements AirportService {
 
         List<Airport> airports = new ArrayList<>();
 
-        String airportQuery = "SELECT iata, name, country, latitude, longitude FROM ais.airports ORDER BY iata";
+        String airportQuery = "SELECT iata, name, country, city, latitude, longitude FROM ais.airports ORDER BY iata";
         try {
             Statement airportStatement = connection.createStatement();
             ResultSet airportResult = airportStatement.executeQuery(airportQuery);
@@ -31,10 +31,11 @@ public class AirportServiceImpl implements AirportService {
                 String iata = airportResult.getString(1);
                 String name = airportResult.getString(2);
                 String country = airportResult.getString(3);
-                double latitude = airportResult.getDouble(4);
-                double longitude = airportResult.getDouble(5);
+                String city = airportResult.getString(4);
+                double latitude = airportResult.getDouble(5);
+                double longitude = airportResult.getDouble(6);
 
-                airports.add(new Airport(iata, name, country, latitude, longitude));
+                airports.add(new Airport(iata, name, country, city, latitude, longitude));
             }
         } catch (SQLException e) {
             throw PersistenceDatabaseQueryException.queryError(airportQuery);
