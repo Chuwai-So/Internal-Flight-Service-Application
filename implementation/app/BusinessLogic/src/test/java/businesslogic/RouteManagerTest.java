@@ -3,6 +3,7 @@ package businesslogic;
 import datarecords.Airport;
 import datarecords.Route;
 import datarecords.RoutePlan;
+import datarecords.RouteRaw;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mock;
@@ -16,7 +17,7 @@ import static org.mockito.Mockito.when;
 public class RouteManagerTest {
 
     RouteManager manager;
-    ArrayList<Route> routes = new ArrayList<>();
+    ArrayList<RouteRaw> routes = new ArrayList<>();
 
     Airport A, B, C, D, E, F;
 
@@ -37,20 +38,20 @@ public class RouteManagerTest {
         E = new Airport("E");
         F = new Airport("F");
 
-        Route routeAB = new Route(1, A, B);
-        Route routeAF = new Route(2, A, F);
-        Route routeAC = new Route(3, A, C);
-        Route routeAD = new Route(4, A, D);
+        RouteRaw routeAB = new RouteRaw( A, B);
+        RouteRaw routeAF = new RouteRaw( A, F);
+        RouteRaw routeAC = new RouteRaw( A, C);
+        RouteRaw routeAD = new RouteRaw(A, D);
 
-        Route routeBD = new Route(5, B, D);
-        Route routeBC = new Route(6, B, C);
+        RouteRaw routeBD = new RouteRaw( B, D);
+        RouteRaw routeBC = new RouteRaw(B, C);
 
-        Route routeDC = new Route(7, D, C);
-        Route routeDB = new Route(8, D, B);
+        RouteRaw routeDC = new RouteRaw(D, C);
+        RouteRaw routeDB = new RouteRaw(D, B);
 
-        Route routeCE = new Route(9, C, E);
+        RouteRaw routeCE = new RouteRaw(C, E);
 
-        Route routeEF = new Route(10, E, F);
+        RouteRaw routeEF = new RouteRaw(E, F);
 
 
         routes.add(routeAB);
@@ -68,13 +69,13 @@ public class RouteManagerTest {
 
         routes.add(routeEF);
 
-        manager.disctinctRoutes = routes;
+
 
     }
 
     @Test
     public void testCreateRoute() {
-        when(routeService.getRoutes()).thenReturn(routes);
+        when(routeService.getRoutesRaw()).thenReturn(routes);
 
         //ACT
         ArrayList<RoutePlan> trips = manager.searchRoutes(A, F, 4);
@@ -90,57 +91,26 @@ public class RouteManagerTest {
 
     }
 
-    @Test
-    public void testDistinctRoutes() {
-        ArrayList<Route> routes2 = new ArrayList<>();
-        A = new Airport("A");
-        B = new Airport("B");
-        C = new Airport("C");
-        D = new Airport("D");
-        Route route1 = new Route(1, A, B);
-        Route route2 = new Route(2, A, B);
-        Route route3 = new Route(3, A, B);
-        Route route4 = new Route(1, A, C);
-        Route route5 = new Route(1, A, C);
-        Route route6 = new Route(1, B, C);
-        routes2.add(route1);
-        routes2.add(route2);
-        routes2.add(route3);
-        routes2.add(route4);
-        routes2.add(route5);
-        routes2.add(route6);
-        when(routeService.getRoutes()).thenReturn(routes2);
-        RouteManager manager2 = new RouteManager(routeService);
-        manager2.filterDistinctRoutes();
 
-        for (Route routes : manager2.disctinctRoutes) {
-
-            System.out.println(routes);
-
-        }
-
-        assertThat(manager2.getDistinctRoutes().size()).isEqualTo(3);
-    }
 
     @Test
     public void testSearchRoute() {
-        ArrayList<Route> routes2 = new ArrayList<>();
+        ArrayList<RouteRaw> routes2 = new ArrayList<>();
         A = new Airport("A");
         B = new Airport("B");
         C = new Airport("C");
         D = new Airport("D");
-        Route route1 = new Route(1, A, B);
-        Route route2 = new Route(2, A, D);
-        Route route3 = new Route(3, D, B);
+        RouteRaw route1 = new RouteRaw(A, B);
+        RouteRaw route2 = new RouteRaw( A, D);
+        RouteRaw route3 = new RouteRaw(D, B);
 
         routes2.add(route1);
         routes2.add(route2);
         routes2.add(route3);
 
-        when(routeService.getRoutes()).thenReturn(routes2);
+        when(routeService.getRoutesRaw()).thenReturn(routes2);
 
         RouteManager manager2 = new RouteManager(routeService);
-        manager2.disctinctRoutes = routes2;
 
         ArrayList<RoutePlan> trips = manager2.searchRoutes(A, B, 1);
 
