@@ -82,6 +82,15 @@
                               </Button>
                               <Label layoutX="446.0" layoutY="26.0" text="Max Stops:" />
                               <ComboBox fx:id="inputMaxStops" layoutX="530.0" layoutY="22.0" prefHeight="25.0" prefWidth="159.0" promptText="Select Max Stops" />
+                              <Button fx:id="buttonSwitchAirports" layoutX="25.0" layoutY="48.0" mnemonicParsing="false" onAction="#switchAirportsInputs" prefHeight="25.0" prefWidth="30.0" style="-fx-background-color: transparent;">
+                                 <graphic>
+                                    <ImageView fitHeight="16.0" fitWidth="19.0" pickOnBounds="true" preserveRatio="true">
+                                       <image>
+                                          <Image url="@../assets/icons/arrow-up-down.png" />
+                                       </image>
+                                    </ImageView>
+                                 </graphic>
+                              </Button>
                            </children>
                         </Pane>
                      </children>
