@@ -23,7 +23,7 @@ class ClientController implements Initializable {
     @FXML
     private TextField dob;
     @FXML
-    private Button saveButton;
+    private Button toManagementDashboardButton;
     @FXML
     private Button toSecondaryButton;
     @FXML
@@ -49,6 +49,11 @@ class ClientController implements Initializable {
     @FXML
     private void switchToLogin() {
         sceneManagerSupplier.get().changeScene("loginView");
+    }
+
+    @FXML
+    private void switchToDashboard() {
+        sceneManagerSupplier.get().changeScene("Dashboard");
     }
 
 //    @FXML
