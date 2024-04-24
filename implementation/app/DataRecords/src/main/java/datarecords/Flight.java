@@ -8,7 +8,10 @@ public class Flight {
     public final ZonedDateTime start;
     public final ZonedDateTime end;
     public final Route route;
+
     public final Aircraft aircraft;
+
+    public RouteRaw routeraw;
 
     public final Duration duration;
 
@@ -29,11 +32,12 @@ public class Flight {
         this.duration = Duration.between(start.toLocalDateTime(), end.toLocalDateTime());
     }
 
-    public Flight(int id, ZonedDateTime start, ZonedDateTime end, Route route) {
+    public Flight(int id, ZonedDateTime start, ZonedDateTime end, RouteRaw route) {
         this.id = id;
         this.start = start;
         this.end = end;
-        this.route = route;
+        this.routeraw = route;
+        this.route = null;
         this.duration = Duration.between(start.toLocalDateTime(), end.toLocalDateTime());
         this.aircraft = null;
     }

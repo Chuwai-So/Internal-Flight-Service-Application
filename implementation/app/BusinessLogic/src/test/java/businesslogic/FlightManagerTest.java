@@ -24,7 +24,7 @@ public class FlightManagerTest {
     FlightManager flightManager;
     List<Flight> flights = new ArrayList<>();
     Airport A, B, C, D, E;
-    Route AB, AD, DB, AC, CE, EB;
+    RouteRaw AB, AD, DB, AC, CE, EB;
     RoutePlan trip1, trip2;
     @Mock
     FlightService flightService;
@@ -33,7 +33,7 @@ public class FlightManagerTest {
     @Mock
     BusinessLogic businessLogic;
     RouteManager routeManager;
-    ArrayList<Route> routeList;
+    ArrayList<RouteRaw> routeList;
 
     @BeforeEach
     public void setup() {
@@ -47,21 +47,21 @@ public class FlightManagerTest {
         D = new Airport("D");
         E = new Airport("E");
 
-        AB = new Route(A, B);
-        AD = new Route(A, D);
-        DB = new Route(D, B);
-        AC = new Route(A, C);
-        CE = new Route(C, E);
-        EB = new Route(E, B);
+        AB = new RouteRaw(A, B);
+        AD = new RouteRaw(A, D);
+        DB = new RouteRaw(D, B);
+        AC = new RouteRaw(A, C);
+        CE = new RouteRaw(C, E);
+        EB = new RouteRaw(E, B);
 
         routeList = new ArrayList<>();
         routeList.add(AB);
         routeList.add(AD);
         routeList.add(DB);
 
-        trip1 = new RoutePlan(AB);
-        trip2 = new RoutePlan(AD);
-        trip2.addRoutes(DB);
+     //   trip1 = new RoutePlan(AB);
+       // trip2 = new RoutePlan(AD);
+        //trip2.addRoutes(DB);
 
 
         ArrayList<RoutePlan> tripList = new ArrayList<>();
@@ -156,8 +156,8 @@ public class FlightManagerTest {
     @Test
     public void testSearchFlight() {
 
-        routeManager.refresh();
-        routeManager.disctinctRoutes = routeList;
+ //       routeManager.refresh();
+//        routeManager.disctinctRoutes = routeList;
         LocalDate date = LocalDate.of(2024, 4, 19);
         ArrayList<FlightPlan> result = flightManager.getBestFlightPlans(A, B, 2, date, 1, 8);
 
