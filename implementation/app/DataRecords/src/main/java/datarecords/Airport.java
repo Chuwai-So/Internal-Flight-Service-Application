@@ -8,13 +8,15 @@ public class Airport {
     public final String country;
     public final double latitude;
     public final double longitude;
+    public final String city;
 
-    public Airport(String iata, String name, String country, double latitude, double longitude) {
+    public Airport(String iata, String name, String country, double latitude, double longitude, String city) {
         this.iata = iata;
         this.name = name;
         this.country = country;
         this.latitude = latitude;
         this.longitude = longitude;
+        this.city = city;
     }
 
     //for testing purposes
@@ -25,6 +27,7 @@ public class Airport {
         this.country = null;
         this.latitude = 0.0;
         this.longitude = 0.0;
+        this.city = null;
     }
 
     //for distance testing purposes
@@ -34,6 +37,7 @@ public class Airport {
         this.country = null;
         this.latitude = lat;
         this.longitude = lon;
+        this.city = null;
     }
 
     @Override
