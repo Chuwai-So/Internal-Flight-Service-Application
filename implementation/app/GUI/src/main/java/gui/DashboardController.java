@@ -12,11 +12,16 @@ import javafx.scene.control.Button;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.Label;
 
+import java.util.function.Supplier;
+
 public class DashboardController {
 
 
+    private final Supplier<SceneManager> sceneManagerSupplier;
+
     @FXML
     private Button backToMenuButton;
+
     @FXML
     private Label OccupationPercentageLabel;
 
@@ -53,12 +58,19 @@ public class DashboardController {
     @FXML
     private Button UpdateLineChart;
 
+    public DashboardController(Supplier<SceneManager> sceneManagerSupplier) {
+        this.sceneManagerSupplier = sceneManagerSupplier;
+    }
+
     @FXML
     public void initialize() {
 
 
-        
     }
+
+    public void BackToMenu(){sceneManagerSupplier.get().changeScene("customerView");}
+
+
 
 
 }

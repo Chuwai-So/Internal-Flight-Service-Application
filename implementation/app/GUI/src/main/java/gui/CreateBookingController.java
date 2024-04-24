@@ -76,6 +76,8 @@ public class CreateBookingController {
     @FXML
     private MenuButton choices;
 
+
+
     @FXML
     public void initialize() {
 
