@@ -11,7 +11,7 @@ public class AirportManager {
     List<Airport> airports = new ArrayList<>();
     AirportService airportService;
 
-    public AirportManager(AirportService airportService) {
+    public AirportManager(BusinessLogic businessLogic, AirportService airportService) {
 
         this.airportService = airportService;
         refresh();
