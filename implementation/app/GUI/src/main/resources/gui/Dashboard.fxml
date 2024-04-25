@@ -51,7 +51,7 @@
                   </LineChart>
                   <DatePicker fx:id="lineChartStart" layoutX="40.0" layoutY="320.0" promptText="Select Start " />
                   <DatePicker fx:id="lineChartEnd" layoutX="230.0" layoutY="320.0" promptText="Select End" />
-                  <Button fx:id="UpdateLineChart" layoutX="470.0" layoutY="320.0" mnemonicParsing="false" text="Update Chart" />
+                  <Button fx:id="UpdateLineChart" layoutX="470.0" layoutY="320.0" mnemonicParsing="false" onAction="#updateLineChart" text="Update Chart" />
                </children>
             </AnchorPane>
          </content></Tab>

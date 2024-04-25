@@ -2,19 +2,24 @@ package gui;
 
 
 import javafx.fxml.FXML;
-import javafx.scene.chart.LineChart;
+import javafx.fxml.Initializable;
+import javafx.scene.chart.*;
 import javafx.scene.control.DatePicker;
 
 import javafx.fxml.FXML;
 import javafx.scene.chart.LineChart;
-import javafx.scene.chart.PieChart;
 import javafx.scene.control.Button;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.Label;
+import javafx.scene.shape.Line;
 
+import java.net.URL;
+import java.time.LocalDate;
+import java.util.Locale;
+import java.util.ResourceBundle;
 import java.util.function.Supplier;
 
-public class DashboardController {
+public class DashboardController implements Initializable {
 
 
     private final Supplier<SceneManager> sceneManagerSupplier;
@@ -58,19 +63,27 @@ public class DashboardController {
     @FXML
     private Button UpdateLineChart;
 
+
     public DashboardController(Supplier<SceneManager> sceneManagerSupplier) {
         this.sceneManagerSupplier = sceneManagerSupplier;
     }
 
-    @FXML
-    public void initialize() {
 
+    public void backToMenu() {
+        sceneManagerSupplier.get().changeScene("customerView");
+    }
+
+
+    @Override
+    public void initialize(URL url, ResourceBundle resourceBundle) {
 
     }
 
-    public void backToMenu(){sceneManagerSupplier.get().changeScene("customerView");}
+
+    public void updateLineChart() {
 
 
+    }
 
 
 }
