@@ -100,16 +100,20 @@ public class CreateBookingController {
         if (!inputDepartureTextField.getText().isBlank()) {
             if (!inputDestinationTextField.getText().isBlank()) {
                 if (dateDatePicker.getValue() != null) {
-                    selectTripButton.setDisable(false);
-                    tripObservableList.clear();
-                    tripObservableList.addAll(flightManager.getBestFlightPlans(
-                            new Airport(inputDepartureTextField.getText()),
-                            new Airport(inputDestinationTextField.getText()),
-                            inputMaxStops.getValue(),
-                            dateDatePicker.getValue(),
-                            1, 5));
-                    tripObservableList.sort(Comparator.comparing(FlightPlan::getId));
-                    tripTableView.setItems(tripObservableList);
+                    try {
+                        selectTripButton.setDisable(false);
+                        tripObservableList.clear();
+                        tripObservableList.addAll(flightManager.getBestFlightPlans(
+                                new Airport(inputDepartureTextField.getText()),
+                                new Airport(inputDestinationTextField.getText()),
+                                inputMaxStops.getValue(),
+                                dateDatePicker.getValue(),
+                                1, 5));
+                        tripObservableList.sort(Comparator.comparing(FlightPlan::getId));
+                        tripTableView.setItems(tripObservableList);
+                    } catch (Exception e) {
+                        System.out.println("No trips found!");
+                    }
                 } else {
                     System.out.println("Please choose a date!");
                 }
