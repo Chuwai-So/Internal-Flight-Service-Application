@@ -76,6 +76,8 @@ public class CreateBookingController {
     @FXML
     private MenuButton choices;
 
+    private FlightPlan selectedFLightPlan;
+
 
 
     @FXML
@@ -93,6 +95,8 @@ public class CreateBookingController {
 
         TextFields.bindAutoCompletion(inputDepartureTextField, autoCompleteAirports);
         TextFields.bindAutoCompletion(inputDestinationTextField, autoCompleteAirports);
+
+        setupTripSelectionOnClick();
     }
 
     @FXML
@@ -127,6 +131,7 @@ public class CreateBookingController {
 
     @FXML
     private void handleSelectTripButton() {
+        System.out.println("You selected trip: " + selectedFLightPlan.getId() + " for the booking!");
         registerPassengerTab.setDisable(false);
         bookingTabPane.getSelectionModel().selectNext();
     }
@@ -172,6 +177,20 @@ public class CreateBookingController {
         String destination = inputDestinationTextField.getText();
         inputDepartureTextField.setText(destination);
         inputDestinationTextField.setText(departure);
+    }
+
+    private void setupTripSelectionOnClick() {
+        //employeeManager.setSelectedEmployee(null);
+        //selectedEmployee = null;
+        tripTableView.setOnMouseClicked(event -> {
+            if (event.getClickCount() == 1) {
+                TablePosition position = tripTableView.getSelectionModel().getSelectedCells().get(0);
+                int row = position.getRow();
+                selectedFLightPlan = tripTableView.getItems().get(row);
+                //employeeManager.setSelectedEmployee(selectedEmployee);
+                System.out.println("Trip selected: " + selectedFLightPlan.getId());
+            }
+        });
     }
 
 }
