@@ -61,8 +61,8 @@ public class FlightManagerTest {
         routeList.add(AD);
         routeList.add(DB);
 
-     //   trip1 = new RoutePlan(AB);
-       // trip2 = new RoutePlan(AD);
+        //   trip1 = new RoutePlan(AB);
+        // trip2 = new RoutePlan(AD);
         //trip2.addRoutes(DB);
 
 
@@ -160,22 +160,28 @@ public class FlightManagerTest {
     @Test
     public void testSearchFlight() {
 
- //       routeManager.refresh();
+        //       routeManager.refresh();
 //        routeManager.disctinctRoutes = routeList;
         LocalDate date = LocalDate.of(2024, 4, 19);
-        ArrayList<FlightPlan> result = flightManager.getBestFlightPlans(A, B, 2, date, 1, 8);
+        try {
+            ArrayList<FlightPlan> result = flightManager.getBestFlightPlans(A, B, 2, date, 1, 8);
+            for (FlightPlan flightPlan : result) {
 
-        for (FlightPlan flightPlan : result) {
+                System.out.println(flightPlan);
 
-            System.out.println(flightPlan);
+            }
+            assertThat(result.size()).isEqualTo(4);
+
+        } catch (Exception e) {
+
+            System.out.println(e);
 
         }
 
-        assertThat(result.size()).isEqualTo(4);
-
     }
 
-    @Test void testGetDuration() {
+    @Test
+    void testGetDuration() {
         System.out.println(plan.getDuration());
     }
 

@@ -23,7 +23,7 @@ public class FlightManager {
         this.flightService = flightService;
     }
 
-    public ArrayList<FlightPlan> getBestFlightPlans(Airport from, Airport to, int maxStops, LocalDate date, int minOverlayHours, int maxOverlayHours) {
+    public ArrayList<FlightPlan> getBestFlightPlans(Airport from, Airport to, int maxStops, LocalDate date, int minOverlayHours, int maxOverlayHours) throws FlightNotFoundException {
         ZonedDateTime beginOfDate = date.atStartOfDay(ZoneId.systemDefault());
         ZonedDateTime endOfDate = beginOfDate.plusDays(1);
         ArrayList<RoutePlan> fiveBestRouteTrips = businessLogic.getRouteManager().getFiveBest(from, to, maxStops);
@@ -60,6 +60,7 @@ public class FlightManager {
 
         if (finalResult.isEmpty()) {
             System.out.println("No result");
+            throw new FlightNotFoundException("Couldn't find any Trips");
         }
 
         return finalResult;
