@@ -76,6 +76,13 @@ public class DashboardController implements Initializable {
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
+        XYChart.Series series = new XYChart.Series();
+        series.getData().add(new XYChart.Data<>("1", 5));
+        series.getData().add(new XYChart.Data<>("2", 5));
+        series.getData().add(new XYChart.Data<>("4", 7));
+
+        salesLineChart.getData().add(series);
+
 
     }
 
