@@ -92,7 +92,7 @@ public class DashboardController implements Initializable {
 
 
     public void updateLineChart() {
-        
+
         String start = lineChartStart.getValue().toString();
         String end = lineChartEnd.getValue().toString();
 
