@@ -42,6 +42,8 @@ public class Flight {
         this.aircraft = null;
     }
 
+
+
     @Override
     public String toString() {
         return "Flight{" + "id=" + id +
