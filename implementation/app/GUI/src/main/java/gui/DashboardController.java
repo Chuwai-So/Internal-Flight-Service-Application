@@ -77,22 +77,31 @@ public class DashboardController implements Initializable {
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
 
-        XYChart.Series series = new XYChart.Series();
-        series.getData().add(new XYChart.Data<>("0,00005", 1));
-        series.getData().add(new XYChart.Data<>("2", 5));
-        series.getData().add(new XYChart.Data<>("4", 7));
-        series.getData().add(new XYChart.Data<>("7", 9));
-        series.getData().add(new XYChart.Data<>("8", 22));
-        series.getData().add(new XYChart.Data<>("12", 1));
-
-        salesLineChart.getData().add(series);
+//        XYChart.Series series = new XYChart.Series();
+//        series.getData().add(new XYChart.Data<>("0,00005", 1));
+//        series.getData().add(new XYChart.Data<>("2", 5));
+//        series.getData().add(new XYChart.Data<>("4", 7));
+//        series.getData().add(new XYChart.Data<>("7", 9));
+//        series.getData().add(new XYChart.Data<>("8", 22));
+//        series.getData().add(new XYChart.Data<>("12", 1));
+//
+//        salesLineChart.getData().add(series);
 
 
     }
 
 
     public void updateLineChart() {
+        
+        String start = lineChartStart.getValue().toString();
+        String end = lineChartEnd.getValue().toString();
 
+        XYChart.Series series = new XYChart.Series();
+        series.getData().add(new XYChart.Data<>(start, 1));
+        series.getData().add(new XYChart.Data<>(end, 5));
+
+
+        salesLineChart.getData().add(series);
 
     }
 
