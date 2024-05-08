@@ -9,4 +9,6 @@ public interface RouteService {
     List<Route> getRoutes();
 
     List<RouteRaw> getRoutesRaw();
+
+    Route getById(int id);
 }

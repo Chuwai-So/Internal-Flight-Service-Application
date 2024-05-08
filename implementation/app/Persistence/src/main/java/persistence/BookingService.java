@@ -1,7 +1,6 @@
 package persistence;
 
 import datarecords.Booking;
-import datarecords.Client;
 
 import java.util.List;
 
@@ -14,4 +13,7 @@ public interface BookingService {
     void updateById(Booking booking);
 
     Booking getById(int id);
+
+    void deleteById(int id);
+
 }

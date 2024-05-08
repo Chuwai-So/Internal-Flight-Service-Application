@@ -5,10 +5,7 @@ import datarecords.Airport;
 import datarecords.Route;
 import datarecords.RouteRaw;
 
-import java.sql.Connection;
-import java.sql.ResultSet;
-import java.sql.SQLException;
-import java.sql.Statement;
+import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
@@ -93,5 +90,37 @@ public class RouteServiceImpl implements RouteService {
 
         this.routesRaw = routes;
         return routes;
+    }
+
+    @Override
+    public Route getById(int id) {
+        //if (routes != null) {
+        //    return routes; // should it be filtered then?
+        //}
+
+        List<Airport> airports = persistence.getAirportService().getAirports();
+        List<Airline> airlines = persistence.getAirlineService().getAirlines();
+
+        Connection connection = persistence.getDatabaseProvider().getConnection();
+
+        String routeQuery = "SELECT source, destination, airline FROM ais.routes WHERE id = ? LIMIT 1";
+        try {
+            PreparedStatement routeStatement = connection.prepareStatement(routeQuery);
+            routeStatement.setInt(1, id);
+            ResultSet routeResult = routeStatement.executeQuery(routeQuery);
+
+            String sourceIATA = routeResult.getString(1);
+            String destinationIATA = routeResult.getString(2);
+            String airlineIATA = routeResult.getString(3);
+
+            Airport source = airports.stream().filter((e) -> Objects.equals(e.iata, sourceIATA)).findFirst().orElse(null);
+            Airport destination = airports.stream().filter((e) -> Objects.equals(e.iata, destinationIATA)).findFirst().orElse(null);
+            Airline airline = airlines.stream().filter((e) -> Objects.equals(e.iata, airlineIATA)).findFirst().orElse(null);
+
+            return new Route(id, source, destination, airline);
+
+        } catch (SQLException e) {
+            throw PersistenceDatabaseQueryException.queryError(routeQuery);
+        }
     }
 }

@@ -2,10 +2,7 @@ package persistence;
 
 import datarecords.Aircraft;
 
-import java.sql.Connection;
-import java.sql.ResultSet;
-import java.sql.SQLException;
-import java.sql.Statement;
+import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -46,5 +43,28 @@ public class AircraftServiceImpl implements AircraftService {
 
         this.aircrafts = aircrafts;
         return aircrafts;
+    }
+
+    @Override
+    public Aircraft getByIata(String iata) {
+        //if (aircrafts != null) {
+        //    return aircrafts; //streaming?
+        //}
+
+        Connection connection = persistence.getDatabaseProvider().getConnection();
+
+        String aircraftQuery = "SELECT icao, model FROM ais.aircrafts WHERE iata = ? LIMIT 1";
+        try {
+            PreparedStatement aircraftStatement = connection.prepareStatement(aircraftQuery);
+            ResultSet aircraftResult = aircraftStatement.executeQuery(aircraftQuery);
+
+            String icao = aircraftResult.getString(1);
+            String model = aircraftResult.getString(2);
+
+            return new Aircraft(iata, icao, model);
+
+        } catch (SQLException e) {
+            throw PersistenceDatabaseQueryException.queryError(aircraftQuery);
+        }
     }
 }

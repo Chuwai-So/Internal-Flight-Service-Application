@@ -2,10 +2,8 @@ package persistence;
 
 import datarecords.*;
 
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.SQLException;
+import java.sql.*;
+import java.util.ArrayList;
 import java.util.List;
 
 public class BookingServiceImpl implements BookingService {
@@ -19,7 +17,37 @@ public class BookingServiceImpl implements BookingService {
     @Override
     public List<Booking> getAll() {
         Connection connection = persistence.getDatabaseProvider().getConnection();
-        return null;
+        List<Booking> bookings = new ArrayList<>();
+
+        String bookingsQuery = "SELECT id, price, employee, discount, customer FROM ais.bookings ORDER BY id";
+        try {
+            Statement bookingsStatement = connection.createStatement();
+            ResultSet bookingsResultSet = bookingsStatement.executeQuery(bookingsQuery);
+
+            while (bookingsResultSet.next()) {
+                Integer bookingId = bookingsResultSet.getInt(1);
+                Double price = bookingsResultSet.getDouble(2);
+                Employee employee = (Employee) bookingsResultSet.getObject(3);
+                DiscountIndividual discount = (DiscountIndividual) bookingsResultSet.getObject(4);
+                Client customer = (Client) bookingsResultSet.getObject(5);
+                List<Ticket> tickets = persistence.getTicketService().getByBookingId(bookingId);
+
+                List<Flight> flights = new ArrayList<>();
+                List<Client> passengers = new ArrayList<>();
+
+                for (Ticket ticket : tickets) {
+                    flights.add(ticket.flight);
+                    passengers.add(ticket.passenger);
+                }
+
+                bookings.add(new Booking(bookingId, price, employee, tickets, flights, discount, passengers, customer));
+            }
+        } catch (SQLException e) {
+            throw PersistenceDatabaseQueryException.queryError(bookingsQuery);
+        }
+
+        return bookings;
+
     }
 
     @Override
@@ -45,12 +73,54 @@ public class BookingServiceImpl implements BookingService {
 
     @Override
     public void updateById(Booking booking) {
+        if (booking == null) {
+            throw new IllegalArgumentException("Arguments missing");
+        }
 
+        if (booking.id == null) {
+            throw new IllegalArgumentException("No ID provided");
+        }
+
+        Connection connection = persistence.getDatabaseProvider().getConnection();
+
+        String bookingQuery = "UPDATE ais.bookings SET price = ?, employee = ?, discount = ?, customer = ? WHERE id = ?";
+        try {
+            PreparedStatement bookingStatement = connection.prepareStatement(bookingQuery);
+            bookingStatement.setDouble(1, booking.price);
+            bookingStatement.setObject(2, booking.employee);
+            bookingStatement.setObject(3, booking.discount);
+            bookingStatement.setObject(4, booking.customer);
+            bookingStatement.setInt(5, booking.id);
+
+            if (bookingStatement.executeUpdate() != 1) {
+                throw PersistenceDatabaseQueryException.resultError(bookingQuery);
+            }
+        } catch (SQLException e) {
+            throw PersistenceDatabaseQueryException.queryError(bookingQuery);
+        }
     }
 
     @Override
     public Booking getById(int id) {
         return null;
+    }
+
+    @Override
+    public void deleteById(int id) {
+
+        Connection connection = persistence.getDatabaseProvider().getConnection();
+
+        String bookingQuery = "DELETE FROM ais.bookings WHERE id = ?";
+        try {
+            PreparedStatement bookingStatement = connection.prepareStatement(bookingQuery);
+            bookingStatement.setInt(1, id);
+
+            if (bookingStatement.executeUpdate() != 1) {
+                throw PersistenceDatabaseQueryException.resultError(bookingQuery);
+            }
+        } catch (SQLException e) {
+            throw PersistenceDatabaseQueryException.queryError(bookingQuery);
+        }
     }
 
     private Integer getLast() throws PersistenceDatabaseException {

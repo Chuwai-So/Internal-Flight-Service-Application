@@ -91,4 +91,35 @@ public class FlightServiceImpl implements FlightService {
 
         return flights;
     }
+
+    @Override
+    public Flight getById(int id) {
+        Connection connection = persistence.getDatabaseProvider().getConnection();
+
+        String flightQuery = "SELECT id, route, start, \"end\", aircraft FROM ais.flights WHERE id = ? LIMIT 1";
+        ZonedDateTime start;
+        ZonedDateTime end;
+        Route route;
+        Aircraft aircraft;
+
+        try {
+            PreparedStatement flightStatement = connection.prepareStatement(flightQuery);
+            flightStatement.setInt(1, id);
+            ResultSet flightResultSet = flightStatement.executeQuery();
+
+            if (flightResultSet.next()) {
+                start = ZonedDateTime.parse(flightResultSet.getString(3).replace(" ", "T"));
+                end = ZonedDateTime.parse(flightResultSet.getString(4).replace(" ", "T"));
+                route = persistence.getRouteService().getById(flightResultSet.getInt(2));
+                aircraft = persistence.getAircraftService().getByIata(flightResultSet.getString(5));
+            } else {
+                return null;
+            }
+
+        } catch (SQLException e) {
+            throw PersistenceDatabaseQueryException.queryError(flightQuery);
+        }
+
+        return new Flight(id, start, end, route, aircraft);
+    }
 }

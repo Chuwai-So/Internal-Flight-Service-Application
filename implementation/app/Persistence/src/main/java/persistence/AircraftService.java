@@ -6,4 +6,6 @@ import java.util.List;
 
 public interface AircraftService {
     public List<Aircraft> getAircrafts();
+
+    public Aircraft getByIata(String iata);
 }

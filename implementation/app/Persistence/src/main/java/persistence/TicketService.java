@@ -1,6 +1,5 @@
 package persistence;
 
-import datarecords.Booking;
 import datarecords.Ticket;
 
 import java.util.List;
@@ -14,4 +13,6 @@ public interface TicketService {
     void updateById(Ticket ticket);
 
     Ticket getById(int id);
+
+    List<Ticket> getByBookingId(int id);
 }
