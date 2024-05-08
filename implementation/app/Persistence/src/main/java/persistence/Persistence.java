@@ -5,6 +5,10 @@ public interface Persistence {
         return null;
     }
 
+    default AuthenticationService getAuthenticationService() {
+        return null;
+    }
+
     default ClientService getClientService() {
         return null;
     }

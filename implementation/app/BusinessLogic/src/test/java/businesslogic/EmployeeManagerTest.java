@@ -43,8 +43,6 @@ public class EmployeeManagerTest {
         MockitoAnnotations.openMocks(this);
         when(employeeService.getAll()).thenReturn(employees);
         manager = new EmployeeManager(employeeService);
-
-
     }
 
     @Test
@@ -135,8 +133,6 @@ public class EmployeeManagerTest {
         System.out.println(manager.getCurrentList());
         assertThat(manager.getCurrentList()).containsExactly(employee2, employee1, employee3);
     }
-
-
 
 
 }

@@ -5,6 +5,7 @@ import persistence.Persistence;
 class BusinessLogicImpl implements BusinessLogic {
 
     final Persistence persistence;
+    final AuthenticationManager authenticationManager;
     final ClientManager clientManager;
     final EmployeeManager employeeManager;
     final RouteManager routeManager;
@@ -13,20 +14,32 @@ class BusinessLogicImpl implements BusinessLogic {
 
     BusinessLogicImpl(Persistence persistence) {
         this.persistence = persistence;
-        this.clientManager = new ClientManager(persistence.getClientService());
-        this.employeeManager = new EmployeeManager(persistence.getEmployeeService());
-        this.routeManager = new RouteManager(this, persistence.getRouteService());
-        this.flightManager = new FlightManager(this, persistence.getFlightService());
-        this.airportManager = new AirportManager(this, persistence.getAirportService());
+        this.authenticationManager = new AuthenticationManager(this);
+        this.clientManager = new ClientManager(this);
+        this.employeeManager = new EmployeeManager(this);
+        this.routeManager = new RouteManager(this);
+        this.flightManager = new FlightManager(this);
+        this.airportManager = new AirportManager(this);
     }
 
-    BusinessLogicImpl(Persistence persistence, ClientManager clientManager, EmployeeManager employeeManager, RouteManager routeManager, FlightManager flightManager, AirportManager airportManager) {
+    BusinessLogicImpl(Persistence persistence, AuthenticationManager authenticationManager, ClientManager clientManager, EmployeeManager employeeManager, RouteManager routeManager, FlightManager flightManager, AirportManager airportManager) {
         this.persistence = persistence;
+        this.authenticationManager = authenticationManager;
         this.clientManager = clientManager;
         this.employeeManager = employeeManager;
         this.routeManager = routeManager;
         this.flightManager = flightManager;
         this.airportManager = airportManager;
+    }
+
+    @Override
+    public Persistence getPersistence() {
+        return persistence;
+    }
+
+    @Override
+    public AuthenticationManager getAuthenticationManager() {
+        return authenticationManager;
     }
 
     @Override

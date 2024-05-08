@@ -2,6 +2,8 @@ package persistence;
 
 public interface PersistenceFactory {
     static Persistence getImplementation() {
-        return new PersistenceImpl();
+        DatabaseProvider databaseProvider = new DatabaseProviderImpl();
+        databaseProvider.establishConnectionUnauthenticated();
+        return new PersistenceImpl(databaseProvider);
     }
 }

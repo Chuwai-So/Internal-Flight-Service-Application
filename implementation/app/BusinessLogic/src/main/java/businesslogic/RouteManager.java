@@ -3,28 +3,16 @@ package businesslogic;
 import datarecords.Airport;
 import datarecords.RoutePlan;
 import datarecords.RouteRaw;
-import persistence.RouteService;
 
 import java.util.ArrayList;
 import java.util.Comparator;
 
 public class RouteManager {
-
-    private static final double EARTH_RADIUS = 6371;
-
     private final BusinessLogic businessLogic;
-    private final RouteService routeService;
 
-    public RouteManager(BusinessLogic businessLogic, RouteService routeService) { // param: RouteService routService
+    public RouteManager(BusinessLogic businessLogic) {
         this.businessLogic = businessLogic;
-        this.routeService = routeService;
     }
-
-    public RouteManager(RouteService routeService) { // param: RouteService routService
-        this.businessLogic = null;
-        this.routeService = routeService;
-    }
-
 
     public void searchRoutes(Airport source, Airport destination, RoutePlan previous, int maxStopsLeft, ArrayList<RoutePlan> trips) {
         ArrayList<RouteRaw> startRoutes = getSourceRoutes(source);
@@ -80,7 +68,7 @@ public class RouteManager {
 
     public ArrayList<RouteRaw> getSourceRoutes(Airport source) {
         ArrayList<RouteRaw> result = new ArrayList<>();
-        for (RouteRaw route : routeService.getRoutesRaw()) {
+        for (RouteRaw route : businessLogic.getPersistence().getRouteService().getRoutesRaw()) {
             if (route.source.equals(source)) {
                 result.add(route);
             }

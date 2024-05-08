@@ -1,24 +1,24 @@
 package businesslogic;
 
 import datarecords.Client;
-import persistence.ClientService;
 
 import java.util.ArrayList;
 import java.util.Objects;
 
 public class ClientManager {
-    private final ClientService clientService;
+    private final BusinessLogic businessLogic;
+
     private final ArrayList<Client> clients = new ArrayList<>();
 
-    public ClientManager(ClientService clientService) {
-        this.clientService = clientService;
+    public ClientManager(BusinessLogic businessLogic) {
+        this.businessLogic = businessLogic;
         this.refresh();
     }
 
     public void refresh() {
         clients.clear();
         try {
-            clients.addAll(clientService.getAll());
+            clients.addAll(businessLogic.getPersistence().getClientService().getAll());
         } catch (Exception e) {
             System.out.println(e);
         }
@@ -33,20 +33,20 @@ public class ClientManager {
     }
 
     public Client getByIdFresh(int id) {
-        Client remoteClient = clientService.getById(id);
+        Client remoteClient = businessLogic.getPersistence().getClientService().getById(id);
         clients.removeIf(element -> element.id == id);
         clients.add(remoteClient);
         return remoteClient;
     }
 
     public Client insert(Client client) {
-        Client clientRemote = clientService.insert(client);
+        Client clientRemote = businessLogic.getPersistence().getClientService().insert(client);
         clients.add(clientRemote);
         return clientRemote;
     }
 
     public Client updateById(Client client) {
-        clientService.updateById(client);
+        businessLogic.getPersistence().getClientService().updateById(client);
         clients.removeIf(element -> Objects.equals(element.id, client.id));
         clients.add(client);
         return client;
@@ -69,7 +69,7 @@ public class ClientManager {
     }
 
     public void deleteById(int id) {
-        clientService.deleteById(id);
+        businessLogic.getPersistence().getClientService().deleteById(id);
         clients.removeIf(element -> element.id == id);
     }
 

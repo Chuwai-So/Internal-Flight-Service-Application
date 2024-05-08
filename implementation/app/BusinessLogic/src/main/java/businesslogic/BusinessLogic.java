@@ -1,6 +1,11 @@
 package businesslogic;
 
+import persistence.Persistence;
+
 public interface BusinessLogic {
+    Persistence getPersistence();
+
+    AuthenticationManager getAuthenticationManager();
 
     ClientManager getClientManager();
 

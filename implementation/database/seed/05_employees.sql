@@ -1,65 +1,23 @@
-CREATE OR REPLACE FUNCTION ais.roles_for_employee(id INT)
-    RETURNS TABLE
-            (
-                role TEXT
-            )
-AS
-$$
-BEGIN
-    RETURN QUERY
-        WITH RECURSIVE roles_for_user AS (SELECT oid
-                                          FROM pg_roles
-                                          WHERE rolname = 'employee_' || id
-
-                                          UNION ALL
-
-                                          SELECT pg_auth_members.roleid
-                                          FROM roles_for_user
-                                                   JOIN pg_auth_members ON pg_auth_members.member = roles_for_user.oid)
-        SELECT REPLACE(LOWER(oid::regrole::text), 'ais_', '') AS role
-        FROM roles_for_user
-        WHERE LOWER(oid::regrole::text) != LOWER('employee_' || id);
-END;
-$$
-    LANGUAGE plpgsql;
-
-CREATE OR REPLACE FUNCTION ais.roles_for_employees()
-    RETURNS TABLE
-            (
-                employee INT,
-                role     TEXT
-            )
-AS
-$$
-DECLARE
-    user_record RECORD;
-BEGIN
-    FOR user_record IN SELECT rolname FROM pg_roles WHERE STARTS_WITH(rolname, 'employee_')
-        LOOP
-            RETURN QUERY
-                SELECT REPLACE(user_record.rolname::text, 'employee_', '')::int, roles.role
-                FROM ais.roles_for_user(user_record.rolname) AS roles;
-        END LOOP;
-END;
-$$
-    LANGUAGE plpgsql;
-
-CREATE USER employee_1 WITH PASSWORD 'employee_1';
-GRANT ais_agent TO employee_1;
 INSERT INTO ais.employees (firstname, lastname)
 VALUES ('Employee', '1');
+/* SELECT ais.assign_employee_password(1, 'employee_1'); */
+INSERT INTO ais.employee_roles (employee, role)
+VALUES (1, 'AGENT');
 
-CREATE USER employee_2 WITH PASSWORD 'employee_2';
-GRANT ais_sales TO employee_2;
 INSERT INTO ais.employees (firstname, lastname)
 VALUES ('Employee', '2');
+/* SELECT ais.assign_employee_password(2, 'employee_2'); */
+INSERT INTO ais.employee_roles (employee, role)
+VALUES (2, 'SALES');
 
-CREATE USER employee_3 WITH PASSWORD 'employee_3';
-GRANT ais_manager TO employee_3;
 INSERT INTO ais.employees (firstname, lastname)
 VALUES ('Employee', '3');
+/* SELECT ais.assign_employee_password(3, 'employee_3'); */
+INSERT INTO ais.employee_roles (employee, role)
+VALUES (3, 'MANAGER');
 
-CREATE USER employee_4 WITH PASSWORD 'employee_4';
-GRANT ais_admin, ais_manager, ais_sales, ais_agent TO employee_4;
 INSERT INTO ais.employees (firstname, lastname)
 VALUES ('Employee', '4');
+/* SELECT ais.assign_employee_password(4, 'employee_4'); */
+INSERT INTO ais.employee_roles (employee, role)
+VALUES (4, 'ADMIN');

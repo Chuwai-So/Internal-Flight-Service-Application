@@ -1,32 +1,26 @@
 package businesslogic;
 
 import datarecords.Airport;
-import persistence.AirportService;
 
 import java.util.ArrayList;
 import java.util.List;
 
 public class AirportManager {
+    private final BusinessLogic businessLogic;
 
     List<Airport> airports = new ArrayList<>();
-    AirportService airportService;
 
-    public AirportManager(BusinessLogic businessLogic, AirportService airportService) {
-
-        this.airportService = airportService;
+    public AirportManager(BusinessLogic businessLogic) {
+        this.businessLogic = businessLogic;
         refresh();
-
     }
 
     public void refresh() {
-
         airports.clear();
-        airports = airportService.getAirports();
-
+        airports = businessLogic.getPersistence().getAirportService().getAirports();
     }
 
     public List<String> getAllAirportNames() {
-
         ArrayList<String> airportNames = new ArrayList<>();
 
         for (Airport airport : airports) {
@@ -37,10 +31,6 @@ public class AirportManager {
     }
 
     public List<Airport> getAllAirports() {
-
         return airports;
-
     }
-
-
 }

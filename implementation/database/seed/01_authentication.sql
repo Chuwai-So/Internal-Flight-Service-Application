@@ -1,0 +1,1 @@
+CREATE USER ais_default WITH PASSWORD 'ais_default' LOGIN;

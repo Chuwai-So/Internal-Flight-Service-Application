@@ -9,7 +9,6 @@ import persistence.PersistenceFactory;
 public class Assembler {
 
     public static void main(String[] args) {
-
         Persistence persistence = PersistenceFactory.getImplementation();
         BusinessLogic businesslogic = BusinessLogicFactory.getImplementation(persistence);
 

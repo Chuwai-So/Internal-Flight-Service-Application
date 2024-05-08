@@ -4,7 +4,6 @@ import datarecords.Airport;
 import datarecords.Flight;
 import datarecords.FlightPlan;
 import datarecords.RoutePlan;
-import persistence.FlightService;
 
 import java.time.LocalDate;
 import java.time.ZoneId;
@@ -14,13 +13,10 @@ import java.util.List;
 
 // For the moment this is only for direct fllight!!!!
 public class FlightManager {
-    FlightService flightService;
     private final BusinessLogic businessLogic;
 
-
-    public FlightManager(BusinessLogic businessLogic, FlightService flightService) {//param: FlightService flightService
+    public FlightManager(BusinessLogic businessLogic) {
         this.businessLogic = businessLogic;
-        this.flightService = flightService;
     }
 
     public ArrayList<FlightPlan> getBestFlightPlans(Airport from, Airport to, int maxStops, LocalDate date, int minOverlayHours, int maxOverlayHours) throws FlightNotFoundException {
@@ -30,7 +26,7 @@ public class FlightManager {
         ArrayList<FlightPlan> finalResult = new ArrayList<>();
 
         for (RoutePlan routeTrip : fiveBestRouteTrips) {
-            List<Flight> flightsPossible = flightService.getSpecificFlight(routeTrip.getFirstRoute(), beginOfDate, endOfDate);
+            List<Flight> flightsPossible = businessLogic.getPersistence().getFlightService().getSpecificFlight(routeTrip.getFirstRoute(), beginOfDate, endOfDate);
 
             if (flightsPossible.isEmpty()) {
                 System.out.println("Persistence failed");
@@ -68,7 +64,7 @@ public class FlightManager {
     }
 
     public void getBestFlightPlansRecursive(FlightPlan flightPlan, ArrayList<FlightPlan> finalResult, RoutePlan consideredTrip, ZonedDateTime beginn, ZonedDateTime end, int minOverlayHour, int maxOverlayHours) {
-        List<Flight> flightsPossible = flightService.getSpecificFlight(consideredTrip.getFirstRoute(), beginn, end);
+        List<Flight> flightsPossible = businessLogic.getPersistence().getFlightService().getSpecificFlight(consideredTrip.getFirstRoute(), beginn, end);
 
         for (Flight flight : flightsPossible) {
             FlightPlan newPlan = new FlightPlan(flightPlan);

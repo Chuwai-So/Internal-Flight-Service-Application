@@ -1,7 +1,6 @@
 package businesslogic;
 
 import datarecords.Employee;
-import persistence.EmployeeService;
 
 import java.util.ArrayList;
 import java.util.Collections;
@@ -9,20 +8,19 @@ import java.util.Comparator;
 import java.util.List;
 
 public class EmployeeManager implements Comparator<Employee> {
+    private final BusinessLogic businessLogic;
 
     private final ArrayList<Employee> employeeList = new ArrayList<>();
-    private final EmployeeService employeeService;
-
     Employee selectedEmployee;
 
-    public EmployeeManager(EmployeeService employeeService) {
-        this.employeeService = employeeService;
+    public EmployeeManager(BusinessLogic businessLogic) {
+        this.businessLogic = businessLogic;
         this.refresh();
     }
 
     // need to fix later
     public void refresh() {
-        List<Employee> allEmployees = employeeService.getAll();
+        List<Employee> allEmployees = businessLogic.getPersistence().getEmployeeService().getAll();
         if (allEmployees != null) {
             employeeList.clear();
             employeeList.addAll(allEmployees);
@@ -67,7 +65,7 @@ public class EmployeeManager implements Comparator<Employee> {
 
     public Employee insert(Employee employee) {
         try {
-            Employee newEmployee = employeeService.insert(employee);
+            Employee newEmployee = businessLogic.getPersistence().getEmployeeService().insert(employee);
             employeeList.add(newEmployee);
             return newEmployee;
         } catch (IllegalArgumentException e) {
@@ -81,13 +79,13 @@ public class EmployeeManager implements Comparator<Employee> {
     }
 
     public void delete(int id) {
-        employeeService.deleteById(id);
+        businessLogic.getPersistence().getEmployeeService().deleteById(id);
         employeeList.removeIf(employee -> employee.id == id);
     }
 
     public void update(Employee employee) {
 
-        employeeService.updateById(employee);
+        businessLogic.getPersistence().getEmployeeService().updateById(employee);
         employeeList.removeIf(employeeList -> employeeList.id == employee.id); //remove old version of the employee
         employeeList.add(employee); //add the new version of the employee
         Collections.sort(employeeList, this);

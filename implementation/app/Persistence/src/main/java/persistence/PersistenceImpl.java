@@ -1,19 +1,36 @@
 package persistence;
 
 class PersistenceImpl implements Persistence {
-    private final DatabaseProvider databaseProvider = new DatabaseProviderImpl();
+    private final DatabaseProvider databaseProvider;
+    private final AuthenticationService authenticationService;
+    private final ClientService clientService;
+    private final EmployeeService employeeService;
+    private final AirportService airportService;
+    private final AirlineService airlineService;
+    private final AircraftService aircraftService;
+    private final FlightService flightService;
+    private final RouteService routeService;
 
-    private final ClientService clientService = new ClientServiceImpl(this);
-    private final EmployeeService employeeService = new EmployeeServiceImpl(this);
-    private final AirportService airportService = new AirportServiceImpl(this);
-    private final AirlineService airlineService = new AirlineServiceImpl(this);
-    private final AircraftService aircraftService = new AircraftServiceImpl(this);
-    private final FlightService flightService = new FlightServiceImpl(this);
-    private final RouteService routeService = new RouteServiceImpl(this);
+    public PersistenceImpl(DatabaseProvider databaseProvider) {
+        this.databaseProvider = databaseProvider;
+        this.authenticationService = new AuthenticationServiceImpl(this);
+        this.clientService = new ClientServiceImpl(this);
+        this.employeeService = new EmployeeServiceImpl(this);
+        this.airportService = new AirportServiceImpl(this);
+        this.airlineService = new AirlineServiceImpl(this);
+        this.aircraftService = new AircraftServiceImpl(this);
+        this.flightService = new FlightServiceImpl(this);
+        this.routeService = new RouteServiceImpl(this);
+    }
 
     @Override
     public DatabaseProvider getDatabaseProvider() {
         return databaseProvider;
+    }
+
+    @Override
+    public AuthenticationService getAuthenticationService() {
+        return authenticationService;
     }
 
     @Override
