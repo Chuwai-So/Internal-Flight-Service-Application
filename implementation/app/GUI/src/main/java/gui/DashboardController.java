@@ -39,6 +39,9 @@ public class DashboardController implements Initializable {
     private Button UpdatePieChart;
 
     @FXML
+    private Button clearPieChartButton;
+
+    @FXML
     private PieChart occupationPieChart;
 
     @FXML
@@ -62,6 +65,9 @@ public class DashboardController implements Initializable {
 
     @FXML
     private Button UpdateLineChart;
+
+    @FXML
+    private Button clearLineChartButton;
 
 
     public DashboardController(Supplier<SceneManager> sceneManagerSupplier) {
@@ -104,6 +110,8 @@ public class DashboardController implements Initializable {
         salesLineChart.getData().add(series);
 
     }
+
+    public void clearLineChart (){ salesLineChart.getData().clear(); }
 
 
 }

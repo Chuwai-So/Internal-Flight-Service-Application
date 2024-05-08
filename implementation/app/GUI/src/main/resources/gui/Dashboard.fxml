@@ -51,7 +51,8 @@
                   </LineChart>
                   <DatePicker fx:id="lineChartStart" layoutX="40.0" layoutY="320.0" promptText="Select Start " />
                   <DatePicker fx:id="lineChartEnd" layoutX="230.0" layoutY="320.0" promptText="Select End" />
-                  <Button fx:id="UpdateLineChart" layoutX="470.0" layoutY="320.0" mnemonicParsing="false" onAction="#updateLineChart" text="Update Chart" />
+                  <Button fx:id="UpdateLineChart" layoutX="495.0" layoutY="320.0" mnemonicParsing="false" onAction="#updateLineChart" text="Update Chart" />
+                  <Button fx:id="clearLineChartButton" layoutX="449.0" layoutY="320.0" mnemonicParsing="false" text="Clear" onAction="#clearLineChart" />
                </children>
             </AnchorPane>
          </content></Tab>
@@ -62,7 +63,8 @@
                   <PieChart fx:id="occupationPieChart" layoutX="40.0" layoutY="15.0" prefHeight="290.0" prefWidth="524.0" />
                   <DatePicker fx:id="pieChartStart" layoutX="40.0" layoutY="320.0" promptText="Select Start" />
                   <DatePicker fx:id="pieChartEnd" layoutX="230.0" layoutY="320.0" promptText="Select End" />
-                  <Button fx:id="UpdatePieChart" layoutX="470.0" layoutY="320.0" mnemonicParsing="false" text="Update Chart" />
+                  <Button fx:id="UpdatePieChart" layoutX="495.0" layoutY="320.0" mnemonicParsing="false" text="Update Chart" />
+                  <Button fx:id="clearPieChartButton" layoutX="449.0" layoutY="320.0" mnemonicParsing="false" text="Clear" />
                </children>
             </AnchorPane>
          </content>
