@@ -15,6 +15,7 @@ import javafx.scene.layout.Pane;
 import org.controlsfx.control.textfield.TextFields;
 
 import java.time.Duration;
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
@@ -104,19 +105,23 @@ public class CreateBookingController {
         if (!inputDepartureTextField.getText().isBlank()) {
             if (!inputDestinationTextField.getText().isBlank()) {
                 if (dateDatePicker.getValue() != null) {
-                    try {
-                        selectTripButton.setDisable(false);
-                        tripObservableList.clear();
-                        tripObservableList.addAll(flightManager.getBestFlightPlans(
-                                new Airport(inputDepartureTextField.getText()),
-                                new Airport(inputDestinationTextField.getText()),
-                                inputMaxStops.getValue(),
-                                dateDatePicker.getValue(),
-                                1, 5));
-                        tripObservableList.sort(Comparator.comparing(FlightPlan::getId));
-                        tripTableView.setItems(tripObservableList);
-                    } catch (Exception e) {
-                        System.out.println("No trips found!");
+                    if (!dateDatePicker.getValue().isBefore(LocalDate.now())) {
+                        try {
+                            selectTripButton.setDisable(false);
+                            tripObservableList.clear();
+                            tripObservableList.addAll(flightManager.getBestFlightPlans(
+                                    new Airport(inputDepartureTextField.getText()),
+                                    new Airport(inputDestinationTextField.getText()),
+                                    inputMaxStops.getValue(),
+                                    dateDatePicker.getValue(),
+                                    1, 5));
+                            tripObservableList.sort(Comparator.comparing(FlightPlan::getId));
+                            tripTableView.setItems(tripObservableList);
+                        } catch (Exception e) {
+                            System.out.println("No trips found!");
+                        }
+                    } else {
+                        System.out.println("You can't select a past date!");
                     }
                 } else {
                     System.out.println("Please choose a date!");
