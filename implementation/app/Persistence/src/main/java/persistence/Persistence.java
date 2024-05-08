@@ -36,4 +36,6 @@ public interface Persistence {
     default AircraftService getAircraftService() {
         return null;
     }
+
+    default BookingService getBookingService() {return null; }
 }
