@@ -44,4 +44,6 @@ public interface Persistence {
     default TicketService getTicketService() {
         return null;
     }
+
+    default BookingService getBookingService() {return null; }
 }

@@ -27,6 +27,27 @@ public class TicketServiceImpl implements TicketService {
 
     @Override
     public Ticket insert(Ticket ticket) {
+        Connection connection = persistence.getDatabaseProvider().getConnection();
+        String ticketQuery = "INSERT INTO ais.tickets (seat, upgraded, passenger, booking, flight) VALUES (?, ?, ?, ?, ?)";
+
+        try {
+            PreparedStatement bookingStatement = connection.prepareStatement(ticketQuery);
+            bookingStatement.setString(1, ticket.seat);
+            bookingStatement.setBoolean(2, ticket.upgraded);
+            bookingStatement.setDouble(3, ticket.passenger.id);
+            bookingStatement.setInt(4, ticket.booking.id);
+            bookingStatement.setInt(5, ticket.flight.id);
+            bookingStatement.executeUpdate();
+        } catch (SQLException e) {
+            throw PersistenceDatabaseQueryException.queryError(ticketQuery);
+        }
+
+        ticket.id = getLast();
+
+        return getById(ticket.id);
+    }
+
+    private Integer getLast() {
         return null;
     }
 

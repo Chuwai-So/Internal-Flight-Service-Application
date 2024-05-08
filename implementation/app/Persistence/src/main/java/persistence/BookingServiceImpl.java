@@ -102,7 +102,8 @@ public class BookingServiceImpl implements BookingService {
 
     @Override
     public Booking getById(int id) {
-        return null;
+        Connection connection = persistence.getDatabaseProvider().getConnection();
+        return new Booking(id, null, null, null, null, null, null);
     }
 
     @Override
