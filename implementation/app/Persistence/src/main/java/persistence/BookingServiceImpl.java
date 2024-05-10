@@ -87,10 +87,11 @@ public class BookingServiceImpl implements BookingService {
         try {
             PreparedStatement bookingStatement = connection.prepareStatement(bookingQuery);
             bookingStatement.setDouble(1, booking.price);
-            bookingStatement.setObject(2, booking.employee);
-            bookingStatement.setObject(3, booking.discount);
-            bookingStatement.setObject(4, booking.customer);
+            bookingStatement.setInt(2, booking.employee.id);
+            bookingStatement.setDouble(3, booking.discount.percentage);
+            bookingStatement.setInt(4, booking.customer.id);
             bookingStatement.setInt(5, booking.id);
+
 
             if (bookingStatement.executeUpdate() != 1) {
                 throw PersistenceDatabaseQueryException.resultError(bookingQuery);
@@ -132,6 +133,8 @@ public class BookingServiceImpl implements BookingService {
         String bookingsQuery = "SELECT b.id, price, employee, discount, customer, c.id, firstname, lastname, birthdate FROM ais.bookings b JOIN ais.clients c ON b.customer = c.id WHERE firstname ILIKE ? AND lastname ILIKE ? ORDER BY lastname;";
         try {
             PreparedStatement bookingsStatement = connection.prepareStatement(bookingsQuery);
+            bookingsStatement.setString(1, firstName);
+            bookingsStatement.setString(2, lastName);
             ResultSet bookingsResultSet = bookingsStatement.executeQuery();
 
             while (bookingsResultSet.next()) {
