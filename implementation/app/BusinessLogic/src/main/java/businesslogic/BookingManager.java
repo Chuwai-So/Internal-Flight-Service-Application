@@ -1,9 +1,9 @@
 package businesslogic;
 
 import datarecords.Booking;
-import datarecords.Employee;
 
 import java.util.ArrayList;
+import java.util.List;
 
 public class BookingManager {
 
@@ -24,5 +24,25 @@ public class BookingManager {
             System.out.println(e.getMessage());
         }
         return null;
+    }
+
+    public void delete(int id) {
+        try {
+            businessLogic.getPersistence().getBookingService().deleteById(id);
+        } catch (IllegalArgumentException e) {
+            System.out.println(e.getMessage());
+        }
+    }
+
+    public List<Booking> getAll() {
+        return businessLogic.getPersistence().getBookingService().getAll();
+    }
+
+    public Booking searchById(int id) {
+        return businessLogic.getPersistence().getBookingService().getById(id);
+    }
+
+    public List<Booking> searchByCustomer(String firstname, String lastname) {
+        return businessLogic.getPersistence().getBookingService().getByCustomer(firstname, lastname);
     }
 }

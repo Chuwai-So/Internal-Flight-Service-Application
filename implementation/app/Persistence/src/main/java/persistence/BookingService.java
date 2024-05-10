@@ -16,4 +16,6 @@ public interface BookingService {
 
     void deleteById(int id);
 
+    List<Booking> getByCustomer(String firstName, String lastName);
+
 }
