@@ -35,14 +35,29 @@ public class BookingManager {
     }
 
     public List<Booking> getAll() {
-        return businessLogic.getPersistence().getBookingService().getAll();
+        try {
+            return businessLogic.getPersistence().getBookingService().getAll();
+        } catch (IllegalArgumentException e) {
+            System.out.println(e.getMessage());
+            return null;
+        }
     }
 
     public Booking searchById(int id) {
-        return businessLogic.getPersistence().getBookingService().getById(id);
+        try {
+            return businessLogic.getPersistence().getBookingService().getById(id);
+        } catch (IllegalArgumentException e) {
+            System.out.println(e.getMessage());
+            return null;
+        }
     }
 
     public List<Booking> searchByCustomer(String firstname, String lastname) {
-        return businessLogic.getPersistence().getBookingService().getByCustomer(firstname, lastname);
+        try {
+            return businessLogic.getPersistence().getBookingService().getByCustomer(firstname, lastname);
+        } catch (IllegalArgumentException e) {
+            System.out.println(e.getMessage());
+            return null;
+        }
     }
 }
