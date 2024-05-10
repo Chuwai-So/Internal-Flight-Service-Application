@@ -29,7 +29,7 @@ public class BookingServiceImpl implements BookingService {
                 Double price = bookingsResultSet.getDouble(2);
                 Employee employee = (Employee) bookingsResultSet.getObject(3);
                 DiscountIndividual discount = (DiscountIndividual) bookingsResultSet.getObject(4);
-                Client customer = (Client) bookingsResultSet.getObject(5);
+                Client customer = persistence.getClientService().getById(bookingsResultSet.getInt(5));
                 List<Ticket> tickets = persistence.getTicketService().getByBookingId(bookingId);
 
                 List<Flight> flights = new ArrayList<>();
@@ -122,6 +122,42 @@ public class BookingServiceImpl implements BookingService {
         } catch (SQLException e) {
             throw PersistenceDatabaseQueryException.queryError(bookingQuery);
         }
+    }
+
+    @Override
+    public List<Booking> getByCustomer(String firstName, String lastName) {
+        Connection connection = persistence.getDatabaseProvider().getConnection();
+        List<Booking> bookings = new ArrayList<>();
+
+        String bookingsQuery = "SELECT b.id, price, employee, discount, customer, c.id, firstname, lastname, birthdate FROM ais.bookings b JOIN ais.clients c ON b.customer = c.id WHERE firstname ILIKE ? AND lastname ILIKE ? ORDER BY lastname;";
+        try {
+            PreparedStatement bookingsStatement = connection.prepareStatement(bookingsQuery);
+            ResultSet bookingsResultSet = bookingsStatement.executeQuery();
+
+            while (bookingsResultSet.next()) {
+                Integer bookingId = bookingsResultSet.getInt(1);
+                Double price = bookingsResultSet.getDouble(2);
+                Employee employee = (Employee) bookingsResultSet.getObject(3);
+                DiscountIndividual discount = (DiscountIndividual) bookingsResultSet.getObject(4);
+                Client customer = new Client(bookingsResultSet.getInt(6), bookingsResultSet.getString(7), bookingsResultSet.getString(8), new java.sql.Date(bookingsResultSet.getDate(9).getTime()).toLocalDate());
+                List<Ticket> tickets = persistence.getTicketService().getByBookingId(bookingId);
+
+                List<Flight> flights = new ArrayList<>();
+                List<Client> passengers = new ArrayList<>();
+
+                for (Ticket ticket : tickets) {
+                    flights.add(ticket.flight);
+                    passengers.add(ticket.passenger);
+                }
+
+                bookings.add(new Booking(bookingId, price, employee, tickets, flights, discount, passengers, customer));
+            }
+        } catch (SQLException e) {
+            throw PersistenceDatabaseQueryException.queryError(bookingsQuery);
+        }
+
+        return bookings;
+
     }
 
     private Integer getLast() throws PersistenceDatabaseException {
