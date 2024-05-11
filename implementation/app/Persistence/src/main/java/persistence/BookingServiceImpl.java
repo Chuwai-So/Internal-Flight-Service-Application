@@ -41,6 +41,9 @@ public class BookingServiceImpl implements BookingService {
                 }
 
                 bookings.add(new Booking(bookingId, price, employee, tickets, flights, discount, passengers, customer));
+                for (Ticket ticket : tickets) {
+                    ticket.addBooking(bookings.getLast());
+                }
             }
         } catch (SQLException e) {
             throw PersistenceDatabaseQueryException.queryError(bookingsQuery);
@@ -154,6 +157,9 @@ public class BookingServiceImpl implements BookingService {
                 }
 
                 bookings.add(new Booking(bookingId, price, employee, tickets, flights, discount, passengers, customer));
+                for (Ticket ticket : tickets) {
+                    ticket.addBooking(bookings.getLast());
+                }
             }
         } catch (SQLException e) {
             throw PersistenceDatabaseQueryException.queryError(bookingsQuery);
