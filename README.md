@@ -26,11 +26,6 @@ We recommend to also have a look at the following ways of creating diagrams, bas
 
 Examples of these diagrams can be found in the [design](/design) directory.
 
-
-
-> [!WARNING]
-> Make sure there is always an image available of all diagrams (preferably as SVG)
-
 ## Structure
 
 - [Project Management](/project-management) - For all project management related artefacts, e.g. meetings outcomes, retrospectives, screenshots, minutes, planning.
