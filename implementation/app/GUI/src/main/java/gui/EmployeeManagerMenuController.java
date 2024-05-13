@@ -50,6 +50,7 @@ class EmployeeManagerMenuController {
 
     @FXML
     public void initialize() {
+
         tableColumnID.setCellValueFactory(new PropertyValueFactory<>("id"));
         tableColumnFirstName.setCellValueFactory(new PropertyValueFactory<>("firstname"));
         tableColumnLastName.setCellValueFactory(new PropertyValueFactory<>("lastname"));
@@ -58,6 +59,7 @@ class EmployeeManagerMenuController {
         employeesObservableList.addAll(employeeManager.getAll());
         employeesObservableList.sort(Comparator.comparing(Employee::getId));
         employeeTableView.setItems(employeesObservableList);
+
         setupEmployeeSelectionOnClick();
         employeeTableView.refresh();
 
