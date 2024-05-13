@@ -6,11 +6,14 @@ import java.util.List;
 
 public class DashboardManager {
 
+    private final BusinessLogic businessLogic;
     private Integer totalSalesValue; // price of all bookings combined
 
     private Integer totalTicketsSold; // count of total sold Tickets
 
-    public DashboardManager(){}
+    public DashboardManager(BusinessLogic businessLogic){
+        this.businessLogic = businessLogic;
+    }
 
     public List getBookings(String startBoundary, String endBoundary){
         // return all bookings in the given timeframe to get ticket count, date and upgrades(price)
