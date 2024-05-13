@@ -194,6 +194,7 @@ create table ais.discounts_timed
     id        serial
         constraint discounts_timed_pk
             primary key,
+    percentage double precision         not null,
     delta     integer                not null,
     timeframe ais.discount_timeframe not null,
     employee  integer
