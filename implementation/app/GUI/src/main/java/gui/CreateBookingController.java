@@ -5,7 +5,6 @@ import businesslogic.FlightManager;
 import datarecords.Airport;
 import datarecords.Flight;
 import datarecords.FlightPlan;
-import datarecords.Trip;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
@@ -32,13 +31,13 @@ public class CreateBookingController {
     @FXML
     private TableView<FlightPlan> tripTableView;
     @FXML
-    private TableColumn<Trip, Integer> tripNumberColumn;
+    private TableColumn<FlightPlan, Integer> tripNumberColumn;
     @FXML
-    private TableColumn<Trip, List<Flight>> flightsColumn;
+    private TableColumn<FlightPlan, List<Flight>> flightsColumn;
     @FXML
-    private TableColumn<Trip, Double> priceColumn;
+    private TableColumn<FlightPlan, Double> priceColumn;
     @FXML
-    private TableColumn<Trip, Duration> durationColumn;
+    private TableColumn<FlightPlan, Duration> durationColumn;
 
     ObservableList<FlightPlan> tripObservableList = FXCollections.observableArrayList();
 
