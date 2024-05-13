@@ -15,5 +15,4 @@ public class BookingManagerMenuController {
         String searchBooking = searchTextField.getText().toLowerCase();
         ObservableList<Booking> filteredList = FXCollections.observableArrayList();
     }
-
 }
