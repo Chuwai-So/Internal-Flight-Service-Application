@@ -1,5 +1,6 @@
 package datarecords;
 
+import java.time.ZonedDateTime;
 import java.util.List;
 
 public class Booking {
@@ -11,8 +12,9 @@ public class Booking {
     public final List<Flight> flights;
     public final List<Client> passengers;
     public final Client customer;
+    public final ZonedDateTime created;
 
-    public Booking(double price, Employee employee, List<Ticket> tickets, List<Flight> flights, DiscountIndividual discount, List<Client> passengers, Client customer) {
+    public Booking(double price, Employee employee, List<Ticket> tickets, List<Flight> flights, DiscountIndividual discount, List<Client> passengers, Client customer, ZonedDateTime created) {
         this.price = price;
         this.employee = employee;
         this.discount = discount;
@@ -20,9 +22,10 @@ public class Booking {
         this.flights = flights;
         this.passengers = passengers;
         this.customer = customer;
+        this.created = created;
     }
 
-    public Booking(Integer id, double price, Employee employee, List<Ticket> tickets, List<Flight> flights, DiscountIndividual discount, List<Client> passengers, Client customer) {
+    public Booking(Integer id, double price, Employee employee, List<Ticket> tickets, List<Flight> flights, DiscountIndividual discount, List<Client> passengers, Client customer, ZonedDateTime created) {
         this.id = id;
         this.price = price;
         this.employee = employee;
@@ -31,5 +34,6 @@ public class Booking {
         this.flights = flights;
         this.passengers = passengers;
         this.customer = customer;
+        this.created = created;
     }
 }

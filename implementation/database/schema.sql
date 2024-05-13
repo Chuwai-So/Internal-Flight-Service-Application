@@ -151,7 +151,8 @@ create table if not exists ais.bookings
     discount double precision,
     customer integer          not null
         constraint bookings_clients_id_fk
-            references ais.clients
+            references ais.clients,
+    created  timestamp with time zone default now() not null
 );
 
 alter table ais.bookings
