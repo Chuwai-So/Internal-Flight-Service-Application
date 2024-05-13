@@ -27,8 +27,8 @@ public class BookingServiceImpl implements BookingService {
             while (bookingsResultSet.next()) {
                 Integer bookingId = bookingsResultSet.getInt(1);
                 Double price = bookingsResultSet.getDouble(2);
-                Employee employee = (Employee) bookingsResultSet.getObject(3);
-                DiscountIndividual discount = (DiscountIndividual) bookingsResultSet.getObject(4);
+                Employee employee = persistence.getEmployeeService().getById(bookingsResultSet.getInt(3));
+                DiscountIndividual discount = new DiscountIndividual(bookingsResultSet.getDouble(4));
                 Client customer = persistence.getClientService().getById(bookingsResultSet.getInt(5));
                 List<Ticket> tickets = persistence.getTicketService().getByBookingId(bookingId);
 
