@@ -1,12 +1,9 @@
 package persistence;
 
 import datarecords.Client;
-import datarecords.Passenger;
 
 import java.sql.*;
 import java.time.LocalDate;
-import java.util.ArrayList;
-import java.util.Date;
 import java.util.List;
 
 public class ClientServiceImpl implements ClientService {
@@ -21,30 +18,30 @@ public class ClientServiceImpl implements ClientService {
         return null;
     }
 
-    @Override
-    public List<Passenger> getAllPassenger() {
-        Connection connection = persistence.getDatabaseProvider().getConnection();
-
-        List<Passenger> passengerList = new ArrayList<>();
-        String passengerQuery = "SELECT id, firstname, lastname, birthdate, passportnum FROM ais.clients WHERE ais.clients.passportnum IS NOT NULL";
-        try {
-            Statement passengerStatement = connection.createStatement();
-            ResultSet passengerResult = passengerStatement.executeQuery(passengerQuery);
-
-            while (passengerResult.next()) {
-                Integer id = passengerResult.getInt(1);
-                String firstname = passengerResult.getString(2);
-                String lastname = passengerResult.getString(3);
-                Date birthdate = passengerResult.getDate(4);
-                String passportnum = passengerResult.getString(5);
-
-                passengerList.add(new Passenger(id, firstname, lastname, birthdate, passportnum));
-            }
-        } catch (SQLException e) {
-            throw PersistenceDatabaseQueryException.queryError(passengerQuery);
-        }
-        return passengerList;
-    }
+//    @Override
+//    public List<Passenger> getAllPassenger() {
+//        Connection connection = persistence.getDatabaseProvider().getConnection();
+//
+//        List<Passenger> passengerList = new ArrayList<>();
+//        String passengerQuery = "SELECT id, firstname, lastname, birthdate, passportnum FROM ais.clients WHERE ais.clients.passportnum IS NOT NULL";
+//        try {
+//            Statement passengerStatement = connection.createStatement();
+//            ResultSet passengerResult = passengerStatement.executeQuery(passengerQuery);
+//
+//            while (passengerResult.next()) {
+//                Integer id = passengerResult.getInt(1);
+//                String firstname = passengerResult.getString(2);
+//                String lastname = passengerResult.getString(3);
+//                Date birthdate = passengerResult.getDate(4);
+//                String passportnum = passengerResult.getString(5);
+//
+//                passengerList.add(new Passenger(id, firstname, lastname, birthdate, passportnum));
+//            }
+//        } catch (SQLException e) {
+//            throw PersistenceDatabaseQueryException.queryError(passengerQuery);
+//        }
+//        return passengerList;
+//    }
 
     @Override
     public Client getById(int id) {

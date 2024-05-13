@@ -107,7 +107,8 @@ create table if not exists ais.clients
         constraint clients_pk
             primary key,
     firstname text,
-    lastname  text
+    lastname  text,
+    birthdate date
 );
 
 alter table ais.clients
