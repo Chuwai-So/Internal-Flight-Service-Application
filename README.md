@@ -24,6 +24,11 @@ We recommend to also have a look at the following ways of creating diagrams, bas
 - [PlantUML](https://plantuml.com/) - PlantUml let's you easily create unified modeling languages (UML) diagrams in a text based manner. There is a [VSCode extension available](https://marketplace.visualstudio.com/items?itemName=jebbs.plantuml) for live previews and exporting of diagrams.
 - [Diagrams.net](https://app.diagrams.net/) - Drag and drop editor that works in the browser. There is also a [VSCode extension available](https://marketplace.visualstudio.com/items?itemName=hediet.vscode-drawio). By using `.drawio.png` or `.drawio.svg` you can keep the files always in sync, without the 
 
+
+
+> [!WARNING]
+> Make sure there is always an image available of all diagrams (preferably as SVG)
+
 ## Structure
 
 - [Project Management](/project-management) - For all project management related artefacts, e.g. meetings outcomes, retrospectives, screenshots, minutes, planning.

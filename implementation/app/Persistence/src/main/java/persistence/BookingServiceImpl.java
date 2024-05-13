@@ -53,6 +53,8 @@ public class BookingServiceImpl implements BookingService {
 
     }
 
+    
+
     @Override
     public Booking insert(Booking booking) {
         Connection connection = persistence.getDatabaseProvider().getConnection();
