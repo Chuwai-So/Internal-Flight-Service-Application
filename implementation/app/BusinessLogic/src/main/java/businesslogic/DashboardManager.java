@@ -20,6 +20,8 @@ public class DashboardManager {
         return Collections.emptyList();
     }
 
+    
+
     public Integer dataPointGeneratorBookingCount(List bookings, String date){
         //Count bookings in List per day and return count (to generate data points in line graph)
         return null;
