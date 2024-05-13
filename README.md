@@ -22,9 +22,7 @@ We recommend to also have a look at the following ways of creating diagrams, bas
 
 - [Mermaid.js](https://mermaid.js.org/): Mermaid diagrams can be directly rendered from Markdown by GitHub, so no need to export diagrams to images and keep them in sync. There are also multiple [VSCode extensions](https://marketplace.visualstudio.com/items?itemName=bierner.markdown-mermaid) available. 
 - [PlantUML](https://plantuml.com/) - PlantUml let's you easily create unified modeling languages (UML) diagrams in a text based manner. There is a [VSCode extension available](https://marketplace.visualstudio.com/items?itemName=jebbs.plantuml) for live previews and exporting of diagrams.
-- [Diagrams.net](https://app.diagrams.net/) - Drag and drop editor that works in the browser. There is also a [VSCode extension available](https://marketplace.visualstudio.com/items?itemName=hediet.vscode-drawio). By using `.drawio.png` or `.drawio.svg` you can keep the files always in sync, without the need to export.
-
-Examples of these diagrams can be found in the [design](/design) directory.
+- [Diagrams.net](https://app.diagrams.net/) - Drag and drop editor that works in the browser. There is also a [VSCode extension available](https://marketplace.visualstudio.com/items?itemName=hediet.vscode-drawio). By using `.drawio.png` or `.drawio.svg` you can keep the files always in sync, without the 
 
 ## Structure
 
