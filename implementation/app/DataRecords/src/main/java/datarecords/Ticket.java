@@ -3,6 +3,7 @@ package datarecords;
 import java.util.List;
 
 public class Ticket {
+
     public Integer id;
     public final Client passenger;
     public final Flight flight;

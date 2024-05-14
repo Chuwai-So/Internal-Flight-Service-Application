@@ -53,6 +53,45 @@ public class BookingServiceImpl implements BookingService {
 
     }
 
+//    @Override
+//    public List<Booking> getCountInTimeframe() {
+//        Connection connection = persistence.getDatabaseProvider().getConnection();
+//        List<Booking> bookings = new ArrayList<>();
+//
+//        String bookingsQuery = "SELECT count(distinct (id)) FROM ais.bookings WHERE ORDER BY id";
+//        try {
+//            Statement bookingsStatement = connection.createStatement();
+//            ResultSet bookingsResultSet = bookingsStatement.executeQuery(bookingsQuery);
+//
+//            while (bookingsResultSet.next()) {
+//                Integer bookingId = bookingsResultSet.getInt(1);
+//                Double price = bookingsResultSet.getDouble(2);
+//                Employee employee = persistence.getEmployeeService().getById(bookingsResultSet.getInt(3));
+//                DiscountIndividual discount = new DiscountIndividual(bookingsResultSet.getDouble(4));
+//                Client customer = persistence.getClientService().getById(bookingsResultSet.getInt(5));
+//                List<Ticket> tickets = persistence.getTicketService().getByBookingId(bookingId);
+//
+//                List<Flight> flights = new ArrayList<>();
+//                List<Client> passengers = new ArrayList<>();
+//
+//                for (Ticket ticket : tickets) {
+//                    flights.add(ticket.flight);
+//                    passengers.add(ticket.passenger);
+//                }
+//
+//                bookings.add(new Booking(bookingId, price, employee, tickets, flights, discount, passengers, customer));
+//                for (Ticket ticket : tickets) {
+//                    ticket.addBooking(bookings.getLast());
+//                }
+//            }
+//        } catch (SQLException e) {
+//            throw PersistenceDatabaseQueryException.queryError(bookingsQuery);
+//        }
+//
+//        return bookings;
+//
+//    }
+
     
 
     @Override
