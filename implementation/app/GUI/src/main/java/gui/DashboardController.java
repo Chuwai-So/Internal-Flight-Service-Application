@@ -1,6 +1,7 @@
 package gui;
 
 
+import businesslogic.DashboardManager;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.chart.*;
@@ -23,6 +24,8 @@ public class DashboardController implements Initializable {
 
 
     private final Supplier<SceneManager> sceneManagerSupplier;
+
+    private final DashboardManager dashboardManager;
 
     @FXML
     private Button backToMenuButton;
@@ -70,8 +73,9 @@ public class DashboardController implements Initializable {
     private Button clearLineChartButton;
 
 
-    public DashboardController(Supplier<SceneManager> sceneManagerSupplier) {
+    public DashboardController(Supplier<SceneManager> sceneManagerSupplier, DashboardManager dashboardManager) {
         this.sceneManagerSupplier = sceneManagerSupplier;
+        this.dashboardManager = dashboardManager;
     }
 
 
@@ -82,6 +86,9 @@ public class DashboardController implements Initializable {
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
+
+        SalesVolumeLabel = new Label();
+        SalesVolumeLabel.setText(Double.toString(dashboardManager.getAllBookingsSalesValue()));
 
 //        XYChart.Series series = new XYChart.Series();
 //        series.getData().add(new XYChart.Data<>("0,00005", 1));
@@ -111,7 +118,9 @@ public class DashboardController implements Initializable {
 
     }
 
-    public void clearLineChart (){ salesLineChart.getData().clear(); }
+    public void clearLineChart() {
+        salesLineChart.getData().clear();
+    }
 
 
 }

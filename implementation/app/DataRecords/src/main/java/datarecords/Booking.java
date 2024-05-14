@@ -6,6 +6,7 @@ import java.util.List;
 public class Booking {
     public Integer id;
     public final double price;
+
     public final Employee employee;
     public final DiscountIndividual discount;
     public final List<Ticket> tickets;
@@ -35,5 +36,23 @@ public class Booking {
         this.passengers = passengers;
         this.customer = customer;
         this.created = created;
+    }
+
+    public Booking(Integer id, double price, DiscountIndividual discount,  ZonedDateTime created) {
+        this.id = id;
+        this.price = price;
+        this.discount = discount;
+        this.created = created;
+
+        // not needed
+        this.employee = null;
+        this.tickets = null;
+        this.flights = null;
+        this.customer = null;
+        this.passengers = null;
+    }
+
+    public double getPrice(){
+        return price;
     }
 }

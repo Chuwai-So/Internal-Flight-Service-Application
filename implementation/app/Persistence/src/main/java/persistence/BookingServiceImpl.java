@@ -3,6 +3,7 @@ package persistence;
 import datarecords.*;
 
 import java.sql.*;
+import java.time.ZonedDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -40,7 +41,7 @@ public class BookingServiceImpl implements BookingService {
                     passengers.add(ticket.passenger);
                 }
 
-                bookings.add(new Booking(bookingId, price, employee, tickets, flights, discount, passengers, customer));
+                bookings.add(new Booking(bookingId, price, employee, tickets, flights, discount, passengers, customer, null));
                 for (Ticket ticket : tickets) {
                     ticket.addBooking(bookings.getLast());
                 }
@@ -53,44 +54,60 @@ public class BookingServiceImpl implements BookingService {
 
     }
 
-//    @Override
-//    public List<Booking> getCountInTimeframe() {
-//        Connection connection = persistence.getDatabaseProvider().getConnection();
-//        List<Booking> bookings = new ArrayList<>();
-//
-//        String bookingsQuery = "SELECT count(distinct (id)) FROM ais.bookings WHERE ORDER BY id";
-//        try {
-//            Statement bookingsStatement = connection.createStatement();
-//            ResultSet bookingsResultSet = bookingsStatement.executeQuery(bookingsQuery);
-//
-//            while (bookingsResultSet.next()) {
-//                Integer bookingId = bookingsResultSet.getInt(1);
-//                Double price = bookingsResultSet.getDouble(2);
-//                Employee employee = persistence.getEmployeeService().getById(bookingsResultSet.getInt(3));
-//                DiscountIndividual discount = new DiscountIndividual(bookingsResultSet.getDouble(4));
-//                Client customer = persistence.getClientService().getById(bookingsResultSet.getInt(5));
-//                List<Ticket> tickets = persistence.getTicketService().getByBookingId(bookingId);
-//
-//                List<Flight> flights = new ArrayList<>();
-//                List<Client> passengers = new ArrayList<>();
-//
-//                for (Ticket ticket : tickets) {
-//                    flights.add(ticket.flight);
-//                    passengers.add(ticket.passenger);
-//                }
-//
-//                bookings.add(new Booking(bookingId, price, employee, tickets, flights, discount, passengers, customer));
-//                for (Ticket ticket : tickets) {
-//                    ticket.addBooking(bookings.getLast());
-//                }
-//            }
-//        } catch (SQLException e) {
-//            throw PersistenceDatabaseQueryException.queryError(bookingsQuery);
-//        }
-//
-//        return bookings;
-//
-//    }
+
+    @Override
+    public Integer getCountInTimeframe(ZonedDateTime startBoundary, ZonedDateTime endBoundary) {
+        Connection connection = persistence.getDatabaseProvider().getConnection();
+        Integer count = 0;
+
+        String bookingsQuery = "SELECT count(distinct id) AS count FROM ais.bookings WHERE created BETWEEN ? AND ?";
+        try {
+            PreparedStatement bookingsStatement = connection.prepareStatement(bookingsQuery);
+            bookingsStatement.setObject(1, startBoundary);
+            bookingsStatement.setObject(2, endBoundary);
+            ResultSet bookingsResultSet = bookingsStatement.executeQuery();
+
+            if (bookingsResultSet.next()) {
+                count = bookingsResultSet.getInt("count");
+            }
+//            bookingsResultSet.close();
+//            bookingsStatement.close();
+//            connection.close();
+        } catch (SQLException e) {
+            throw PersistenceDatabaseQueryException.queryError(bookingsQuery);
+        }
+        return count;
+    }
+
+    @Override // get all in given timeframe
+    public List<Booking> getBookingsForDashboardInformationInTimeframe(ZonedDateTime startBoundary, ZonedDateTime endBoundary) {
+        Connection connection = persistence.getDatabaseProvider().getConnection();
+        List<Booking> bookings = new ArrayList<>();
+
+        String bookingsQuery = "SELECT id, price, discount, created FROM ais.bookings WHERE created BETWEEN ? and ? ORDER BY id";
+        try {
+            PreparedStatement bookingsStatement = connection.prepareStatement(bookingsQuery);
+            bookingsStatement.setObject(1, startBoundary);
+            bookingsStatement.setObject(2, endBoundary);
+            ResultSet bookingsResultSet = bookingsStatement.executeQuery(bookingsQuery);
+
+            while (bookingsResultSet.next()) {
+                Integer bookingId = bookingsResultSet.getInt(1);
+                Double price = bookingsResultSet.getDouble(2);
+                DiscountIndividual discount = new DiscountIndividual(bookingsResultSet.getDouble(4));
+                ZonedDateTime dateTime = (ZonedDateTime) bookingsResultSet.getObject(6);
+
+
+                bookings.add(new Booking(bookingId, price, discount, dateTime));
+
+            }
+        } catch (SQLException e) {
+            throw PersistenceDatabaseQueryException.queryError(bookingsQuery);
+        }
+
+        return bookings;
+
+    }
 
     
 
@@ -148,7 +165,7 @@ public class BookingServiceImpl implements BookingService {
     @Override
     public Booking getById(int id) {
         Connection connection = persistence.getDatabaseProvider().getConnection();
-        return new Booking(id, null, null, null, null, null, null);
+        return new Booking(id, null, null, null, null, null, null, null);
     }
 
     @Override
@@ -197,7 +214,7 @@ public class BookingServiceImpl implements BookingService {
                     passengers.add(ticket.passenger);
                 }
 
-                bookings.add(new Booking(bookingId, price, employee, tickets, flights, discount, passengers, customer));
+                bookings.add(new Booking(bookingId, price, employee, tickets, flights, discount, passengers, customer, null));
                 for (Ticket ticket : tickets) {
                     ticket.addBooking(bookings.getLast());
                 }

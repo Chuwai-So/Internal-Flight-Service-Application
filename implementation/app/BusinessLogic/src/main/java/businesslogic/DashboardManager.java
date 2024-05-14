@@ -1,6 +1,10 @@
 package businesslogic;
 
+import datarecords.Booking;
+
 import java.time.LocalDate;
+import java.time.ZonedDateTime;
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
@@ -15,9 +19,25 @@ public class DashboardManager {
         this.businessLogic = businessLogic;
     }
 
-    public List getBookings(String startBoundary, String endBoundary){
+    public List getBookingsInTimeframe(ZonedDateTime startBoundary, ZonedDateTime endBoundary){
         // return all bookings in the given timeframe to get ticket count, date and upgrades(price)
         return Collections.emptyList();
+    }
+    public Integer getBookingsCountInTimeframe(ZonedDateTime startBoundary, ZonedDateTime endBoundary){
+        // return all bookings in the given timeframe to get ticket count, date and upgrades(price)
+        Integer integer = businessLogic.getPersistence().getBookingService().getCountInTimeframe(startBoundary, endBoundary);
+        return integer;
+    }
+
+    public Double getAllBookingsSalesValue(){
+        List<Booking> allBookings = businessLogic.getPersistence().getBookingService().getAll();
+        Double price = 0.0;
+
+        for(Booking booking : allBookings){
+           double bookingPrice = booking.getPrice();
+           price = price + bookingPrice;
+        }
+        return price;
     }
 
 
