@@ -32,9 +32,9 @@
                      </image>
                   </ImageView>
                   <Label layoutX="22.0" layoutY="102.0" text="General Sales Volume: " />
-                  <Label layoutX="22.0" layoutY="185.0" text=" General Occupation per flight:" />
+                  <Label layoutX="22.0" layoutY="185.0" text=" General Count Bookings:" />
                   <Label fx:id="SalesVolumeLabel" layoutX="262.0" layoutY="102.0" text="Label" />
-                  <Label fx:id="OccupationPercentageLabel" layoutX="262.0" layoutY="185.0" text="Label" />
+                  <Label fx:id="BookingCountLabel" layoutX="262.0" layoutY="185.0" text="Label" />
                </children></AnchorPane>
          </content></Tab>
     <Tab text="Sales Volume">

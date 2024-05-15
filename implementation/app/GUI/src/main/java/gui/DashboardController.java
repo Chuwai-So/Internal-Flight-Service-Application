@@ -35,7 +35,7 @@ public class DashboardController implements Initializable {
     private Button backToMenuButton;
 
     @FXML
-    private Label OccupationPercentageLabel;
+    private Label BookingCountLabel;
 
     @FXML
     private Label SalesVolumeLabel;
@@ -91,8 +91,12 @@ public class DashboardController implements Initializable {
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
 
-        SalesVolumeLabel.setText("Hello");
-        SalesVolumeLabel.setText(Double.toString(dashboardManager.getAllBookingsSalesValue()));
+
+        String money = dashboardManager.getAllBookingsSalesValue() + "€";
+        SalesVolumeLabel.setText(money);
+        String count = String.valueOf(dashboardManager.getAllBookingsCountSalesValue());
+        BookingCountLabel.setText(count);
+
 
 //        XYChart.Series series = new XYChart.Series();
 //        series.getData().add(new XYChart.Data<>("0,00005", 1));

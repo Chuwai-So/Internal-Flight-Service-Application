@@ -63,6 +63,12 @@ public List<Booking> getBookingsInTimeframe(ZonedDateTime startBoundary, ZonedDa
         return price;
     }
 
+    public Integer getAllBookingsCountSalesValue(){
+        List<Booking> allBookings = businessLogic.getPersistence().getBookingService().getAll();
+        Integer count = allBookings.size();
+        return count;
+    }
+
 
 
     public Integer dpgBookingCountPerDay(List<Booking> bookings, ZonedDateTime date){
