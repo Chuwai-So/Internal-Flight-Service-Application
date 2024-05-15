@@ -306,8 +306,6 @@ BEGIN
             EXECUTE format('REVOKE %I FROM %I', 'ais_' || LOWER(OLD.role::text), 'employee_' || OLD.employee);
             EXECUTE format('GRANT %I TO %I', 'ais_' || LOWER(NEW.role::text), 'employee_' || NEW.employee);
         END IF;
-    ELSIF TG_OP = 'DELETE' THEN
-        EXECUTE format('REVOKE %I FROM %I', 'ais_' || LOWER(OLD.role::text), 'employee_' || OLD.employee);
     END IF;
     RETURN NULL;
 END;
