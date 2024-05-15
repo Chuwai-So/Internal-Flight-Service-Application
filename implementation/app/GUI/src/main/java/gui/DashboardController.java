@@ -125,6 +125,9 @@ public class DashboardController implements Initializable {
         ZonedDateTime start = startDate.atStartOfDay(zoneId);
         ZonedDateTime end = endDate.atStartOfDay(zoneId);
 
+        System.out.println(end);
+        System.out.println(start);
+
 
         List<Booking> bookings = dashboardManager.getBookingsInTimeframe(start,end);
         //get all bookings in the timeframe

@@ -3,6 +3,7 @@ package persistence;
 import datarecords.*;
 
 import java.sql.*;
+import java.time.ZoneId;
 import java.time.ZonedDateTime;
 import java.util.ArrayList;
 import java.util.List;
@@ -24,6 +25,8 @@ public class BookingServiceImpl implements BookingService {
         try {
             Statement bookingsStatement = connection.createStatement();
             ResultSet bookingsResultSet = bookingsStatement.executeQuery(bookingsQuery);
+
+            System.out.println("got executed");
 
             while (bookingsResultSet.next()) {
                 Integer bookingId = bookingsResultSet.getInt(1);
@@ -85,29 +88,27 @@ public class BookingServiceImpl implements BookingService {
         Connection connection = persistence.getDatabaseProvider().getConnection();
         List<Booking> bookings = new ArrayList<>();
 
-        String bookingsQuery = "SELECT id, price, discount, created FROM ais.bookings WHERE created BETWEEN ? and ? ORDER BY id";
+        String bookingsQuery = "SELECT id, price, discount, created FROM ais.bookings WHERE created >= ? AND created <= ? ORDER BY id";
         try {
             PreparedStatement bookingsStatement = connection.prepareStatement(bookingsQuery);
             bookingsStatement.setObject(1, startBoundary);
             bookingsStatement.setObject(2, endBoundary);
-            ResultSet bookingsResultSet = bookingsStatement.executeQuery(bookingsQuery);
+            ResultSet bookingsResultSet = bookingsStatement.executeQuery();
 
             while (bookingsResultSet.next()) {
                 Integer bookingId = bookingsResultSet.getInt(1);
                 Double price = bookingsResultSet.getDouble(2);
                 DiscountIndividual discount = new DiscountIndividual(bookingsResultSet.getDouble(4));
-                ZonedDateTime dateTime = (ZonedDateTime) bookingsResultSet.getObject(6);
+                ZonedDateTime created = ZonedDateTime.parse(bookingsResultSet.getString(6).replace(" ", "T"));
 
 
-                bookings.add(new Booking(bookingId, price, discount, dateTime));
-
+                bookings.add(new Booking(bookingId, price, discount, created));
             }
         } catch (SQLException e) {
             throw PersistenceDatabaseQueryException.queryError(bookingsQuery);
         }
 
         return bookings;
-
     }
 
     

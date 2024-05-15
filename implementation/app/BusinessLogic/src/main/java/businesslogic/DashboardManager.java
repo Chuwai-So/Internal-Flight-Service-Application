@@ -7,6 +7,7 @@ import java.time.ZonedDateTime;
 import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.Iterator;
 import java.util.List;
 
 public class DashboardManager {
@@ -20,16 +21,36 @@ public class DashboardManager {
         this.businessLogic = businessLogic;
     }
 
-    public List<Booking> getBookingsInTimeframe(ZonedDateTime startBoundary, ZonedDateTime endBoundary){
-       List<Booking> bookings = businessLogic.getPersistence().getBookingService().getBookingsForDashboardInformationInTimeframe(startBoundary, endBoundary);
-        // return all bookings in the given timeframe to get ticket count, date and upgrades(price)
-        return bookings;
-    }
-//    public Integer getBookingsCountInTimeframe(ZonedDateTime startBoundary, ZonedDateTime endBoundary){
-//        // return all bookings in the given timeframe to get ticket count, date and upgrades(price)
-//        Integer integer = businessLogic.getPersistence().getBookingService().getCountInTimeframe(startBoundary, endBoundary);
-//        return integer;
+//    public List<Booking> getBookingsInTimeframe(ZonedDateTime startBoundary, ZonedDateTime endBoundary){
+//        List<Booking> bookings = businessLogic.getPersistence().getBookingService().getAll();
+//        Iterator<Booking> iterator = bookings.iterator();
+//
+//        while (iterator.hasNext()) {
+//            Booking booking = iterator.next();
+//            ZonedDateTime bookingTime = booking.getCreated(); // Annahme: Die Methode getCreated() gibt die Zeit der Buchung zurück
+//
+//            // Wenn die Buchung nicht innerhalb des Zeitrahmens liegt, entferne sie aus der Liste
+//            if (bookingTime.isBefore(startBoundary) || bookingTime.isAfter(endBoundary)) {
+//                iterator.remove();
+//                // Optional: Hier könntest du die Buchung aus der Datenbank löschen
+//                // businessLogic.getPersistence().getBookingService().deleteBooking(booking);
+//            }
+//        }
+//
+//        return bookings;
+//
 //    }
+    // filtering is done in sql query
+public List<Booking> getBookingsInTimeframe(ZonedDateTime startBoundary, ZonedDateTime endBoundary) {
+    List<Booking> bookings = businessLogic.getPersistence().getBookingService().getBookingsForDashboardInformationInTimeframe(startBoundary, endBoundary);
+    return bookings;
+}
+
+    public Integer getBookingsCountInTimeframe(ZonedDateTime startBoundary, ZonedDateTime endBoundary){
+        // return all bookings in the given timeframe to get ticket count, date and upgrades(price)
+        Integer integer = businessLogic.getPersistence().getBookingService().getCountInTimeframe(startBoundary, endBoundary);
+        return integer;
+    }
 
     public Double getAllBookingsSalesValue(){
         List<Booking> allBookings = businessLogic.getPersistence().getBookingService().getAll();
@@ -47,7 +68,7 @@ public class DashboardManager {
     public Integer dpgBookingCountPerDay(List<Booking> bookings, ZonedDateTime date){
         Integer i = 0;
         for (Booking booking : bookings){
-            if (booking.getCreated().equals(date)){
+            if (booking.getCreated().isEqual(date)){
                 i++;
             }
         }
@@ -58,7 +79,7 @@ public class DashboardManager {
     public Double dpgSalesValuePerDay(List<Booking> bookings, ZonedDateTime date){
         double salesValueOfDay = 0.0;
         for (Booking booking : bookings){
-            if (booking.getCreated().equals(date)){
+            if (booking.getCreated().isEqual(date)){
                 salesValueOfDay += booking.getPrice();
             }
         }
@@ -92,10 +113,10 @@ public class DashboardManager {
         return daysList;
     }
 
-    public Integer getExtraCount(List bookings, String extraToSearchFor){
-        // gets bookings and retrieves extras per booking to calculate percentage of each extra compared to total amount
-        return null;
-    }
+//    public Integer getExtraCount(List<Booking> bookings, String extraToSearchFor){
+//        // gets bookings and retrieves extras per booking to calculate percentage of each extra compared to total amount
+//        return null;
+//    }
 
 
 }
