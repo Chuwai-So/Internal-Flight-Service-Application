@@ -70,9 +70,11 @@
                 <HBox alignment="CENTER" prefHeight="26.0" prefWidth="600.0" spacing="20.0" AnchorPane.leftAnchor="40.0"
                       AnchorPane.rightAnchor="40.0" AnchorPane.topAnchor="25.0">
                     <children>
-                        <TextField fx:id="searchTextField" promptText="Search ..." HBox.hgrow="ALWAYS"/>
-                        <Button mnemonicParsing="false" onAction="#search" text="🔍  Search"/>
-                        <Button mnemonicParsing="false" onAction="#refresh" text="🔄  Refresh"/>
+                        <TextField fx:id="inputSearch" promptText="Search ..." HBox.hgrow="ALWAYS"/>
+                        <Button fx:id="buttonSerach" styleClass="secondary-button" mnemonicParsing="false"
+                                onAction="#search" text="🔍  Search"/>
+                        <Button fx:id="buttonRefresh" styleClass="secondary-button" mnemonicParsing="false"
+                                onAction="#refresh" text="🔄  Refresh"/>
                     </children>
                 </HBox>
                 <TableView fx:id="tableView" prefHeight="200.0" prefWidth="505.0" AnchorPane.bottomAnchor="65.0"
@@ -90,10 +92,12 @@
                 <HBox alignment="CENTER" spacing="20.0" AnchorPane.bottomAnchor="25.0" AnchorPane.leftAnchor="40.0"
                       AnchorPane.rightAnchor="40.0">
                     <children>
-                        <Button fx:id="buttonEdit" mnemonicParsing="false" onAction="#navigateToEdit" text="✎  Edit"/>
-                        <Button fx:id="buttonDelete" mnemonicParsing="false" onAction="#delete" text="🗑  Delete"/>
+                        <Button fx:id="buttonEdit" styleClass="primary-button" mnemonicParsing="false"
+                                onAction="#navigateToEdit" text="✎  Edit"/>
+                        <Button fx:id="buttonDelete" styleClass="primary-button" mnemonicParsing="false"
+                                onAction="#delete" text="🗑  Delete"/>
                         <HBox HBox.hgrow="ALWAYS"/>
-                        <Button onAction="#navigateToCreate" text="➕  Create"/>
+                        <Button onAction="#navigateToCreate" styleClass="primary-button" text="➕  Create"/>
                     </children>
                 </HBox>
             </children>

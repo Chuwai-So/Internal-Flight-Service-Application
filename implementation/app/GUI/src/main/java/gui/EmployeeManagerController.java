@@ -26,23 +26,23 @@ public class EmployeeManagerController {
     String search = "";
 
     @FXML
-    private Button buttonEdit;
+    public Button buttonEdit;
     @FXML
-    private Button buttonDelete;
+    public Button buttonDelete;
 
     @FXML
-    private TextField searchTextField;
+    public TextField inputSearch;
 
     @FXML
-    private TableView<Employee> tableView;
+    public TableView<Employee> tableView;
     @FXML
-    private TableColumn<Employee, String> tableColumnID;
+    public TableColumn<Employee, String> tableColumnID;
     @FXML
-    private TableColumn<Employee, String> tableColumnFirstName;
+    public TableColumn<Employee, String> tableColumnFirstName;
     @FXML
-    private TableColumn<Employee, String> tableColumnLastName;
+    public TableColumn<Employee, String> tableColumnLastName;
     @FXML
-    private TableColumn<Employee, String> tableColumnRoles;
+    public TableColumn<Employee, String> tableColumnRoles;
 
     EmployeeManagerController(Supplier<SceneManager> sceneManagerSupplier, EmployeeManager employeeManager) {
         this.sceneManagerSupplier = sceneManagerSupplier;
@@ -94,7 +94,7 @@ public class EmployeeManagerController {
 
     @FXML
     void search() {
-        search = searchTextField.getText();
+        search = inputSearch.getText();
         refresh();
     }
 

@@ -54,17 +54,15 @@ public class GUIApp extends Application {
      * @return GUIApp
      */
     public GUIApp show() {
-        return init(true);
+        return init(null);
     }
 
-    GUIApp init(boolean startJavaFXToolkit) {
-
-        if (startJavaFXToolkit) {
-
+    GUIApp init(String testView) {
+        if (testView == null) {
             Platform.startup(() -> {
             });
 
-            initializeSceneManager();
+            sceneManager = new SceneManager(controllerFactory, INITIAL_VIEW);
 
             Platform.runLater(() -> {
                 Stage stage = new Stage();
@@ -74,16 +72,11 @@ public class GUIApp extends Application {
                     throw new IllegalStateException(ex);
                 }
             });
-
         } else {
-            initializeSceneManager();
+            sceneManager = new SceneManager(controllerFactory, testView);
         }
 
         return this;
-    }
-
-    private void initializeSceneManager() {
-        sceneManager = new SceneManager(controllerFactory, INITIAL_VIEW);
     }
 
     @Override

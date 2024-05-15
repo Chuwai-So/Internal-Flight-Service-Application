@@ -25,7 +25,8 @@
                 <VBox alignment="CENTER_RIGHT" prefHeight="200.0" prefWidth="100.0" AnchorPane.bottomAnchor="0.0"
                       AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="40.0" AnchorPane.topAnchor="0.0">
                     <children>
-                        <Button onAction="#navigateToEmployeeManager" text="⬅  Back to Employee Manager"/>
+                        <Button onAction="#navigateToEmployeeManager"
+                                text="⬅  Back to Employee Manager"/>
                     </children>
                 </VBox>
             </children>
@@ -97,8 +98,10 @@
                         <HBox spacing="20.0">
                             <children>
 
-                                <Button mnemonicParsing="false" onAction="#insert" text="➕  Create"/>
-                                <Button mnemonicParsing="false" onAction="#reset" text="🔄  Reset"/>
+                                <Button mnemonicParsing="false" styleClass="primary-button" onAction="#insert"
+                                        text="➕  Create"/>
+                                <Button mnemonicParsing="false" styleClass="secondary-button" onAction="#reset"
+                                        text="🔄  Reset"/>
                             </children>
                         </HBox>
                     </children>

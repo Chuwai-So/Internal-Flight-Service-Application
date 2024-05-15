@@ -20,20 +20,20 @@ public class EmployeeManagerEditController implements Initializable {
     private final EmployeeManager employeeManager;
 
     @FXML
-    private TextField inputFirstName;
+    public TextField inputFirstName;
     @FXML
-    private TextField inputLastName;
+    public TextField inputLastName;
     @FXML
-    private TextField inputPassword;
+    public TextField inputPassword;
 
     @FXML
-    private CheckBox inputRoleAgent = new CheckBox();
+    public CheckBox inputRoleAgent;
     @FXML
-    private CheckBox inputRoleSales = new CheckBox();
+    public CheckBox inputRoleSales;
     @FXML
-    private CheckBox inputRoleManager = new CheckBox();
+    public CheckBox inputRoleManager;
     @FXML
-    private CheckBox inputRoleAdmin = new CheckBox();
+    public CheckBox inputRoleAdmin;
 
     public EmployeeManagerEditController(Supplier<SceneManager> sceneManagerSupplier, EmployeeManager employeeManager) {
         this.sceneManagerSupplier = sceneManagerSupplier;
