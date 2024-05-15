@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+<AnchorPane prefHeight="600.0" prefWidth="800.0" stylesheets="@css/main-style.css" xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1" fx:controller="gui.EmployeeManagerEditController">
+    <children>
+        <AnchorPane prefHeight="100.0" prefWidth="200.0" style="-fx-background-color: #3e81ed;"
+                    AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+            <children>
+                <VBox alignment="CENTER_LEFT" prefHeight="200.0" prefWidth="100.0" AnchorPane.bottomAnchor="0.0"
+                      AnchorPane.leftAnchor="40.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
+                    <children>
+                        <Label alignment="CENTER" text="Welcome to:" textFill="WHITE"/>
+                        <Label text="Edit Employee" textFill="WHITE">
+                            <font>
+                                <Font name="System Bold" size="20.0"/>
+                            </font>
+                        </Label>
+                    </children>
+                </VBox>
+                <VBox alignment="CENTER_RIGHT" prefHeight="200.0" prefWidth="100.0" AnchorPane.bottomAnchor="0.0"
+                      AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="40.0" AnchorPane.topAnchor="0.0">
+                    <children>
+                        <Button onAction="#navigateToEmployeeManager" text="⬅  Back to Employee Manager"/>
+                    </children>
+                </VBox>
+            </children>
+        </AnchorPane>
+        <Pane layoutX="45.0" layoutY="98.0" prefHeight="300.0" prefWidth="310.0"/>
+        <AnchorPane AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0"
+                    AnchorPane.topAnchor="100.0">
+            <children>
+                <ImageView fitHeight="183.0" fitWidth="184.0" pickOnBounds="true" preserveRatio="true"
+                           AnchorPane.rightAnchor="40.0" AnchorPane.topAnchor="30.0">
+                    <image>
+                        <Image url="@../assets/add-male-user-color-icon.png"/>
+                    </image>
+                </ImageView>
+                <VBox spacing="15.0" AnchorPane.bottomAnchor="30.0" AnchorPane.leftAnchor="40.0"
+                      AnchorPane.topAnchor="30.0">
+                    <children>
+                        <VBox spacing="3.0">
+                            <children>
+
+                                <Label prefHeight="30.0" text="First Name :" textFill="#515151">
+                                    <font>
+                                        <Font name="System Bold" size="12.0"/>
+                                    </font>
+                                </Label>
+
+                                <TextField fx:id="inputFirstName" promptText="First Name"/>
+                            </children>
+                        </VBox>
+                        <VBox spacing="3.0">
+                            <children>
+                                <Label text="Last Name :" textFill="#515151">
+                                    <font>
+                                        <Font name="System Bold" size="12.0"/>
+                                    </font>
+                                </Label>
+                                <TextField fx:id="inputLastName" promptText="Last Name"/>
+                            </children>
+                        </VBox>
+                        <VBox spacing="3.0">
+                            <children>
+                                <Label text="Password :" textFill="#515151">
+                                    <font>
+                                        <Font name="System Bold" size="12.0"/>
+                                    </font>
+                                </Label>
+                                <TextField fx:id="inputPassword" minHeight="30.0" promptText="Password"/>
+                            </children>
+                        </VBox>
+                        <VBox spacing="3.0">
+                            <children>
+                                <Label text="Roles :" textFill="#515151">
+                                    <font>
+                                        <Font name="System Bold" size="12.0"/>
+                                    </font>
+                                </Label>
+                                <HBox spacing="10.0">
+                                    <children>
+
+                                        <CheckBox fx:id="inputRoleAgent" mnemonicParsing="false" text="AGENT"/>
+                                        <CheckBox fx:id="inputRoleSales" mnemonicParsing="false" text="SALES"/>
+                                        <CheckBox fx:id="inputRoleManager" mnemonicParsing="false" text="MANAGER"/>
+                                        <CheckBox fx:id="inputRoleAdmin" mnemonicParsing="false" text="ADMIN"/>
+                                    </children>
+                                </HBox>
+                            </children>
+                        </VBox>
+                        <VBox VBox.vgrow="ALWAYS"/>
+                        <HBox spacing="20.0">
+                            <children>
+
+                                <Button mnemonicParsing="false" onAction="#save" text="💾  Save"/>
+                                <Button mnemonicParsing="false" onAction="#reset" text="🔄  Reset"/>
+                            </children>
+                        </HBox>
+                    </children>
+                </VBox>
+            </children>
+        </AnchorPane>
+
+    </children>
+</AnchorPane>

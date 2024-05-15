@@ -46,14 +46,13 @@ public class BookingServiceImpl implements BookingService {
                 }
             }
         } catch (SQLException e) {
-            throw PersistenceDatabaseQueryException.queryError(bookingsQuery);
+            throw PersistenceDatabaseQueryException.queryError(bookingsQuery, e.getMessage());
         }
 
         return bookings;
 
     }
 
-    
 
     @Override
     public Booking insert(Booking booking) {
@@ -68,7 +67,7 @@ public class BookingServiceImpl implements BookingService {
             bookingStatement.setInt(4, booking.customer.id);
             bookingStatement.executeUpdate();
         } catch (SQLException e) {
-            throw PersistenceDatabaseQueryException.queryError(insertBookingQuery);
+            throw PersistenceDatabaseQueryException.queryError(insertBookingQuery, e.getMessage());
         }
 
         booking.id = getLast();
@@ -102,7 +101,7 @@ public class BookingServiceImpl implements BookingService {
                 throw PersistenceDatabaseQueryException.resultError(bookingQuery);
             }
         } catch (SQLException e) {
-            throw PersistenceDatabaseQueryException.queryError(bookingQuery);
+            throw PersistenceDatabaseQueryException.queryError(bookingQuery, e.getMessage());
         }
     }
 
@@ -126,7 +125,7 @@ public class BookingServiceImpl implements BookingService {
                 throw PersistenceDatabaseQueryException.resultError(bookingQuery);
             }
         } catch (SQLException e) {
-            throw PersistenceDatabaseQueryException.queryError(bookingQuery);
+            throw PersistenceDatabaseQueryException.queryError(bookingQuery, e.getMessage());
         }
     }
 
@@ -164,7 +163,7 @@ public class BookingServiceImpl implements BookingService {
                 }
             }
         } catch (SQLException e) {
-            throw PersistenceDatabaseQueryException.queryError(bookingsQuery);
+            throw PersistenceDatabaseQueryException.queryError(bookingsQuery, e.getMessage());
         }
 
         return bookings;
@@ -176,7 +175,7 @@ public class BookingServiceImpl implements BookingService {
 
         int id;
 
-        String getLastBookingQuery = "SELECT id FROM ais.booking ORDER BY id DESC LIMIT 1";
+        String getLastBookingQuery = "SELECT id FROM ais.bookings ORDER BY id DESC LIMIT 1";
         try {
             PreparedStatement bookingStatement = connection.prepareStatement(getLastBookingQuery);
             ResultSet bookingResult = bookingStatement.executeQuery();
@@ -187,7 +186,7 @@ public class BookingServiceImpl implements BookingService {
                 throw PersistenceDatabaseQueryException.resultError(getLastBookingQuery);
             }
         } catch (SQLException e) {
-            throw PersistenceDatabaseQueryException.queryError(getLastBookingQuery);
+            throw PersistenceDatabaseQueryException.queryError(getLastBookingQuery, e.getMessage());
         }
 
         return id;

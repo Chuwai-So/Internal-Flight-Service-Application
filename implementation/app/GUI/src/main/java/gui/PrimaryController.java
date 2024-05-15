@@ -15,6 +15,6 @@ class PrimaryController {
 
     @FXML
     private void switchToEmpManagerMenu() throws IOException {
-        sceneManagerSupplier.get().changeScene("employeeManagerMenu");
+        sceneManagerSupplier.get().changeScene("employeeManager");
     }
 }

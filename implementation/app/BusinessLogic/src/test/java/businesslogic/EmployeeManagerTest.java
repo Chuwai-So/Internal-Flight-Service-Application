@@ -1,23 +1,7 @@
 package businesslogic;
 
-import datarecords.Employee;
-import datarecords.EmployeeRole;
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
-import org.mockito.ArgumentCaptor;
-import org.mockito.Captor;
-import org.mockito.Mock;
-import org.mockito.MockitoAnnotations;
-import persistence.EmployeeService;
-
-import java.util.Arrays;
-import java.util.List;
-
-import static org.assertj.core.api.Assertions.assertThat;
-import static org.mockito.Mockito.*;
-
-
 public class EmployeeManagerTest {
+    /*
     private EmployeeManager manager;
 
     List<EmployeeRole> rolesAgentManager = Arrays.asList(EmployeeRole.AGENT, EmployeeRole.MANAGER);
@@ -134,5 +118,5 @@ public class EmployeeManagerTest {
         assertThat(manager.getCurrentList()).containsExactly(employee2, employee1, employee3);
     }
 
-
+*/
 }

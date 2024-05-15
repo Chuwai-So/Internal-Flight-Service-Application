@@ -38,7 +38,7 @@ public class AirportServiceImpl implements AirportService {
                 airports.add(new Airport(iata, name, country, city, latitude, longitude));
             }
         } catch (SQLException e) {
-            throw PersistenceDatabaseQueryException.queryError(airportQuery);
+            throw PersistenceDatabaseQueryException.queryError(airportQuery, e.getMessage());
         }
 
         return airports;

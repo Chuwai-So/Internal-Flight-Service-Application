@@ -3,19 +3,14 @@ package gui;
 
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
-import javafx.scene.chart.*;
-import javafx.scene.control.DatePicker;
-
-import javafx.fxml.FXML;
 import javafx.scene.chart.LineChart;
+import javafx.scene.chart.PieChart;
+import javafx.scene.chart.XYChart;
 import javafx.scene.control.Button;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.Label;
-import javafx.scene.shape.Line;
 
 import java.net.URL;
-import java.time.LocalDate;
-import java.util.Locale;
 import java.util.ResourceBundle;
 import java.util.function.Supplier;
 
@@ -76,7 +71,7 @@ public class DashboardController implements Initializable {
 
 
     public void backToMenu() {
-        sceneManagerSupplier.get().changeScene("customerView");
+        sceneManagerSupplier.get().changeScene("home");
     }
 
 
@@ -111,7 +106,9 @@ public class DashboardController implements Initializable {
 
     }
 
-    public void clearLineChart (){ salesLineChart.getData().clear(); }
+    public void clearLineChart() {
+        salesLineChart.getData().clear();
+    }
 
 
 }

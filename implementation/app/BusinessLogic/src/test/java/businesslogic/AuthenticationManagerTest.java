@@ -1,0 +1,5 @@
+package businesslogic;
+
+class AuthenticationManagerTest {
+
+}

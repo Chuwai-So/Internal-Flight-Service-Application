@@ -19,12 +19,19 @@ public class GUIApp extends Application {
 
         return switch (c.getName()) {
             case "gui.ClientController" -> new ClientController(this::getSceneManager, businessLogic);
-            case "gui.EmployeeController" -> new EmployeeController(this::getSceneManager, businessLogic.getEmployeeManager());
+            case "gui.EmployeeController" ->
+                    new EmployeeManagerEditController(this::getSceneManager, businessLogic.getEmployeeManager());
             case "gui.PrimaryController" -> new PrimaryController(this::getSceneManager);
             case "gui.LoginController" -> new LoginController(this::getSceneManager, businessLogic);
-            case "gui.EmployeeManagerMenuController" -> new EmployeeManagerMenuController(this::getSceneManager, businessLogic.getEmployeeManager());
+            case "gui.EmployeeManagerController" ->
+                    new EmployeeManagerController(this::getSceneManager, businessLogic.getEmployeeManager());
+            case "gui.EmployeeManagerCreateController" ->
+                    new EmployeeManagerCreateController(this::getSceneManager, businessLogic.getEmployeeManager());
+            case "gui.EmployeeManagerEditController" ->
+                    new EmployeeManagerEditController(this::getSceneManager, businessLogic.getEmployeeManager());
             case "gui.ErrorController" -> new ErrorController(this::getSceneManager);
-            case "gui.CreateBookingController" -> new CreateBookingController(this::getSceneManager, businessLogic.getFlightManager(), businessLogic.getAirportManager());
+            case "gui.CreateBookingController" ->
+                    new CreateBookingController(this::getSceneManager, businessLogic.getFlightManager(), businessLogic.getAirportManager());
             case "gui.DashboardController" -> new DashboardController(this::getSceneManager);
             default -> null;
         };
