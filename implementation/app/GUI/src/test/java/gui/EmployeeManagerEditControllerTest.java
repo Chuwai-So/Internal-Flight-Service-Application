@@ -120,7 +120,6 @@ class EmployeeManagerEditControllerTest {
 
         FxRobot robot = new FxRobot();
 
-
         assertThat(robot.lookup("#inputFirstName").queryTextInputControl().getText()).isEqualTo(selected.firstname);
         assertThat(robot.lookup("#inputLastName").queryTextInputControl().getText()).isEqualTo(selected.lastname);
         assertThat(robot.lookup("#inputPassword").queryTextInputControl().getText()).isEqualTo("");

@@ -47,7 +47,7 @@ class HomeController implements Initializable {
 
     @FXML
     private void navigateToLogin() {
-        sceneManagerSupplier.get().changeScene("loginView");
+        sceneManagerSupplier.get().changeScene("login");
         businessLogic.getAuthenticationManager().logout();
     }
 
@@ -56,13 +56,6 @@ class HomeController implements Initializable {
         sceneManagerSupplier.get().changeScene("Dashboard");
     }
 
-
-    /**
-     * Initializes the controller class.
-     *
-     * @param url
-     * @param rb
-     */
     @Override
     public void initialize(URL url, ResourceBundle rb) {
         Employee user = businessLogic.getAuthenticationManager().employee();

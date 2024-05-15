@@ -11,7 +11,7 @@ import java.io.IOException;
 
 public class GUIApp extends Application {
 
-    private static final String INITIAL_VIEW = "loginView";
+    private static final String INITIAL_VIEW = "login";
     private BusinessLogic businessLogic;
     private SceneManager sceneManager;
     private final Callback<Class<?>, Object> controllerFactory = (Class<?> c)

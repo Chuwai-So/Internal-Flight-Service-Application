@@ -15,9 +15,9 @@ public class LoginController {
     private final BusinessLogic businessLogic;
 
     @FXML
-    private TextField employeeID;
+    private TextField inputEmployeeID;
     @FXML
-    private PasswordField employeePassword;
+    private PasswordField inputEmployeePassword;
 
     public LoginController(Supplier<SceneManager> sceneManagerSupplier, BusinessLogic businessLogic) {
         this.sceneManagerSupplier = sceneManagerSupplier;
@@ -27,8 +27,8 @@ public class LoginController {
     public void login() {
         User user;
 
-        String id = employeeID.getText();
-        String password = employeePassword.getText();
+        String id = inputEmployeeID.getText();
+        String password = inputEmployeePassword.getText();
 
         if (id.isEmpty()) {
             gui.Notifications.notifyError("Please input your ID");
