@@ -59,7 +59,7 @@ public class LoginController {
         }
 
         try {
-            businessLogic.getPersistence().getDatabaseProvider().establishConnectionAuthenticated(user);
+            businessLogic.getAuthenticationManager().login(user);
         } catch (PersistenceDatabaseException e) {
             Notifications notifications = Notifications.create();
             notifications.text("Invalid credentials");

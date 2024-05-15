@@ -50,7 +50,7 @@ class ClientController implements Initializable {
     @FXML
     private void switchToLogin() {
         sceneManagerSupplier.get().changeScene("loginView");
-        businessLogic.getPersistence().getDatabaseProvider().closeConnection();
+        businessLogic.getAuthenticationManager().logout();
     }
 
     @FXML
