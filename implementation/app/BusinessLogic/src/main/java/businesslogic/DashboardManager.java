@@ -4,6 +4,7 @@ import datarecords.Booking;
 
 import java.time.LocalDate;
 import java.time.ZonedDateTime;
+import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -19,15 +20,16 @@ public class DashboardManager {
         this.businessLogic = businessLogic;
     }
 
-    public List getBookingsInTimeframe(ZonedDateTime startBoundary, ZonedDateTime endBoundary){
+    public List<Booking> getBookingsInTimeframe(ZonedDateTime startBoundary, ZonedDateTime endBoundary){
+       List<Booking> bookings = businessLogic.getPersistence().getBookingService().getBookingsForDashboardInformationInTimeframe(startBoundary, endBoundary);
         // return all bookings in the given timeframe to get ticket count, date and upgrades(price)
-        return Collections.emptyList();
+        return bookings;
     }
-    public Integer getBookingsCountInTimeframe(ZonedDateTime startBoundary, ZonedDateTime endBoundary){
-        // return all bookings in the given timeframe to get ticket count, date and upgrades(price)
-        Integer integer = businessLogic.getPersistence().getBookingService().getCountInTimeframe(startBoundary, endBoundary);
-        return integer;
-    }
+//    public Integer getBookingsCountInTimeframe(ZonedDateTime startBoundary, ZonedDateTime endBoundary){
+//        // return all bookings in the given timeframe to get ticket count, date and upgrades(price)
+//        Integer integer = businessLogic.getPersistence().getBookingService().getCountInTimeframe(startBoundary, endBoundary);
+//        return integer;
+//    }
 
     public Double getAllBookingsSalesValue(){
         List<Booking> allBookings = businessLogic.getPersistence().getBookingService().getAll();
@@ -42,19 +44,52 @@ public class DashboardManager {
 
 
 
-    public Integer dataPointGeneratorBookingCount(List bookings, String date){
+    public Integer dpgBookingCountPerDay(List<Booking> bookings, ZonedDateTime date){
+        Integer i = 0;
+        for (Booking booking : bookings){
+            if (booking.getCreated().equals(date)){
+                i++;
+            }
+        }
         //Count bookings in List per day and return count (to generate data points in line graph)
-        return null;
+        return i;
     }
 
-    public Integer dataPointGeneratorSalesValue(List bookings, String date){
+    public Double dpgSalesValuePerDay(List<Booking> bookings, ZonedDateTime date){
+        double salesValueOfDay = 0.0;
+        for (Booking booking : bookings){
+            if (booking.getCreated().equals(date)){
+                salesValueOfDay += booking.getPrice();
+            }
+        }
         //Count bookings in List per day and return total sales value for day (to generate data points in line graph)
-        return null;
+        return salesValueOfDay;
     }
 
-    public int getDaysInBetweenBoundaries(LocalDate startBoundary, LocalDate endBoundary){
-        // return days between selected boundaries
-        return 0;
+    public Integer getDaysCountInBetweenBoundaries(ZonedDateTime startBoundary, ZonedDateTime endBoundary) {
+
+        long daysBetween = ChronoUnit.DAYS.between(startBoundary.toLocalDate(), endBoundary.toLocalDate());
+
+        return Math.toIntExact(daysBetween) + 1;
+    }
+
+    public List<ZonedDateTime> getDaysInBetweenBoundaries(ZonedDateTime startBoundary, ZonedDateTime endBoundary) {
+        List<ZonedDateTime> daysList = new ArrayList<>();
+
+        // Füge die Startgrenze zur Liste hinzu
+        daysList.add(startBoundary);
+
+        // Iteriere über jeden Tag in der Spanne und füge ihn der Liste hinzu
+        ZonedDateTime currentDate = startBoundary.plusDays(1);
+        while (currentDate.isBefore(endBoundary) || currentDate.isEqual(endBoundary)) {
+            daysList.add(currentDate);
+            currentDate = currentDate.plusDays(1);
+        }
+
+        // Füge die Endgrenze zur Liste hinzu
+        daysList.add(endBoundary);
+
+        return daysList;
     }
 
     public Integer getExtraCount(List bookings, String extraToSearchFor){

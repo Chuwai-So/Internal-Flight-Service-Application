@@ -55,4 +55,5 @@ public class Booking {
     public double getPrice(){
         return price;
     }
+    public ZonedDateTime getCreated(){return created;}
 }
