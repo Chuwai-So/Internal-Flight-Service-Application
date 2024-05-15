@@ -1,6 +1,7 @@
 package datarecords;
 
 import java.util.List;
+import java.util.Objects;
 import java.util.stream.Collectors;
 
 public class Employee {
@@ -39,6 +40,16 @@ public class Employee {
         return roles.stream().map(Enum::name).collect(Collectors.joining(", "));
     }
 
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        Employee employee = (Employee) o;
+        return Objects.equals(id, employee.id) &&
+                Objects.equals(firstname, employee.firstname) &&
+                Objects.equals(lastname, employee.lastname) &&
+                Objects.equals(roles, employee.roles);
+    }
 
     @Override
     public String toString() {

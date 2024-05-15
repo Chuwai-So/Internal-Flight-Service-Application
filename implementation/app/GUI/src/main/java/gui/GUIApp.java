@@ -19,9 +19,6 @@ public class GUIApp extends Application {
 
         return switch (c.getName()) {
             case "gui.HomeController" -> new HomeController(this::getSceneManager, businessLogic);
-            case "gui.EmployeeController" ->
-                    new EmployeeManagerEditController(this::getSceneManager, businessLogic.getEmployeeManager());
-            case "gui.PrimaryController" -> new PrimaryController(this::getSceneManager);
             case "gui.LoginController" -> new LoginController(this::getSceneManager, businessLogic);
             case "gui.EmployeeManagerController" ->
                     new EmployeeManagerController(this::getSceneManager, businessLogic.getEmployeeManager());

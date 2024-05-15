@@ -98,9 +98,11 @@
                         <HBox spacing="20.0">
                             <children>
 
-                                <Button mnemonicParsing="false" styleClass="primary-button" onAction="#save"
+                                <Button fx:id="buttonSave" mnemonicParsing="false" styleClass="primary-button"
+                                        onAction="#save"
                                         text="💾  Save"/>
-                                <Button mnemonicParsing="false" styleClass="secondary-button" onAction="#reset"
+                                <Button fx:id="buttonReset" mnemonicParsing="false" styleClass="secondary-button"
+                                        onAction="#reset"
                                         text="🔄  Reset"/>
                             </children>
                         </HBox>

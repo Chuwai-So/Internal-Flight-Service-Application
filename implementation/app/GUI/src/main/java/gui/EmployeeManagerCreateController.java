@@ -35,18 +35,13 @@ public class EmployeeManagerCreateController implements Initializable {
     @FXML
     public CheckBox inputRoleAdmin;
 
-    public EmployeeManagerCreateController(Supplier<SceneManager> sceneManagerSupplier, EmployeeManager employeeManager) {
+    EmployeeManagerCreateController(Supplier<SceneManager> sceneManagerSupplier, EmployeeManager employeeManager) {
         this.sceneManagerSupplier = sceneManagerSupplier;
         this.employeeManager = employeeManager;
     }
 
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
-        if (employeeManager.selected == null) {
-            sceneManagerSupplier.get().changeScene("employeeManager");
-            return;
-        }
-
         reset();
     }
 

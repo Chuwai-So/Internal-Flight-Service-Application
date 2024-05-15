@@ -35,7 +35,7 @@ public class EmployeeManagerEditController implements Initializable {
     @FXML
     public CheckBox inputRoleAdmin;
 
-    public EmployeeManagerEditController(Supplier<SceneManager> sceneManagerSupplier, EmployeeManager employeeManager) {
+    EmployeeManagerEditController(Supplier<SceneManager> sceneManagerSupplier, EmployeeManager employeeManager) {
         this.sceneManagerSupplier = sceneManagerSupplier;
         this.employeeManager = employeeManager;
     }
