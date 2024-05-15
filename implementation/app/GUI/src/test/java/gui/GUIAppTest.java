@@ -18,6 +18,7 @@ import org.testfx.framework.junit5.ApplicationExtension;
 import org.testfx.framework.junit5.Start;
 import persistence.Persistence;
 
+import java.awt.print.Book;
 import java.io.IOException;
 import java.time.LocalDate;
 import java.time.Month;
@@ -52,6 +53,8 @@ public class GUIAppTest {
     RouteManager routeManager;
     FlightManager flightManager;
     AirportManager airportManager;
+    BookingManager bookingManager;
+    AuthenticationManager authenticationManager;
 
 
     @Start
@@ -61,8 +64,9 @@ public class GUIAppTest {
         routeManager = mock(RouteManager.class);
         flightManager = mock(FlightManager.class);
         airportManager = mock(AirportManager.class);
+        bookingManager = mock(BookingManager.class);
 
-        BusinessLogic businessLogic1 = BusinessLogicFactory.getFakeImplementation(persistence, clientManager, employeeManager, routeManager, flightManager, airportManager);
+        BusinessLogic businessLogic1 = BusinessLogicFactory.getFakeImplementation(persistence, authenticationManager, clientManager, employeeManager, routeManager, flightManager, airportManager, bookingManager);
         new GUIApp(businessLogic1).init(false).start(stage);
 
     }

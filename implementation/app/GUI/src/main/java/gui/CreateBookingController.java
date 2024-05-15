@@ -1,10 +1,7 @@
 package gui;
 
-import businesslogic.AirportManager;
-import businesslogic.FlightManager;
-import datarecords.Airport;
-import datarecords.Flight;
-import datarecords.FlightPlan;
+import businesslogic.*;
+import datarecords.*;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
@@ -27,6 +24,9 @@ public class CreateBookingController {
 
     private final FlightManager flightManager;
     private final AirportManager airportManager;
+    private final BookingManager bookingManager;
+    private final EmployeeManager employeeManager;
+    private final ClientManager clientManager;
 
     @FXML
     private TableView<FlightPlan> tripTableView;
@@ -75,6 +75,8 @@ public class CreateBookingController {
     final List<String> selectedAirports = new ArrayList<>();
     @FXML
     private MenuButton choices;
+
+    @FXML private Button buttonSaveBooking;
 
     private FlightPlan selectedFLightPlan;
 
@@ -169,10 +171,13 @@ public class CreateBookingController {
         sceneManagerSupplier.get().changeScene("customerView");
     }
 
-    public CreateBookingController(Supplier<SceneManager> sceneManagerSupplier, FlightManager flightManager, AirportManager airportManager) {
+    public CreateBookingController(Supplier<SceneManager> sceneManagerSupplier, FlightManager flightManager, AirportManager airportManager, BookingManager bookingManager, EmployeeManager employeeManager, ClientManager clientManager) {
         this.sceneManagerSupplier = sceneManagerSupplier;
         this.flightManager = flightManager;
         this.airportManager = airportManager;
+        this.bookingManager = bookingManager;
+        this.employeeManager = employeeManager;
+        this.clientManager = clientManager;
     }
 
     @FXML
@@ -195,6 +200,20 @@ public class CreateBookingController {
                 System.out.println("Trip selected: " + selectedFLightPlan.getId());
             }
         });
+    }
+
+    @FXML
+    private void saveBooking() throws EmployeeNotFoundException {
+        double price = 300;
+        Employee employee = employeeManager.getSpecific(1);
+        ArrayList<Ticket> tickets = null;
+        ArrayList<Flight> flights = null;
+        double discount = 0;
+        ArrayList<Client> passengers = null;
+        Client customer = clientManager.getById(3);
+        bookingManager.saveBooking(price, employee, tickets, flights, discount, passengers, customer);
+
+        System.out.println("You saved the booking!");
     }
 
 }

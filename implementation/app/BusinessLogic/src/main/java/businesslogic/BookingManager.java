@@ -1,6 +1,6 @@
 package businesslogic;
 
-import datarecords.Booking;
+import datarecords.*;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -13,6 +13,12 @@ public class BookingManager {
 
     public BookingManager(BusinessLogic businessLogic) {
         this.businessLogic = businessLogic;
+    }
+
+    public void saveBooking(double price, Employee employee, ArrayList<Ticket> tickets, ArrayList<Flight> flights, double discount, List<Client> passengers, Client customer) {
+        DiscountIndividual discountIndividual = new DiscountIndividual(discount);
+        Booking newBooking = new Booking(price, employee, tickets, flights, discountIndividual, passengers, customer);
+        businessLogic.getPersistence().getBookingService().insert(newBooking);
     }
 
     public Booking insert(Booking booking) {

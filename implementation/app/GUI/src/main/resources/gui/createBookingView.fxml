@@ -282,7 +282,26 @@
             </Tab>
           <Tab fx:id="bookingOverviewTab" disable="true" text="Booking Overview">
               <content>
-                <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0" />
+                <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
+                     <children>
+                        <Button fx:id="buttonSaveBooking" contentDisplay="RIGHT" layoutX="137.0" layoutY="293.0" mnemonicParsing="false" onAction="#saveBooking" prefHeight="30.0" prefWidth="454.0" text="Save Booking">
+                           <graphic>
+                              <ImageView fitHeight="18.0" fitWidth="48.0" pickOnBounds="true" preserveRatio="true">
+                                 <image>
+                                    <Image url="@../assets/icons/save.png" />
+                                 </image>
+                                 <effect>
+                                    <ColorAdjust brightness="1.0" />
+                                 </effect>
+                              </ImageView>
+                           </graphic>
+                           <font>
+                              <Font name="System Bold" size="12.0" />
+                           </font>
+                        </Button>
+                        <Label alignment="CENTER" layoutX="304.0" layoutY="37.0" prefHeight="18.0" prefWidth="122.0" text="You selected this trip:" textAlignment="CENTER" />
+                        <Pane layoutX="94.0" layoutY="74.0" prefHeight="50.0" prefWidth="541.0" style="-fx-background-color: gray;" />
+                     </children></AnchorPane>
               </content>
             </Tab>
         </tabs>

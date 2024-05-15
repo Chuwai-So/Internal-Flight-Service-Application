@@ -1,9 +1,10 @@
 package persistence;
 
-import datarecords.Client;
+import datarecords.*;
 
 import java.sql.*;
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
 
 public class ClientServiceImpl implements ClientService {
@@ -15,7 +16,27 @@ public class ClientServiceImpl implements ClientService {
 
     @Override
     public List<Client> getAll() {
-        return null;
+        Connection connection = persistence.getDatabaseProvider().getConnection();
+        List<Client> clients = new ArrayList<>();
+
+        String clientsQuery = "SELECT id, firstname, lastname, birthdate FROM ais.clients ORDER BY id";
+        try {
+            Statement clientstatement = connection.createStatement();
+            ResultSet clientResultSet = clientstatement.executeQuery(clientsQuery);
+
+            while (clientResultSet.next()) {
+                Integer clientId = clientResultSet.getInt(1);
+                String firstname = clientResultSet.getString(2);
+                String lastname = clientResultSet.getString(3);
+                LocalDate birthdate = clientResultSet.getDate(4).toLocalDate();
+
+                clients.add(new Client(clientId, firstname, lastname, birthdate));
+            }
+        } catch (SQLException e) {
+            throw PersistenceDatabaseQueryException.queryError(clientsQuery);
+        }
+
+        return clients;
     }
 
 //    @Override
@@ -48,7 +69,7 @@ public class ClientServiceImpl implements ClientService {
 
         Connection connection = persistence.getDatabaseProvider().getConnection();
 
-        String clientQuery = "SELECT firstname, lastname, birthdate FROM ais.client WHERE id = ? LIMIT 1";
+        String clientQuery = "SELECT firstname, lastname, birthdate FROM ais.clients WHERE id = ? LIMIT 1";
         String firstname;
         String lastname;
         LocalDate birthdate;

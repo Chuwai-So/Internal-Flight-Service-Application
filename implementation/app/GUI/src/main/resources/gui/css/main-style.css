@@ -1,4 +1,4 @@
-#createButton, #saveButton, #selectTripButton, #selectPassengerButton, #selectCustomerButton, #finalizePassengersButton {
+#createButton, #saveButton, #selectTripButton, #selectPassengerButton, #selectCustomerButton, #finalizePassengersButton, #buttonSaveBooking {
     -fx-background-color: #0A66C2;
     -fx-border: 0;
     -fx-border-radius: 5px;

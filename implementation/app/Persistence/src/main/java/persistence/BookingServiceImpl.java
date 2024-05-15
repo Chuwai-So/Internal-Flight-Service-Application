@@ -59,8 +59,14 @@ public class BookingServiceImpl implements BookingService {
     public Booking insert(Booking booking) {
         Connection connection = persistence.getDatabaseProvider().getConnection();
         String insertBookingQuery = "INSERT INTO ais.bookings (price, employee, discount, customer) VALUES (?, ?, ?, ?)";
-
         try {
+
+            System.out.println("Inserting booking with values: ");
+            System.out.println("Price: " + booking.price);
+            System.out.println("Employee ID: " + booking.employee.id);
+            System.out.println("Discount: " + booking.discount.percentage);
+            System.out.println("Customer ID: " + booking.customer.id);
+
             PreparedStatement bookingStatement = connection.prepareStatement(insertBookingQuery);
             bookingStatement.setDouble(1, booking.price);
             bookingStatement.setInt(2, booking.employee.id);
@@ -176,7 +182,7 @@ public class BookingServiceImpl implements BookingService {
 
         int id;
 
-        String getLastBookingQuery = "SELECT id FROM ais.booking ORDER BY id DESC LIMIT 1";
+        String getLastBookingQuery = "SELECT id FROM ais.bookings ORDER BY id DESC LIMIT 1";
         try {
             PreparedStatement bookingStatement = connection.prepareStatement(getLastBookingQuery);
             ResultSet bookingResult = bookingStatement.executeQuery();
