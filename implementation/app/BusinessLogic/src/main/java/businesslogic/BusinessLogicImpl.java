@@ -11,6 +11,7 @@ class BusinessLogicImpl implements BusinessLogic {
     final RouteManager routeManager;
     final FlightManager flightManager;
     final AirportManager airportManager;
+    final BookingManager bookingManager;
 
     BusinessLogicImpl(Persistence persistence) {
         this.persistence = persistence;
@@ -20,9 +21,10 @@ class BusinessLogicImpl implements BusinessLogic {
         this.routeManager = new RouteManager(this);
         this.flightManager = new FlightManager(this);
         this.airportManager = new AirportManager(this);
+        this.bookingManager = new BookingManager(this);
     }
 
-    BusinessLogicImpl(Persistence persistence, AuthenticationManager authenticationManager, ClientManager clientManager, EmployeeManager employeeManager, RouteManager routeManager, FlightManager flightManager, AirportManager airportManager) {
+    BusinessLogicImpl(Persistence persistence, AuthenticationManager authenticationManager, ClientManager clientManager, EmployeeManager employeeManager, RouteManager routeManager, FlightManager flightManager, AirportManager airportManager, BookingManager bookingManager) {
         this.persistence = persistence;
         this.authenticationManager = authenticationManager;
         this.clientManager = clientManager;
@@ -30,6 +32,7 @@ class BusinessLogicImpl implements BusinessLogic {
         this.routeManager = routeManager;
         this.flightManager = flightManager;
         this.airportManager = airportManager;
+        this.bookingManager = bookingManager;
     }
 
     @Override
@@ -63,5 +66,9 @@ class BusinessLogicImpl implements BusinessLogic {
 
     public AirportManager getAirportManager() {
         return airportManager;
+    }
+
+    public BookingManager getBookingManager() {
+        return bookingManager;
     }
 }

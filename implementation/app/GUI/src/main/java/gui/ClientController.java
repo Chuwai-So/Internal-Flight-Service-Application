@@ -47,6 +47,11 @@ class ClientController implements Initializable {
     }
 
     @FXML
+    private void toBookingMenu() {
+        sceneManagerSupplier.get().changeScene("BookingMenu");
+    }
+
+    @FXML
     private void switchToLogin() {
         sceneManagerSupplier.get().changeScene("loginView");
     }
@@ -65,9 +70,6 @@ class ClientController implements Initializable {
 //
 //        result.setText("Client added: " + clientAdded.toString());
 //    }
-
- 
-
 
 
     /**
