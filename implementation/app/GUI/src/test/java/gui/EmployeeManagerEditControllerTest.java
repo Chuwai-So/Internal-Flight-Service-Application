@@ -93,6 +93,7 @@ class EmployeeManagerEditControllerTest {
                 .clickOn("#inputPassword")
                 .write("123456")
                 .clickOn("#inputRoleSales")
+                .clickOn("#inputRoleManager")
                 .clickOn("#inputRoleAdmin");
 
         assertThat(robot.lookup("#inputFirstName").queryTextInputControl().getText()).isEqualTo("Jane");
@@ -100,7 +101,7 @@ class EmployeeManagerEditControllerTest {
         assertThat(robot.lookup("#inputPassword").queryTextInputControl().getText()).isEqualTo("123456");
         assertThat(((CheckBox) robot.lookup("#inputRoleAgent").query()).isSelected()).isTrue();
         assertThat(((CheckBox) robot.lookup("#inputRoleSales").query()).isSelected()).isTrue();
-        assertThat(((CheckBox) robot.lookup("#inputRoleManager").query()).isSelected()).isFalse();
+        assertThat(((CheckBox) robot.lookup("#inputRoleManager").query()).isSelected()).isTrue();
         assertThat(((CheckBox) robot.lookup("#inputRoleAdmin").query()).isSelected()).isTrue();
 
         robot.clickOn("#buttonReset");
