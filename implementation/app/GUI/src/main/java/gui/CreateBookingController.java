@@ -12,6 +12,7 @@ import org.controlsfx.control.textfield.TextFields;
 
 import java.time.Duration;
 import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
@@ -77,6 +78,11 @@ public class CreateBookingController {
     private MenuButton choices;
 
     @FXML private Button buttonSaveBooking;
+
+    @FXML private Label overviewSelectedTrip;
+    @FXML private Label overviewDateOfTrip;
+    @FXML private Label overviewRegisteredPassengers;
+    @FXML private Label overviewRegisteredCustomer;
 
     private FlightPlan selectedFLightPlan;
 
@@ -158,6 +164,12 @@ public class CreateBookingController {
     private void handleSelectCustomerButton() {
         bookingOverviewTab.setDisable(false);
         bookingTabPane.getSelectionModel().selectNext();
+
+        System.out.println("loading booking details..");
+        overviewSelectedTrip.setText(selectedFLightPlan.getFlights());
+        overviewDateOfTrip.setText(selectedFLightPlan.list.getFirst().start.format(DateTimeFormatter.ofPattern("yyyy-MM-dd")));
+        overviewRegisteredPassengers.setText("-");
+        overviewRegisteredCustomer.setText("-");
     }
 
     @FXML
