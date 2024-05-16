@@ -12,8 +12,6 @@ import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
 import persistence.PersistenceDatabaseException;
 
-import java.util.Comparator;
-import java.util.List;
 import java.util.function.Supplier;
 
 public class EmployeeManagerController {
@@ -83,11 +81,7 @@ public class EmployeeManagerController {
 
     public void refresh() {
         employees.clear();
-
-        List<Employee> employees_ = employeeManager.employees();
-        employees_.sort(Comparator.comparing(Employee::getId));
-        employees_.stream().filter(e -> e.firstname.toLowerCase().contains(search.toLowerCase()) || e.lastname.toLowerCase().contains(search.toLowerCase())).forEach(employees::add);
-
+        employees.addAll(employeeManager.filter(search));
         tableView.setItems(employees);
         tableView.refresh();
     }
