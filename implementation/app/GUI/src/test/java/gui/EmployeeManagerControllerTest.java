@@ -62,7 +62,7 @@ class EmployeeManagerControllerTest {
         new GUIApp(businessLogic).init("employeeManager").start(stage);
     }
 
-    static List<Employee> sampleEmployees = Lists.newArrayList(List.of(
+    List<Employee> sampleEmployees = Lists.newArrayList(List.of(
             new Employee(1, "John", "Doe", List.of(EmployeeRole.AGENT)),
             new Employee(2, "Jane", "Doe", List.of(EmployeeRole.SALES)),
             new Employee(3, "John", "Smith", List.of(EmployeeRole.MANAGER)),
@@ -72,6 +72,7 @@ class EmployeeManagerControllerTest {
     @Test
     void testSearch() {
         doReturn(sampleEmployees).when(employeeManager).employees();
+        doReturn(List.of(sampleEmployees.get(0), sampleEmployees.get(2))).when(employeeManager).filter("John");
 
         FxRobot robot = new FxRobot();
 

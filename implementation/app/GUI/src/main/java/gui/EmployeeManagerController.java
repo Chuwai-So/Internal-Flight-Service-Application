@@ -81,7 +81,8 @@ public class EmployeeManagerController {
 
     public void refresh() {
         employees.clear();
-        employees.addAll(employeeManager.filter(search));
+        if (search.isEmpty()) employees.addAll(employeeManager.employees());
+        else employees.addAll(employeeManager.filter(search));
         tableView.setItems(employees);
         tableView.refresh();
     }
