@@ -4,6 +4,7 @@ import datarecords.Booking;
 
 import java.time.LocalDate;
 import java.time.ZonedDateTime;
+import java.time.format.DateTimeFormatter;
 import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -42,8 +43,20 @@ public class DashboardManager {
 //    }
     // filtering is done in sql query
 public List<Booking> getBookingsInTimeframe(ZonedDateTime startBoundary, ZonedDateTime endBoundary) {
-    List<Booking> bookings = businessLogic.getPersistence().getBookingService().getBookingsForDashboardInformationInTimeframe(startBoundary, endBoundary);
-    return bookings;
+    // List<Booking> bookings = businessLogic.getPersistence().getBookingService().getBookingsForDashboardInformationInTimeframe(startBoundary, endBoundary);
+    List<Booking> allBookingsList = businessLogic.getPersistence().getBookingService().getAll();
+    List<Booking> allBookingsInTimeframe = new ArrayList<>();
+
+    for (Booking booking : allBookingsList){
+        ZonedDateTime date = booking.getCreated();
+        if (date.isEqual(startBoundary) || date.isEqual(endBoundary) || date.isAfter(startBoundary) && date.isBefore(endBoundary)){
+            allBookingsInTimeframe.add(booking);
+        }
+    }
+    for (Booking booking : allBookingsInTimeframe) {
+        System.out.println(booking.toString());
+    }
+    return allBookingsInTimeframe;
 }
 
     public Integer getBookingsCountInTimeframe(ZonedDateTime startBoundary, ZonedDateTime endBoundary){
@@ -73,24 +86,32 @@ public List<Booking> getBookingsInTimeframe(ZonedDateTime startBoundary, ZonedDa
 
     public Integer dpgBookingCountPerDay(List<Booking> bookings, ZonedDateTime date){
         Integer i = 0;
+
+        String day = formatZonedDateTime(date);
         for (Booking booking : bookings){
-            if (booking.getCreated().isEqual(date)){
+            String bookingDay = formatZonedDateTime(booking.getCreated());
+            if (bookingDay.equalsIgnoreCase(day)){
                 i++;
             }
         }
         //Count bookings in List per day and return count (to generate data points in line graph)
+        System.out.println("Count per Day: " + i);
         return i;
     }
 
     public Double dpgSalesValuePerDay(List<Booking> bookings, ZonedDateTime date){
         double salesValueOfDay = 0.0;
+        String day = formatZonedDateTime(date);
+
         for (Booking booking : bookings){
-            if (booking.getCreated().isEqual(date)){
+            String bookingDay = formatZonedDateTime(booking.getCreated());
+            if (bookingDay.equalsIgnoreCase(day)){
                 salesValueOfDay += booking.getPrice();
             }
         }
         //Count bookings in List per day and return total sales value for day (to generate data points in line graph)
-        return salesValueOfDay;
+        System.out.println("SalesValue of Day: " + salesValueOfDay);
+        return salesValueOfDay / 1000;
     }
 
     public Integer getDaysCountInBetweenBoundaries(ZonedDateTime startBoundary, ZonedDateTime endBoundary) {
@@ -123,6 +144,16 @@ public List<Booking> getBookingsInTimeframe(ZonedDateTime startBoundary, ZonedDa
 //        // gets bookings and retrieves extras per booking to calculate percentage of each extra compared to total amount
 //        return null;
 //    }
+
+    public static String formatZonedDateTime(ZonedDateTime zonedDateTime) {
+        // Create a DateTimeFormatter for the desired format
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
+
+        // Format the ZonedDateTime object using the formatter
+        String formattedDate = zonedDateTime.format(formatter);
+
+        return formattedDate;
+    }
 
 
 }

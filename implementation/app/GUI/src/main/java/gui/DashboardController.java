@@ -19,6 +19,8 @@ import java.net.URL;
 import java.time.LocalDate;
 import java.time.ZoneId;
 import java.time.ZonedDateTime;
+import java.time.format.DateTimeFormatter;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Locale;
 import java.util.ResourceBundle;
@@ -62,7 +64,7 @@ public class DashboardController implements Initializable {
 
 
     @FXML
-    private LineChart<?, ?> salesLineChart;
+    private LineChart<String, Number> salesLineChart;
 
     @FXML
     private DatePicker lineChartEnd;
@@ -82,7 +84,6 @@ public class DashboardController implements Initializable {
         this.dashboardManager = dashboardManager;
     }
 
-
     public void backToMenu() {
         sceneManagerSupplier.get().changeScene("customerView");
     }
@@ -91,86 +92,69 @@ public class DashboardController implements Initializable {
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
 
-
         String money = dashboardManager.getAllBookingsSalesValue() + "€";
         SalesVolumeLabel.setText(money);
         String count = String.valueOf(dashboardManager.getAllBookingsCountSalesValue());
         BookingCountLabel.setText(count);
-
-
-//        XYChart.Series series = new XYChart.Series();
-//        series.getData().add(new XYChart.Data<>("0,00005", 1));
-//        series.getData().add(new XYChart.Data<>("2", 5));
-//        series.getData().add(new XYChart.Data<>("4", 7));
-//        series.getData().add(new XYChart.Data<>("7", 9));
-//        series.getData().add(new XYChart.Data<>("8", 22));
-//        series.getData().add(new XYChart.Data<>("12", 1));
-//
-//        salesLineChart.getData().add(series);
-
-
     }
 
 
     public void updateLineChart() {
 
         clearLineChart();
-//        ZonedDateTime start = ZonedDateTime.from(lineChartStart.getValue());
-//        ZonedDateTime end = ZonedDateTime.from(lineChartEnd.getValue());
-
         // Datumswerte aus den DatePickers abrufen
         LocalDate startDate = lineChartStart.getValue();
         LocalDate endDate = lineChartEnd.getValue();
-
         // Zeitzone des Systems abrufen
         ZoneId zoneId = ZoneId.systemDefault();
-
         // Start- und End-Datum in ZonedDateTime-Objekte umwandeln
         ZonedDateTime start = startDate.atStartOfDay(zoneId);
         ZonedDateTime end = endDate.atStartOfDay(zoneId);
 
+        if (start.isEqual(end)) {
+            end = end.plusHours(24);
+        }
+
+        if (end.isBefore(start)) {
+            ZonedDateTime placeholder = null;
+            placeholder = end;
+            end = start;
+            start = placeholder;
+        }
+
+
+        // check
         System.out.println(end);
         System.out.println(start);
 
 
-        List<Booking> bookings = dashboardManager.getBookingsInTimeframe(start,end);
+        List<Booking> bookings = dashboardManager.getBookingsInTimeframe(start, end);
         //get all bookings in the timeframe
 
-        Integer countDays = dashboardManager.getDaysCountInBetweenBoundaries(start, end);
-        //get count of days in boundaries
-
-        List<ZonedDateTime> days = dashboardManager.getDaysInBetweenBoundaries(start,end);
+        List<ZonedDateTime> days = dashboardManager.getDaysInBetweenBoundaries(start, end);
         // list with all the dates of the days in the boundaries
 
+        XYChart.Series<String, Number> seriesBookings = new XYChart.Series();
+        XYChart.Series<String, Number> seriesSalesValue = new XYChart.Series();
 
 
-        XYChart.Series seriesBookings = new XYChart.Series();
-        XYChart.Series seriesSalesValue = new XYChart.Series();
-
-
-        for (ZonedDateTime zonedDateTime : days){
+        for (ZonedDateTime zonedDateTime : days) {
             int bookingCountForDay = dashboardManager.dpgBookingCountPerDay(bookings, zonedDateTime);
-            // Anzahl der Buchungen für diesen Tag erhalten
-            seriesBookings.getData().add(new XYChart.Data<>(zonedDateTime, bookingCountForDay));
-            // Datenpunkt zum Diagramm hinzufügen
-        }
-
-        for (ZonedDateTime zonedDateTime : days){
             Double salesValueForDay = dashboardManager.dpgSalesValuePerDay(bookings, zonedDateTime);
-            // Umsatz der Buchungen für diesen Tag erhalten
-            seriesBookings.getData().add(new XYChart.Data<>(zonedDateTime, salesValueForDay));
-            // Datenpunkt zum Diagramm hinzufügen
+
+            DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
+            String dateString = zonedDateTime.format(formatter);
+
+            seriesBookings.getData().add(new XYChart.Data<>(dateString, bookingCountForDay));
+            seriesSalesValue.getData().add(new XYChart.Data<>(dateString, salesValueForDay));
         }
 
-
-//        seriesBookings.getData().add(new XYChart.Data<>(start, 1));
-//        seriesBookings.getData().add(new XYChart.Data<>(end, 5));
-
-
+        seriesBookings.setName("Bookings");
+        seriesSalesValue.setName("Sales Value");
         salesLineChart.getData().add(seriesBookings);
         salesLineChart.getData().add(seriesSalesValue);
-
     }
+
 
     public void clearLineChart() {
         salesLineChart.getData().clear();
