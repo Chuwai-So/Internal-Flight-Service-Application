@@ -2,6 +2,7 @@ package persistence;
 
 import datarecords.Employee;
 import datarecords.EmployeeRole;
+import datarecords.User;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
@@ -29,6 +30,8 @@ public class EmployeeServiceImplTest {
 
     @Test
     void e2e() {
+        persistence.getDatabaseProvider().establishConnectionAuthenticated(new User(4, "emp4")); // Test Credentials
+
         Employee johnLocal = new Employee("John", "Doe", List.of(EmployeeRole.ADMIN));
         Employee johnRemote = persistence.getEmployeeService().insert(johnLocal, "password");
 
