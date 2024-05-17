@@ -41,8 +41,8 @@
                         <Image url="@../assets/add-male-user-color-icon.png"/>
                     </image>
                 </ImageView>
-                <VBox spacing="15.0" AnchorPane.bottomAnchor="30.0" AnchorPane.leftAnchor="40.0"
-                      AnchorPane.topAnchor="30.0">
+                <VBox spacing="15.0" AnchorPane.bottomAnchor="25.0" AnchorPane.leftAnchor="40.0"
+                      AnchorPane.topAnchor="25.0">
                     <children>
                         <VBox spacing="3.0">
                             <children>
@@ -73,7 +73,7 @@
                                         <Font name="System Bold" size="12.0"/>
                                     </font>
                                 </Label>
-                                <TextField fx:id="inputPassword" minHeight="30.0" promptText="Password"/>
+                                <TextField fx:id="inputPassword" minHeight="30.0" promptText="New Password (Optional)"/>
                             </children>
                         </VBox>
                         <VBox spacing="3.0">

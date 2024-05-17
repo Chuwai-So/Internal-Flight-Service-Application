@@ -10,6 +10,7 @@ import persistence.*;
 import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatCode;
 import static org.mockito.Mockito.*;
 
 class EmployeeManagerTest {
@@ -93,6 +94,41 @@ class EmployeeManagerTest {
 
         assertThat(businessLogic.getEmployeeManager().employees().size()).isEqualTo(5);
         assertThat(businessLogic.getEmployeeManager().employees().contains(employeeInserted)).isTrue();
+    }
+
+    @Test
+    void insertValidation() {
+        assertThatCode(() -> businessLogic.getEmployeeManager().insert(new Employee(null, null, "Doe", List.of(EmployeeRole.AGENT)), "123456abc")).isInstanceOf(IllegalArgumentException.class);
+        assertThatCode(() -> businessLogic.getEmployeeManager().insert(new Employee(null, "?", "Doe", List.of(EmployeeRole.AGENT)), "123456abc")).isInstanceOf(IllegalArgumentException.class);
+        assertThatCode(() -> businessLogic.getEmployeeManager().insert(new Employee(null, "", "Doe", List.of(EmployeeRole.AGENT)), "123456abc")).isInstanceOf(IllegalArgumentException.class);
+        assertThatCode(() -> businessLogic.getEmployeeManager().insert(new Employee(null, "John", null, List.of(EmployeeRole.AGENT)), "123456abc")).isInstanceOf(IllegalArgumentException.class);
+        assertThatCode(() -> businessLogic.getEmployeeManager().insert(new Employee(null, "John", "?", List.of(EmployeeRole.AGENT)), "123456abc")).isInstanceOf(IllegalArgumentException.class);
+        assertThatCode(() -> businessLogic.getEmployeeManager().insert(new Employee(null, "John", "", List.of(EmployeeRole.AGENT)), "123456abc")).isInstanceOf(IllegalArgumentException.class);
+        assertThatCode(() -> businessLogic.getEmployeeManager().insert(new Employee(null, "John", "Doe", null), "123456abc")).isInstanceOf(IllegalArgumentException.class);
+        assertThatCode(() -> businessLogic.getEmployeeManager().insert(new Employee(null, "John", "Doe", List.of()), "123456abc")).isInstanceOf(IllegalArgumentException.class);
+        assertThatCode(() -> businessLogic.getEmployeeManager().insert(new Employee(null, "John", "Doe", List.of(EmployeeRole.AGENT)), null)).isInstanceOf(IllegalArgumentException.class);
+        assertThatCode(() -> businessLogic.getEmployeeManager().insert(new Employee(null, "John", "Doe", List.of(EmployeeRole.AGENT)), "")).isInstanceOf(IllegalArgumentException.class);
+        assertThatCode(() -> businessLogic.getEmployeeManager().insert(new Employee(null, "John", "Doe", List.of(EmployeeRole.AGENT)), "123456")).isInstanceOf(IllegalArgumentException.class);
+        assertThatCode(() -> businessLogic.getEmployeeManager().insert(new Employee(null, "John", "Doe", List.of(EmployeeRole.AGENT)), "123456789")).isInstanceOf(IllegalArgumentException.class);
+        assertThatCode(() -> businessLogic.getEmployeeManager().insert(new Employee(null, "John", "Doe", List.of(EmployeeRole.AGENT)), "123456abc")).doesNotThrowAnyException();
+    }
+
+    @Test
+    void updateValidation() {
+        assertThatCode(() -> businessLogic.getEmployeeManager().update(new Employee(null, "John", "Doe", List.of(EmployeeRole.AGENT)), "123456abc")).isInstanceOf(IllegalArgumentException.class);
+        assertThatCode(() -> businessLogic.getEmployeeManager().update(new Employee(1, null, "Doe", List.of(EmployeeRole.AGENT)), "123456abc")).isInstanceOf(IllegalArgumentException.class);
+        assertThatCode(() -> businessLogic.getEmployeeManager().update(new Employee(1, "?", "Doe", List.of(EmployeeRole.AGENT)), "123456abc")).isInstanceOf(IllegalArgumentException.class);
+        assertThatCode(() -> businessLogic.getEmployeeManager().update(new Employee(1, "", "Doe", List.of(EmployeeRole.AGENT)), "123456abc")).isInstanceOf(IllegalArgumentException.class);
+        assertThatCode(() -> businessLogic.getEmployeeManager().update(new Employee(1, "John", null, List.of(EmployeeRole.AGENT)), "123456abc")).isInstanceOf(IllegalArgumentException.class);
+        assertThatCode(() -> businessLogic.getEmployeeManager().update(new Employee(1, "John", "?", List.of(EmployeeRole.AGENT)), "123456abc")).isInstanceOf(IllegalArgumentException.class);
+        assertThatCode(() -> businessLogic.getEmployeeManager().update(new Employee(1, "John", "", List.of(EmployeeRole.AGENT)), "123456abc")).isInstanceOf(IllegalArgumentException.class);
+        assertThatCode(() -> businessLogic.getEmployeeManager().update(new Employee(1, "John", "Doe", null), "123456abc")).isInstanceOf(IllegalArgumentException.class);
+        assertThatCode(() -> businessLogic.getEmployeeManager().update(new Employee(1, "John", "Doe", List.of()), "123456abc")).isInstanceOf(IllegalArgumentException.class);
+        assertThatCode(() -> businessLogic.getEmployeeManager().update(new Employee(1, "John", "Doe", List.of(EmployeeRole.AGENT)), null)).doesNotThrowAnyException();
+        assertThatCode(() -> businessLogic.getEmployeeManager().update(new Employee(1, "John", "Doe", List.of(EmployeeRole.AGENT)), "")).doesNotThrowAnyException();
+        assertThatCode(() -> businessLogic.getEmployeeManager().update(new Employee(1, "John", "Doe", List.of(EmployeeRole.AGENT)), "123456")).isInstanceOf(IllegalArgumentException.class);
+        assertThatCode(() -> businessLogic.getEmployeeManager().update(new Employee(1, "John", "Doe", List.of(EmployeeRole.AGENT)), "123456789")).isInstanceOf(IllegalArgumentException.class);
+        assertThatCode(() -> businessLogic.getEmployeeManager().update(new Employee(1, "John", "Doe", List.of(EmployeeRole.AGENT)), "123456abc")).doesNotThrowAnyException();
     }
 
     @Test

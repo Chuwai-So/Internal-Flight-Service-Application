@@ -76,6 +76,8 @@ public class EmployeeManagerCreateController implements Initializable {
         } catch (PersistenceDatabaseException e) {
             gui.Notifications.notifyError("Error while creating employee");
             System.out.println(e.getMessage());
+        } catch (IllegalArgumentException e) {
+            gui.Notifications.notifyWarning(e.getMessage());
         }
     }
 

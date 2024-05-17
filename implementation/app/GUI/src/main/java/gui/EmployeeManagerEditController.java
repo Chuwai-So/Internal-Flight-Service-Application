@@ -85,6 +85,8 @@ public class EmployeeManagerEditController implements Initializable {
         } catch (PersistenceDatabaseException e) {
             gui.Notifications.notifyError("Error while saving employee");
             System.out.println(e.getMessage());
+        } catch (IllegalArgumentException e) {
+            gui.Notifications.notifyWarning(e.getMessage());
         }
     }
 
