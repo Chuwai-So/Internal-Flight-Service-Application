@@ -58,6 +58,9 @@ public class DashboardController implements Initializable {
     @FXML
     private DatePicker pieChartStart;
 
+    @FXML
+    private Label bookingsFoundLabel;
+
 
     // Line Chart Controlls
 
@@ -101,6 +104,7 @@ public class DashboardController implements Initializable {
         SalesVolumeLabel.setText(money);
         String count = String.valueOf(dashboardManager.getAllBookingsCount());
         BookingCountLabel.setText(count);
+        bookingsFoundLabel.setVisible(false);
 
         // Add event handler to salesValueDivider100
         salesValueDivider100.setOnAction(event -> {
@@ -205,6 +209,7 @@ public class DashboardController implements Initializable {
 
         List<Booking> bookings = dashboardManager.getBookingsInTimeframe(start, end);
 
+
         Integer extrafoodNormal = dashboardManager.getExtraCount(bookings, ExtraType.FOOD_NORMAL);
         Integer extrafoodVegan = dashboardManager.getExtraCount(bookings, ExtraType.FOOD_VEGAN);
         Integer extrafoodVegetarian = dashboardManager.getExtraCount(bookings, ExtraType.FOOD_VEGETARIAN);
@@ -222,13 +227,17 @@ public class DashboardController implements Initializable {
 
         // Pie-Chart erstellen und Daten hinzufügen
         extraPieChart.getData().addAll(Arrays.asList(pieChartData));
+        Integer countBookings = bookings.size();
+        bookingsFoundLabel.setText(String.valueOf(countBookings) + " bookings were found.");
 
         // Pie-Chart anzeigen
         extraPieChart.setVisible(true);
+        bookingsFoundLabel.setVisible(true);
     }
 
     public void clearPieChart(){
         extraPieChart.getData().clear();
+        bookingsFoundLabel.setVisible(false);
     }
 
 
