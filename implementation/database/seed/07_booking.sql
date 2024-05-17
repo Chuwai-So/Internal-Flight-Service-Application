@@ -39,4 +39,7 @@ VALUES (19, 5, 3, 0.0, 2, '2024-05-10 00:00:00');
 INSERT INTO ais.bookings (id, price, employee, discount, customer, created)
 VALUES (20, 1, 3, 0.0, 2, '2024-05-10 00:00:00');
 
-SELECT * from ais.bookings
+SELECT * from ais.bookings;
+
+
+

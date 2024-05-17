@@ -1,6 +1,9 @@
 package businesslogic;
 
 import datarecords.Booking;
+import datarecords.Extra;
+import datarecords.ExtraType;
+import datarecords.Ticket;
 
 import java.time.LocalDate;
 import java.time.ZonedDateTime;
@@ -48,7 +51,7 @@ public class DashboardManager {
         return price;
     }
 
-    public Integer getAllBookingsCountSalesValue() {
+    public Integer getAllBookingsCount() {
         List<Booking> allBookings = businessLogic.getPersistence().getBookingService().getAll();
         Integer count = allBookings.size();
         return count;
@@ -70,7 +73,7 @@ public class DashboardManager {
         return i;
     }
 
-    public Double dpgSalesValuePerDay(List<Booking> bookings, ZonedDateTime date) {
+    public Double dpgSalesValuePerDay(List<Booking> bookings, ZonedDateTime date, double divider) {
         double salesValueOfDay = 0.0;
         String day = formatZonedDateTime(date);
 
@@ -82,7 +85,10 @@ public class DashboardManager {
         }
         //Count bookings in List per day and return total sales value for day (to generate data points in line graph)
         System.out.println("SalesValue of Day: " + salesValueOfDay);
-        return salesValueOfDay / 1000;
+        if (divider != 0) {
+            salesValueOfDay /= divider;
+        }
+        return salesValueOfDay;
     }
 
 
@@ -124,10 +130,22 @@ public class DashboardManager {
 //        return Math.toIntExact(daysBetween) + 1;
 //    }
 
-    //    public Integer getExtraCount(List<Booking> bookings, String extraToSearchFor){
-//        // gets bookings and retrieves extras per booking to calculate percentage of each extra compared to total amount
-//        return null;
-//    }
+    public Integer getExtraCount(List<Booking> bookings, ExtraType extraToSearchFor) {
+        Integer count = 0;
+        for (Booking booking : bookings) {
+            List<Ticket> ticketList = booking.getTickets();
+            for (Ticket ticket : ticketList) {
+                List<Extra> extraList = ticket.getExtras();
+                for (Extra extra : extraList){
+                   if (extra.getType().equals(extraToSearchFor)){
+                       count++;
+                   }
+                }
+            }
+        }
+        // gets bookings and retrieves extras per booking to calculate percentage of each extra compared to total amount
+        return count;
+    }
 
     //    public Integer getBookingsCountInTimeframe(ZonedDateTime startBoundary, ZonedDateTime endBoundary){
 //        // return all bookings in the given timeframe to get ticket count, date and upgrades(price)

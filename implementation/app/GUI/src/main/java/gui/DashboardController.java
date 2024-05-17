@@ -3,16 +3,15 @@ package gui;
 
 import businesslogic.DashboardManager;
 import datarecords.Booking;
+import datarecords.ExtraType;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.chart.*;
-import javafx.scene.control.DatePicker;
+import javafx.scene.control.*;
 
 import javafx.fxml.FXML;
 import javafx.scene.chart.LineChart;
-import javafx.scene.control.Button;
 import javafx.scene.control.DatePicker;
-import javafx.scene.control.Label;
 import javafx.scene.shape.Line;
 
 import java.net.URL;
@@ -51,7 +50,7 @@ public class DashboardController implements Initializable {
     private Button clearPieChartButton;
 
     @FXML
-    private PieChart occupationPieChart;
+    private PieChart extraPieChart;
 
     @FXML
     private DatePicker pieChartEnd;
@@ -78,6 +77,12 @@ public class DashboardController implements Initializable {
     @FXML
     private Button clearLineChartButton;
 
+    @FXML
+    private CheckBox salesValueDivider100;
+
+    @FXML
+    private CheckBox salesValueDivider1000;
+
 
     public DashboardController(Supplier<SceneManager> sceneManagerSupplier, DashboardManager dashboardManager) {
         this.sceneManagerSupplier = sceneManagerSupplier;
@@ -94,14 +99,39 @@ public class DashboardController implements Initializable {
 
         String money = dashboardManager.getAllBookingsSalesValue() + "€";
         SalesVolumeLabel.setText(money);
-        String count = String.valueOf(dashboardManager.getAllBookingsCountSalesValue());
+        String count = String.valueOf(dashboardManager.getAllBookingsCount());
         BookingCountLabel.setText(count);
+
+        // Add event handler to salesValueDivider100
+        salesValueDivider100.setOnAction(event -> {
+            if (salesValueDivider100.isSelected()) {
+                salesValueDivider1000.setSelected(false);
+            }
+        });
+
+        // Add event handler to salesValueDivider1000
+        salesValueDivider1000.setOnAction(event -> {
+            if (salesValueDivider1000.isSelected()) {
+                salesValueDivider100.setSelected(false);
+            }
+        });
     }
 
 
     public void updateLineChart() {
 
         clearLineChart();
+
+        //check if salesValue should be divided for better visibility
+       double divider = 0.0;
+
+        if (salesValueDivider100.isSelected()) {
+            divider = 100.0;
+        } else if (salesValueDivider1000.isSelected()) {
+            divider = 1000.0;
+        }
+
+
         // Datumswerte aus den DatePickers abrufen
         LocalDate startDate = lineChartStart.getValue();
         LocalDate endDate = lineChartEnd.getValue();
@@ -140,7 +170,7 @@ public class DashboardController implements Initializable {
 
         for (ZonedDateTime zonedDateTime : days) {
             int bookingCountForDay = dashboardManager.dpgBookingCountPerDay(bookings, zonedDateTime);
-            Double salesValueForDay = dashboardManager.dpgSalesValuePerDay(bookings, zonedDateTime);
+            Double salesValueForDay = dashboardManager.dpgSalesValuePerDay(bookings, zonedDateTime, divider);
 
             DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
             String dateString = zonedDateTime.format(formatter);
@@ -158,6 +188,47 @@ public class DashboardController implements Initializable {
 
     public void clearLineChart() {
         salesLineChart.getData().clear();
+    }
+
+    public void updatePieChart(){
+
+        clearPieChart();
+
+        // Datumswerte aus den DatePickers abrufen
+        LocalDate startDate = pieChartStart.getValue();
+        LocalDate endDate = pieChartEnd.getValue();
+        // Zeitzone des Systems abrufen
+        ZoneId zoneId = ZoneId.systemDefault();
+        // Start- und End-Datum in ZonedDateTime-Objekte umwandeln
+        ZonedDateTime start = startDate.atStartOfDay(zoneId);
+        ZonedDateTime end = endDate.atStartOfDay(zoneId);
+
+        List<Booking> bookings = dashboardManager.getBookingsInTimeframe(start, end);
+
+        Integer extrafoodNormal = dashboardManager.getExtraCount(bookings, ExtraType.FOOD_NORMAL);
+        Integer extrafoodVegan = dashboardManager.getExtraCount(bookings, ExtraType.FOOD_VEGAN);
+        Integer extrafoodVegetarian = dashboardManager.getExtraCount(bookings, ExtraType.FOOD_VEGETARIAN);
+        Integer extraLegroom = dashboardManager.getExtraCount(bookings, ExtraType.LEGROOM);
+        Integer extraLuggage = dashboardManager.getExtraCount(bookings, ExtraType.LUGGAGE);
+
+        // Daten für das Pie-Chart
+        PieChart.Data[] pieChartData = {
+                new PieChart.Data("foodMeat", extrafoodNormal),
+                new PieChart.Data("foodVegan", extrafoodVegan),
+                new PieChart.Data("foodVegetarian", extrafoodVegetarian),
+                new PieChart.Data("extraLegroom", extraLegroom),
+                new PieChart.Data("extraLuggage", extraLuggage)
+        };
+
+        // Pie-Chart erstellen und Daten hinzufügen
+        extraPieChart.getData().addAll(Arrays.asList(pieChartData));
+
+        // Pie-Chart anzeigen
+        extraPieChart.setVisible(true);
+    }
+
+    public void clearPieChart(){
+        extraPieChart.getData().clear();
     }
 
 

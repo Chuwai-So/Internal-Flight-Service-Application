@@ -9,6 +9,7 @@ public class Booking {
 
     public final Employee employee;
     public final DiscountIndividual discount;
+
     public final List<Ticket> tickets;
     public final List<Flight> flights;
     public final List<Client> passengers;
@@ -38,7 +39,7 @@ public class Booking {
         this.created = created;
     }
 
-    public Booking(Integer id, double price, DiscountIndividual discount,  ZonedDateTime created) {
+    public Booking(Integer id, double price, DiscountIndividual discount, ZonedDateTime created) {
         this.id = id;
         this.price = price;
         this.discount = discount;
@@ -52,8 +53,20 @@ public class Booking {
         this.passengers = null;
     }
 
-    public double getPrice(){
+    public double getPrice() {
         return price;
     }
-    public ZonedDateTime getCreated(){return created;}
+
+    public ZonedDateTime getCreated() {
+        return created;
+    }
+
+    public Integer getId() {
+        return id;
+    }
+
+    public List<Ticket> getTickets() {
+        return tickets;
+    }
+
 }

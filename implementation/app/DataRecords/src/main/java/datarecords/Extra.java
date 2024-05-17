@@ -8,4 +8,8 @@ public class Extra {
         this.price = price;
         this.type = type;
     }
+
+    public ExtraType getType(){
+        return type;
+    }
 }
