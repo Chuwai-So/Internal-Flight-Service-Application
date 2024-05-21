@@ -58,6 +58,7 @@ public class TicketServiceImpl implements TicketService {
 
     @Override
     public Ticket getById(int id) {
+        System.out.println("I am heree");
         return null;
     }
 

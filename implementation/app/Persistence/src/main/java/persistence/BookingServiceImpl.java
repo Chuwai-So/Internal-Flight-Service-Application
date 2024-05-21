@@ -32,7 +32,6 @@ public class BookingServiceImpl implements BookingService {
                 DiscountIndividual discount = new DiscountIndividual(bookingsResultSet.getDouble(4));
                 Client customer = persistence.getClientService().getById(bookingsResultSet.getInt(5));
                 List<Ticket> tickets = persistence.getTicketService().getByBookingId(bookingId);
-
                 List<Flight> flights = new ArrayList<>();
                 List<Client> passengers = new ArrayList<>();
 

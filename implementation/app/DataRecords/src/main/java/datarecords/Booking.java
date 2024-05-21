@@ -36,4 +36,36 @@ public class Booking {
         this.customer = customer;
         this.created = created;
     }
+
+    public Integer getId() {
+        return id;
+    }
+
+    public Double getPrice() {
+        return price;
+    }
+
+    public String getCustomerFirstname() {
+        return customer.firstname;
+    }
+
+    public String getCustomerLastname() {
+        return customer.lastname;
+    }
+
+    public String getEmployeeFirstname() {
+        return employee.firstname;
+    }
+
+    public String getEmployeeLastname() {
+        return employee.lastname;
+    }
+
+    public Integer getEmployeeId() {
+        return employee.id;
+    }
+
+    public String getFullCustomerName() {
+        return (customer.firstname + " " + customer.lastname);
+    }
 }
