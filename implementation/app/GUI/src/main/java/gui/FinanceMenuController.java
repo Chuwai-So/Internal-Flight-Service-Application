@@ -2,6 +2,7 @@ package gui;
 
 import businesslogic.AuthenticationManager;
 import businesslogic.BusinessLogic;
+import businesslogic.EmployeeNotFoundException;
 import datarecords.DiscountTimed;
 import datarecords.DiscountTimedTimeframe;
 import datarecords.Employee;
@@ -14,7 +15,7 @@ import java.util.function.Supplier;
 public class FinanceMenuController {
     private final Supplier<SceneManager> sceneManagerSupplier;
     BusinessLogic businessLogic;
-    AuthenticationManager authenticationManager = new AuthenticationManager(businessLogic);
+    AuthenticationManager authenticationManager;
     @FXML
     private TextField earlyBirdPercent;
     @FXML
@@ -40,13 +41,15 @@ public class FinanceMenuController {
     private void editTimedDiscounts() {
         User user = authenticationManager.user();
         try {
+
             Employee employee = businessLogic.getEmployeeManager().getSpecific(user.employee);
             DiscountTimed earlyBird = new DiscountTimed(Double.valueOf(earlyBirdPercent.getText()), Double.valueOf(earlyBirdMin.getText()), DiscountTimedTimeframe.BEFORE, employee);
             DiscountTimed lastMinute = new DiscountTimed(Double.valueOf(lastMinutePercent.getText()), Double.valueOf(lastMinuteMin.getText()), DiscountTimedTimeframe.AFTER, employee);
 
+        } catch (EmployeeNotFoundException e) {
+            System.out.println("Could not find the employee.");
         } catch (Exception e) {
-            System.out.println("could not find the employee");
+            System.out.println("Please insert valid data!");
         }
-
     }
 }
