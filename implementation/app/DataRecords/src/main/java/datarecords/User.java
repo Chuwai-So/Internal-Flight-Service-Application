@@ -1,7 +1,7 @@
 package datarecords;
 
 public class User {
-    public final int employee;
+    public final int employee; // id from employee
     public final String password;
 
     public User(int employee, String password) {

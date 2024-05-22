@@ -17,7 +17,7 @@ public class AuthenticationManager {
         businessLogic.getPersistence().getAuthenticationService().logout();
     }
 
-    User user() {
+    public User user() {
         return businessLogic.getPersistence().getAuthenticationService().user();
     }
 
