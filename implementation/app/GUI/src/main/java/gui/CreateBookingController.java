@@ -26,66 +26,39 @@ public class CreateBookingController {
     private final FlightManager flightManager;
     private final AirportManager airportManager;
     private final BookingManager bookingManager;
+    private final TicketManager ticketManager;
     private final EmployeeManager employeeManager;
     private final ClientManager clientManager;
 
-    @FXML
-    private TableView<FlightPlan> tripTableView;
-    @FXML
-    private TableColumn<FlightPlan, Integer> tripNumberColumn;
-    @FXML
-    private TableColumn<FlightPlan, List<Flight>> flightsColumn;
-    @FXML
-    private TableColumn<FlightPlan, Double> priceColumn;
-    @FXML
-    private TableColumn<FlightPlan, Duration> durationColumn;
+    @FXML private TableView<FlightPlan> tripTableView;
+    @FXML private TableColumn<FlightPlan, Integer> tripNumberColumn;
+    @FXML private TableColumn<FlightPlan, List<Flight>> flightsColumn;
+    @FXML private TableColumn<FlightPlan, Double> priceColumn;
+    @FXML private TableColumn<FlightPlan, Duration> durationColumn;
 
     ObservableList<FlightPlan> tripObservableList = FXCollections.observableArrayList();
 
-    @FXML
-    private TextField inputDepartureTextField;
-    @FXML
-    private TextField inputDestinationTextField;
-    @FXML
-    private DatePicker dateDatePicker;
+    @FXML private TextField inputDepartureTextField;
+    @FXML private TextField inputDestinationTextField;
+    @FXML private DatePicker dateDatePicker;
 
-    @FXML
-    private Button selectTripButton;
-    @FXML
-    private ComboBox<Integer> inputMaxStops;
+    @FXML private Button selectTripButton;
+    @FXML private ComboBox<Integer> inputMaxStops;
 
-    @FXML
-    private Button buttonSwitchAirports;
+    @FXML private TabPane bookingTabPane;
+    @FXML private Tab registerPassengerTab;
+    @FXML private Tab registerCustomerTab;
+    @FXML private Tab bookingOverviewTab;
 
-    @FXML
-    private TabPane bookingTabPane;
-    @FXML
-    private Tab tripSelectionTab;
-    @FXML
-    private Tab registerPassengerTab;
-    @FXML
-    private Tab registerCustomerTab;
-    @FXML
-    private Tab bookingOverviewTab;
-
-    @FXML
-    private Pane passengerOverviewPane;
-    @FXML
-    private Pane addMorePassengerPane;
-
-    final List<String> selectedAirports = new ArrayList<>();
-    @FXML
-    private MenuButton choices;
-
-    @FXML private Button buttonSaveBooking;
+    @FXML private Pane passengerOverviewPane;
+    @FXML private Pane addMorePassengerPane;
 
     @FXML private Label overviewSelectedTrip;
     @FXML private Label overviewDateOfTrip;
     @FXML private Label overviewRegisteredPassengers;
     @FXML private Label overviewRegisteredCustomer;
-
     private FlightPlan selectedFLightPlan;
-
+    private ArrayList<Client> passengers = new ArrayList<>();
 
 
     @FXML
@@ -183,11 +156,12 @@ public class CreateBookingController {
         sceneManagerSupplier.get().changeScene("customerView");
     }
 
-    public CreateBookingController(Supplier<SceneManager> sceneManagerSupplier, FlightManager flightManager, AirportManager airportManager, BookingManager bookingManager, EmployeeManager employeeManager, ClientManager clientManager) {
+    public CreateBookingController(Supplier<SceneManager> sceneManagerSupplier, FlightManager flightManager, AirportManager airportManager, BookingManager bookingManager, TicketManager ticketManager, EmployeeManager employeeManager, ClientManager clientManager) {
         this.sceneManagerSupplier = sceneManagerSupplier;
         this.flightManager = flightManager;
         this.airportManager = airportManager;
         this.bookingManager = bookingManager;
+        this.ticketManager = ticketManager;
         this.employeeManager = employeeManager;
         this.clientManager = clientManager;
     }
@@ -223,9 +197,18 @@ public class CreateBookingController {
         double discount = 0;
         ArrayList<Client> passengers = null;
         Client customer = clientManager.getById(3);
-        bookingManager.saveBooking(price, employee, tickets, flights, discount, passengers, customer);
+        Booking newBooking = bookingManager.saveBooking(price, employee, tickets, flights, discount, passengers, customer);
 
-        System.out.println("You saved the booking!");
+        saveTickets(newBooking);
+
+        System.out.println("You saved the booking and tickets!");
+    }
+
+    private void saveTickets(Booking booking) {
+        for (Client passenger : passengers) {
+            for (Flight flight : selectedFLightPlan.getFlightsAsList())
+                ticketManager.insert(passenger, flight, "", false, new ArrayList<Extra>(), booking);
+        }
     }
 
 }

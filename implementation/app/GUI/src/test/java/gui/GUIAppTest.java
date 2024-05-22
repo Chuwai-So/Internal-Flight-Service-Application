@@ -4,6 +4,7 @@ import businesslogic.*;
 import datarecords.Client;
 import datarecords.Employee;
 import datarecords.EmployeeRole;
+import datarecords.Ticket;
 import javafx.stage.Stage;
 import org.junit.jupiter.api.MethodOrderer;
 import org.junit.jupiter.api.Order;
@@ -54,6 +55,7 @@ public class GUIAppTest {
     FlightManager flightManager;
     AirportManager airportManager;
     BookingManager bookingManager;
+    TicketManager ticketManager;
     AuthenticationManager authenticationManager;
 
 
@@ -65,8 +67,9 @@ public class GUIAppTest {
         flightManager = mock(FlightManager.class);
         airportManager = mock(AirportManager.class);
         bookingManager = mock(BookingManager.class);
+        ticketManager = mock(TicketManager.class);
 
-        BusinessLogic businessLogic1 = BusinessLogicFactory.getFakeImplementation(persistence, authenticationManager, clientManager, employeeManager, routeManager, flightManager, airportManager, bookingManager);
+        BusinessLogic businessLogic1 = BusinessLogicFactory.getFakeImplementation(persistence, authenticationManager, clientManager, employeeManager, routeManager, flightManager, airportManager, bookingManager, ticketManager);
         new GUIApp(businessLogic1).init(false).start(stage);
 
     }

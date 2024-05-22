@@ -81,5 +81,9 @@ public class FlightPlan {
         return flights.toString();
     }
 
+    public ArrayList<Flight> getFlightsAsList() {
+        return list;
+    }
+
 }
 
