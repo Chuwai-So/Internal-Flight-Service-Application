@@ -19,10 +19,7 @@ import java.time.LocalDate;
 import java.time.ZoneId;
 import java.time.ZonedDateTime;
 import java.time.format.DateTimeFormatter;
-import java.util.Arrays;
-import java.util.List;
-import java.util.Locale;
-import java.util.ResourceBundle;
+import java.util.*;
 import java.util.function.Supplier;
 
 public class DashboardController implements Initializable {
@@ -128,34 +125,17 @@ public class DashboardController implements Initializable {
 
         //check if salesValue should be divided for better visibility
        double divider = 0.0;
-
         if (salesValueDivider100.isSelected()) {
             divider = 100.0;
         } else if (salesValueDivider1000.isSelected()) {
             divider = 1000.0;
         }
-
-
+        
         // Datumswerte aus den DatePickers abrufen
         LocalDate startDate = lineChartStart.getValue();
         LocalDate endDate = lineChartEnd.getValue();
-        // Zeitzone des Systems abrufen
-        ZoneId zoneId = ZoneId.systemDefault();
-        // Start- und End-Datum in ZonedDateTime-Objekte umwandeln
-        ZonedDateTime start = startDate.atStartOfDay(zoneId);
-        ZonedDateTime end = endDate.atStartOfDay(zoneId);
-
-        if (start.isEqual(end)) {
-            end = end.plusHours(24);
-        }
-
-        if (end.isBefore(start)) {
-            ZonedDateTime placeholder = null;
-            placeholder = end;
-            end = start;
-            start = placeholder;
-        }
-
+        ZonedDateTime start = dashboardManager.dateConverter(startDate,endDate).get(0);
+        ZonedDateTime end = dashboardManager.dateConverter(startDate,endDate).get(1);
 
         // check
         System.out.println(end);
@@ -201,14 +181,10 @@ public class DashboardController implements Initializable {
         // Datumswerte aus den DatePickers abrufen
         LocalDate startDate = pieChartStart.getValue();
         LocalDate endDate = pieChartEnd.getValue();
-        // Zeitzone des Systems abrufen
-        ZoneId zoneId = ZoneId.systemDefault();
-        // Start- und End-Datum in ZonedDateTime-Objekte umwandeln
-        ZonedDateTime start = startDate.atStartOfDay(zoneId);
-        ZonedDateTime end = endDate.atStartOfDay(zoneId);
+        ZonedDateTime start = dashboardManager.dateConverter(startDate,endDate).get(0);
+        ZonedDateTime end = dashboardManager.dateConverter(startDate,endDate).get(1);
 
         List<Booking> bookings = dashboardManager.getBookingsInTimeframe(start, end);
-
 
         Integer extrafoodNormal = dashboardManager.getExtraCount(bookings, ExtraType.FOOD_NORMAL);
         Integer extrafoodVegan = dashboardManager.getExtraCount(bookings, ExtraType.FOOD_VEGAN);

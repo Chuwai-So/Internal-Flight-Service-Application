@@ -6,6 +6,7 @@ import datarecords.ExtraType;
 import datarecords.Ticket;
 
 import java.time.LocalDate;
+import java.time.ZoneId;
 import java.time.ZonedDateTime;
 import java.time.format.DateTimeFormatter;
 import java.time.temporal.ChronoUnit;
@@ -136,16 +137,42 @@ public class DashboardManager {
             List<Ticket> ticketList = booking.getTickets();
             for (Ticket ticket : ticketList) {
                 List<Extra> extraList = ticket.getExtras();
-                for (Extra extra : extraList){
-                   if (extra.getType().equals(extraToSearchFor)){
-                       count++;
-                   }
+                for (Extra extra : extraList) {
+                    if (extra.getType().equals(extraToSearchFor)) {
+                        count++;
+                    }
                 }
             }
         }
         // gets bookings and retrieves extras per booking to calculate percentage of each extra compared to total amount
         return count;
     }
+
+    public List<ZonedDateTime> dateConverter(LocalDate start, LocalDate end) {
+        // Datumswerte aus den DatePickers abrufen
+
+        // Zeitzone des Systems abrufen
+        ZoneId zoneId = ZoneId.systemDefault();
+        // Start- und End-Datum in ZonedDateTime-Objekte umwandeln
+        ZonedDateTime zonedStart = start.atStartOfDay(zoneId);
+        ZonedDateTime zonedEnd = end.atStartOfDay(zoneId);
+
+        if (zonedStart.isEqual(zonedEnd)) {
+            zonedEnd = zonedEnd.plusHours(24);
+        }
+
+        if (end.isBefore(start)) {
+            ZonedDateTime placeholder = null;
+            placeholder = zonedEnd;
+            zonedEnd = zonedStart;
+            zonedStart = placeholder;
+        }
+        ArrayList<ZonedDateTime> result = new ArrayList<>();
+        result.add(0, zonedStart);
+        result.add(1, zonedEnd);
+        return result;
+    }
+
 
     //    public Integer getBookingsCountInTimeframe(ZonedDateTime startBoundary, ZonedDateTime endBoundary){
 //        // return all bookings in the given timeframe to get ticket count, date and upgrades(price)

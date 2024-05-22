@@ -13,6 +13,7 @@
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.Pane?>
 <?import javafx.scene.text.Font?>
 
 <TabPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="400.0" prefWidth="600.0" tabClosingPolicy="UNAVAILABLE" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1" fx:controller="gui.DashboardController">
@@ -22,19 +23,20 @@
             <AnchorPane prefHeight="200.0" prefWidth="200.0">
                <children>
                   <Button fx:id="backToMenuButton" layoutX="22.0" layoutY="315.0" mnemonicParsing="false" onAction="#backToMenu" text="Back to Menu" />
-                  <Label layoutX="22.0" layoutY="25.0" text="Welcome to the Management Dashboard of the Airline Information System">
+                  <Pane layoutX="1.0" layoutY="-2.0" prefHeight="112.0" prefWidth="600.0" style="-fx-background-color: #3e81ed;" />
+                  <Label layoutX="22.0" layoutY="42.0" text="Welcome to the Management Dashboard of the Airline Information System" textFill="WHITE">
                      <font>
                         <Font name="System Bold" size="18.0" />
                      </font>
                   </Label>
-                  <ImageView fitHeight="209.0" fitWidth="253.0" layoutX="370.0" layoutY="80.0" pickOnBounds="true" preserveRatio="true">
+                  <ImageView fitHeight="209.0" fitWidth="253.0" layoutX="370.0" layoutY="119.0" pickOnBounds="true" preserveRatio="true">
                      <image>
                         <Image url="@../assets/finance%20graph.png" />
                      </image>
                   </ImageView>
-                  <Label layoutX="22.0" layoutY="102.0" text="General Sales Volume: " />
+                  <Label layoutX="22.0" layoutY="136.0" text="General Sales Volume: " />
                   <Label layoutX="22.0" layoutY="185.0" text=" General Count Bookings:" />
-                  <Label fx:id="SalesVolumeLabel" layoutX="262.0" layoutY="102.0" text="Label" />
+                  <Label fx:id="SalesVolumeLabel" layoutX="262.0" layoutY="136.0" text="Label" />
                   <Label fx:id="BookingCountLabel" layoutX="262.0" layoutY="185.0" text="Label" />
                </children></AnchorPane>
          </content></Tab>
