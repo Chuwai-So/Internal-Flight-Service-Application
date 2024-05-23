@@ -275,6 +275,7 @@ public class EmployeeServiceImpl implements EmployeeService {
                 throw PersistenceDatabaseQueryException.resultError(employeeQuery);
             }
         } catch (SQLException e) {
+            System.out.println(e.getMessage());
             throw PersistenceDatabaseQueryException.queryError(employeeQuery);
         }
     }

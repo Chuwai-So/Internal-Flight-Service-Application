@@ -130,7 +130,8 @@ create table if not exists ais.employee_roles
 (
     employee integer           not null
         constraint employee_roles_employees_id_fk
-            references ais.employees,
+            references ais.employees
+                on delete cascade,
     role     ais.employee_role not null,
     constraint employee_roles_pk
         primary key (employee, role)
@@ -300,15 +301,36 @@ EXECUTE FUNCTION ais.sync_employees();
 CREATE OR REPLACE FUNCTION ais.sync_employee_roles() RETURNS TRIGGER AS
 $$
 BEGIN
+    IF NOT EXISTS (SELECT FROM ais.employees WHERE id = NEW.employee) THEN
+        RETURN NULL;
+    END IF;
+
     IF TG_OP = 'INSERT' THEN
-        EXECUTE format('GRANT %I TO %I', 'ais_' || LOWER(NEW.role::text), 'employee_' || NEW.employee);
-    ELSIF TG_OP = 'UPDATE' THEN
-        IF OLD.role <> NEW.role THEN
-            EXECUTE format('REVOKE %I FROM %I', 'ais_' || LOWER(OLD.role::text), 'employee_' || OLD.employee);
+        IF LOWER(NEW.role::text) = 'admin' THEN
+            EXECUTE format('ALTER USER %I WITH SUPERUSER', 'employee_' || NEW.employee);
+        ELSE
             EXECUTE format('GRANT %I TO %I', 'ais_' || LOWER(NEW.role::text), 'employee_' || NEW.employee);
         END IF;
+    ELSIF TG_OP = 'UPDATE' THEN
+        IF OLD.role <> NEW.role THEN
+            IF LOWER(OLD.role::text) = 'admin' THEN
+                EXECUTE format('ALTER USER %I WITH NOSUPERUSER', 'employee_' || NEW.employee);
+            ELSE
+                EXECUTE format('REVOKE %I FROM %I', 'ais_' || LOWER(OLD.role::text), 'employee_' || OLD.employee);
+            END IF;
+
+            IF LOWER(NEW.role::text) = 'admin' THEN
+                EXECUTE format('ALTER USER %I WITH SUPERUSER', 'employee_' || NEW.employee);
+            ELSE
+                EXECUTE format('GRANT %I TO %I', 'ais_' || LOWER(NEW.role::text), 'employee_' || NEW.employee);
+            END IF;
+        END IF;
     ELSIF TG_OP = 'DELETE' THEN
-        EXECUTE format('REVOKE %I FROM %I', 'ais_' || LOWER(OLD.role::text), 'employee_' || OLD.employee);
+        IF LOWER(NEW.role::text) = 'admin' THEN
+            EXECUTE format('ALTER USER %I WITH NOSUPERUSER', 'employee_' || NEW.employee);
+        ELSE
+            EXECUTE format('REVOKE %I FROM %I', 'ais_' || LOWER(OLD.role::text), 'employee_' || OLD.employee);
+        END IF;
     END IF;
     RETURN NULL;
 END;
