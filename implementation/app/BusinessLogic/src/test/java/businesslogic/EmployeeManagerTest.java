@@ -10,6 +10,7 @@ import org.mockito.Captor;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
 import persistence.EmployeeService;
+import persistence.Persistence;
 
 import java.util.Arrays;
 import java.util.List;
@@ -37,6 +38,9 @@ public class EmployeeManagerTest {
     ArgumentCaptor<Employee> employeeCaptor;
 
     @Mock
+    Persistence persistence;
+
+    @Mock
     EmployeeService employeeService;
     @Mock
     BusinessLogic businessLogic;
@@ -45,7 +49,8 @@ public class EmployeeManagerTest {
     @BeforeEach
     void setup() {
         MockitoAnnotations.openMocks(this);
-        when(businessLogic.getEmployeeManager()).thenReturn(employeeService);
+        when(businessLogic.getPersistence()).thenReturn(persistence);
+        when(persistence.getEmployeeService()).thenReturn(employeeService);
         when(employeeService.getAll()).thenReturn(employees);
         manager = new EmployeeManager(businessLogic);
     }
