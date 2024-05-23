@@ -1,72 +1,48 @@
 package gui;
 
-import businesslogic.BusinessLogic;
 import businesslogic.EmployeeManager;
-import datarecords.User;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import javafx.scene.text.Text;
-import org.controlsfx.control.Notifications;
-import persistence.PersistenceDatabaseConnectionException;
-import persistence.PersistenceDatabaseException;
 
 import java.util.function.Supplier;
-import java.util.regex.Pattern;
 
 public class LoginController {
 
     private final Supplier<SceneManager> sceneManagerSupplier;
-    private final BusinessLogic businessLogic;
+    private final EmployeeManager employeeManager;
 
-    @FXML private TextField employeeID;
-    @FXML private PasswordField employeePassword;
+    @FXML private TextField loginInputUsername;
+    @FXML private TextField loginInputPassword;
+    @FXML private Button loginSubmitButton;
+    @FXML private Label loginErrorResult;
 
-    public LoginController(Supplier<SceneManager> sceneManagerSupplier, BusinessLogic businessLogic) {
+    public LoginController(Supplier<SceneManager> sceneManagerSupplier, EmployeeManager employeeManager) {
         this.sceneManagerSupplier = sceneManagerSupplier;
-        this.businessLogic = businessLogic;
+        this.employeeManager = employeeManager;
     }
 
-    public void login() {
-        User user;
+    @FXML
+    public void initialize() {
+    }
 
-        String id = employeeID.getText();
-        String password = employeePassword.getText();
+    public void loginAction() {
+        String username = loginInputUsername.getText();
+        String password = loginInputPassword.getText();
 
-        if (id.isEmpty()) {
-            Notifications notifications = Notifications.create();
-            notifications.text("Please input your employee ID");
-            notifications.showError();
-            return;
+        if (username.isBlank() && password.isBlank()) {
+            loginErrorResult.setText("Fields are empty!");
+        } else {
+            System.out.println("Input: " + username + ", " + password);
+            this.switchToPrimary();
         }
+    }
 
-        if (password.isEmpty()) {
-            Notifications notifications = Notifications.create();
-            notifications.text("Please input your Password");
-            notifications.showError();
-            return;
-        }
-
-        try {
-            user = new User(Integer.parseInt(id), password);
-        } catch (NumberFormatException e) {
-            Notifications notifications = Notifications.create();
-            notifications.text("Please input a valid ID");
-            notifications.showError();
-            return;
-        }
-
-        try {
-            businessLogic.getAuthenticationManager().login(user);
-        } catch (PersistenceDatabaseException e) {
-            Notifications notifications = Notifications.create();
-            notifications.text("Invalid credentials");
-            notifications.showError();
-            return;
-        }
-
+    @FXML
+    private void switchToPrimary() {
         sceneManagerSupplier.get().changeScene("customerView");
     }
+
 }

@@ -1,6 +1,5 @@
 package gui;
 
-import businesslogic.BusinessLogic;
 import businesslogic.ClientManager;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
@@ -16,7 +15,7 @@ import java.util.function.Supplier;
 class ClientController implements Initializable {
 
     private final Supplier<SceneManager> sceneManagerSupplier;
-    private final BusinessLogic businessLogic;
+    private final ClientManager clientManager;
     @FXML
     private TextField firstName;
     @FXML
@@ -30,9 +29,9 @@ class ClientController implements Initializable {
     @FXML
     private Label result;
 
-    public ClientController(Supplier<SceneManager> sceneManagerSupplier, BusinessLogic businessLogic) {
+    public ClientController(Supplier<SceneManager> sceneManagerSupplier, ClientManager clientManager) {
         this.sceneManagerSupplier = sceneManagerSupplier;
-        this.businessLogic = businessLogic;
+        this.clientManager = clientManager;
     }
 
     @FXML
@@ -50,7 +49,6 @@ class ClientController implements Initializable {
     @FXML
     private void switchToLogin() {
         sceneManagerSupplier.get().changeScene("loginView");
-        businessLogic.getAuthenticationManager().logout();
     }
 
     @FXML
