@@ -27,8 +27,21 @@ public class ClientManager {
         }
     }
 
-    public ArrayList<Client> getAllClient() {
+    public List<Client> getAllClient() {
         return clients;
+    }
+
+    public List<Client> getByName(String name) {
+        ArrayList<Client> result = new ArrayList<>();
+        for (Client client : clients) {
+            if (client.firstname.equals(name) || client.lastname.equals(name)) {
+                result.add(client);
+            }
+        }
+
+            return result;
+
+
     }
 
     public Client getById(int id) {

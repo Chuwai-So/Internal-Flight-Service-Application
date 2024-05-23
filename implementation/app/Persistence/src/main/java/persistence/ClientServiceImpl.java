@@ -38,6 +38,29 @@ public class ClientServiceImpl implements ClientService {
     }
 
     //This is chuwai branch
+    @Override
+    public List<Client> getByName(String name) {
+        Connection connection = persistence.getDatabaseProvider().getConnection();
+        List<Client> clientList = new ArrayList<>();
+        String searchQuery = "SELECT * FROM ais.clients where firstname = ? or lastname = ?";
+        try (PreparedStatement searchStatement = connection.prepareStatement(searchQuery)){
+            searchStatement.setString(1, name);
+            searchStatement.setString(2, name);
+            ResultSet searchResult = searchStatement.executeQuery();
+
+            while (searchResult.next()) {
+               Integer id = searchResult.getInt(1);
+                String firstname = searchResult.getString(2);
+                String lastname = searchResult.getString(3);
+                LocalDate birthdate = searchResult.getDate(4).toLocalDate();
+                clientList.add(new Client(id, firstname, lastname, birthdate));
+            }
+
+        } catch (SQLException e) {
+            throw PersistenceDatabaseQueryException.queryError(searchQuery);
+        }
+        return clientList;
+    }
 
     @Override
     public Client getById(int id) {
@@ -67,6 +90,8 @@ public class ClientServiceImpl implements ClientService {
 
         return new Client(id, firstname, lastname, birthdate);
     }
+
+
 
     @Override
     public Client insert(Client client) {

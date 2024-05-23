@@ -7,6 +7,8 @@ import org.junit.jupiter.api.Test;
 
 import java.util.List;
 
+import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
+
 public class ClientServiceImplTest {
 
     static Persistence persistence;
@@ -18,7 +20,13 @@ public class ClientServiceImplTest {
 
     @Test
     public void testForAllClient() {
-        System.out.println(persistence.getClientService().getAllClient());
+        assertThat(persistence.getClientService().getAllClient().size()).isEqualTo(7);
+    }
+
+    @Test
+    public void testGetByName() {
+        List<Client> result = persistence.getClientService().getByName("bobo");
+        assertThat(result.size()).isEqualTo(2);
     }
 
 }

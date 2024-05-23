@@ -11,6 +11,8 @@ public interface ClientService {
 
     Client getById(int id);
 
+    List<Client> getByName(String name);
+
     Client insert(Client client);
 
     void updateById(Client client);

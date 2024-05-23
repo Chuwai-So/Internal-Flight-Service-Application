@@ -13,6 +13,7 @@ import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.Pane;
+import javafx.scene.text.Text;
 import org.controlsfx.control.tableview2.filter.filtereditor.SouthFilter;
 import org.controlsfx.control.textfield.TextFields;
 
@@ -60,7 +61,9 @@ public class CreateBookingController {
     private TableColumn<Client, LocalDate> tableColumnPBirthdate ;
 
     @FXML
-            private Button passengerSearchBtn;
+    private Button passengerSearchBtn;
+
+    @FXML private TextField passengerSearchTextField;
 
     ObservableList<FlightPlan> tripObservableList = FXCollections.observableArrayList();
 
@@ -182,39 +185,50 @@ public class CreateBookingController {
 
     @FXML
     private void handlePassengerSearchBtn() {
-        System.out.println("search button got clicked");
+        if (!passengerSearchTextField.getText().isBlank()) {
+            passengerObservableList.clear();
+            try {
+                passengerObservableList.addAll(clientManager.getByName(passengerSearchTextField.getText()));
+                setPassengerTableView();
+            } catch (Exception e) {
+                System.out.println("search went wrong");
+                System.out.println(e.getMessage());
+            }
+        } else {
+            passengerDefault();
+        }
+
+
+    }
+
+    @FXML
+    private void passengerDefault() {
+        try {
+            passengerObservableList.clear();
+            passengerObservableList.addAll(clientManager.getAllClient());
+            setPassengerTableView();
+        } catch (Exception e) {
+            System.out.println("went wrong!");
+            System.out.println(e.getMessage());
+        }
+    }
+
+    @FXML
+    private void setPassengerTableView() {
+        passengerObservableList.sort(Comparator.comparing(Client::getId));
+        tableColumnID.setCellValueFactory(new PropertyValueFactory<>("id"));
+        tableColumnFirstName.setCellValueFactory(new PropertyValueFactory<>("firstname"));
+        tableColumnLastName.setCellValueFactory(new PropertyValueFactory<>("lastname"));
+        tableColumnPBirthdate.setCellValueFactory(new PropertyValueFactory<>("birthdate"));
+
+        passengerTableView.setItems(passengerObservableList);
     }
 
     @FXML
     private void switchPassengerPane() {
         addMorePassengerPane.setVisible(true);
-        System.out.println("this is addMorePassengerPane");
-        try {
-            System.out.println("Running clientObservableList stuff");
-
-            passengerObservableList.clear();
-            System.out.println("List got cleared");
-            passengerObservableList.addAll(clientManager.getAllClient());
-            System.out.println("Got the clients List from clientManager");
-            System.out.println("Printing the list: ");
-            System.out.println(passengerObservableList);
-
-
-            handlePassengerSearchBtn();
-            tableColumnID.setCellValueFactory(new PropertyValueFactory<>("id"));
-            tableColumnFirstName.setCellValueFactory(new PropertyValueFactory<>("firstname"));
-            tableColumnLastName.setCellValueFactory(new PropertyValueFactory<>("lastname"));
-            tableColumnPBirthdate.setCellValueFactory(new PropertyValueFactory<>("birthdate"));
-
-            
-            passengerTableView.setItems(passengerObservableList);
-
-            System.out.println("View got populated by ObservableList");
-            System.out.println("clientTableView should be populated");
-        } catch (Exception e) {
-            System.out.println("went wrong!");
-            System.out.println(e.getMessage());
-        }
+        passengerDefault();
+        handlePassengerSearchBtn();
         passengerOverviewPane.setVisible(false);
     }
 
