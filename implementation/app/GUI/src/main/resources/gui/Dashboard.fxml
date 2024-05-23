@@ -62,7 +62,7 @@
                </children>
             </AnchorPane>
          </content></Tab>
-      <Tab text="Occupation">
+      <Tab text="Upgrade KPI">
          <content>
             <AnchorPane prefHeight="200.0" prefWidth="200.0">
                <children>
