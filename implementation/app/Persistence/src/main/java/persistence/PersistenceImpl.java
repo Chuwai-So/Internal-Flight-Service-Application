@@ -26,6 +26,19 @@ class PersistenceImpl implements Persistence {
         this.bookingService = new BookingServiceImpl(this);
     }
 
+    public PersistenceImpl(DatabaseProvider databaseProvider, AuthenticationService authenticationService, ClientService clientService, EmployeeService employeeService, AirportService airportService, AirlineService airlineService, AircraftService aircraftService, FlightService flightService, RouteService routeService, BookingService bookingService) {
+        this.databaseProvider = databaseProvider;
+        this.authenticationService = authenticationService;
+        this.clientService = clientService;
+        this.employeeService = employeeService;
+        this.airportService = airportService;
+        this.airlineService = airlineService;
+        this.aircraftService = aircraftService;
+        this.flightService = flightService;
+        this.routeService = routeService;
+        this.bookingService = bookingService;
+    }
+
     @Override
     public DatabaseProvider getDatabaseProvider() {
         return databaseProvider;
@@ -72,5 +85,7 @@ class PersistenceImpl implements Persistence {
     }
 
     @Override
-    public BookingService getBookingService() { return bookingService; }
+    public BookingService getBookingService() {
+        return bookingService;
+    }
 }
