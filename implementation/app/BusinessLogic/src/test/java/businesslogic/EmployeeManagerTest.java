@@ -2,6 +2,7 @@ package businesslogic;
 
 import datarecords.Employee;
 import datarecords.EmployeeRole;
+
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
@@ -37,12 +38,16 @@ public class EmployeeManagerTest {
 
     @Mock
     EmployeeService employeeService;
+    @Mock
+    BusinessLogic businessLogic;
+
 
     @BeforeEach
     void setup() {
         MockitoAnnotations.openMocks(this);
+        when(businessLogic.getEmployeeManager()).thenReturn(employeeService);
         when(employeeService.getAll()).thenReturn(employees);
-        manager = new EmployeeManager(employeeService);
+        manager = new EmployeeManager(businessLogic);
     }
 
     @Test

@@ -6,7 +6,7 @@ import java.util.List;
 
 public interface ClientService {
 
-    List<Client> getAll();
+    List<Client> getAllClient();
 
 
     Client getById(int id);

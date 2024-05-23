@@ -4,6 +4,7 @@ import datarecords.Client;
 
 import java.sql.*;
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
 
 public class ClientServiceImpl implements ClientService {
@@ -14,34 +15,27 @@ public class ClientServiceImpl implements ClientService {
     }
 
     @Override
-    public List<Client> getAll() {
-        return null;
-    }
+    public List<Client> getAllClient() {
+        Connection connection = persistence.getDatabaseProvider().getConnection();
 
-//    @Override
-//    public List<Passenger> getAllPassenger() {
-//        Connection connection = persistence.getDatabaseProvider().getConnection();
-//
-//        List<Passenger> passengerList = new ArrayList<>();
-//        String passengerQuery = "SELECT id, firstname, lastname, birthdate, passportnum FROM ais.clients WHERE ais.clients.passportnum IS NOT NULL";
-//        try {
-//            Statement passengerStatement = connection.createStatement();
-//            ResultSet passengerResult = passengerStatement.executeQuery(passengerQuery);
-//
-//            while (passengerResult.next()) {
-//                Integer id = passengerResult.getInt(1);
-//                String firstname = passengerResult.getString(2);
-//                String lastname = passengerResult.getString(3);
-//                Date birthdate = passengerResult.getDate(4);
-//                String passportnum = passengerResult.getString(5);
-//
-//                passengerList.add(new Passenger(id, firstname, lastname, birthdate, passportnum));
-//            }
-//        } catch (SQLException e) {
-//            throw PersistenceDatabaseQueryException.queryError(passengerQuery);
-//        }
-//        return passengerList;
-//    }
+        List<Client> clientList = new ArrayList<>();
+        String passengerQuery = "SELECT id, firstname, lastname, birthdate FROM ais.clients";
+        try {
+            Statement passengerStatement = connection.createStatement();
+            ResultSet passengerResult = passengerStatement.executeQuery(passengerQuery);
+
+            while (passengerResult.next()) {
+                Integer id = passengerResult.getInt(1);
+                String firstname = passengerResult.getString(2);
+                String lastname = passengerResult.getString(3);
+                LocalDate birthdate = passengerResult.getDate(4).toLocalDate();
+                clientList.add(new Client(id, firstname, lastname, birthdate));
+            }
+        } catch (SQLException e) {
+            throw PersistenceDatabaseQueryException.queryError(passengerQuery);
+        }
+        return clientList;
+    }
 
     //This is chuwai branch
 

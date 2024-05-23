@@ -3,6 +3,7 @@ package businesslogic;
 import datarecords.Client;
 
 import java.util.ArrayList;
+import java.util.List;
 import java.util.Objects;
 
 public class ClientManager {
@@ -16,15 +17,17 @@ public class ClientManager {
     }
 
     public void refresh() {
-        clients.clear();
-        try {
-            clients.addAll(businessLogic.getPersistence().getClientService().getAll());
-        } catch (Exception e) {
-            System.out.println(e);
+        List<Client> allClients = businessLogic.getPersistence().getClientService().getAllClient();
+        if (allClients != null) {
+            clients.clear();
+            clients.addAll(allClients);
+        }
+        else {
+            System.out.println("Went wrong with manager");
         }
     }
 
-    public ArrayList<Client> getAll() {
+    public ArrayList<Client> getAllClient() {
         return clients;
     }
 

@@ -40,8 +40,8 @@ public class FlightManagerTest {
     @BeforeEach
     public void setup() {
         MockitoAnnotations.openMocks(this);
-        flightManager = new FlightManager(businessLogic, flightService);
-        routeManager = new RouteManager(businessLogic, routeService);
+        flightManager = new FlightManager(businessLogic);
+        routeManager = new RouteManager(businessLogic);
 
         A = new Airport("A");
         B = new Airport("B");

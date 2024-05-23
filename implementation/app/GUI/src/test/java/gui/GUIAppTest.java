@@ -46,6 +46,7 @@ public class GUIAppTest {
         }
     }
 
+    AuthenticationManager authenticationManager;
     ClientManager clientManager;
     EmployeeManager employeeManager;
     Persistence persistence;
@@ -56,13 +57,14 @@ public class GUIAppTest {
 
     @Start
     void start(Stage stage) throws IOException {
+        authenticationManager = mock(AuthenticationManager.class);
         clientManager = mock(ClientManager.class);
         employeeManager = mock(EmployeeManager.class);
         routeManager = mock(RouteManager.class);
         flightManager = mock(FlightManager.class);
         airportManager = mock(AirportManager.class);
 
-        BusinessLogic businessLogic1 = BusinessLogicFactory.getFakeImplementation(persistence, clientManager, employeeManager, routeManager, flightManager, airportManager);
+        BusinessLogic businessLogic1 = BusinessLogicFactory.getFakeImplementation(persistence, authenticationManager, clientManager, employeeManager, routeManager, flightManager, airportManager);
         new GUIApp(businessLogic1).init(false).start(stage);
 
     }

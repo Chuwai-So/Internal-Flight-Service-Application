@@ -2,15 +2,18 @@ package gui;
 
 import businesslogic.AirportManager;
 import businesslogic.FlightManager;
+import businesslogic.ClientManager;
 import datarecords.Airport;
 import datarecords.Flight;
 import datarecords.FlightPlan;
+import datarecords.Client;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.Pane;
+import org.controlsfx.control.tableview2.filter.filtereditor.SouthFilter;
 import org.controlsfx.control.textfield.TextFields;
 
 import java.time.Duration;
@@ -28,8 +31,13 @@ public class CreateBookingController {
     private final FlightManager flightManager;
     private final AirportManager airportManager;
 
+    private final ClientManager clientManager;
+
     @FXML
     private TableView<FlightPlan> tripTableView;
+
+    @FXML
+    private TableView<Client> passengerTableView;
     @FXML
     private TableColumn<FlightPlan, Integer> tripNumberColumn;
     @FXML
@@ -39,7 +47,24 @@ public class CreateBookingController {
     @FXML
     private TableColumn<FlightPlan, Duration> durationColumn;
 
+    @FXML
+    private TableColumn<Client, Integer> tableColumnID;
+
+    @FXML
+    private TableColumn<Client, String> tableColumnFirstName;
+
+    @FXML
+    private TableColumn<Client, String> tableColumnLastName;
+
+    @FXML
+    private TableColumn<Client, LocalDate> tableColumnPBirthdate ;
+
+    @FXML
+            private Button passengerSearchBtn;
+
     ObservableList<FlightPlan> tripObservableList = FXCollections.observableArrayList();
+
+    ObservableList<Client> passengerObservableList = FXCollections.observableArrayList();
 
     @FXML
     private TextField inputDepartureTextField;
@@ -82,21 +107,18 @@ public class CreateBookingController {
 
     @FXML
     public void initialize() {
-
         tripNumberColumn.setCellValueFactory(new PropertyValueFactory<>("id"));
         flightsColumn.setCellValueFactory(new PropertyValueFactory<>("flights"));
         priceColumn.setCellValueFactory(new PropertyValueFactory<>("distance"));
         durationColumn.setCellValueFactory(new PropertyValueFactory<>("duration"));
 
+
         inputMaxStops.getItems().addAll(List.of(0, 1, 2, 3, 4, 5));
         System.out.println(tripObservableList.toString());
-
-        List<String> autoCompleteAirports = airportManager.getAllAirportNames();
-
-        TextFields.bindAutoCompletion(inputDepartureTextField, autoCompleteAirports);
-        TextFields.bindAutoCompletion(inputDestinationTextField, autoCompleteAirports);
-
-        setupTripSelectionOnClick();
+       List<String> autoCompleteAirports = airportManager.getAllAirportNames();
+           TextFields.bindAutoCompletion(inputDepartureTextField, autoCompleteAirports);
+            TextFields.bindAutoCompletion(inputDestinationTextField, autoCompleteAirports);
+            setupTripSelectionOnClick();
     }
 
     @FXML
@@ -159,20 +181,54 @@ public class CreateBookingController {
     }
 
     @FXML
+    private void handlePassengerSearchBtn() {
+        System.out.println("search button got clicked");
+    }
+
+    @FXML
     private void switchPassengerPane() {
         addMorePassengerPane.setVisible(true);
+        System.out.println("this is addMorePassengerPane");
+        try {
+            System.out.println("Running clientObservableList stuff");
+
+            passengerObservableList.clear();
+            System.out.println("List got cleared");
+            passengerObservableList.addAll(clientManager.getAllClient());
+            System.out.println("Got the clients List from clientManager");
+            System.out.println("Printing the list: ");
+            System.out.println(passengerObservableList);
+
+
+            handlePassengerSearchBtn();
+            tableColumnID.setCellValueFactory(new PropertyValueFactory<>("id"));
+            tableColumnFirstName.setCellValueFactory(new PropertyValueFactory<>("firstname"));
+            tableColumnLastName.setCellValueFactory(new PropertyValueFactory<>("lastname"));
+            tableColumnPBirthdate.setCellValueFactory(new PropertyValueFactory<>("birthdate"));
+
+            
+            passengerTableView.setItems(passengerObservableList);
+
+            System.out.println("View got populated by ObservableList");
+            System.out.println("clientTableView should be populated");
+        } catch (Exception e) {
+            System.out.println("went wrong!");
+            System.out.println(e.getMessage());
+        }
         passengerOverviewPane.setVisible(false);
     }
+
 
     @FXML
     private void switchToMenu() {
         sceneManagerSupplier.get().changeScene("customerView");
     }
 
-    public CreateBookingController(Supplier<SceneManager> sceneManagerSupplier, FlightManager flightManager, AirportManager airportManager) {
+    public CreateBookingController(Supplier<SceneManager> sceneManagerSupplier, FlightManager flightManager, AirportManager airportManager, ClientManager clientManager) {
         this.sceneManagerSupplier = sceneManagerSupplier;
         this.flightManager = flightManager;
         this.airportManager = airportManager;
+        this.clientManager = clientManager;
     }
 
     @FXML
