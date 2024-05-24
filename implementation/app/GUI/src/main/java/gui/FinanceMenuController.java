@@ -8,6 +8,9 @@ import datarecords.DiscountTimedTimeframe;
 import datarecords.Employee;
 import datarecords.User;
 import javafx.fxml.FXML;
+import javafx.scene.control.Button;
+import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 
 import java.util.function.Supplier;
@@ -16,15 +19,51 @@ public class FinanceMenuController {
     private final Supplier<SceneManager> sceneManagerSupplier;
     BusinessLogic businessLogic;
     AuthenticationManager authenticationManager;
+
     @FXML
-    private TextField earlyBirdPercent;
+    private TextField bcPriceField;
+
+    @FXML
+    private TableView<?> discountTableView;
+
     @FXML
     private TextField earlyBirdMin;
+
     @FXML
-    private TextField lastMinutePercent;
+    private TextField earlyBirdPercent;
+
+    @FXML
+    private TextField ecPriceField;
+
     @FXML
     private TextField lastMinuteMin;
 
+    @FXML
+    private TextField lastMinutePercent;
+
+    @FXML
+    private Button saveGlobalDiscount;
+
+    @FXML
+    private Button savePPK;
+
+    @FXML
+    private Button secondaryButton;
+
+    @FXML
+    private TableColumn<?, ?> tableColumnFirstName;
+
+    @FXML
+    private TableColumn<?, ?> tableColumnID;
+
+    @FXML
+    private TableColumn<?, ?> tableColumnID1;
+
+    @FXML
+    private TableColumn<?, ?> tableColumnLastName;
+
+    @FXML
+    private TableColumn<?, ?> tableColumnRoles;
 
     public FinanceMenuController(Supplier<SceneManager> sceneManagerSupplier, BusinessLogic businessLogic) {
         this.sceneManagerSupplier = sceneManagerSupplier;
