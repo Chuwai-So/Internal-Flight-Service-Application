@@ -34,15 +34,17 @@ public class EmployeeManagerTest {
     ArgumentCaptor<Integer> idCaptor;
     @Captor
     ArgumentCaptor<Employee> employeeCaptor;
-
     @Mock
     EmployeeService employeeService;
+    @Mock
+    BusinessLogic businessLogic;
 
     @BeforeEach
     void setup() {
         MockitoAnnotations.openMocks(this);
+        when(businessLogic.getPersistence().getEmployeeService()).thenReturn(employeeService);
         when(employeeService.getAll()).thenReturn(employees);
-        manager = new EmployeeManager(employeeService);
+        manager = new EmployeeManager(businessLogic);
     }
 
     @Test

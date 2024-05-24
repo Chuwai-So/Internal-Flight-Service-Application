@@ -41,6 +41,7 @@ class ClientController implements Initializable {
         sceneManagerSupplier.get().changeScene("employeeManagerMenu", consumer);
     }
 
+
     @FXML
     private void toCreateBooking() {
         sceneManagerSupplier.get().changeScene("createBookingView");
@@ -56,6 +57,11 @@ class ClientController implements Initializable {
         sceneManagerSupplier.get().changeScene("Dashboard");
     }
 
+    @FXML
+    private void toFinanceMenu() {
+        sceneManagerSupplier.get().changeScene("financeMenu");
+    }
+
 //    @FXML
 //    private void storeClient() {
 //
@@ -65,9 +71,6 @@ class ClientController implements Initializable {
 //
 //        result.setText("Client added: " + clientAdded.toString());
 //    }
-
- 
-
 
 
     /**

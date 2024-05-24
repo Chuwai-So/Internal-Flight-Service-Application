@@ -1,7 +1,6 @@
 package gui;
 
 import businesslogic.*;
-import datarecords.Client;
 import datarecords.Employee;
 import datarecords.EmployeeRole;
 import javafx.stage.Stage;
@@ -19,13 +18,9 @@ import org.testfx.framework.junit5.Start;
 import persistence.Persistence;
 
 import java.io.IOException;
-import java.time.LocalDate;
-import java.time.Month;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.function.Supplier;
 
-import static org.assertj.core.api.Fail.fail;
 import static org.assertj.core.api.SoftAssertions.assertSoftly;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.*;
@@ -52,6 +47,8 @@ public class GUIAppTest {
     RouteManager routeManager;
     FlightManager flightManager;
     AirportManager airportManager;
+    AuthenticationManager authenticationManager;
+    DashboardManager dashboardManager;
 
     DashboardManager dashboardManager;
 
