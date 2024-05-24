@@ -124,13 +124,6 @@ public class DashboardManager {
     }
 
 
-//    public Integer getDaysCountInBetweenBoundaries(ZonedDateTime startBoundary, ZonedDateTime endBoundary) {
-//
-//        long daysBetween = ChronoUnit.DAYS.between(startBoundary.toLocalDate(), endBoundary.toLocalDate());
-//
-//        return Math.toIntExact(daysBetween) + 1;
-//    }
-
     public Integer getExtraCount(List<Booking> bookings, ExtraType extraToSearchFor) {
         Integer count = 0;
         for (Booking booking : bookings) {

@@ -9,14 +9,11 @@ import javafx.fxml.Initializable;
 import javafx.scene.chart.*;
 import javafx.scene.control.*;
 
-import javafx.fxml.FXML;
 import javafx.scene.chart.LineChart;
 import javafx.scene.control.DatePicker;
-import javafx.scene.shape.Line;
 
 import java.net.URL;
 import java.time.LocalDate;
-import java.time.ZoneId;
 import java.time.ZonedDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.*;
@@ -30,21 +27,12 @@ public class DashboardController implements Initializable {
     private final DashboardManager dashboardManager;
 
     @FXML
-    private Button backToMenuButton;
-
-    @FXML
     private Label BookingCountLabel;
 
     @FXML
     private Label SalesVolumeLabel;
 
     //Pie Chart Controlls
-
-    @FXML
-    private Button UpdatePieChart;
-
-    @FXML
-    private Button clearPieChartButton;
 
     @FXML
     private PieChart extraPieChart;
@@ -70,12 +58,6 @@ public class DashboardController implements Initializable {
 
     @FXML
     private DatePicker lineChartStart;
-
-    @FXML
-    private Button UpdateLineChart;
-
-    @FXML
-    private Button clearLineChartButton;
 
     @FXML
     private CheckBox salesValueDivider100;
