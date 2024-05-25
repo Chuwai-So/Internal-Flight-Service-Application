@@ -84,6 +84,7 @@ public class FinanceMenuController {
             Employee employee = businessLogic.getEmployeeManager().getSpecific(user.employee);
             DiscountTimed earlyBird = new DiscountTimed(Double.valueOf(earlyBirdPercent.getText()), Double.valueOf(earlyBirdMin.getText()), DiscountTimedTimeframe.BEFORE, employee);
             DiscountTimed lastMinute = new DiscountTimed(Double.valueOf(lastMinutePercent.getText()), Double.valueOf(lastMinuteMin.getText()), DiscountTimedTimeframe.AFTER, employee);
+            businessLogic
 
         } catch (EmployeeNotFoundException e) {
             System.out.println("Could not find the employee.");

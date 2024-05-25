@@ -16,6 +16,6 @@ public interface BusinessLogic {
     RouteManager getRouteManager();
 
     AirportManager getAirportManager();
-
     DashboardManager getDashboardManager();
+    FinanceManager getFinanceManager();
 }
