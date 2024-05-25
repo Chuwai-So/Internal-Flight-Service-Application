@@ -33,6 +33,11 @@
                     </font>
                 </Label>
                 <Button fx:id="backToMenuButton" layoutX="555.0" layoutY="38.0" onAction="#switchToMenu" text="Back to Menu" />
+            <Label layoutX="194.0" layoutY="9.0" prefHeight="17.0" prefWidth="149.0" text="Role:" textFill="#515151">
+               <font>
+                  <Font name="System Bold" size="12.0" />
+               </font>
+            </Label>
             </children>
         </Pane>
       <TabPane fx:id="bookingTabPane" layoutY="100.0" prefHeight="411.0" prefWidth="730.0" tabClosingPolicy="UNAVAILABLE">
@@ -97,9 +102,9 @@
                   </AnchorPane>
             </content>
           </Tab>
-          <Tab fx:id="registerPassengerTab" disable="true" text="Register Passenger">
+          <Tab fx:id="registerPassengerTab" text="Register Passenger">
             <content>
-              <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
+              <AnchorPane fx:id="e_and_c_passenger_pane" minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
                      <children>
                         <Pane fx:id="passengerOverviewPane" layoutX="49.0" layoutY="30.0" prefHeight="322.0" prefWidth="631.0">
                            <children>
@@ -139,7 +144,7 @@
                                     <HBox alignment="CENTER" prefHeight="26.0" prefWidth="600.0" spacing="20.0">
                                        <children>
                                           <TextField fx:id="passengerSearchTextField" prefHeight="26.0" prefWidth="488.0" />
-                                          <Button fx:id="passengerSearchBtn" onAction="#handlePassengerSearchBtn" mnemonicParsing="false" prefHeight="26.0" prefWidth="90.0" text="Search" />
+                                          <Button fx:id="passengerSearchBtn" mnemonicParsing="false" onAction="#handlePassengerSearchBtn" prefHeight="26.0" prefWidth="90.0" text="Search" />
                                        </children>
                                     </HBox>
                                     <HBox alignment="TOP_CENTER" prefHeight="304.0" prefWidth="638.0" spacing="10.0">
@@ -170,9 +175,9 @@
                                                             <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
                                                          </rowConstraints>
                                                          <children>
-                                                            <Button fx:id="editPassengerButton" mnemonicParsing="false" text="Edit" />
+                                                            <Button fx:id="editPassengerButton" disable="true" mnemonicParsing="false" onAction="#handleEditPassengerBtn" text="Edit" />
                                                             <Button fx:id="deletePassengerButton" mnemonicParsing="false" text="Delete" GridPane.columnIndex="1" />
-                                                            <Button fx:id="createPassengerButton" prefHeight="26.0" prefWidth="146.0" text="Create New Passenger" GridPane.columnIndex="2" />
+                                                            <Button fx:id="createPassengerButton" prefHeight="26.0" prefWidth="146.0" onAction="#handleCreatePassengerBtn" text="Create New Passenger" GridPane.columnIndex="2" />
                                                          </children>
                                                       </GridPane>
                                                    </children>
@@ -197,6 +202,43 @@
                                        </effect>
                                     </ImageView>
                                  </graphic>
+                                 <font>
+                                    <Font name="System Bold" size="12.0" />
+                                 </font>
+                              </Button>
+                           </children>
+                        </Pane>
+                        <Pane fx:id="eAndcPassengerPane" layoutX="49.0" layoutY="30.0" prefHeight="300.0" prefWidth="310.0" visible="false">
+                           <children>
+                              <TextField fx:id="passengerFirstName" layoutY="30.0" prefHeight="40.0" prefWidth="298.0" promptText="New First Name" />
+                              <TextField fx:id="passengerLastName" layoutY="100.0" prefHeight="40.0" prefWidth="298.0" promptText="New Last Name" />
+                              <Label layoutY="80.0" prefHeight="17.0" prefWidth="149.0" text="Last Name:" textFill="#515151">
+                                 <font>
+                                    <Font name="System Bold" size="12.0" />
+                                 </font>
+                              </Label>
+                              <Button fx:id="savePassengeBtn" layoutY="240.0" mnemonicParsing="false" prefHeight="30.0" prefWidth="110.0" text="Save Account">
+                                 <font>
+                                    <Font name="System Bold" size="12.0" />
+                                 </font>
+                              </Button>
+                              <Label layoutY="10.0" prefHeight="17.0" prefWidth="149.0" text="First Name:" textFill="#515151">
+                                 <font>
+                                    <Font name="System Bold" size="12.0" />
+                                 </font>
+                              </Label>
+                              <Button fx:id="resetPassengerBtn" layoutX="125.0" layoutY="240.0" mnemonicParsing="false" prefHeight="30.0" prefWidth="110.0" text="Reset">
+                                 <font>
+                                    <Font name="System Bold" size="12.0" />
+                                 </font>
+                              </Button>
+                              <Label layoutY="157.0" prefHeight="26.0" prefWidth="160.0" text="Birthdate:" textFill="#515151">
+                                 <font>
+                                    <Font name="System Bold" size="12.0" />
+                                 </font>
+                              </Label>
+                              <DatePicker fx:id="passengerBirthDate" layoutX="55.0" layoutY="157.0" prefHeight="26.0" prefWidth="159.0" promptText="Select Birthdate" />
+                              <Button fx:id="backListBtn" layoutX="252.0" layoutY="240.0" mnemonicParsing="false" onAction="#handleBackListBtn" prefHeight="30.0" prefWidth="107.0" text="Back To List">
                                  <font>
                                     <Font name="System Bold" size="12.0" />
                                  </font>

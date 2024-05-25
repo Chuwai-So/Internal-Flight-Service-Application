@@ -22,6 +22,7 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
+import java.util.function.Consumer;
 import java.util.function.Supplier;
 
 
@@ -60,8 +61,6 @@ public class CreateBookingController {
     @FXML
     private TableColumn<Client, LocalDate> tableColumnPBirthdate ;
 
-    @FXML
-    private Button passengerSearchBtn;
 
     @FXML private TextField passengerSearchTextField;
 
@@ -75,6 +74,19 @@ public class CreateBookingController {
     private TextField inputDestinationTextField;
     @FXML
     private DatePicker dateDatePicker;
+
+    //For Edit and Create Passenger:
+    @FXML
+    private TextField passengerFirstName;
+    @FXML
+    private TextField passengerLastName;
+    @FXML
+    private DatePicker passengerBirthDate;
+    //
+
+
+
+
 
     @FXML
     private Button selectTripButton;
@@ -97,14 +109,23 @@ public class CreateBookingController {
 
     @FXML
     private Pane passengerOverviewPane;
+
+    //For elements in addMorePassengerPane:
     @FXML
     private Pane addMorePassengerPane;
+    @FXML
+    private Button editPassengerButton;
+
+    @FXML
+    private Pane eAndcPassengerPane;
 
     final List<String> selectedAirports = new ArrayList<>();
     @FXML
     private MenuButton choices;
 
     private FlightPlan selectedFLightPlan;
+
+    private Client selectedPassenger;
 
 
 
@@ -119,9 +140,9 @@ public class CreateBookingController {
         inputMaxStops.getItems().addAll(List.of(0, 1, 2, 3, 4, 5));
         System.out.println(tripObservableList.toString());
        List<String> autoCompleteAirports = airportManager.getAllAirportNames();
-           TextFields.bindAutoCompletion(inputDepartureTextField, autoCompleteAirports);
-            TextFields.bindAutoCompletion(inputDestinationTextField, autoCompleteAirports);
-            setupTripSelectionOnClick();
+       TextFields.bindAutoCompletion(inputDepartureTextField, autoCompleteAirports);
+       TextFields.bindAutoCompletion(inputDestinationTextField, autoCompleteAirports);
+       setupTripSelectionOnClick();
     }
 
     @FXML
@@ -197,16 +218,43 @@ public class CreateBookingController {
         } else {
             passengerDefault();
         }
-
-
     }
+
+    @FXML
+    private void handleCreatePassengerBtn() {
+        toEandCPassenger();
+    }
+
+    @FXML
+    private void handleEditPassengerBtn() {
+        toEandCPassenger();
+        passengerFirstName.setText(selectedPassenger.firstname);
+        passengerLastName.setText(selectedPassenger.lastname);
+        LocalDate birthDate = selectedPassenger.birthdate;
+        passengerBirthDate.setValue(birthDate);
+   }
+
+    @FXML
+   private void toEandCPassenger() {
+   addMorePassengerPane.setVisible(false);
+   eAndcPassengerPane.setVisible(true);
+   }
+
+   @FXML
+   private void handleBackListBtn() {
+        eAndcPassengerPane.setVisible(false);
+        addMorePassengerPane.setVisible(true);
+        passengerDefault();
+   }
 
     @FXML
     private void passengerDefault() {
         try {
+            editPassengerButton.setDisable(true);
             passengerObservableList.clear();
             passengerObservableList.addAll(clientManager.getAllClient());
             setPassengerTableView();
+
         } catch (Exception e) {
             System.out.println("went wrong!");
             System.out.println(e.getMessage());
@@ -220,8 +268,8 @@ public class CreateBookingController {
         tableColumnFirstName.setCellValueFactory(new PropertyValueFactory<>("firstname"));
         tableColumnLastName.setCellValueFactory(new PropertyValueFactory<>("lastname"));
         tableColumnPBirthdate.setCellValueFactory(new PropertyValueFactory<>("birthdate"));
-
         passengerTableView.setItems(passengerObservableList);
+        setupPassengerSelectionOnClick();
     }
 
     @FXML
@@ -264,6 +312,17 @@ public class CreateBookingController {
                 //employeeManager.setSelectedEmployee(selectedEmployee);
                 System.out.println("Trip selected: " + selectedFLightPlan.getId());
             }
+        });
+
+
+    } private void setupPassengerSelectionOnClick() {
+
+        passengerTableView.setOnMouseClicked(e -> {
+            TablePosition position = passengerTableView.getSelectionModel().getSelectedCells().get(0);
+            int row = position.getRow();
+            selectedPassenger = passengerTableView.getItems().get(row);
+            System.out.println("Passenger selected: " + selectedPassenger.getId());
+            editPassengerButton.setDisable(false);
         });
     }
 
