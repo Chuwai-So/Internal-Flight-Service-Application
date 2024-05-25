@@ -49,10 +49,7 @@ public class GUIAppTest {
     AirportManager airportManager;
     AuthenticationManager authenticationManager;
     DashboardManager dashboardManager;
-
-    DashboardManager dashboardManager;
-
-    AuthenticationManager authenticationManager;
+    FinanceManager financeManager;
 
 
     @Start
@@ -64,9 +61,10 @@ public class GUIAppTest {
         airportManager = mock(AirportManager.class);
         dashboardManager = mock(DashboardManager.class);
         authenticationManager = mock(AuthenticationManager.class);
+        financeManager = mock(FinanceManager.class);
 
 
-        BusinessLogic businessLogic1 = BusinessLogicFactory.getFakeImplementation(persistence, authenticationManager, clientManager, employeeManager, routeManager, flightManager, airportManager, dashboardManager );
+        BusinessLogic businessLogic1 = BusinessLogicFactory.getFakeImplementation(persistence, authenticationManager, clientManager, employeeManager, routeManager, flightManager, airportManager, dashboardManager, financeManager);
         new GUIApp(businessLogic1).init(false).start(stage);
 
     }
@@ -78,8 +76,6 @@ public class GUIAppTest {
             "Elon,Musk is Manager,#inputCheckBoxRoleManager,password321",
             "Elon,Musk is Admin,#inputCheckBoxRoleAdmin,password007",
             "Elon,Musk is Agent,#inputCheckBoxRoleAgent,password187"
-
-
     })
     @Order(1)
     void testAddEmployee(String fName, String lName, String role, String password) {
@@ -659,36 +655,41 @@ public class GUIAppTest {
         });
     }
 
-//    @Test // doesnt work
-//    @Order(8)
-//    void testDeleteEmployee(FxRobot robot) {
-//
-//
-//
-//        robot
-//                .clickOn("#loginInputUsername")
-//                .write("Elon")
-//                .clickOn("#loginInputPassword")
-//                .write("Musk")
-//                .clickOn("#loginSubmitButton");
-//
-//        switch ("gui.ClientController") {
-//            case "gui.ClientController" -> {
-//            }
-//        }
-//        robot
-//                .clickOn("#toEmployeeManagerButton");
-//
-//        switch ("gui.EmployeeManagerMenuController") {
-//            case "gui.EmployeeManagerMenuController" -> {
-//            }
-//        }
-//        robot
-//                .clickOn(600,470)
-//                .clickOn("#deleteAccountButton");
-//
-//        fail("doesnt work yet");
-//    }
+    @Test // test cant test diagrams because of missing database connection
+    @Order(8)
+    void testDashboardAccess(FxRobot robot) {
+
+        robot
+                .clickOn("#loginInputUsername")
+                .write("Elon")
+                .clickOn("#loginInputPassword")
+                .write("Musk")
+                .clickOn("#loginSubmitButton");
+
+        switch ("gui.ClientController") {
+            case "gui.ClientController" -> {
+            }
+        }
+        robot.clickOn("#toManagementDashboardButton");
+
+        switch ("gui.DashboardController") {
+            case "gui.DashboardController" -> {
+            }
+        }
+
+        robot.clickOn("#SalesVolumeTab")
+                .clickOn("#lineChartStart")
+                .write("01.05.2024")
+                .clickOn("#lineChartEnd")
+                .write("31.05.2024")
+                .clickOn("#UpgradeKPITab")
+                .clickOn("#pieChartStart")
+                .write("01.05.2024")
+                .clickOn("#pieChartEnd")
+                .write("01.05.2024");
+
+    }
+
 
 }
 

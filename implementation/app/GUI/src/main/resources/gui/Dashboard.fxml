@@ -40,7 +40,7 @@
                   <Label fx:id="BookingCountLabel" layoutX="262.0" layoutY="185.0" text="Label" />
                </children></AnchorPane>
          </content></Tab>
-    <Tab text="Sales Volume">
+    <Tab text="Sales Volume" fx:id="SalesVolumeTab">
          <content>
             <AnchorPane prefHeight="336.0" prefWidth="588.0">
                <children>
@@ -62,7 +62,7 @@
                </children>
             </AnchorPane>
          </content></Tab>
-      <Tab text="Upgrade KPI">
+      <Tab text="Upgrade KPI" fx:id="UpgradeKPITab">
          <content>
             <AnchorPane prefHeight="200.0" prefWidth="200.0">
                <children>

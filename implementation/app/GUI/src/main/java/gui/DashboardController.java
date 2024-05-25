@@ -25,6 +25,8 @@ public class DashboardController implements Initializable {
     private final Supplier<SceneManager> sceneManagerSupplier;
 
     private final DashboardManager dashboardManager;
+    public Tab UpgradeKPITab;
+    public Tab SalesVolumeTab;
 
     @FXML
     private Label BookingCountLabel;

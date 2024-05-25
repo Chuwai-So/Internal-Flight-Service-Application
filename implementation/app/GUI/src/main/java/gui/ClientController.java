@@ -17,12 +17,6 @@ class ClientController implements Initializable {
     private final Supplier<SceneManager> sceneManagerSupplier;
     private final ClientManager clientManager;
     @FXML
-    private TextField firstName;
-    @FXML
-    private TextField lastName;
-    @FXML
-    private TextField dob;
-    @FXML
     private Button toManagementDashboardButton;
     @FXML
     private Button toSecondaryButton;
