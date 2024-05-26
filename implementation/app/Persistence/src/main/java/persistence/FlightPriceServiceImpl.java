@@ -1,9 +1,6 @@
 package persistence;
 
-import datarecords.*;
-
 import java.sql.*;
-import java.time.ZonedDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -51,11 +48,11 @@ public class FlightPriceServiceImpl implements FlightPriceService {
             while (priceResultSet.next()) {
                 Double ppk = priceResultSet.getDouble(1);
                 Double percentage = priceResultSet.getDouble(2);
-                //ZonedDateTime created = ZonedDateTime.parse(priceResultSet.getString(3).replace(" ", "T"));
-                //Employee employee = persistence.getEmployeeService().getById(priceResultSet.getInt(4));
+                // ZonedDateTime created = ZonedDateTime.parse(priceResultSet.getString(3).replace(" ", "T"));
+                // Employee employee = persistence.getEmployeeService().getById(priceResultSet.getInt(4));
 
-                priceAndPercentage.add( ppk);
-                priceAndPercentage.add( percentage);
+                priceAndPercentage.add(ppk);
+                priceAndPercentage.add(percentage);
 
             }
         } catch (SQLException e) {
