@@ -8,10 +8,7 @@ import datarecords.DiscountTimedTimeframe;
 import datarecords.Employee;
 import datarecords.User;
 import javafx.fxml.FXML;
-import javafx.scene.control.Button;
-import javafx.scene.control.TableColumn;
-import javafx.scene.control.TableView;
-import javafx.scene.control.TextField;
+import javafx.scene.control.*;
 
 import java.util.function.Supplier;
 
@@ -21,7 +18,7 @@ public class FinanceMenuController {
     AuthenticationManager authenticationManager;
 
     @FXML
-    private TextField bcPriceField;
+    private TextField bcPercentField;
 
     @FXML
     private TableView<?> discountTableView;
@@ -40,6 +37,9 @@ public class FinanceMenuController {
 
     @FXML
     private TextField lastMinutePercent;
+
+    @FXML
+    private Label errorLabel;
 
     @FXML
     private Button saveGlobalDiscount;
@@ -90,6 +90,41 @@ public class FinanceMenuController {
             System.out.println("Could not find the employee.");
         } catch (Exception e) {
             System.out.println("Please insert valid data!");
+        }
+    }
+
+    @FXML
+    public void initialize() {
+       errorLabel.setVisible(false);
+    }
+    @FXML
+    private void handlePriceSettingsSave (){
+
+        if (isValidDouble(ecPriceField.getText()) && isValidDouble(bcPercentField.getText())) {
+            errorLabel.setText("Price has been set!");
+            errorLabel.setStyle("-fx-text-fill: green;");
+            errorLabel.setVisible(true);
+
+            System.out.println(ecPriceField.getText());
+            System.out.println(bcPercentField.getText());
+
+        } else {
+            errorLabel.setText("Invalid value! Format: Double");
+            errorLabel.setStyle("-fx-text-fill: red;");
+            errorLabel.setVisible(true);
+
+        }
+    };
+
+
+
+    private boolean isValidDouble(String text) {
+
+        try {
+            Double.parseDouble(text);
+            return true;
+        } catch (NumberFormatException e) {
+            return false;
         }
     }
 }

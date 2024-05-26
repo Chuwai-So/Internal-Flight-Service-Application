@@ -1,1 +1,1 @@
-SELECT * from ais.tickets;
+SELECT * from ais.flight_prices

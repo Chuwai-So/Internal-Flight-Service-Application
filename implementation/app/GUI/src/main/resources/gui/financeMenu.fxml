@@ -71,11 +71,12 @@
                      <content>
                         <Pane prefHeight="200.0" prefWidth="200.0">
                            <children>
-                              <Button fx:id="savePPK" layoutX="12.0" layoutY="175.0" mnemonicParsing="false" text="Save" />
+                              <Button fx:id="savePPK" layoutX="12.0" layoutY="175.0" mnemonicParsing="false" text="Save" onAction="#handlePriceSettingsSave" />
                               <Label layoutX="12.0" layoutY="55.0" text="Economy:" />
                               <Label layoutX="12.0" layoutY="120.0" text="Business:" />
-                              <TextField fx:id="ecPriceField" layoutX="106.0" layoutY="51.0" promptText="Enter price" />
-                              <TextField fx:id="bcPriceField" layoutX="106.0" layoutY="113.0" promptText="Enter price" />
+                              <TextField fx:id="ecPriceField" layoutX="106.0" layoutY="51.0" promptText="enter price per kilometer" />
+                              <TextField fx:id="bcPercentField" layoutX="106.0" layoutY="113.0" promptText="enter XX.xx %" />
+                              <Label fx:id="errorLabel" layoutX="106.0" layoutY="180.0" text="Error"/>
                            </children>
                         </Pane>
                      </content>
