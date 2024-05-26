@@ -3,6 +3,7 @@ package gui;
 import businesslogic.AuthenticationManager;
 import businesslogic.BusinessLogic;
 import businesslogic.EmployeeNotFoundException;
+import businesslogic.FinanceManager;
 import datarecords.DiscountTimed;
 import datarecords.DiscountTimedTimeframe;
 import datarecords.Employee;
@@ -10,12 +11,15 @@ import datarecords.User;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 
+import java.util.List;
 import java.util.function.Supplier;
 
 public class FinanceMenuController {
     private final Supplier<SceneManager> sceneManagerSupplier;
     BusinessLogic businessLogic;
     AuthenticationManager authenticationManager;
+
+    FinanceManager financeManager;
 
     @FXML
     private TextField bcPercentField;
@@ -69,6 +73,7 @@ public class FinanceMenuController {
         this.sceneManagerSupplier = sceneManagerSupplier;
         this.businessLogic = businessLogic;
         this.authenticationManager = new AuthenticationManager(businessLogic);
+        this.financeManager = new FinanceManager(businessLogic);
     }
 
     @FXML
@@ -96,6 +101,15 @@ public class FinanceMenuController {
     @FXML
     public void initialize() {
        errorLabel.setVisible(false);
+       List<Double> ppk =  financeManager.getLatestPPK();
+       if (ppk.isEmpty()){
+           ecPriceField.clear();
+           bcPercentField.clear();
+       } else {
+           ecPriceField.setText(String.valueOf(ppk.get(0)));
+           bcPercentField.setText(String.valueOf(ppk.get(1)));
+       }
+
     }
     @FXML
     private void handlePriceSettingsSave (){
@@ -104,6 +118,10 @@ public class FinanceMenuController {
             errorLabel.setText("Price has been set!");
             errorLabel.setStyle("-fx-text-fill: green;");
             errorLabel.setVisible(true);
+            financeManager.insertPPK(
+                    Double.valueOf(ecPriceField.getText()),
+                    Double.valueOf(bcPercentField.getText()),
+                    1);
 
             System.out.println(ecPriceField.getText());
             System.out.println(bcPercentField.getText());

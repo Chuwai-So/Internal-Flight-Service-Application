@@ -212,7 +212,7 @@ create table if not exists ais.flight_prices
             primary key,
     price_per_km_e double precision         not null,
     b_class_percentage double precision         not null,
-    date        timestamp with time zone default now() not null,
+    created        timestamp with time zone default now() not null,
     employee     integer
         constraint flight_prices_employees_id_fk
             references ais.employees
@@ -395,17 +395,18 @@ LANGUAGE plpgsql;
 */
 /* price change of past date constraint */
 
-CREATE OR REPLACE FUNCTION check_date_constraint()
+CREATE OR REPLACE FUNCTION check_created_constraint()
     RETURNS TRIGGER AS $$
 BEGIN
-    IF NEW.date < NOW() THEN
+    IF NEW.created < NOW() THEN
         RAISE EXCEPTION 'Cannot insert or update records with a date older than the current date';
     END IF;
     RETURN NEW;
 END;
 $$ LANGUAGE plpgsql;
 
-CREATE TRIGGER check_date_before_insert_update
+
+CREATE TRIGGER check_created_before_insert_update
     BEFORE INSERT OR UPDATE ON ais.flight_prices
     FOR EACH ROW
-EXECUTE FUNCTION check_date_constraint();
+EXECUTE FUNCTION check_created_constraint();

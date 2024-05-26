@@ -1,6 +1,9 @@
 package businesslogic;
 
 import datarecords.DiscountTimed;
+import datarecords.Employee;
+
+import java.util.List;
 
 public class FinanceManager {
 
@@ -23,4 +26,12 @@ public class FinanceManager {
     // public List<DiscountGlobal> getAllGlobalDiscounts(){}
     
     // public void insertGlobalDiscount(DiscountGlobal discountGlobal){}
+
+    public List<Double> getLatestPPK(){
+        return businessLogic.getPersistence().getFlightPriceService().getLatestPPK();
+    }
+
+    public void insertPPK (Double price, Double percentage, Integer employee){
+        businessLogic.getPersistence().getFlightPriceService().insertPPK(price,percentage,employee);
+    }
 }
