@@ -188,15 +188,12 @@ public class CreateBookingController {
 
     @FXML
     private void saveBooking() {
-        double price = 300;
-        Employee employee = authenticationManager.employee();
         ArrayList<Ticket> tickets = null;
         ArrayList<Flight> flights = selectedFLightPlan.getFlightsAsList();
-        double discount = 0;
         ArrayList<Client> passengers = null;
         Client customer = clientManager.getById(3);
 
-        Booking newBooking = bookingManager.saveBooking(tickets, flights, discount, passengers, customer);
+        Booking newBooking = bookingManager.saveBooking(tickets, flights, passengers, customer);
         saveTickets(newBooking);
 
         System.out.println("You saved the booking and tickets!");
