@@ -87,7 +87,6 @@ public class CreateBookingController {
                 if (dateDatePicker.getValue() != null) {
                     if (!dateDatePicker.getValue().isBefore(LocalDate.now())) {
                         try {
-                            selectTripButton.setDisable(false);
                             tripObservableList.clear();
                             tripObservableList.addAll(flightManager.getBestFlightPlans(
                                     new Airport(inputDepartureTextField.getText()),
@@ -175,15 +174,13 @@ public class CreateBookingController {
     }
 
     private void setupTripSelectionOnClick() {
-        //employeeManager.setSelectedEmployee(null);
-        //selectedEmployee = null;
         tripTableView.setOnMouseClicked(event -> {
             if (event.getClickCount() == 1) {
                 TablePosition position = tripTableView.getSelectionModel().getSelectedCells().get(0);
                 int row = position.getRow();
                 selectedFLightPlan = tripTableView.getItems().get(row);
-                //employeeManager.setSelectedEmployee(selectedEmployee);
                 System.out.println("Trip selected: " + selectedFLightPlan.getId());
+                selectTripButton.setDisable(false);
             }
         });
     }
