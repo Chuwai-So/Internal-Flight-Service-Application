@@ -7,7 +7,6 @@ module gui_module {
 
     requires businesslogic_module;
     requires datarecords_module;
-    requires persistence_module;
 
     opens gui to javafx.fxml;
 

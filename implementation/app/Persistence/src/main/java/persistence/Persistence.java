@@ -46,4 +46,6 @@ public interface Persistence {
     }
 
     default BookingService getBookingService() {return null; }
+
+    default FlightPriceService getFlightPriceService() {return null;}
 }

@@ -65,7 +65,14 @@
                      </image>
                   </ImageView>
                </graphic></Button>
-            <Button fx:id="financeMenuButton" mnemonicParsing="false" onAction="#toFinanceMenu" prefHeight="100.0" prefWidth="150.0" text="Finance Menu" GridPane.halignment="CENTER" GridPane.rowIndex="1" GridPane.valignment="CENTER" />
+            <Button fx:id="financeMenuButton" contentDisplay="TOP" mnemonicParsing="false" onAction="#toFinanceMenu" prefHeight="100.0" prefWidth="150.0" text="Finance Menu" GridPane.halignment="CENTER" GridPane.rowIndex="1" GridPane.valignment="CENTER">
+               <graphic>
+                  <ImageView cache="true" fitHeight="33.0" fitWidth="33.0" pickOnBounds="true" preserveRatio="true">
+                     <image>
+                        <Image url="@../assets/icons/badge-euro.png" />
+                     </image>
+                  </ImageView>
+               </graphic></Button>
             <Button disable="true" mnemonicParsing="false" prefHeight="100.0" prefWidth="150.0" text="Customer Data" GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="1" />
             <Button fx:id="backToLogInButton" contentDisplay="TOP" mnemonicParsing="false" onAction="#switchToLogin" prefHeight="100.0" prefWidth="150.0" text="Log Out" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.rowIndex="1" GridPane.valignment="CENTER">
                <graphic>
