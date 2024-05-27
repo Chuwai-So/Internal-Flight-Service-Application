@@ -67,7 +67,7 @@ public class ClientServiceImpl implements ClientService {
 
         Connection connection = persistence.getDatabaseProvider().getConnection();
 
-        String clientQuery = "SELECT firstname, lastname, birthdate FROM ais.client WHERE id = ? LIMIT 1";
+        String clientQuery = "SELECT firstname, lastname, birthdate FROM ais.clients WHERE id = ? LIMIT 1";
         String firstname;
         String lastname;
         LocalDate birthdate;
@@ -98,12 +98,26 @@ public class ClientServiceImpl implements ClientService {
         if (client == null) {
             throw new IllegalArgumentException("Arguments missing");
         }
-
         if (client.id != null) {
             throw new IllegalArgumentException("ID provided");
         }
 
-        return null;
+        Connection connection = persistence.getDatabaseProvider().getConnection();
+        String passengerInsert = "INSERT INTO ais.clients (firstname, lastname, birthdate) VALUES (?, ?, ?)";
+        try {
+            PreparedStatement clientStatement = connection.prepareStatement(passengerInsert);
+            clientStatement.setString(1, client.firstname);
+            clientStatement.setString(2, client.lastname);
+            java.sql.Date sqlDate = java.sql.Date.valueOf(client.getBirthdate());
+            clientStatement.setDate(3, sqlDate);
+
+            clientStatement.executeUpdate();
+
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+
+        return client;
     }
 
     @Override
@@ -115,11 +129,37 @@ public class ClientServiceImpl implements ClientService {
         if (client.id == null) {
             throw new IllegalArgumentException("No ID provided");
         }
+        Connection connection = persistence.getDatabaseProvider().getConnection();
+        String passengerInsert = "UPDATE ais.clients SET firstname = ?, lastname = ?, birthdate = ? WHERE id = ?";
+        try {
+            PreparedStatement clientStatement = connection.prepareStatement(passengerInsert);
+            clientStatement.setString(1, client.firstname);
+            clientStatement.setString(2, client.lastname);
+            java.sql.Date sqlDate = java.sql.Date.valueOf(client.getBirthdate());
+            clientStatement.setDate(3, sqlDate);
+            clientStatement.setInt(4, client.id);
+
+            clientStatement.executeUpdate();
+
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+
+
+
 
     }
 
     @Override
-    public void deleteById(int id) {
-
+    public void deleteById(Client client) {
+        Connection connection = persistence.getDatabaseProvider().getConnection();
+        String passengerInsert = "DELETE FROM ais.clients where id = ?";
+        try {
+            PreparedStatement clientStatement = connection.prepareStatement(passengerInsert);
+            clientStatement.setInt(1, client.id);
+            clientStatement.executeUpdate();
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
     }
 }

@@ -176,8 +176,8 @@
                                                          </rowConstraints>
                                                          <children>
                                                             <Button fx:id="editPassengerButton" disable="true" mnemonicParsing="false" onAction="#handleEditPassengerBtn" text="Edit" />
-                                                            <Button fx:id="deletePassengerButton" mnemonicParsing="false" text="Delete" GridPane.columnIndex="1" />
-                                                            <Button fx:id="createPassengerButton" prefHeight="26.0" prefWidth="146.0" onAction="#handleCreatePassengerBtn" text="Create New Passenger" GridPane.columnIndex="2" />
+                                                            <Button fx:id="deletePassengerButton" onAction="#handleDeletePassengerBtn" mnemonicParsing="false" text="Delete" GridPane.columnIndex="1" />
+                                                            <Button fx:id="createPassengerButton" onAction="#handleCreatePassengerBtn" prefHeight="26.0" prefWidth="146.0" text="Create New Passenger" GridPane.columnIndex="2" />
                                                          </children>
                                                       </GridPane>
                                                    </children>
@@ -217,7 +217,7 @@
                                     <Font name="System Bold" size="12.0" />
                                  </font>
                               </Label>
-                              <Button fx:id="savePassengeBtn" layoutY="240.0" mnemonicParsing="false" prefHeight="30.0" prefWidth="110.0" text="Save Account">
+                              <Button fx:id="saveNewPassengerBtn" onAction = "#handleSaveNewPassengerBtn" layoutY="240.0" mnemonicParsing="false" prefHeight="30.0" prefWidth="110.0" text="Save Account">
                                  <font>
                                     <Font name="System Bold" size="12.0" />
                                  </font>
@@ -239,6 +239,11 @@
                               </Label>
                               <DatePicker fx:id="passengerBirthDate" layoutX="55.0" layoutY="157.0" prefHeight="26.0" prefWidth="159.0" promptText="Select Birthdate" />
                               <Button fx:id="backListBtn" layoutX="252.0" layoutY="240.0" mnemonicParsing="false" onAction="#handleBackListBtn" prefHeight="30.0" prefWidth="107.0" text="Back To List">
+                                 <font>
+                                    <Font name="System Bold" size="12.0" />
+                                 </font>
+                              </Button>
+                              <Button fx:id="saveEditPassengerBtn" layoutY="240.0" mnemonicParsing="false" onAction="#handleSaveEditPassengerBtn" prefHeight="30.0" prefWidth="114.0" text="Save Changes" visible="false">
                                  <font>
                                     <Font name="System Bold" size="12.0" />
                                  </font>

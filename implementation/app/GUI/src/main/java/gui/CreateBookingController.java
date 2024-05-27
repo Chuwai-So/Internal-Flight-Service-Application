@@ -82,6 +82,10 @@ public class CreateBookingController {
     private TextField passengerLastName;
     @FXML
     private DatePicker passengerBirthDate;
+    @FXML
+    private Button saveNewPassengerBtn;
+    @FXML
+    private Button saveEditPassengerBtn;
     //
 
 
@@ -223,16 +227,54 @@ public class CreateBookingController {
     @FXML
     private void handleCreatePassengerBtn() {
         toEandCPassenger();
+        passengerFirstName.clear();
+        passengerLastName.clear();
+        passengerBirthDate.setValue(null);
+        saveEditPassengerBtn.setVisible(false);
+        saveNewPassengerBtn.setVisible(true);
+    }
+
+    @FXML
+    private void handleDeletePassengerBtn() {
+        System.out.println("Delete clicked");
+        clientManager.deleteById(selectedPassenger);
+        passengerDefault();
+    }
+
+    @FXML
+    private void handleSaveNewPassengerBtn() {
+        String firstname = passengerFirstName.getText();
+        String lastname = passengerLastName.getText();
+        LocalDate birthdate = passengerBirthDate.getValue();
+        Client newClient = new Client(firstname, lastname, birthdate);
+        System.out.println(newClient);
+        clientManager.insert(newClient);
+        System.out.println("New Client Added");
     }
 
     @FXML
     private void handleEditPassengerBtn() {
         toEandCPassenger();
+        saveNewPassengerBtn.setVisible(false);
+        saveEditPassengerBtn.setVisible(true);
         passengerFirstName.setText(selectedPassenger.firstname);
         passengerLastName.setText(selectedPassenger.lastname);
         LocalDate birthDate = selectedPassenger.birthdate;
         passengerBirthDate.setValue(birthDate);
    }
+
+   @FXML
+   private void handleSaveEditPassengerBtn() {
+        int id = selectedPassenger.id;
+       String firstname = passengerFirstName.getText();
+       String lastname = passengerLastName.getText();
+       LocalDate birthdate = passengerBirthDate.getValue();
+       Client newClient = new Client(id, firstname, lastname, birthdate);
+       clientManager.updateById(newClient);
+       System.out.println("edit saved!");
+   }
+
+
 
     @FXML
    private void toEandCPassenger() {
@@ -252,6 +294,7 @@ public class CreateBookingController {
         try {
             editPassengerButton.setDisable(true);
             passengerObservableList.clear();
+            clientManager.refresh();
             passengerObservableList.addAll(clientManager.getAllClient());
             setPassengerTableView();
 

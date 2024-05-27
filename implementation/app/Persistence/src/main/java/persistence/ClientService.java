@@ -17,5 +17,5 @@ public interface ClientService {
 
     void updateById(Client client);
 
-    void deleteById(int id);
+    void deleteById(Client client);
 }
