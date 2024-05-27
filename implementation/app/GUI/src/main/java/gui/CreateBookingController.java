@@ -60,7 +60,6 @@ public class CreateBookingController {
     private FlightPlan selectedFLightPlan;
     private ArrayList<Client> passengers = new ArrayList<>();
 
-
     @FXML
     public void initialize() {
 
@@ -152,7 +151,7 @@ public class CreateBookingController {
 
     @FXML
     private void switchToMenu() {
-        sceneManagerSupplier.get().changeScene("customerView");
+        sceneManagerSupplier.get().changeScene("home");
     }
 
     public CreateBookingController(Supplier<SceneManager> sceneManagerSupplier, FlightManager flightManager, AirportManager airportManager, BookingManager bookingManager, TicketManager ticketManager, EmployeeManager employeeManager, ClientManager clientManager) {

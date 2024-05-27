@@ -43,7 +43,7 @@ public class AirlineServiceImpl implements AirlineService {
                 airlines.add(new Airline(iata, name, icao, callsign, country));
             }
         } catch (SQLException e) {
-            throw PersistenceDatabaseQueryException.queryError(airlineQuery);
+            throw PersistenceDatabaseQueryException.queryError(airlineQuery, e.getMessage());
         }
 
         this.airlines = airlines;

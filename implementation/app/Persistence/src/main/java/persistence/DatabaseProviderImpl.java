@@ -46,6 +46,8 @@ public class DatabaseProviderImpl implements DatabaseProvider {
         } catch (SQLException exception) {
             throw PersistenceDatabaseConnectionException.connectionError();
         }
+
+        System.out.println("Logged in unauthenticated");
     }
 
     public void establishConnectionAuthenticated(User user) throws PersistenceDatabaseException {
@@ -60,6 +62,8 @@ public class DatabaseProviderImpl implements DatabaseProvider {
         } catch (SQLException exception) {
             throw PersistenceDatabaseConnectionException.connectionError();
         }
+
+        System.out.println("Logged in authenticated");
     }
 
     private Properties properties() throws PersistenceDatabaseException {

@@ -1,134 +1,80 @@
 package businesslogic;
 
 import datarecords.Employee;
+import persistence.PersistenceDatabaseException;
 
-import java.util.ArrayList;
-import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
+import java.util.Objects;
+import java.util.stream.Collectors;
 
-public class EmployeeManager implements Comparator<Employee> {
+public class EmployeeManager {
     private final BusinessLogic businessLogic;
-
-    private final ArrayList<Employee> employeeList = new ArrayList<>();
-    Employee selectedEmployee;
+    private List<Employee> employees;
+    public Employee selected;
 
     public EmployeeManager(BusinessLogic businessLogic) {
         this.businessLogic = businessLogic;
-        this.refresh();
+        refresh();
     }
 
-    // need to fix later
     public void refresh() {
-        List<Employee> allEmployees = businessLogic.getPersistence().getEmployeeService().getAll();
-        if (allEmployees != null) {
-            employeeList.clear();
-            employeeList.addAll(allEmployees);
-        } else {
-            System.out.println("epstein didnt kill himself");
-
-        }
+        employees = businessLogic.getPersistence().getEmployeeService().getAll();
+        employees.sort(Comparator.comparing(Employee::getId));
     }
 
-    public ArrayList<Employee> getAll() {
-        return employeeList;
+    public List<Employee> employees() {
+        return employees;
     }
 
-
-    //public ArrayList<Employee> getAllWorkingEmployees(){}
-
-    public Employee getSpecific(int id) throws EmployeeNotFoundException {
-        for (Employee employee : employeeList) {
-            if (employee.id == id) {
-                return employee;
-            }
-        }
-
-        throw new EmployeeNotFoundException("The Employee was not found!");
+    public List<Employee> filter(String search) {
+        return employees.stream().filter(e -> e.firstname.toLowerCase().contains(search.toLowerCase()) || e.lastname.toLowerCase().contains(search.toLowerCase())).collect(Collectors.toList());
     }
 
-    public List<Employee> getSpecific(String firstName, String lastName) throws EmployeeNotFoundException {
-        List<Employee> employees = new ArrayList<>();
-        for (Employee employee : employeeList) {
-            if (employee.firstname.equals(firstName) && employee.lastname.equals(lastName)) {
-                employees.add(employee);
-            }
-        }
+    public void insert(Employee employee, String password) throws PersistenceDatabaseException {
+        validatePassword(password);
+        validateEmployee(employee);
 
-        if (!employees.isEmpty()) {
-            return employees;
-        } else {
-            throw new EmployeeNotFoundException("The Employee was not found!");
-        }
-
+        Employee inserted = businessLogic.getPersistence().getEmployeeService().insert(employee, password);
+        employees.add(inserted);
+        employees.sort(Comparator.comparing(Employee::getId));
     }
 
-    public Employee insert(Employee employee) {
-        try {
-            Employee newEmployee = businessLogic.getPersistence().getEmployeeService().insert(employee);
-            employeeList.add(newEmployee);
-            return newEmployee;
-        } catch (IllegalArgumentException e) {
+    public void update(Employee employee, String password) throws PersistenceDatabaseException {
+        if (password != null && !password.isEmpty()) validatePassword(password);
+        validateEmployee(employee);
+        if (employee.id == null) throw new IllegalArgumentException("Please provide an employee id");
 
-            System.out.println(e.getMessage());
-
-        }
-
-        return null;
-
+        businessLogic.getPersistence().getEmployeeService().updateById(employee, password);
+        employees.removeIf(e -> Objects.equals(e.id, employee.id));
+        employees.add(employee);
+        employees.sort(Comparator.comparing(Employee::getId));
     }
 
-    public void delete(int id) {
+    public static void validatePassword(String password) {
+        if (password == null || password.isEmpty()) throw new IllegalArgumentException("Please provide a password");
+        if (password.length() < 8) throw new IllegalArgumentException("Password must be at least 8 characters long");
+        if (!password.matches("^(?=.*[A-Za-z])(?=.*\\d)[A-Za-z\\d]{8,}$"))
+            throw new IllegalArgumentException("Password must contain at least one letter and one number");
+    }
+
+    public static void validateEmployee(Employee employee) {
+        if (employee == null) throw new IllegalArgumentException("Please provide an employee");
+        if (employee.firstname == null || employee.firstname.isEmpty())
+            throw new IllegalArgumentException("Please provide a first name");
+        if (employee.lastname == null || employee.lastname.isEmpty())
+            throw new IllegalArgumentException("Please provide a last name");
+        if (employee.roles == null || employee.roles.isEmpty())
+            throw new IllegalArgumentException("Please provide at least one role");
+        if (!employee.firstname.matches("^[a-zA-ZäöüÄÖÜß ,.-]+$"))
+            throw new IllegalArgumentException("First name must only contain valid letters");
+        if (!employee.lastname.matches("^[a-zA-ZäöüÄÖÜß ,.-]+$"))
+            throw new IllegalArgumentException("Last name must only contain valid letters");
+    }
+
+    public void delete(int id) throws PersistenceDatabaseException {
         businessLogic.getPersistence().getEmployeeService().deleteById(id);
-        employeeList.removeIf(employee -> employee.id == id);
-    }
-
-    public void update(Employee employee) {
-
-        businessLogic.getPersistence().getEmployeeService().updateById(employee);
-        employeeList.removeIf(employeeList -> employeeList.id == employee.id); //remove old version of the employee
-        employeeList.add(employee); //add the new version of the employee
-        Collections.sort(employeeList, this);
-
-    }
-
-    public ArrayList<Employee> getCurrentList() {
-
-        return employeeList;
-
-    }
-
-    public void filterByName() {
-        employeeList.sort(Comparator.comparing(Employee::getLastname).thenComparing(Employee::getFirstname));
-    }
-
-    public void filterById() {
-        employeeList.sort(Comparator.comparing(Employee::getId));
-    }
-
-
-    @Override
-    public int compare(Employee o1, Employee o2) {
-        if (o1.getId() == o2.getId()) {
-
-            return 0;
-
-        } else if (o1.getId() > o2.getId()) {
-
-            return 1;
-
-        } else {
-
-            return -1;
-
-        }
-    }
-
-    public Employee getSelectedEmployee() {
-        return selectedEmployee;
-    }
-
-    public void setSelectedEmployee(Employee e) {
-        this.selectedEmployee = e;
+        employees.removeIf(e -> Objects.equals(e.id, id));
+        employees.sort(Comparator.comparing(Employee::getId));
     }
 }
