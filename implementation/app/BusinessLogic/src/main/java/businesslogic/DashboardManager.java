@@ -41,7 +41,7 @@ public class DashboardManager {
     }
 
 
-    public Double getAllBookingsSalesValue() {
+    public Double getAllBookingsSalesVolume() {
         List<Booking> allBookings = businessLogic.getPersistence().getBookingService().getAll();
         Double price = 0.0;
 
@@ -74,7 +74,7 @@ public class DashboardManager {
         return i;
     }
 
-    public Double dpgSalesValuePerDay(List<Booking> bookings, ZonedDateTime date, double divider) {
+    public Double dpgSalesVolumePerDay(List<Booking> bookings, ZonedDateTime date, double divider) {
         double salesValueOfDay = 0.0;
         String day = formatZonedDateTime(date);
 

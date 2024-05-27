@@ -25,6 +25,7 @@ public class DashboardController implements Initializable {
     private final Supplier<SceneManager> sceneManagerSupplier;
 
     private final DashboardManager dashboardManager;
+
     public Tab UpgradeKPITab;
     public Tab SalesVolumeTab;
 
@@ -81,7 +82,7 @@ public class DashboardController implements Initializable {
     @Override
     public void initialize(URL url, ResourceBundle resourceBundle) {
 
-        String money = dashboardManager.getAllBookingsSalesValue() + "€";
+        String money = dashboardManager.getAllBookingsSalesVolume() + "€";
         SalesVolumeLabel.setText(money);
         String count = String.valueOf(dashboardManager.getAllBookingsCount());
         BookingCountLabel.setText(count);
@@ -138,7 +139,7 @@ public class DashboardController implements Initializable {
 
         for (ZonedDateTime zonedDateTime : days) {
             int bookingCountForDay = dashboardManager.dpgBookingCountPerDay(bookings, zonedDateTime);
-            Double salesValueForDay = dashboardManager.dpgSalesValuePerDay(bookings, zonedDateTime, divider);
+            Double salesValueForDay = dashboardManager.dpgSalesVolumePerDay(bookings, zonedDateTime, divider);
 
             DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
             String dateString = zonedDateTime.format(formatter);

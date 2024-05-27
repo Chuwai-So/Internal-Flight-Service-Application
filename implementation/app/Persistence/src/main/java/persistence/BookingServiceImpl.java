@@ -26,7 +26,7 @@ public class BookingServiceImpl implements BookingService {
             Statement bookingsStatement = connection.createStatement();
             ResultSet bookingsResultSet = bookingsStatement.executeQuery(bookingsQuery);
 
-            System.out.println("got executed");
+           // System.out.println("got executed");
 
             while (bookingsResultSet.next()) {
                 Integer bookingId = bookingsResultSet.getInt(1);
