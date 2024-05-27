@@ -15,8 +15,10 @@ public class BookingManager {
         this.businessLogic = businessLogic;
     }
 
-    public Booking saveBooking(double price, Employee employee, ArrayList<Ticket> tickets, ArrayList<Flight> flights, double discount, List<Client> passengers, Client customer) {
+    public Booking saveBooking(ArrayList<Ticket> tickets, ArrayList<Flight> flights, double discount, List<Client> passengers, Client customer) {
         DiscountIndividual discountIndividual = new DiscountIndividual(discount);
+        double price = 300;
+        Employee employee = businessLogic.getAuthenticationManager().employee();
         Booking newBooking = new Booking(price, employee, tickets, flights, discountIndividual, passengers, customer);
         businessLogic.getPersistence().getBookingService().insert(newBooking);
         return newBooking;

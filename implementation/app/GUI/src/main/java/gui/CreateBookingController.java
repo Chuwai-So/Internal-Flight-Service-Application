@@ -29,6 +29,7 @@ public class CreateBookingController {
     private final TicketManager ticketManager;
     private final EmployeeManager employeeManager;
     private final ClientManager clientManager;
+    private final AuthenticationManager authenticationManager;
 
     @FXML private TableView<FlightPlan> tripTableView;
     @FXML private TableColumn<FlightPlan, Integer> tripNumberColumn;
@@ -154,7 +155,7 @@ public class CreateBookingController {
         sceneManagerSupplier.get().changeScene("home");
     }
 
-    public CreateBookingController(Supplier<SceneManager> sceneManagerSupplier, FlightManager flightManager, AirportManager airportManager, BookingManager bookingManager, TicketManager ticketManager, EmployeeManager employeeManager, ClientManager clientManager) {
+    public CreateBookingController(Supplier<SceneManager> sceneManagerSupplier, FlightManager flightManager, AirportManager airportManager, BookingManager bookingManager, TicketManager ticketManager, EmployeeManager employeeManager, ClientManager clientManager, AuthenticationManager authenticationManager) {
         this.sceneManagerSupplier = sceneManagerSupplier;
         this.flightManager = flightManager;
         this.airportManager = airportManager;
@@ -162,6 +163,7 @@ public class CreateBookingController {
         this.ticketManager = ticketManager;
         this.employeeManager = employeeManager;
         this.clientManager = clientManager;
+        this.authenticationManager = authenticationManager;
     }
 
     @FXML
@@ -185,16 +187,16 @@ public class CreateBookingController {
     }
 
     @FXML
-    private void saveBooking() throws EmployeeNotFoundException {
+    private void saveBooking() {
         double price = 300;
-        Employee employee = employeeManager.getSpecific(1);
+        Employee employee = authenticationManager.employee();
         ArrayList<Ticket> tickets = null;
         ArrayList<Flight> flights = selectedFLightPlan.getFlightsAsList();
         double discount = 0;
         ArrayList<Client> passengers = null;
         Client customer = clientManager.getById(3);
 
-        Booking newBooking = bookingManager.saveBooking(price, employee, tickets, flights, discount, passengers, customer);
+        Booking newBooking = bookingManager.saveBooking(tickets, flights, discount, passengers, customer);
         saveTickets(newBooking);
 
         System.out.println("You saved the booking and tickets!");
