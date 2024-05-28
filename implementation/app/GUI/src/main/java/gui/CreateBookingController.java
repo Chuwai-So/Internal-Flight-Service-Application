@@ -96,6 +96,8 @@ public class CreateBookingController {
     private Label lastNameErrMsg;
     @FXML
     private Label birthdateErrMsg;
+    @FXML
+    private Label passengerSuccessMsg;
     //
     //------
 
@@ -337,7 +339,8 @@ public class CreateBookingController {
             Client newClient = new Client(firstname, lastname, birthdate);
             try {
                 clientManager.insert(newClient);
-                System.out.println("New passenger created successfully!");
+                showPassengerSuccessMsg("Passenger created successfully!");
+                handleResetPassengerBtn();
             } catch (Exception e) {
                 System.out.println("Error when creating new passenger!");
                 System.out.println(e.getMessage());
@@ -386,6 +389,8 @@ public class CreateBookingController {
         Client newClient = new Client(id, firstname, lastname, birthdate);
         try {
             clientManager.updateById(newClient);
+            showPassengerSuccessMsg("Passenger edited successfully!");
+            handleResetPassengerBtn();
         } catch (Exception e) {
             System.out.println(e.getMessage());
         }
@@ -407,6 +412,13 @@ public class CreateBookingController {
         eAndcPassengerPane.setVisible(false);
         addMorePassengerPane.setVisible(true);
         passengerDefault();
+   }
+
+   @FXML
+   private void handleResetPassengerBtn() {
+        passengerFirstName.clear();
+        passengerLastName.clear();
+        passengerBirthDate.setValue(null);
    }
 
     @FXML
@@ -441,6 +453,16 @@ public class CreateBookingController {
         passengerDefault();
         handlePassengerSearchBtn();
         passengerOverviewPane.setVisible(false);
+    }
+
+    @FXML
+    private void showPassengerSuccessMsg(String message) {
+        passengerSuccessMsg.setText(message);
+        passengerSuccessMsg.setVisible(true);
+        Timeline timeline = new Timeline();
+        timeline.getKeyFrames().add(new KeyFrame(Duration.seconds(2), e -> passengerSuccessMsg.setVisible(false)));
+        timeline.setCycleCount(1);
+        timeline.play();
     }
 
     //Customer Helper
