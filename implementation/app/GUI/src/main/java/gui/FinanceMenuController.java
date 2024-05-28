@@ -78,7 +78,7 @@ public class FinanceMenuController {
 
     @FXML
     private void switchToPrimary() {
-        sceneManagerSupplier.get().changeScene("customerView");
+        sceneManagerSupplier.get().changeScene("home");
     }
 
   //  @FXML

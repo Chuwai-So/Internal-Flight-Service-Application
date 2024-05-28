@@ -13,6 +13,7 @@ class PersistenceImpl implements Persistence {
     private final BookingService bookingService;
     private final TicketService ticketService;
     private final FlightPriceService flightPriceService;
+    private final ExtraService extraService;
 
     public PersistenceImpl(DatabaseProvider databaseProvider) {
         this.databaseProvider = databaseProvider;
@@ -27,9 +28,10 @@ class PersistenceImpl implements Persistence {
         this.bookingService = new BookingServiceImpl(this);
         this.ticketService = new TicketServiceImpl(this);
         this.flightPriceService = new FlightPriceServiceImpl(this);
+        this.extraService = new ExtraServiceImpl(this);
     }
 
-    public PersistenceImpl(DatabaseProvider databaseProvider, AuthenticationService authenticationService, ClientService clientService, EmployeeService employeeService, AirportService airportService, AirlineService airlineService, AircraftService aircraftService, FlightService flightService, RouteService routeService, BookingService bookingService, TicketService ticketService, FlightPriceService flightPriceService) {
+    public PersistenceImpl(DatabaseProvider databaseProvider, AuthenticationService authenticationService, ClientService clientService, EmployeeService employeeService, AirportService airportService, AirlineService airlineService, AircraftService aircraftService, FlightService flightService, RouteService routeService, BookingService bookingService, TicketService ticketService, FlightPriceService flightPriceService, ExtraService extraService) {
         this.databaseProvider = databaseProvider;
         this.authenticationService = authenticationService;
         this.clientService = clientService;
@@ -42,6 +44,7 @@ class PersistenceImpl implements Persistence {
         this.bookingService = bookingService;
         this.ticketService = ticketService;
         this.flightPriceService = flightPriceService;
+        this.extraService = extraService;
     }
 
     @Override
@@ -97,5 +100,8 @@ class PersistenceImpl implements Persistence {
 
     @Override
     public FlightPriceService getFlightPriceService(){ return flightPriceService;}
+
+    @Override
+    public ExtraService getExtraService(){ return extraService; }
 
 }
