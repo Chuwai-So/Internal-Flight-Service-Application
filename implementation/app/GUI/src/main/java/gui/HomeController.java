@@ -56,6 +56,11 @@ class HomeController implements Initializable {
         sceneManagerSupplier.get().changeScene("Dashboard");
     }
 
+    @FXML
+    private void navigateToFinance() {
+        sceneManagerSupplier.get().changeScene("financeMenu");
+    }
+
     @Override
     public void initialize(URL url, ResourceBundle rb) {
         Employee user = businessLogic.getAuthenticationManager().employee();
