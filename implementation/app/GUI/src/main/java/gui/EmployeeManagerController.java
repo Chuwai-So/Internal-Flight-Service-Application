@@ -1,0 +1,108 @@
+package gui;
+
+import businesslogic.EmployeeManager;
+import datarecords.Employee;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
+import javafx.fxml.FXML;
+import javafx.scene.control.Button;
+import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableView;
+import javafx.scene.control.TextField;
+import javafx.scene.control.cell.PropertyValueFactory;
+import persistence.PersistenceDatabaseException;
+
+import java.util.function.Supplier;
+
+public class EmployeeManagerController {
+    private final Supplier<SceneManager> sceneManagerSupplier;
+    private final EmployeeManager employeeManager;
+
+
+    ObservableList<Employee> employees = FXCollections.observableArrayList();
+    Employee selected = null;
+    String search = "";
+
+    @FXML
+    public Button buttonEdit;
+    @FXML
+    public Button buttonDelete;
+
+    @FXML
+    public TextField inputSearch;
+
+    @FXML
+    public TableView<Employee> tableView;
+    @FXML
+    public TableColumn<Employee, String> tableColumnID;
+    @FXML
+    public TableColumn<Employee, String> tableColumnFirstName;
+    @FXML
+    public TableColumn<Employee, String> tableColumnLastName;
+    @FXML
+    public TableColumn<Employee, String> tableColumnRoles;
+
+    EmployeeManagerController(Supplier<SceneManager> sceneManagerSupplier, EmployeeManager employeeManager) {
+        this.sceneManagerSupplier = sceneManagerSupplier;
+        this.employeeManager = employeeManager;
+    }
+
+    @FXML
+    public void initialize() {
+        tableColumnID.setCellValueFactory(new PropertyValueFactory<>("id"));
+        tableColumnFirstName.setCellValueFactory(new PropertyValueFactory<>("firstname"));
+        tableColumnLastName.setCellValueFactory(new PropertyValueFactory<>("lastname"));
+        tableColumnRoles.setCellValueFactory(new PropertyValueFactory<>("roles"));
+
+        buttonEdit.setDisable(true);
+        buttonDelete.setDisable(true);
+
+        tableView.setOnMouseClicked(event -> {
+            selected = tableView.getSelectionModel().getSelectedItem();
+            buttonEdit.setDisable(selected == null);
+            buttonDelete.setDisable(selected == null);
+        });
+
+        refresh();
+    }
+
+    public void navigateToHome() {
+        sceneManagerSupplier.get().changeScene("home");
+    }
+
+    public void navigateToCreate() {
+        sceneManagerSupplier.get().changeScene("employeeManagerCreate");
+    }
+
+    public void navigateToEdit() {
+        employeeManager.selected = selected;
+        sceneManagerSupplier.get().changeScene("employeeManagerEdit");
+    }
+
+    public void refresh() {
+        employees.clear();
+        if (search.isEmpty()) employees.addAll(employeeManager.employees());
+        else employees.addAll(employeeManager.filter(search));
+        tableView.setItems(employees);
+        tableView.refresh();
+    }
+
+    @FXML
+    void search() {
+        search = inputSearch.getText();
+        refresh();
+    }
+
+    public void delete() {
+        if (selected == null) return;
+        try {
+            employeeManager.delete(selected.id);
+            gui.Notifications.notifyInformation("Employee deleted");
+        } catch (PersistenceDatabaseException e) {
+            gui.Notifications.notifyError("Error while deleting employee");
+            System.out.println(e.getMessage());
+        } finally {
+            refresh();
+        }
+    }
+}

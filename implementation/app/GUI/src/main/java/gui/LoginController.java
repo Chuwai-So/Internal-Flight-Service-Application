@@ -1,10 +1,14 @@
 package gui;
 
+import businesslogic.BusinessLogic;
+import datarecords.User;
 import businesslogic.EmployeeManager;
 import javafx.fxml.FXML;
+import javafx.scene.control.PasswordField;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
+import persistence.PersistenceDatabaseException;
 import javafx.scene.text.Text;
 
 import java.util.function.Supplier;
@@ -14,10 +18,10 @@ public class LoginController {
     private final Supplier<SceneManager> sceneManagerSupplier;
     private final EmployeeManager employeeManager;
 
-    @FXML private TextField loginInputUsername;
-    @FXML private TextField loginInputPassword;
-    @FXML private Button loginSubmitButton;
-    @FXML private Label loginErrorResult;
+    @FXML
+    private TextField inputEmployeeID;
+    @FXML
+    private PasswordField inputEmployeePassword;
 
     public LoginController(Supplier<SceneManager> sceneManagerSupplier, EmployeeManager employeeManager) {
         this.sceneManagerSupplier = sceneManagerSupplier;
@@ -28,21 +32,35 @@ public class LoginController {
     public void initialize() {
     }
 
-    public void loginAction() {
-        String username = loginInputUsername.getText();
-        String password = loginInputPassword.getText();
+        String id = inputEmployeeID.getText();
+        String password = inputEmployeePassword.getText();
 
-        if (username.isBlank() && password.isBlank()) {
-            loginErrorResult.setText("Fields are empty!");
-        } else {
-            System.out.println("Input: " + username + ", " + password);
-            this.switchToPrimary();
+        if (id.isEmpty()) {
+            gui.Notifications.notifyError("Please input your ID");
+            return;
         }
     }
 
-    @FXML
-    private void switchToPrimary() {
-        sceneManagerSupplier.get().changeScene("customerView");
+        if (password.isEmpty()) {
+            gui.Notifications.notifyError("Please input your Password");
+            return;
+        }
+
+        try {
+            user = new User(Integer.parseInt(id), password);
+        } catch (NumberFormatException e) {
+            gui.Notifications.notifyError("Please input a valid ID");
+            return;
+        }
+
+        try {
+            businessLogic.getAuthenticationManager().login(user);
+        } catch (PersistenceDatabaseException e) {
+            gui.Notifications.notifyError("Invalid credentials");
+            return;
+        }
+
+        sceneManagerSupplier.get().changeScene("home");
     }
 
 }

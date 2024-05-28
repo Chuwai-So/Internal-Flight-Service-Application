@@ -5,8 +5,8 @@ public class PersistenceDatabaseQueryException extends PersistenceDatabaseExcept
         super(null);
     }
 
-    public static PersistenceDatabaseException queryError(String query) {
-        return new PersistenceDatabaseException("Error while executing query {" + query + "}", new PersistenceDatabaseQueryException());
+    public static PersistenceDatabaseException queryError(String query, String error) {
+        return new PersistenceDatabaseException("Error while executing query {" + query + "} with error {" + error + "}", new PersistenceDatabaseQueryException());
     }
 
     public static PersistenceDatabaseException resultError(String query) {

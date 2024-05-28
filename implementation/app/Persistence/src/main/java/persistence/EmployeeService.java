@@ -9,9 +9,9 @@ public interface EmployeeService {
 
     Employee getById(int id) throws PersistenceDatabaseException;
 
-    Employee insert(Employee employee) throws PersistenceDatabaseException;
+    Employee insert(Employee employee, String password) throws PersistenceDatabaseException;
 
-    void updateById(Employee employee) throws PersistenceDatabaseException;
+    void updateById(Employee employee, String password) throws PersistenceDatabaseException;
 
     void deleteById(int id) throws PersistenceDatabaseException;
 }
