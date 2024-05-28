@@ -72,7 +72,7 @@ class HomeController implements Initializable {
         routeEmployeeManager.setDisable(disabled(user, List.of(EmployeeRole.ADMIN)));
         routeCreateBooking.setDisable(disabled(user, List.of(EmployeeRole.AGENT)));
         routeDashboard.setDisable(disabled(user, List.of(EmployeeRole.MANAGER)));
-        routeFinance.setDisable(disabled(user, List.of(EmployeeRole.MANAGER)));
+        routeFinance.setDisable(disabled(user, List.of(EmployeeRole.SALES)));
         routeCustomers.setDisable(disabled(user, List.of(EmployeeRole.AGENT, EmployeeRole.SALES)));
         routeLogin.setDisable(false);
     }

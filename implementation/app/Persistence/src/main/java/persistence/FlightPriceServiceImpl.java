@@ -26,7 +26,7 @@ public class FlightPriceServiceImpl implements FlightPriceService {
             priceStatement.setInt(3, employeeID);
             priceStatement.executeUpdate();
         } catch (SQLException e) {
-            throw PersistenceDatabaseQueryException.queryError(insertTicketPriceQuery);
+            throw PersistenceDatabaseQueryException.queryError(insertTicketPriceQuery, e.getMessage());
         }
 
     }
@@ -56,7 +56,7 @@ public class FlightPriceServiceImpl implements FlightPriceService {
 
             }
         } catch (SQLException e) {
-            throw PersistenceDatabaseQueryException.queryError(priceQuery);
+            throw PersistenceDatabaseQueryException.queryError(priceQuery, e.getMessage());
         }
 
 

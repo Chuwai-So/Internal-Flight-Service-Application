@@ -81,22 +81,22 @@ public class FinanceMenuController {
         sceneManagerSupplier.get().changeScene("customerView");
     }
 
-    @FXML
-    private void editTimedDiscounts() {
-        User user = authenticationManager.user();
-        try {
-
-            Employee employee = businessLogic.getEmployeeManager().getSpecific(user.employee);
-            DiscountTimed earlyBird = new DiscountTimed(Double.valueOf(earlyBirdPercent.getText()), Double.valueOf(earlyBirdMin.getText()), DiscountTimedTimeframe.BEFORE, employee);
-            DiscountTimed lastMinute = new DiscountTimed(Double.valueOf(lastMinutePercent.getText()), Double.valueOf(lastMinuteMin.getText()), DiscountTimedTimeframe.AFTER, employee);
-
-
-        } catch (EmployeeNotFoundException e) {
-            System.out.println("Could not find the employee.");
-        } catch (Exception e) {
-            System.out.println("Please insert valid data!");
-        }
-    }
+  //  @FXML
+//    private void editTimedDiscounts()  {
+//        User user = authenticationManager.user();
+//        try {
+//
+//            Employee employee = businessLogic.getEmployeeManager().getSpecific(user.employee);
+//            DiscountTimed earlyBird = new DiscountTimed(Double.valueOf(earlyBirdPercent.getText()), Double.valueOf(earlyBirdMin.getText()), DiscountTimedTimeframe.BEFORE, employee);
+//            DiscountTimed lastMinute = new DiscountTimed(Double.valueOf(lastMinutePercent.getText()), Double.valueOf(lastMinuteMin.getText()), DiscountTimedTimeframe.AFTER, employee);
+//
+//
+//        } catch (EmployeeNotFoundException e) {
+//            System.out.println("Could not find the employee.");
+//        } catch (Exception e) {
+//            System.out.println("Please insert valid data!");
+//        }
+//    }
 
     @FXML
     public void initialize() {
