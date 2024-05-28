@@ -34,7 +34,6 @@ public class FlightPriceServiceImpl implements FlightPriceService {
 
     @Override
     public List<Double> getLatestPPK() {
-
         Connection connection = persistence.getDatabaseProvider().getConnection();
         List<Double> priceAndPercentage = new ArrayList<>();
 
@@ -45,7 +44,10 @@ public class FlightPriceServiceImpl implements FlightPriceService {
 
             System.out.println("got executed");
 
+            priceResultSet.next();
             while (priceResultSet.next()) {
+                System.out.println(priceResultSet.getDouble(1));
+
                 Double ppk = priceResultSet.getDouble(1);
                 Double percentage = priceResultSet.getDouble(2);
                 // ZonedDateTime created = ZonedDateTime.parse(priceResultSet.getString(3).replace(" ", "T"));
@@ -56,6 +58,7 @@ public class FlightPriceServiceImpl implements FlightPriceService {
 
             }
         } catch (SQLException e) {
+            System.out.println(e);
             throw PersistenceDatabaseQueryException.queryError(priceQuery);
         }
 
