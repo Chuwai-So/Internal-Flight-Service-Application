@@ -71,9 +71,14 @@
                         </ImageView>
                     </graphic>
                 </Button>
-                <Button fx:id="routeFinance" disable="true" mnemonicParsing="false" prefHeight="100.0" prefWidth="150.0"
-                        text="Finances"
-                        GridPane.halignment="CENTER" GridPane.rowIndex="1" GridPane.valignment="CENTER"/>
+                <Button fx:id="routeFinance" contentDisplay="TOP" mnemonicParsing="false" onAction="#navigateToFinance" prefHeight="100.0" prefWidth="150.0" text="Finance Menu" GridPane.halignment="CENTER" GridPane.rowIndex="1" GridPane.valignment="CENTER">
+                    <graphic>
+                        <ImageView cache="true" fitHeight="33.0" fitWidth="33.0" pickOnBounds="true" preserveRatio="true">
+                            <image>
+                                <Image url="@../assets/icons/badge-euro.png" />
+                            </image>
+                        </ImageView>
+                    </graphic></Button>
                 <Button fx:id="routeCustomers" disable="true" mnemonicParsing="false" prefHeight="100.0"
                         prefWidth="150.0" text="Customers"
                         GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="1"/>
