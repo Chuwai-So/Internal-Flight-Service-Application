@@ -11,7 +11,6 @@ import datarecords.User;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 
-import java.util.List;
 import java.util.function.Supplier;
 
 public class FinanceMenuController {
@@ -100,40 +99,42 @@ public class FinanceMenuController {
 
     @FXML
     public void initialize() {
-       errorLabel.setVisible(false);
-       List<Double> ppk =  financeManager.getLatestPPK();
-       if (ppk.isEmpty()){
-           ecPriceField.clear();
-           bcPercentField.clear();
-       } else {
-           ecPriceField.setText(String.valueOf(ppk.get(0)));
-           bcPercentField.setText(String.valueOf(ppk.get(1)));
-       }
+        // errorLabel.setVisible(false);
+        // List<Double> ppk =  financeManager.getLatestPPK();
+        // if (ppk.isEmpty()){
+        //     ecPriceField.clear();
+        //     bcPercentField.clear();
+        // } else {
+        //     ecPriceField.setText(String.valueOf(ppk.get(0)));
+        //     bcPercentField.setText(String.valueOf(ppk.get(1)));
+        // }
 
     }
+
     @FXML
-    private void handlePriceSettingsSave (){
+    private void handlePriceSettingsSave() {
 
-        if (isValidDouble(ecPriceField.getText()) && isValidDouble(bcPercentField.getText())) {
-            errorLabel.setText("Price has been set!");
-            errorLabel.setStyle("-fx-text-fill: green;");
-            errorLabel.setVisible(true);
-            financeManager.insertPPK(
-                    Double.valueOf(ecPriceField.getText()),
-                    Double.valueOf(bcPercentField.getText()),
-                    1);
+        // if (isValidDouble(ecPriceField.getText()) && isValidDouble(bcPercentField.getText())) {
+        //     errorLabel.setText("Price has been set!");
+        //     errorLabel.setStyle("-fx-text-fill: green;");
+        //     errorLabel.setVisible(true);
+        //     financeManager.insertPPK(
+        //             Double.valueOf(ecPriceField.getText()),
+        //             Double.valueOf(bcPercentField.getText()),
+        //             1);
 
-            System.out.println(ecPriceField.getText());
-            System.out.println(bcPercentField.getText());
+        //     System.out.println(ecPriceField.getText());
+        //     System.out.println(bcPercentField.getText());
 
-        } else {
-            errorLabel.setText("Invalid value! Format: Double");
-            errorLabel.setStyle("-fx-text-fill: red;");
-            errorLabel.setVisible(true);
+        // } else {
+        //     errorLabel.setText("Invalid value! Format: Double");
+        //     errorLabel.setStyle("-fx-text-fill: red;");
+        //     errorLabel.setVisible(true);
 
-        }
-    };
+        // }
+    }
 
+    ;
 
 
     private boolean isValidDouble(String text) {

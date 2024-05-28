@@ -2,11 +2,9 @@ package persistence;
 
 import datarecords.Client;
 
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.SQLException;
+import java.sql.*;
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
 
 public class ClientServiceImpl implements ClientService {
@@ -18,7 +16,27 @@ public class ClientServiceImpl implements ClientService {
 
     @Override
     public List<Client> getAll() {
-        return null;
+        Connection connection = persistence.getDatabaseProvider().getConnection();
+        List<Client> clients = new ArrayList<>();
+
+        String clientsQuery = "SELECT id, firstname, lastname, birthdate FROM ais.clients ORDER BY id";
+        try {
+            Statement clientstatement = connection.createStatement();
+            ResultSet clientResultSet = clientstatement.executeQuery(clientsQuery);
+
+            while (clientResultSet.next()) {
+                Integer clientId = clientResultSet.getInt(1);
+                String firstname = clientResultSet.getString(2);
+                String lastname = clientResultSet.getString(3);
+                LocalDate birthdate = clientResultSet.getDate(4).toLocalDate();
+
+                clients.add(new Client(clientId, firstname, lastname, birthdate));
+            }
+        } catch (SQLException e) {
+            throw PersistenceDatabaseQueryException.queryError(clientsQuery, e.getMessage());
+        }
+
+        return clients;
     }
 
 //    @Override

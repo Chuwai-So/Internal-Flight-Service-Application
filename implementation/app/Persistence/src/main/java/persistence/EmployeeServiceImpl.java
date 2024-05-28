@@ -77,16 +77,13 @@ public class EmployeeServiceImpl implements EmployeeService {
             employeeStatement.setInt(1, id);
             ResultSet employeeResult = employeeStatement.executeQuery();
 
-
             if (employeeResult.next()) {
-                employeeResult.next();
                 firstname = employeeResult.getString(1);
                 lastname = employeeResult.getString(2);
             } else {
                 return null;
             }
         } catch (SQLException e) {
-            System.out.println(e);
             throw PersistenceDatabaseQueryException.queryError(employeeQuery, e.getMessage());
         }
 

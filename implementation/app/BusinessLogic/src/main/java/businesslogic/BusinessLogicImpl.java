@@ -11,8 +11,8 @@ class BusinessLogicImpl implements BusinessLogic {
     final RouteManager routeManager;
     final FlightManager flightManager;
     final AirportManager airportManager;
-    final FinanceManager financeManager;
-    final DashboardManager dashboardManager;
+    final BookingManager bookingManager;
+    final TicketManager ticketManager;
 
     BusinessLogicImpl(Persistence persistence) {
         this.persistence = persistence;
@@ -22,10 +22,11 @@ class BusinessLogicImpl implements BusinessLogic {
         this.routeManager = new RouteManager(this);
         this.flightManager = new FlightManager(this);
         this.airportManager = new AirportManager(this);
-        this.dashboardManager = new DashboardManager(this);
-        this.financeManager = new FinanceManager(this);
+        this.bookingManager = new BookingManager(this);
+        this.ticketManager = new TicketManager(this);
     }
-    BusinessLogicImpl(Persistence persistence, AuthenticationManager authenticationManager, ClientManager clientManager, EmployeeManager employeeManager, RouteManager routeManager, FlightManager flightManager, AirportManager airportManager, DashboardManager dashboardManager, FinanceManager financeManager) {
+
+    BusinessLogicImpl(Persistence persistence, AuthenticationManager authenticationManager, ClientManager clientManager, EmployeeManager employeeManager, RouteManager routeManager, FlightManager flightManager, AirportManager airportManager, BookingManager bookingManager, TicketManager ticketManager) {
         this.persistence = persistence;
         this.authenticationManager = authenticationManager;
         this.clientManager = clientManager;
@@ -33,40 +34,50 @@ class BusinessLogicImpl implements BusinessLogic {
         this.routeManager = routeManager;
         this.flightManager = flightManager;
         this.airportManager = airportManager;
-        this.dashboardManager = dashboardManager;
-        this.financeManager = financeManager;
+        this.bookingManager = bookingManager;
+        this.ticketManager = ticketManager;
     }
+
     @Override
     public Persistence getPersistence() {
         return persistence;
     }
+
     @Override
     public AuthenticationManager getAuthenticationManager() {
         return authenticationManager;
     }
+
     @Override
     public ClientManager getClientManager() {
         return clientManager;
     }
+
     @Override
     public EmployeeManager getEmployeeManager() {
         return employeeManager;
     }
+
     @Override
     public RouteManager getRouteManager() {
         return routeManager;
     }
-    @Override
+
     public FlightManager getFlightManager() {
         return flightManager;
     }
-    @Override
+
     public AirportManager getAirportManager() {
         return airportManager;
     }
-    @Override
-    public FinanceManager getFinanceManager(){return financeManager;}
 
     @Override
-    public DashboardManager getDashboardManager(){return dashboardManager;}
+    public BookingManager getBookingManager() {
+        return bookingManager;
+    }
+
+    @Override
+    public TicketManager getTicketManager() {
+        return ticketManager;
+    }
 }

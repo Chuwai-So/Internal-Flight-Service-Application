@@ -56,6 +56,11 @@ class HomeController implements Initializable {
         sceneManagerSupplier.get().changeScene("Dashboard");
     }
 
+    @FXML
+    private void navigateToFinanceMenu() {
+        sceneManagerSupplier.get().changeScene("financeMenu");
+    }
+
     @Override
     public void initialize(URL url, ResourceBundle rb) {
         Employee user = businessLogic.getAuthenticationManager().employee();
@@ -65,7 +70,7 @@ class HomeController implements Initializable {
         }
 
         routeEmployeeManager.setDisable(disabled(user, List.of(EmployeeRole.ADMIN)));
-        routeCreateBooking.setDisable(disabled(user, List.of(EmployeeRole.AGENT)));
+        routeCreateBooking.setDisable(disabled(user, List.of(EmployeeRole.AGENT, EmployeeRole.ADMIN)));
         routeDashboard.setDisable(disabled(user, List.of(EmployeeRole.MANAGER)));
         routeFinance.setDisable(disabled(user, List.of(EmployeeRole.MANAGER)));
         routeCustomers.setDisable(disabled(user, List.of(EmployeeRole.AGENT, EmployeeRole.SALES)));

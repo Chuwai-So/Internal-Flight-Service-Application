@@ -22,8 +22,8 @@ create table if not exists ais.aircrafts
 (
     icao  text,
     iata  text not null
-        constraint aircrafts_pk
-            primary key,
+    constraint aircrafts_pk
+    primary key,
     model text
 );
 
@@ -34,8 +34,8 @@ create table if not exists ais.airlines
 (
     name     text,
     iata     text not null
-        constraint airlines_pk
-            primary key,
+    constraint airlines_pk
+    primary key,
     icao     text,
     callsign text,
     country  text
@@ -50,8 +50,8 @@ create table if not exists ais.airports
     city      text,
     country   text,
     iata      text not null
-        constraint airports_pk
-            primary key,
+    constraint airports_pk
+    primary key,
     icao      text,
     latitude  double precision,
     longitude double precision,
@@ -65,20 +65,20 @@ alter table ais.airports
 create table if not exists ais.routes
 (
     airline     text not null
-        constraint routes_airlines_iata_airline_fk
-            references ais.airlines,
+    constraint routes_airlines_iata_airline_fk
+    references ais.airlines,
     source      text not null
-        constraint routes_airports_iata_source_fk
-            references ais.airports,
+    constraint routes_airports_iata_source_fk
+    references ais.airports,
     destination text not null
-        constraint routes_airports_iata_destination_fk
-            references ais.airports,
+    constraint routes_airports_iata_destination_fk
+    references ais.airports,
     id          serial
-        constraint routes_pk
-            primary key,
+    constraint routes_pk
+    primary key,
     constraint routes_uk
-        unique (airline, source, destination)
-);
+    unique (airline, source, destination)
+    );
 
 alter table ais.routes
     owner to postgres;
@@ -86,16 +86,16 @@ alter table ais.routes
 create table if not exists ais.flights
 (
     id       serial
-        constraint flights_pk
-            primary key,
+    constraint flights_pk
+    primary key,
     route    integer                  not null
-        constraint flights_routes_id_fk
-            references ais.routes,
+    constraint flights_routes_id_fk
+    references ais.routes,
     start    timestamp with time zone not null,
     "end"    timestamp with time zone not null,
     aircraft text                     not null
-        constraint flights_aircrafts_iata_fk
-            references ais.aircrafts
+    constraint flights_aircrafts_iata_fk
+    references ais.aircrafts
 );
 
 alter table ais.flights
@@ -104,8 +104,8 @@ alter table ais.flights
 create table if not exists ais.clients
 (
     id        serial
-        constraint clients_pk
-            primary key,
+    constraint clients_pk
+    primary key,
     firstname text,
     lastname  text,
     birthdate date
@@ -117,8 +117,8 @@ alter table ais.clients
 create table if not exists ais.employees
 (
     id        serial
-        constraint employees_pk
-            primary key,
+    constraint employees_pk
+    primary key,
     firstname text,
     lastname  text
 );
@@ -129,12 +129,13 @@ alter table ais.employees
 create table if not exists ais.employee_roles
 (
     employee integer           not null
-        constraint employee_roles_employees_id_fk
-            references ais.employees,
+    constraint employee_roles_employees_id_fk
+    references ais.employees
+    on delete cascade,
     role     ais.employee_role not null,
     constraint employee_roles_pk
-        primary key (employee, role)
-);
+    primary key (employee, role)
+    );
 
 alter table ais.employee_roles
     owner to postgres;
@@ -142,17 +143,16 @@ alter table ais.employee_roles
 create table if not exists ais.bookings
 (
     id       serial
-        constraint bookings_pk
-            primary key,
+    constraint bookings_pk
+    primary key,
     price    double precision not null,
     employee integer
-        constraint bookings_employees_id_fk
-            references ais.employees,
+    constraint bookings_employees_id_fk
+    references ais.employees,
     discount double precision,
     customer integer          not null
-        constraint bookings_clients_id_fk
-            references ais.clients,
-    created  timestamp with time zone default now() not null
+    constraint bookings_clients_id_fk
+    references ais.clients
 );
 
 alter table ais.bookings
@@ -161,14 +161,14 @@ alter table ais.bookings
 create table if not exists ais.booking_passengers
 (
     booking   integer not null
-        constraint booking_passengers_bookings_id_fk
-            references ais.bookings,
+    constraint booking_passengers_bookings_id_fk
+    references ais.bookings,
     passenger integer not null
-        constraint booking_passengers_clients_id_fk
-            references ais.clients,
+    constraint booking_passengers_clients_id_fk
+    references ais.clients,
     constraint booking_passengers_pk
-        primary key (booking, passenger)
-);
+    primary key (booking, passenger)
+    );
 
 alter table ais.booking_passengers
     owner to postgres;
@@ -176,14 +176,14 @@ alter table ais.booking_passengers
 create table if not exists ais.discounts_global
 (
     id         serial
-        constraint discounts_global_pk
-            primary key,
+    constraint discounts_global_pk
+    primary key,
     percentage double precision         not null,
     "from"     timestamp with time zone not null,
     until      timestamp with time zone not null,
     employee   integer
-        constraint discounts_global_employees_id_fk
-            references ais.employees
+    constraint discounts_global_employees_id_fk
+    references ais.employees
 );
 
 alter table ais.discounts_global
@@ -208,14 +208,14 @@ alter table ais.discounts_timed
 create table if not exists ais.flight_prices
 (
     id           serial
-        constraint flight_prices_pk
-            primary key,
-    price_per_km_e double precision         not null,
-    b_class_percentage double precision         not null,
-    created        timestamp with time zone default now() not null,
+    constraint flight_prices_pk
+    primary key,
+    price_per_km double precision         not null,
+    "from"       timestamp with time zone not null,
+    until        timestamp with time zone not null,
     employee     integer
-        constraint flight_prices_employees_id_fk
-            references ais.employees
+    constraint flight_prices_employees_id_fk
+    references ais.employees
 );
 
 alter table ais.flight_prices
@@ -224,8 +224,8 @@ alter table ais.flight_prices
 create table if not exists ais.extras
 (
     name  text             not null
-        constraint extras_pk
-            primary key,
+    constraint extras_pk
+    primary key,
     price double precision not null
 );
 
@@ -235,19 +235,19 @@ alter table ais.extras
 create table if not exists ais.tickets
 (
     id        serial
-        constraint tickets_pk
-            primary key,
+    constraint tickets_pk
+    primary key,
     seat      text                  not null,
     upgraded  boolean default false not null,
     passenger integer               not null
-        constraint tickets_clients_id_fk
-            references ais.clients,
+    constraint tickets_clients_id_fk
+    references ais.clients,
     booking   integer               not null
-        constraint tickets_bookings_id_fk
-            references ais.bookings,
+    constraint tickets_bookings_id_fk
+    references ais.bookings,
     flight    integer               not null
-        constraint tickets_flights_id_fk
-            references ais.flights
+    constraint tickets_flights_id_fk
+    references ais.flights
 );
 
 alter table ais.tickets
@@ -256,14 +256,14 @@ alter table ais.tickets
 create table if not exists ais.ticket_extras
 (
     extra  text    not null
-        constraint ticket_extras_extras_name_fk
-            references ais.extras,
+    constraint ticket_extras_extras_name_fk
+    references ais.extras,
     ticket integer not null
-        constraint ticket_extras_tickets_id_fk
-            references ais.tickets,
+    constraint ticket_extras_tickets_id_fk
+    references ais.tickets,
     constraint ticket_extras_pk
-        primary key (extra, ticket)
-);
+    primary key (extra, ticket)
+    );
 
 alter table ais.ticket_extras
     owner to postgres;
@@ -271,7 +271,7 @@ alter table ais.ticket_extras
 CREATE OR REPLACE FUNCTION ais.assign_employee_password(employee INT, password TEXT) RETURNS VOID AS
 $$
 BEGIN
-    EXECUTE format('ALTER USER %I WITH PASSWORD %L', 'employee_' || employee, password);
+EXECUTE format('ALTER USER %I WITH PASSWORD %L', 'employee_' || employee, password);
 END;
 $$ LANGUAGE plpgsql;
 
@@ -283,42 +283,63 @@ BEGIN
     ELSIF TG_OP = 'UPDATE' THEN
         IF OLD.id <> NEW.id THEN
             EXECUTE format('ALTER USER %I RENAME TO %I', 'employee_' || OLD.id, 'employee_' || NEW.id);
-        END IF;
+END IF;
     ELSIF TG_OP = 'DELETE' THEN
         EXECUTE format('DROP USER %I', 'employee_' || OLD.id);
-    END IF;
-    RETURN NULL;
+END IF;
+RETURN NULL;
 END;
 $$ LANGUAGE plpgsql;
 
 CREATE OR REPLACE TRIGGER sync_employees
     AFTER INSERT OR UPDATE OR DELETE
-    ON ais.employees
-    FOR EACH ROW
-EXECUTE FUNCTION ais.sync_employees();
+                    ON ais.employees
+                        FOR EACH ROW
+                        EXECUTE FUNCTION ais.sync_employees();
 
 CREATE OR REPLACE FUNCTION ais.sync_employee_roles() RETURNS TRIGGER AS
 $$
 BEGIN
+    IF NOT EXISTS (SELECT FROM ais.employees WHERE id = NEW.employee) THEN
+        RETURN NULL;
+END IF;
+
     IF TG_OP = 'INSERT' THEN
-        EXECUTE format('GRANT %I TO %I', 'ais_' || LOWER(NEW.role::text), 'employee_' || NEW.employee);
+        IF LOWER(NEW.role::text) = 'admin' THEN
+            EXECUTE format('ALTER USER %I WITH SUPERUSER', 'employee_' || NEW.employee);
+ELSE
+            EXECUTE format('GRANT %I TO %I', 'ais_' || LOWER(NEW.role::text), 'employee_' || NEW.employee);
+END IF;
     ELSIF TG_OP = 'UPDATE' THEN
         IF OLD.role <> NEW.role THEN
-            EXECUTE format('REVOKE %I FROM %I', 'ais_' || LOWER(OLD.role::text), 'employee_' || OLD.employee);
-            EXECUTE format('GRANT %I TO %I', 'ais_' || LOWER(NEW.role::text), 'employee_' || NEW.employee);
-        END IF;
+            IF LOWER(OLD.role::text) = 'admin' THEN
+                EXECUTE format('ALTER USER %I WITH NOSUPERUSER', 'employee_' || NEW.employee);
+ELSE
+                EXECUTE format('REVOKE %I FROM %I', 'ais_' || LOWER(OLD.role::text), 'employee_' || OLD.employee);
+END IF;
+
+            IF LOWER(NEW.role::text) = 'admin' THEN
+                EXECUTE format('ALTER USER %I WITH SUPERUSER', 'employee_' || NEW.employee);
+ELSE
+                EXECUTE format('GRANT %I TO %I', 'ais_' || LOWER(NEW.role::text), 'employee_' || NEW.employee);
+END IF;
+END IF;
     ELSIF TG_OP = 'DELETE' THEN
-        EXECUTE format('REVOKE %I FROM %I', 'ais_' || LOWER(OLD.role::text), 'employee_' || OLD.employee);
-    END IF;
-    RETURN NULL;
+        IF LOWER(NEW.role::text) = 'admin' THEN
+            EXECUTE format('ALTER USER %I WITH NOSUPERUSER', 'employee_' || NEW.employee);
+ELSE
+            EXECUTE format('REVOKE %I FROM %I', 'ais_' || LOWER(OLD.role::text), 'employee_' || OLD.employee);
+END IF;
+END IF;
+RETURN NULL;
 END;
 $$ LANGUAGE plpgsql;
 
 CREATE OR REPLACE TRIGGER sync_employee_roles
     AFTER INSERT OR UPDATE OR DELETE
-    ON ais.employee_roles
-    FOR EACH ROW
-EXECUTE FUNCTION ais.sync_employee_roles();
+                    ON ais.employee_roles
+                        FOR EACH ROW
+                        EXECUTE FUNCTION ais.sync_employee_roles();
 
 /*
 CREATE OR REPLACE FUNCTION ais.roles_for_user(username TEXT)
@@ -390,23 +411,4 @@ END LOOP;
 END;
 $$
 LANGUAGE plpgsql;
-
-
 */
-/* price change of past date constraint */
-
-CREATE OR REPLACE FUNCTION check_created_constraint()
-    RETURNS TRIGGER AS $$
-BEGIN
-    IF NEW.created < NOW() THEN
-        RAISE EXCEPTION 'Cannot insert or update records with a date older than the current date';
-    END IF;
-    RETURN NEW;
-END;
-$$ LANGUAGE plpgsql;
-
-
-CREATE TRIGGER check_created_before_insert_update
-    BEFORE INSERT OR UPDATE ON ais.flight_prices
-    FOR EACH ROW
-EXECUTE FUNCTION check_created_constraint();
