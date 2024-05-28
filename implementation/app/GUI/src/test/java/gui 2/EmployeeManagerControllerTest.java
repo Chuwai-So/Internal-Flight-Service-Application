@@ -12,6 +12,7 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.testfx.api.FxRobot;
 import org.testfx.framework.junit5.ApplicationExtension;
 import org.testfx.framework.junit5.Start;
+import persistence.FinanceManagerService;
 import persistence.Persistence;
 
 import java.io.IOException;
@@ -42,8 +43,8 @@ class EmployeeManagerControllerTest {
     EmployeeManager employeeManager;
     FlightManager flightManager;
     RouteManager routeManager;
-
     BusinessLogic businessLogic;
+
 
 
     @Start
@@ -57,7 +58,8 @@ class EmployeeManagerControllerTest {
         flightManager = mock(FlightManager.class);
         routeManager = mock(RouteManager.class);
 
-        businessLogic = BusinessLogicFactory.getFakeImplementation(persistence, authenticationManager, clientManager, employeeManager, routeManager, flightManager, airportManager);
+
+        businessLogic = BusinessLogicFactory.getFakeImplementation(persistence, authenticationManager, clientManager, employeeManager, routeManager, flightManager, airportManager, );
 
         new GUIApp(businessLogic).init("employeeManager").start(stage);
     }

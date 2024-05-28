@@ -7,7 +7,7 @@ public interface PersistenceFactory {
         return new PersistenceImpl(databaseProvider);
     }
 
-    static Persistence getFakeImplementation(DatabaseProvider databaseProvider, AuthenticationService authenticationService, ClientService clientService, EmployeeService employeeService, AirportService airportService, AirlineService airlineService, AircraftService aircraftService, FlightService flightService, RouteService routeService, BookingService bookingService) {
-        return new PersistenceImpl(databaseProvider, authenticationService, clientService, employeeService, airportService, airlineService, aircraftService, flightService, routeService, bookingService);
+    static Persistence getFakeImplementation(DatabaseProvider databaseProvider, AuthenticationService authenticationService, ClientService clientService, EmployeeService employeeService, AirportService airportService, AirlineService airlineService, AircraftService aircraftService, FlightService flightService, RouteService routeService, BookingService bookingService, FinanceManagerService financeManagerService) {
+        return new PersistenceImpl(databaseProvider, authenticationService, clientService, employeeService, airportService, airlineService, aircraftService, flightService, routeService, bookingService, financeManagerService);
     }
 }
