@@ -44,7 +44,7 @@ public class FlightPriceServiceImpl implements FlightPriceService {
 
             System.out.println("got executed");
 
-            priceResultSet.next();
+            
             while (priceResultSet.next()) {
                 System.out.println(priceResultSet.getDouble(1));
 
