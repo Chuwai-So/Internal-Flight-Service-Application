@@ -4,7 +4,6 @@ import businesslogic.BookingManager;
 import datarecords.Booking;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
-import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
@@ -49,11 +48,6 @@ public class BookingMenuController {
     @FXML
     private TableColumn<Booking, String> tableColumnPrice;
 
-
-    @FXML
-    void toPrevious(ActionEvent event) {
-
-    }
 
     private final Supplier<SceneManager> sceneManagerSupplier;
     private final BookingManager bookingManager;
