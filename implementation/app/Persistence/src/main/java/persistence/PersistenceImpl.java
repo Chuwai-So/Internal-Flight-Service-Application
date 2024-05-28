@@ -40,6 +40,8 @@ class PersistenceImpl implements Persistence {
         this.flightService = flightService;
         this.routeService = routeService;
         this.bookingService = bookingService;
+        this.ticketService = new TicketServiceImpl(this);
+        this.flightPriceService = new FlightPriceServiceImpl(this);
     }
 
     @Override

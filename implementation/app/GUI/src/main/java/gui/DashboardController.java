@@ -9,11 +9,17 @@ import javafx.fxml.Initializable;
 import javafx.scene.chart.LineChart;
 import javafx.scene.chart.PieChart;
 import javafx.scene.chart.XYChart;
-import javafx.scene.control.Button;
+import javafx.scene.control.CheckBox;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.Label;
+import javafx.scene.control.Tab;
 
 import java.net.URL;
+import java.time.LocalDate;
+import java.time.ZonedDateTime;
+import java.time.format.DateTimeFormatter;
+import java.util.Arrays;
+import java.util.List;
 import java.util.ResourceBundle;
 import java.util.function.Supplier;
 
@@ -106,18 +112,18 @@ public class DashboardController implements Initializable {
         clearLineChart();
 
         //check if salesValue should be divided for better visibility
-       double divider = 0.0;
+        double divider = 0.0;
         if (salesValueDivider100.isSelected()) {
             divider = 100.0;
         } else if (salesValueDivider1000.isSelected()) {
             divider = 1000.0;
         }
-        
+
         // Datumswerte aus den DatePickers abrufen
         LocalDate startDate = lineChartStart.getValue();
         LocalDate endDate = lineChartEnd.getValue();
-        ZonedDateTime start = dashboardManager.dateConverter(startDate,endDate).get(0);
-        ZonedDateTime end = dashboardManager.dateConverter(startDate,endDate).get(1);
+        ZonedDateTime start = dashboardManager.dateConverter(startDate, endDate).get(0);
+        ZonedDateTime end = dashboardManager.dateConverter(startDate, endDate).get(1);
 
         // check
         System.out.println(end);
@@ -155,19 +161,15 @@ public class DashboardController implements Initializable {
         salesLineChart.getData().clear();
     }
 
-    public void clearLineChart() {
-        salesLineChart.getData().clear();
-    }
-
-    public void updatePieChart(){
+    public void updatePieChart() {
 
         clearPieChart();
 
         // Datumswerte aus den DatePickers abrufen
         LocalDate startDate = pieChartStart.getValue();
         LocalDate endDate = pieChartEnd.getValue();
-        ZonedDateTime start = dashboardManager.dateConverter(startDate,endDate).get(0);
-        ZonedDateTime end = dashboardManager.dateConverter(startDate,endDate).get(1);
+        ZonedDateTime start = dashboardManager.dateConverter(startDate, endDate).get(0);
+        ZonedDateTime end = dashboardManager.dateConverter(startDate, endDate).get(1);
 
         List<Booking> bookings = dashboardManager.getBookingsInTimeframe(start, end);
 
@@ -196,7 +198,7 @@ public class DashboardController implements Initializable {
         bookingsFoundLabel.setVisible(true);
     }
 
-    public void clearPieChart(){
+    public void clearPieChart() {
         extraPieChart.getData().clear();
         bookingsFoundLabel.setVisible(false);
     }

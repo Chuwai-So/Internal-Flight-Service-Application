@@ -12,21 +12,20 @@ import java.util.function.Supplier;
 public class LoginController {
 
     private final Supplier<SceneManager> sceneManagerSupplier;
-    private final EmployeeManager employeeManager;
+    private final BusinessLogic businessLogic;
 
     @FXML
     private TextField inputEmployeeID;
     @FXML
     private PasswordField inputEmployeePassword;
 
-    public LoginController(Supplier<SceneManager> sceneManagerSupplier, EmployeeManager employeeManager) {
+    public LoginController(Supplier<SceneManager> sceneManagerSupplier, BusinessLogic businessLogic) {
         this.sceneManagerSupplier = sceneManagerSupplier;
-        this.employeeManager = employeeManager;
+        this.businessLogic = businessLogic;
     }
 
-    @FXML
-    public void initialize() {
-    }
+    public void login() {
+        User user;
 
         String id = inputEmployeeID.getText();
         String password = inputEmployeePassword.getText();
@@ -35,7 +34,6 @@ public class LoginController {
             gui.Notifications.notifyError("Please input your ID");
             return;
         }
-    }
 
         if (password.isEmpty()) {
             gui.Notifications.notifyError("Please input your Password");
@@ -58,5 +56,4 @@ public class LoginController {
 
         sceneManagerSupplier.get().changeScene("home");
     }
-
 }
