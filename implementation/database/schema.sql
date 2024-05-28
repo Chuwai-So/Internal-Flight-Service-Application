@@ -162,7 +162,7 @@ create table if not exists ais.booking_passengers
 (
     booking   integer not null
         constraint booking_passengers_bookings_id_fk
-            references ais.bookings,
+            references ais.bookings on delete cascade,
     passenger integer not null
         constraint booking_passengers_clients_id_fk
             references ais.clients,
