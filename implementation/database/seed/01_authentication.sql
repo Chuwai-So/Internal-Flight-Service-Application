@@ -1,1 +1,3 @@
 CREATE USER ais_default WITH PASSWORD 'ais_default' LOGIN;
+GRANT USAGE ON SCHEMA ais TO ais_default;
+GRANT SELECT ON ALL TABLES IN SCHEMA ais TO ais_default;

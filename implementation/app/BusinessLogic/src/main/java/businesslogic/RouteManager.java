@@ -41,8 +41,10 @@ public class RouteManager {
 
         //final trips that will be returned
         ArrayList<RoutePlan> trips = new ArrayList<>();
+
         //All the routes that start at the right spot
         ArrayList<RouteRaw> startRoutes = getSourceRoutes(source);
+
         // what we return at the end
         for (RouteRaw route : startRoutes) {
             RoutePlan path = new RoutePlan(route);
@@ -58,7 +60,9 @@ public class RouteManager {
 
             searchRoutes(route.destination, destination, path, maxStops - 1, trips);
         }
+
         System.out.println("RouteTrips" + trips.size());
+
         return trips;
     }
 

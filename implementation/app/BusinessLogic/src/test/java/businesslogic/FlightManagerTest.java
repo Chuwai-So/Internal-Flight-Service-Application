@@ -17,7 +17,6 @@ import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.doReturn;
-import static org.mockito.Mockito.when;
 
 
 public class FlightManagerTest {
@@ -40,11 +39,9 @@ public class FlightManagerTest {
 
     @BeforeEach
     public void setup() {
-        when(businessLogic.getPersistence().getFlightService()).thenReturn(flightService);
-        when(businessLogic.getPersistence().getRouteService()).thenReturn(routeService);
         MockitoAnnotations.openMocks(this);
-        flightManager = new FlightManager(businessLogic);
-        routeManager = new RouteManager(businessLogic);
+        flightManager = new FlightManager(businessLogic, flightService);
+        routeManager = new RouteManager(businessLogic, routeService);
 
         A = new Airport("A");
         B = new Airport("B");

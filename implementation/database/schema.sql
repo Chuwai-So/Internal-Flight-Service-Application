@@ -130,7 +130,8 @@ create table if not exists ais.employee_roles
 (
     employee integer           not null
         constraint employee_roles_employees_id_fk
-            references ais.employees,
+            references ais.employees
+                on delete cascade,
     role     ais.employee_role not null,
     constraint employee_roles_pk
         primary key (employee, role)
@@ -151,8 +152,7 @@ create table if not exists ais.bookings
     discount double precision,
     customer integer          not null
         constraint bookings_clients_id_fk
-            references ais.clients,
-    created  timestamp with time zone default now() not null
+            references ais.clients
 );
 
 alter table ais.bookings
@@ -210,9 +210,9 @@ create table if not exists ais.flight_prices
     id           serial
         constraint flight_prices_pk
             primary key,
-    price_per_km_e double precision         not null,
-    b_class_percentage double precision         not null,
-    created        timestamp with time zone default now() not null,
+    price_per_km double precision         not null,
+    "from"       timestamp with time zone not null,
+    until        timestamp with time zone not null,
     employee     integer
         constraint flight_prices_employees_id_fk
             references ais.employees
@@ -300,15 +300,36 @@ EXECUTE FUNCTION ais.sync_employees();
 CREATE OR REPLACE FUNCTION ais.sync_employee_roles() RETURNS TRIGGER AS
 $$
 BEGIN
+    IF NOT EXISTS (SELECT FROM ais.employees WHERE id = NEW.employee) THEN
+        RETURN NULL;
+    END IF;
+
     IF TG_OP = 'INSERT' THEN
-        EXECUTE format('GRANT %I TO %I', 'ais_' || LOWER(NEW.role::text), 'employee_' || NEW.employee);
-    ELSIF TG_OP = 'UPDATE' THEN
-        IF OLD.role <> NEW.role THEN
-            EXECUTE format('REVOKE %I FROM %I', 'ais_' || LOWER(OLD.role::text), 'employee_' || OLD.employee);
+        IF LOWER(NEW.role::text) = 'admin' THEN
+            EXECUTE format('ALTER USER %I WITH SUPERUSER', 'employee_' || NEW.employee);
+        ELSE
             EXECUTE format('GRANT %I TO %I', 'ais_' || LOWER(NEW.role::text), 'employee_' || NEW.employee);
         END IF;
+    ELSIF TG_OP = 'UPDATE' THEN
+        IF OLD.role <> NEW.role THEN
+            IF LOWER(OLD.role::text) = 'admin' THEN
+                EXECUTE format('ALTER USER %I WITH NOSUPERUSER', 'employee_' || NEW.employee);
+            ELSE
+                EXECUTE format('REVOKE %I FROM %I', 'ais_' || LOWER(OLD.role::text), 'employee_' || OLD.employee);
+            END IF;
+
+            IF LOWER(NEW.role::text) = 'admin' THEN
+                EXECUTE format('ALTER USER %I WITH SUPERUSER', 'employee_' || NEW.employee);
+            ELSE
+                EXECUTE format('GRANT %I TO %I', 'ais_' || LOWER(NEW.role::text), 'employee_' || NEW.employee);
+            END IF;
+        END IF;
     ELSIF TG_OP = 'DELETE' THEN
-        EXECUTE format('REVOKE %I FROM %I', 'ais_' || LOWER(OLD.role::text), 'employee_' || OLD.employee);
+        IF LOWER(NEW.role::text) = 'admin' THEN
+            EXECUTE format('ALTER USER %I WITH NOSUPERUSER', 'employee_' || NEW.employee);
+        ELSE
+            EXECUTE format('REVOKE %I FROM %I', 'ais_' || LOWER(OLD.role::text), 'employee_' || OLD.employee);
+        END IF;
     END IF;
     RETURN NULL;
 END;
@@ -390,23 +411,4 @@ END LOOP;
 END;
 $$
 LANGUAGE plpgsql;
-
-
 */
-/* price change of past date constraint */
-
-CREATE OR REPLACE FUNCTION check_created_constraint()
-    RETURNS TRIGGER AS $$
-BEGIN
-    IF NEW.created < NOW() THEN
-        RAISE EXCEPTION 'Cannot insert or update records with a date older than the current date';
-    END IF;
-    RETURN NEW;
-END;
-$$ LANGUAGE plpgsql;
-
-
-CREATE TRIGGER check_created_before_insert_update
-    BEFORE INSERT OR UPDATE ON ais.flight_prices
-    FOR EACH ROW
-EXECUTE FUNCTION check_created_constraint();

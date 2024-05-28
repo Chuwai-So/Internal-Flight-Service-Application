@@ -1,6 +1,7 @@
 package businesslogic;
 
 import datarecords.Airport;
+import datarecords.Route;
 import datarecords.RoutePlan;
 import datarecords.RouteRaw;
 import org.junit.jupiter.api.BeforeEach;
@@ -22,15 +23,12 @@ public class RouteManagerTest {
 
     @Mock
     RouteService routeService;
-    @Mock
-    BusinessLogic businessLogic;
 
     @BeforeEach
     public void init() {
 
-        when(businessLogic.getPersistence().getRouteService());
         MockitoAnnotations.openMocks(this);
-        manager = new RouteManager(businessLogic);
+        manager = new RouteManager(routeService);
         // when(routeService.getRoutes()).thenReturn(routes);
 
         A = new Airport("A");
@@ -40,12 +38,12 @@ public class RouteManagerTest {
         E = new Airport("E");
         F = new Airport("F");
 
-        RouteRaw routeAB = new RouteRaw(A, B);
-        RouteRaw routeAF = new RouteRaw(A, F);
-        RouteRaw routeAC = new RouteRaw(A, C);
+        RouteRaw routeAB = new RouteRaw( A, B);
+        RouteRaw routeAF = new RouteRaw( A, F);
+        RouteRaw routeAC = new RouteRaw( A, C);
         RouteRaw routeAD = new RouteRaw(A, D);
 
-        RouteRaw routeBD = new RouteRaw(B, D);
+        RouteRaw routeBD = new RouteRaw( B, D);
         RouteRaw routeBC = new RouteRaw(B, C);
 
         RouteRaw routeDC = new RouteRaw(D, C);
@@ -72,6 +70,7 @@ public class RouteManagerTest {
         routes.add(routeEF);
 
 
+
     }
 
     @Test
@@ -93,6 +92,7 @@ public class RouteManagerTest {
     }
 
 
+
     @Test
     public void testSearchRoute() {
         ArrayList<RouteRaw> routes2 = new ArrayList<>();
@@ -101,7 +101,7 @@ public class RouteManagerTest {
         C = new Airport("C");
         D = new Airport("D");
         RouteRaw route1 = new RouteRaw(A, B);
-        RouteRaw route2 = new RouteRaw(A, D);
+        RouteRaw route2 = new RouteRaw( A, D);
         RouteRaw route3 = new RouteRaw(D, B);
 
         routes2.add(route1);
@@ -110,7 +110,7 @@ public class RouteManagerTest {
 
         when(routeService.getRoutesRaw()).thenReturn(routes2);
 
-        RouteManager manager2 = new RouteManager(businessLogic);
+        RouteManager manager2 = new RouteManager(routeService);
 
         ArrayList<RoutePlan> trips = manager2.searchRoutes(A, B, 1);
 
