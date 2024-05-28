@@ -42,10 +42,14 @@ public class ClientServiceImpl implements ClientService {
     public List<Client> getByName(String name) {
         Connection connection = persistence.getDatabaseProvider().getConnection();
         List<Client> clientList = new ArrayList<>();
-        String searchQuery = "SELECT * FROM ais.clients where firstname = ? or lastname = ?";
+        //String searchQuery = "SELECT * FROM ais.clients where firstname = ? or lastname = ?";
+        String searchQuery = "SELECT * FROM ais.clients WHERE LOWER(firstname) ILIKE ? OR LOWER(lastname) ILIKE ?";
         try (PreparedStatement searchStatement = connection.prepareStatement(searchQuery)){
-            searchStatement.setString(1, name);
-            searchStatement.setString(2, name);
+            System.out.println("hallo from getByName persistence");
+            String searchPattern = "%" + name.toLowerCase() + "%";
+            System.out.println(searchPattern);
+            searchStatement.setString(1, searchPattern);
+            searchStatement.setString(2, searchPattern);
             ResultSet searchResult = searchStatement.executeQuery();
 
             while (searchResult.next()) {

@@ -176,7 +176,7 @@
                                                          </rowConstraints>
                                                          <children>
                                                             <Button fx:id="editPassengerButton" disable="true" mnemonicParsing="false" onAction="#handleEditPassengerBtn" text="Edit" />
-                                                            <Button fx:id="deletePassengerButton" onAction="#handleDeletePassengerBtn" mnemonicParsing="false" text="Delete" GridPane.columnIndex="1" />
+                                                            <Button fx:id="deletePassengerButton" mnemonicParsing="false" onAction="#handleDeletePassengerBtn" text="Delete" GridPane.columnIndex="1" />
                                                             <Button fx:id="createPassengerButton" onAction="#handleCreatePassengerBtn" prefHeight="26.0" prefWidth="146.0" text="Create New Passenger" GridPane.columnIndex="2" />
                                                          </children>
                                                       </GridPane>
@@ -217,7 +217,7 @@
                                     <Font name="System Bold" size="12.0" />
                                  </font>
                               </Label>
-                              <Button fx:id="saveNewPassengerBtn" onAction = "#handleSaveNewPassengerBtn" layoutY="240.0" mnemonicParsing="false" prefHeight="30.0" prefWidth="110.0" text="Save Account">
+                              <Button fx:id="saveNewPassengerBtn" layoutY="240.0" mnemonicParsing="false" onAction="#handleSaveNewPassengerBtn" prefHeight="30.0" prefWidth="110.0" text="Save Account">
                                  <font>
                                     <Font name="System Bold" size="12.0" />
                                  </font>
@@ -248,21 +248,36 @@
                                     <Font name="System Bold" size="12.0" />
                                  </font>
                               </Button>
+                              <Label fx:id="firstnameErrMsg" layoutX="67.0" layoutY="10.0" prefHeight="17.0" prefWidth="243.0" text="Please give a first name!" textFill="RED" visible="false">
+                                 <font>
+                                    <Font size="11.0" />
+                                 </font>
+                              </Label>
+                              <Label fx:id="lastNameErrMsg" layoutX="67.0" layoutY="80.0" prefHeight="17.0" prefWidth="243.0" text="Please give a last name!" textFill="RED" visible="false">
+                                 <font>
+                                    <Font size="11.0" />
+                                 </font>
+                              </Label>
+                              <Label fx:id="birthdateErrMsg" layoutX="4.0" layoutY="183.0" prefHeight="17.0" prefWidth="243.0" text="Please give a birth date!" textFill="RED" visible="false">
+                                 <font>
+                                    <Font size="11.0" />
+                                 </font>
+                              </Label>
                            </children>
                         </Pane>
                      </children></AnchorPane>
             </content>
           </Tab>
-          <Tab fx:id="registerCustomerTab" disable="true" text="Register Customer">
+          <Tab fx:id="registerCustomerTab" onSelectionChanged="#customerDefault" text="Register Customer">
               <content>
                 <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
                      <children>
-                        <VBox alignment="CENTER" fillWidth="false" layoutX="26.0" layoutY="46.0" prefHeight="289.0" prefWidth="678.0" spacing="20.0">
+                        <VBox fx:id="customerVBox" alignment="CENTER" fillWidth="false" layoutX="26.0" layoutY="46.0" prefHeight="289.0" prefWidth="678.0" spacing="20.0">
                            <children>
                               <HBox alignment="CENTER" prefHeight="26.0" prefWidth="600.0" spacing="20.0">
                                  <children>
-                                    <TextField fx:id="searchTextField1" prefHeight="26.0" prefWidth="488.0" />
-                                    <Button fx:id="searchButton2" mnemonicParsing="false" prefHeight="26.0" prefWidth="90.0" text="Search" />
+                                    <TextField fx:id="customerSearchTextField" prefHeight="26.0" prefWidth="488.0" />
+                                    <Button fx:id="customerSearchBtn" mnemonicParsing="false" onAction="#handleCustomerSearchBtn" prefHeight="26.0" prefWidth="90.0" text="Search" />
                                  </children>
                               </HBox>
                               <HBox alignment="TOP_CENTER" prefHeight="304.0" prefWidth="638.0" spacing="10.0">
@@ -271,11 +286,10 @@
                                        <children>
                                           <TableView fx:id="customerTableView" prefHeight="200.0" prefWidth="505.0">
                                              <columns>
-                                                <TableColumn fx:id="tableColumnID1" prefWidth="65.60003584623337" text="ID" />
-                                                <TableColumn fx:id="tableColumnFirstName1" prefWidth="132.0" text="First Name" />
-                                                <TableColumn fx:id="tableColumnLastName1" prefWidth="134.39996337890625" text="Last Name" />
-                                                <TableColumn fx:id="tableColumnBirthdate" prefWidth="115.199951171875" text="Birthdate" />
-                                                <TableColumn fx:id="tableColumnPayment" prefWidth="149.60003662109375" text="Payment" />
+                                                <TableColumn fx:id="customerColumnID" prefWidth="65.60003584623337" text="ID" />
+                                                <TableColumn fx:id="customerColumnFN" prefWidth="132.0" text="First Name" />
+                                                <TableColumn fx:id="customerColumnLN" prefWidth="134.39996337890625" text="Last Name" />
+                                                <TableColumn fx:id="customerColumnBD" prefWidth="115.199951171875" text="Birthdate" />
                                              </columns>
                                              <columnResizePolicy>
                                                 <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
@@ -293,9 +307,9 @@
                                                       <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
                                                    </rowConstraints>
                                                    <children>
-                                                      <Button fx:id="editCustomerButton" mnemonicParsing="false" text="Edit" />
-                                                      <Button fx:id="deleteCustomerButton" mnemonicParsing="false" text="Delete" GridPane.columnIndex="1" />
-                                                      <Button fx:id="createCustomerButton" prefHeight="26.0" prefWidth="146.0" text="Create New Customer" GridPane.columnIndex="2" />
+                                                      <Button fx:id="editCustomerButton" disable="true" mnemonicParsing="false" onAction="#handleEditCustomerBtn" text="Edit" />
+                                                      <Button fx:id="deleteCustomerButton" mnemonicParsing="false" onAction="#handleDeleteCustomerBtn" text="Delete" GridPane.columnIndex="1" />
+                                                      <Button fx:id="createCustomerButton" onAction="#handleCreateCustomerBtn" prefHeight="26.0" prefWidth="146.0" text="Create New Customer" GridPane.columnIndex="2" />
                                                    </children>
                                                 </GridPane>
                                              </children>
@@ -324,6 +338,68 @@
                               <Font name="System Bold" size="12.0" />
                            </font>
                         </Button>
+                        <Pane fx:id="eAndcCustomerPane" layoutX="55.0" layoutY="14.0" prefHeight="300.0" prefWidth="310.0" visible="false">
+                           <children>
+                              <TextField fx:id="customerFirstName" layoutY="30.0" prefHeight="40.0" prefWidth="298.0" promptText="New First Name" />
+                              <TextField fx:id="customerLastName" layoutY="100.0" prefHeight="40.0" prefWidth="298.0" promptText="New Last Name" />
+                              <Label layoutY="80.0" prefHeight="17.0" prefWidth="149.0" text="Last Name:" textFill="#515151">
+                                 <font>
+                                    <Font name="System Bold" size="12.0" />
+                                 </font>
+                              </Label>
+                              <Button fx:id="customerSaveBtn" layoutY="240.0" mnemonicParsing="false" onAction="#handleCustomerSaveBtn" prefHeight="30.0" prefWidth="110.0" text="Save Changes">
+                                 <font>
+                                    <Font name="System Bold" size="12.0" />
+                                 </font>
+                              </Button>
+                              <Label layoutY="10.0" prefHeight="17.0" prefWidth="149.0" text="First Name:" textFill="#515151">
+                                 <font>
+                                    <Font name="System Bold" size="12.0" />
+                                 </font>
+                              </Label>
+                              <Button fx:id="customerResetBtn" layoutX="125.0" layoutY="240.0" mnemonicParsing="false" onAction="#handleCustomerResetBtn" prefHeight="30.0" prefWidth="110.0" text="Reset">
+                                 <font>
+                                    <Font name="System Bold" size="12.0" />
+                                 </font>
+                              </Button>
+                              <DatePicker fx:id="customerBirthDate" layoutX="110.0" layoutY="171.0" prefHeight="26.0" prefWidth="159.0" promptText="Select Birthdate" />
+                              <Button fx:id="customerBackToListBtn" layoutX="255.0" layoutY="240.0" mnemonicParsing="false" onAction="#handleCustomerBackToList" prefHeight="30.0" prefWidth="110.0" text="Back To List">
+                                 <font>
+                                    <Font name="System Bold" size="12.0" />
+                                 </font>
+                              </Button>
+                              <Label layoutY="176.0" prefHeight="17.0" prefWidth="149.0" text="Birthdate:" textFill="#515151">
+                                 <font>
+                                    <Font name="System Bold" size="12.0" />
+                                 </font>
+                              </Label>
+                              <Label fx:id="customerFNErrMsg" layoutX="68.0" layoutY="10.0" prefHeight="17.0" prefWidth="243.0" text="Please give a first name!" textFill="RED" visible="false">
+                                 <font>
+                                    <Font size="11.0" />
+                                 </font>
+                              </Label>
+                              <Label fx:id="customerLNErrMsg" layoutX="68.0" layoutY="80.0" prefHeight="17.0" prefWidth="243.0" text="Please give a last name!" textFill="RED" visible="false">
+                                 <font>
+                                    <Font size="11.0" />
+                                 </font>
+                              </Label>
+                              <Label fx:id="customerBDErrMsg" layoutX="4.0" layoutY="197.0" prefHeight="17.0" prefWidth="243.0" text="Please give a proper birthdate!" textFill="RED" visible="false">
+                                 <font>
+                                    <Font size="11.0" />
+                                 </font>
+                              </Label>
+                              <Label fx:id="customerCreateSuccessMsg" layoutX="4.0" layoutY="206.0" prefHeight="17.0" prefWidth="298.0" text="New Customer has been created! Go back list to see result" textFill="#2abf63e3" visible="false">
+                                 <font>
+                                    <Font size="11.0" />
+                                 </font>
+                              </Label>
+                              <Button fx:id="saveCustomerEditBtn" onAction="#handleSaveCustomerEditBtn" layoutY="240.0" mnemonicParsing="false" prefHeight="30.0" prefWidth="110.0" text="Edit Cusomter" visible="false">
+                                 <font>
+                                    <Font name="System Bold" size="12.0" />
+                                 </font>
+                              </Button>
+                           </children>
+                        </Pane>
                      </children></AnchorPane>
               </content>
             </Tab>
@@ -334,5 +410,10 @@
             </Tab>
         </tabs>
       </TabPane>
+      <Label fx:id="firstnameErrMsg1" prefHeight="17.0" prefWidth="243.0" textFill="RED">
+         <font>
+            <Font size="11.0" />
+         </font>
+      </Label>
     </children>
 </AnchorPane>

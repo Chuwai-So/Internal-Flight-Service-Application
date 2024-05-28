@@ -3,6 +3,7 @@ package businesslogic;
 import datarecords.Client;
 
 import java.util.*;
+import java.util.stream.Collectors;
 
 public class ClientManager {
     private final BusinessLogic businessLogic;
@@ -30,14 +31,11 @@ public class ClientManager {
     }
 
     public List<Client> getByName(String name) {
-        ArrayList<Client> result = new ArrayList<>();
-        for (Client client : clients) {
-            if (client.firstname.equals(name) || client.lastname.equals(name)) {
-                result.add(client);
-            }
-        }
-
-            return result;
+        String searchTerm = name.toLowerCase();
+        return clients.stream()
+                .filter(client -> (client.getFirstname() != null && client.getFirstname().toLowerCase().contains(searchTerm)) ||
+                        (client.getLastname() != null && client.getLastname().toLowerCase().contains(searchTerm)))
+                .collect(Collectors.toList());
 
 
     }
