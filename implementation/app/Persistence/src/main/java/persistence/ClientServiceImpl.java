@@ -2,7 +2,10 @@ package persistence;
 
 import datarecords.Client;
 
-import java.sql.*;
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.ResultSet;
+import java.sql.SQLException;
 import java.time.LocalDate;
 import java.util.List;
 
@@ -66,7 +69,7 @@ public class ClientServiceImpl implements ClientService {
             }
 
         } catch (SQLException e) {
-            throw PersistenceDatabaseQueryException.queryError(clientQuery);
+            throw PersistenceDatabaseQueryException.queryError(clientQuery, e.getMessage());
         }
 
         return new Client(id, firstname, lastname, birthdate);

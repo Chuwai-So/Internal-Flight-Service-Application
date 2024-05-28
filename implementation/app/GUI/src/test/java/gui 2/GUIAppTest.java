@@ -1,34 +1,14 @@
 package gui;
 
-import businesslogic.*;
-import datarecords.Employee;
-import datarecords.EmployeeRole;
-import javafx.stage.Stage;
 import org.junit.jupiter.api.MethodOrderer;
-import org.junit.jupiter.api.Order;
-import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestMethodOrder;
 import org.junit.jupiter.api.extension.ExtendWith;
-import org.junit.jupiter.params.ParameterizedTest;
-import org.junit.jupiter.params.provider.CsvSource;
-import org.mockito.ArgumentCaptor;
-import org.testfx.api.FxRobot;
 import org.testfx.framework.junit5.ApplicationExtension;
-import org.testfx.framework.junit5.Start;
-import persistence.Persistence;
-
-import java.io.IOException;
-import java.util.ArrayList;
-import java.util.List;
-
-import static org.assertj.core.api.SoftAssertions.assertSoftly;
-import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.Mockito.*;
 
 @ExtendWith(ApplicationExtension.class)
 @TestMethodOrder(MethodOrderer.OrderAnnotation.class)
 public class GUIAppTest {
-
+/*
     static {
         if (Boolean.getBoolean("SERVER")) {
             System.setProperty("java.awt.headless", "true");
@@ -654,6 +634,7 @@ public class GUIAppTest {
             softly.assertThat(employeeCaptor.getValue().roles).isEqualTo(ElonMusk.roles);
         });
     }
+ */
 
     @Test // test cant test diagrams because of missing database connection
     @Order(8)

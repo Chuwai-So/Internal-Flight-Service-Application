@@ -48,7 +48,7 @@ public class FlightServiceImpl implements FlightService {
 
             }
         } catch (SQLException e) {
-            throw PersistenceDatabaseQueryException.queryError(flightsQuery);
+            throw PersistenceDatabaseQueryException.queryError(flightsQuery, e.getMessage());
         }
 
         return flights;
@@ -85,7 +85,7 @@ public class FlightServiceImpl implements FlightService {
                     flights.add(new Flight(id, start, end, route, aircraft));
                 }
             } catch (SQLException e) {
-                throw PersistenceDatabaseQueryException.queryError(flightsQuery);
+                throw PersistenceDatabaseQueryException.queryError(flightsQuery, e.getMessage());
             }
         }
 
@@ -117,7 +117,7 @@ public class FlightServiceImpl implements FlightService {
             }
 
         } catch (SQLException e) {
-            throw PersistenceDatabaseQueryException.queryError(flightQuery);
+            throw PersistenceDatabaseQueryException.queryError(flightQuery, e.getMessage());
         }
 
         return new Flight(id, start, end, route, aircraft);

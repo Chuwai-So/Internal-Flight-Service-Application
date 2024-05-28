@@ -79,7 +79,6 @@ public class CreateBookingController {
     private FlightPlan selectedFLightPlan;
 
 
-
     @FXML
     public void initialize() {
 
@@ -166,7 +165,7 @@ public class CreateBookingController {
 
     @FXML
     private void switchToMenu() {
-        sceneManagerSupplier.get().changeScene("customerView");
+        sceneManagerSupplier.get().changeScene("home");
     }
 
     public CreateBookingController(Supplier<SceneManager> sceneManagerSupplier, FlightManager flightManager, AirportManager airportManager) {

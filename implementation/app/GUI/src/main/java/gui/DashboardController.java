@@ -6,17 +6,15 @@ import datarecords.Booking;
 import datarecords.ExtraType;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
-import javafx.scene.chart.*;
-import javafx.scene.control.*;
-
 import javafx.scene.chart.LineChart;
+import javafx.scene.chart.PieChart;
+import javafx.scene.chart.XYChart;
+import javafx.scene.control.Button;
 import javafx.scene.control.DatePicker;
+import javafx.scene.control.Label;
 
 import java.net.URL;
-import java.time.LocalDate;
-import java.time.ZonedDateTime;
-import java.time.format.DateTimeFormatter;
-import java.util.*;
+import java.util.ResourceBundle;
 import java.util.function.Supplier;
 
 public class DashboardController implements Initializable {
@@ -74,7 +72,7 @@ public class DashboardController implements Initializable {
     }
 
     public void backToMenu() {
-        sceneManagerSupplier.get().changeScene("customerView");
+        sceneManagerSupplier.get().changeScene("home");
     }
 
 
@@ -153,6 +151,9 @@ public class DashboardController implements Initializable {
         salesLineChart.getData().add(seriesSalesValue);
     }
 
+    public void clearLineChart() {
+        salesLineChart.getData().clear();
+    }
 
     public void clearLineChart() {
         salesLineChart.getData().clear();

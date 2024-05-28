@@ -1,5 +1,6 @@
 package businesslogic;
 
+import datarecords.Employee;
 import datarecords.User;
 
 public class AuthenticationManager {
@@ -19,6 +20,12 @@ public class AuthenticationManager {
 
     public User user() {
         return businessLogic.getPersistence().getAuthenticationService().user();
+    }
+
+    public Employee employee() {
+        User user = user();
+        if (user == null) return null;
+        return businessLogic.getPersistence().getEmployeeService().getById(user.employee);
     }
 
     public boolean loggedIn() {
