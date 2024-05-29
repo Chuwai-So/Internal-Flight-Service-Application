@@ -186,10 +186,9 @@ public class CreateBookingController {
     private void saveBooking() {
         ArrayList<Ticket> tickets = null;
         ArrayList<Flight> flights = selectedFLightPlan.getFlightsAsList();
-        ArrayList<Client> passengers = null;
         Client customer = clientManager.getById(3);
 
-        Booking newBooking = bookingManager.saveBooking(tickets, flights, passengers, customer);
+        Booking newBooking = bookingManager.saveBooking(tickets, flights, customer);
         saveTickets(newBooking);
 
         System.out.println("You saved the booking and tickets!");
