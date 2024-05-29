@@ -62,21 +62,33 @@ public class BookingServiceImpl implements BookingService {
     @Override
     public Booking insert(Booking booking) {
         Connection connection = persistence.getDatabaseProvider().getConnection();
-        String insertBookingQuery = "INSERT INTO ais.bookings (price, employee, discount, customer) VALUES (?, ?, ?, ?)";
-
+        String insertBookingQuery = "INSERT INTO ais.bookings (price, employee, discount, customer, created) VALUES (?, ?, ?, ? ,?)";
         try {
+
+            System.out.println("Inserting booking with values: ");
+            System.out.println("Price: " + booking.price);
+            System.out.println("Employee ID: " + booking.employee.id);
+            System.out.println("Discount: " + booking.discount.percentage);
+            System.out.println("Customer ID: " + booking.customer.id);
+
+            System.out.println("Last ID: " + getLast());
+
             PreparedStatement bookingStatement = connection.prepareStatement(insertBookingQuery);
             bookingStatement.setDouble(1, booking.price);
             bookingStatement.setInt(2, booking.employee.id);
             bookingStatement.setDouble(3, booking.discount.percentage);
             bookingStatement.setInt(4, booking.customer.id);
+
+            ZonedDateTime now = ZonedDateTime.now();
+            Timestamp timestamp = Timestamp.from(now.toInstant());
+            bookingStatement.setTimestamp(5, timestamp);
+
             bookingStatement.executeUpdate();
         } catch (SQLException e) {
             throw PersistenceDatabaseQueryException.queryError(insertBookingQuery, e.getMessage());
         }
 
         booking.id = getLast();
-
         return getById(booking.id);
     }
 
