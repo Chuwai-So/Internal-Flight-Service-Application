@@ -374,13 +374,22 @@
                                     <Font size="14.0" />
                                  </font>
                               </Label>
-                              <Label prefHeight="17.0" prefWidth="129.0" text="Discounts:">
+                              <Label prefHeight="17.0" prefWidth="129.0" text="Individual Discount:">
                                  <font>
                                     <Font size="14.0" />
                                  </font>
                               </Label>
-                              <Label fx:id="overviewBasePrice" text="-" GridPane.columnIndex="1" />
                               <Label fx:id="overviewTotalPrice" text="-" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                              <HBox alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="200.0" GridPane.columnIndex="1">
+                                 <children>
+                                    <TextField fx:id="inputDiscount" prefHeight="26.0" prefWidth="100.0" />
+                                    <Label text="\%">
+                                       <padding>
+                                          <Insets left="10.0" />
+                                       </padding>
+                                    </Label>
+                                 </children>
+                              </HBox>
                            </children>
                         </GridPane>
                      </children></AnchorPane>
