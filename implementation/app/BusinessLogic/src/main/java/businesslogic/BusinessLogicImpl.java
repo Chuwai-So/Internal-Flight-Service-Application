@@ -11,6 +11,8 @@ class BusinessLogicImpl implements BusinessLogic {
     final RouteManager routeManager;
     final FlightManager flightManager;
     final AirportManager airportManager;
+    final BookingManager bookingManager;
+    final TicketManager ticketManager;
     final FinanceManager financeManager;
     final DashboardManager dashboardManager;
 
@@ -24,8 +26,10 @@ class BusinessLogicImpl implements BusinessLogic {
         this.airportManager = new AirportManager(this);
         this.dashboardManager = new DashboardManager(this);
         this.financeManager = new FinanceManager(this);
+        this.bookingManager = new BookingManager(this);
+        this.ticketManager = new TicketManager(this);
     }
-    BusinessLogicImpl(Persistence persistence, AuthenticationManager authenticationManager, ClientManager clientManager, EmployeeManager employeeManager, RouteManager routeManager, FlightManager flightManager, AirportManager airportManager, DashboardManager dashboardManager, FinanceManager financeManager) {
+    BusinessLogicImpl(Persistence persistence, AuthenticationManager authenticationManager, ClientManager clientManager, EmployeeManager employeeManager, RouteManager routeManager, FlightManager flightManager, AirportManager airportManager, DashboardManager dashboardManager, FinanceManager financeManager, BookingManager bookingManager, TicketManager ticketManager) {
         this.persistence = persistence;
         this.authenticationManager = authenticationManager;
         this.clientManager = clientManager;
@@ -35,6 +39,8 @@ class BusinessLogicImpl implements BusinessLogic {
         this.airportManager = airportManager;
         this.dashboardManager = dashboardManager;
         this.financeManager = financeManager;
+        this.bookingManager = bookingManager;
+        this.ticketManager = ticketManager;
     }
     @Override
     public Persistence getPersistence() {
@@ -69,4 +75,14 @@ class BusinessLogicImpl implements BusinessLogic {
 
     @Override
     public DashboardManager getDashboardManager(){return dashboardManager;}
+
+    @Override
+    public BookingManager getBookingManager() {
+        return bookingManager;
+    }
+
+    @Override
+    public TicketManager getTicketManager() {
+        return ticketManager;
+    }
 }

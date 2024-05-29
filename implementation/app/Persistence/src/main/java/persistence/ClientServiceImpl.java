@@ -1,6 +1,6 @@
 package persistence;
 
-import datarecords.Client;
+import datarecords.*;
 
 import java.sql.*;
 import java.time.LocalDate;

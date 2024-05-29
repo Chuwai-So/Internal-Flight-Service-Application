@@ -1,12 +1,7 @@
 package gui;
 
-import businesslogic.AirportManager;
-import businesslogic.ClientManager;
-import businesslogic.FlightManager;
-import datarecords.Airport;
-import datarecords.Client;
-import datarecords.Flight;
-import datarecords.FlightPlan;
+import businesslogic.*;
+import datarecords.*;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
 import javafx.collections.FXCollections;
@@ -21,6 +16,7 @@ import javafx.scene.text.Text;
 import org.controlsfx.control.tableview2.filter.filtereditor.SouthFilter;
 import org.controlsfx.control.textfield.TextFields;
 import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
@@ -34,22 +30,17 @@ public class CreateBookingController {
 
     private final FlightManager flightManager;
     private final AirportManager airportManager;
-
+    private final BookingManager bookingManager;
+    private final TicketManager ticketManager;
     private final ClientManager clientManager;
 
-    @FXML
-    private TableView<FlightPlan> tripTableView;
+    @FXML private TableView<Client> passengerTableView;
 
-    @FXML
-    private TableView<Client> passengerTableView;
-    @FXML
-    private TableColumn<FlightPlan, Integer> tripNumberColumn;
-    @FXML
-    private TableColumn<FlightPlan, List<Flight>> flightsColumn;
-    @FXML
-    private TableColumn<FlightPlan, Double> priceColumn;
-    @FXML
-    private TableColumn<FlightPlan, Duration> durationColumn;
+    @FXML private TableView<FlightPlan> tripTableView;
+    @FXML private TableColumn<FlightPlan, Integer> tripNumberColumn;
+    @FXML private TableColumn<FlightPlan, List<Flight>> flightsColumn;
+    @FXML private TableColumn<FlightPlan, Double> priceColumn;
+    @FXML private TableColumn<FlightPlan, Duration> durationColumn;
 
     @FXML
     private TableColumn<Client, Integer> tableColumnID;
@@ -69,13 +60,9 @@ public class CreateBookingController {
     ObservableList<FlightPlan> tripObservableList = FXCollections.observableArrayList();
 
     ObservableList<Client> passengerObservableList = FXCollections.observableArrayList();
-
-    @FXML
-    private TextField inputDepartureTextField;
-    @FXML
-    private TextField inputDestinationTextField;
-    @FXML
-    private DatePicker dateDatePicker;
+    @FXML private TextField inputDepartureTextField;
+    @FXML private TextField inputDestinationTextField;
+    @FXML private DatePicker dateDatePicker;
 
     //For Edit and Create Passenger:
     @FXML
@@ -100,8 +87,6 @@ public class CreateBookingController {
     //------
 
     //For Customer
-    @FXML
-    private Tab registerCustomerTab;
     @FXML
     private TableView<Client> customerTableView;
     @FXML
@@ -175,33 +160,24 @@ public class CreateBookingController {
     @FXML
     private ComboBox<Integer> inputMaxStops;
 
-    @FXML
-    private Button buttonSwitchAirports;
+    @FXML private TabPane bookingTabPane;
+    @FXML private Tab registerPassengerTab;
+    @FXML private Tab registerCustomerTab;
+    @FXML private Tab bookingOverviewTab;
+    @FXML private Tab tripSelectionTab;
 
-    @FXML
-    private TabPane bookingTabPane;
-    @FXML
-    private Tab tripSelectionTab;
-    @FXML
-    private Tab registerPassengerTab;
-    @FXML
-    private Tab bookingOverviewTab;
+    @FXML private Pane passengerOverviewPane;
+    @FXML private Pane addMorePassengerPane;
 
-    @FXML
-    private Pane passengerOverviewPane;
-    @FXML
-    private Pane addMorePassengerPane;
-    @FXML
-    private Button editPassengerButton;
+    @FXML private Button editPassengerButton;
+    @FXML private Pane eAndcPassengerPane;
 
-    @FXML
-    private Pane eAndcPassengerPane;
-
-    final List<String> selectedAirports = new ArrayList<>();
-    @FXML
-    private MenuButton choices;
-
+    @FXML private Label overviewSelectedTrip;
+    @FXML private Label overviewDateOfTrip;
+    @FXML private Label overviewRegisteredPassengers;
+    @FXML private Label overviewRegisteredCustomer;
     private FlightPlan selectedFLightPlan;
+    private ArrayList<Client> passengers = new ArrayList<>();
 
     private Client selectedPassenger;
 
@@ -233,7 +209,6 @@ public class CreateBookingController {
                 if (dateDatePicker.getValue() != null) {
                     if (!dateDatePicker.getValue().isBefore(LocalDate.now())) {
                         try {
-                            selectTripButton.setDisable(false);
                             tripObservableList.clear();
                             tripObservableList.addAll(flightManager.getBestFlightPlans(
                                     new Airport(inputDepartureTextField.getText()),
@@ -298,6 +273,11 @@ public class CreateBookingController {
         bookingOverviewTab.setDisable(false);
         bookingTabPane.getSelectionModel().selectNext();
 
+        System.out.println("loading booking details..");
+        overviewSelectedTrip.setText(selectedFLightPlan.getFlights());
+        overviewDateOfTrip.setText(selectedFLightPlan.list.getFirst().start.format(DateTimeFormatter.ofPattern("yyyy-MM-dd")));
+        overviewRegisteredPassengers.setText("-");
+        overviewRegisteredCustomer.setText("-");
     }
 
     @FXML
@@ -666,10 +646,12 @@ public class CreateBookingController {
         sceneManagerSupplier.get().changeScene("home");
     }
 
-    public CreateBookingController(Supplier<SceneManager> sceneManagerSupplier, FlightManager flightManager, AirportManager airportManager, ClientManager clientManager) {
+    public CreateBookingController(Supplier<SceneManager> sceneManagerSupplier, FlightManager flightManager, AirportManager airportManager, BookingManager bookingManager, TicketManager ticketManager, ClientManager clientManager) {
         this.sceneManagerSupplier = sceneManagerSupplier;
         this.flightManager = flightManager;
         this.airportManager = airportManager;
+        this.bookingManager = bookingManager;
+        this.ticketManager = ticketManager;
         this.clientManager = clientManager;
     }
 
@@ -682,15 +664,13 @@ public class CreateBookingController {
     }
 
     private void setupTripSelectionOnClick() {
-        //employeeManager.setSelectedEmployee(null);
-        //selectedEmployee = null;
         tripTableView.setOnMouseClicked(event -> {
             if (event.getClickCount() == 1) {
                 TablePosition position = tripTableView.getSelectionModel().getSelectedCells().get(0);
                 int row = position.getRow();
                 selectedFLightPlan = tripTableView.getItems().get(row);
-                //employeeManager.setSelectedEmployee(selectedEmployee);
                 System.out.println("Trip selected: " + selectedFLightPlan.getId());
+                selectTripButton.setDisable(false);
             }
         });
 
@@ -704,6 +684,25 @@ public class CreateBookingController {
             System.out.println("Passenger selected: " + selectedPassenger.getId());
             editPassengerButton.setDisable(false);
         });
+    }
+
+    @FXML
+    private void saveBooking() {
+        ArrayList<Ticket> tickets = null;
+        ArrayList<Flight> flights = selectedFLightPlan.getFlightsAsList();
+        Client customer = clientManager.getById(3);
+
+        Booking newBooking = bookingManager.saveBooking(tickets, flights, customer);
+        saveTickets(newBooking);
+
+        System.out.println("You saved the booking and tickets!");
+    }
+
+    private void saveTickets(Booking booking) {
+        for (Client passenger : passengers) {
+            for (Flight flight : selectedFLightPlan.getFlightsAsList())
+                ticketManager.insert(passenger, flight, "", false, new ArrayList<Extra>(), booking);
+        }
     }
 
     private void setupCustomerSelectOnClick() {

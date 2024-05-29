@@ -16,6 +16,10 @@ public interface BusinessLogic {
     RouteManager getRouteManager();
 
     AirportManager getAirportManager();
+
+    BookingManager getBookingManager();
+
+    TicketManager getTicketManager();
     DashboardManager getDashboardManager();
     FinanceManager getFinanceManager();
 }
