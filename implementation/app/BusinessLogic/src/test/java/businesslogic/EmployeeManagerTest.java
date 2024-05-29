@@ -25,15 +25,15 @@ class EmployeeManagerTest {
     FlightService flightService;
     RouteService routeService;
 
+    TicketService ticketService;
+
+    FlightPriceService flightPriceService;
+
+    ExtraService extraService;
+
     Persistence persistence;
     BusinessLogic businessLogic;
 
-    List<Employee> sampleEmployees = Lists.newArrayList(List.of(
-            new Employee(1, "John", "Doe", List.of(EmployeeRole.AGENT)),
-            new Employee(2, "Jane", "Doe", List.of(EmployeeRole.SALES)),
-            new Employee(3, "John", "Smith", List.of(EmployeeRole.MANAGER)),
-            new Employee(4, "Jane", "Smith", List.of(EmployeeRole.ADMIN))
-    ));
 
     @BeforeEach
     void setUp() {
@@ -47,8 +47,11 @@ class EmployeeManagerTest {
         employeeService = mock(EmployeeService.class);
         flightService = mock(FlightService.class);
         routeService = mock(RouteService.class);
+        ticketService = mock(TicketService.class);
+        flightPriceService = mock(FlightPriceService.class);
+        extraService = mock(ExtraService.class);
 
-        persistence = PersistenceFactory.getFakeImplementation(databaseProvider, authenticationService, clientService, employeeService, airportService, airlineService, aircraftService, flightService, routeService, bookingService);
+        persistence = PersistenceFactory.getFakeImplementation(databaseProvider, authenticationService, clientService, employeeService, airportService, airlineService, aircraftService, flightService, routeService, bookingService, ticketService, flightPriceService, extraService);
 
         businessLogic = BusinessLogicFactory.getImplementation(persistence);
     }
