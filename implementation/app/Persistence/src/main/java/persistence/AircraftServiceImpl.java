@@ -56,7 +56,10 @@ public class AircraftServiceImpl implements AircraftService {
         String aircraftQuery = "SELECT icao, model FROM ais.aircrafts WHERE iata = ? LIMIT 1";
         try {
             PreparedStatement aircraftStatement = connection.prepareStatement(aircraftQuery);
-            ResultSet aircraftResult = aircraftStatement.executeQuery(aircraftQuery);
+            aircraftStatement.setString(1, iata);
+            ResultSet aircraftResult = aircraftStatement.executeQuery();
+
+            aircraftResult.next();
 
             String icao = aircraftResult.getString(1);
             String model = aircraftResult.getString(2);
