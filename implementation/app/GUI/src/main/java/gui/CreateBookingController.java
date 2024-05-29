@@ -206,6 +206,7 @@ public class CreateBookingController {
     private Client selectedPassenger;
 
 
+
     @FXML
     public void initialize() {
 
@@ -474,10 +475,6 @@ public class CreateBookingController {
     }
 
     @FXML
-<<<<<<< HEAD
-    private void switchToMenu() {
-        sceneManagerSupplier.get().changeScene("home");
-=======
     private void showPassengerSuccessMsg(String message) {
         passengerSuccessMsg.setText(message);
         passengerSuccessMsg.setVisible(true);
@@ -485,7 +482,6 @@ public class CreateBookingController {
         timeline.getKeyFrames().add(new KeyFrame(Duration.seconds(2), e -> passengerSuccessMsg.setVisible(false)));
         timeline.setCycleCount(1);
         timeline.play();
->>>>>>> chuwai
     }
 
     //Customer Helper
