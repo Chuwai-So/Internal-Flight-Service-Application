@@ -27,9 +27,7 @@ public class CreateBookingController {
     private final AirportManager airportManager;
     private final BookingManager bookingManager;
     private final TicketManager ticketManager;
-    private final EmployeeManager employeeManager;
     private final ClientManager clientManager;
-    private final AuthenticationManager authenticationManager;
 
     @FXML private TableView<FlightPlan> tripTableView;
     @FXML private TableColumn<FlightPlan, Integer> tripNumberColumn;
@@ -155,15 +153,13 @@ public class CreateBookingController {
         sceneManagerSupplier.get().changeScene("home");
     }
 
-    public CreateBookingController(Supplier<SceneManager> sceneManagerSupplier, FlightManager flightManager, AirportManager airportManager, BookingManager bookingManager, TicketManager ticketManager, EmployeeManager employeeManager, ClientManager clientManager, AuthenticationManager authenticationManager) {
+    public CreateBookingController(Supplier<SceneManager> sceneManagerSupplier, FlightManager flightManager, AirportManager airportManager, BookingManager bookingManager, TicketManager ticketManager, ClientManager clientManager) {
         this.sceneManagerSupplier = sceneManagerSupplier;
         this.flightManager = flightManager;
         this.airportManager = airportManager;
         this.bookingManager = bookingManager;
         this.ticketManager = ticketManager;
-        this.employeeManager = employeeManager;
         this.clientManager = clientManager;
-        this.authenticationManager = authenticationManager;
     }
 
     @FXML
