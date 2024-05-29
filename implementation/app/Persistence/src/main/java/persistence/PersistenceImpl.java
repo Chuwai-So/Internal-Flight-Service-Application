@@ -91,4 +91,9 @@ class PersistenceImpl implements Persistence {
     public BookingService getBookingService() {
         return bookingService;
     }
+
+    @Override
+    public FinanceManagerService getFinanceManagerService() {
+        return financeManagerService;
+    }
 }

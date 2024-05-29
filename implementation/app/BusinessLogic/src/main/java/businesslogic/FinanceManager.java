@@ -3,6 +3,7 @@ package businesslogic;
 import datarecords.DiscountTimed;
 import datarecords.DiscountTimedTimeframe;
 import datarecords.Employee;
+import persistence.FinanceManagerService;
 
 public class FinanceManager {
 
@@ -32,7 +33,9 @@ public class FinanceManager {
             DiscountTimed lastMinute = new DiscountTimed(lastMinutePerD, lastMinuteTimeD, DiscountTimedTimeframe.AFTER, employee);
 
             // call the persistence Method
-            businessLogic.getPersistence().getFinanceManagerService();
+            FinanceManagerService financeManagerService = businessLogic.getPersistence().getFinanceManagerService();
+            financeManagerService.insertTimedDiscount(earlyBird);
+            financeManagerService.insertTimedDiscount(lastMinute);
 
         } catch (NumberFormatException e) {
             System.out.println("Pls insert a number");
