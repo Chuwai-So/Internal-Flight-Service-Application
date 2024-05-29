@@ -15,54 +15,55 @@ public class ClientServiceImpl implements ClientService {
     }
 
     @Override
-    public List<Client> getAll() {
+    public List<Client> getAllClient() {
         Connection connection = persistence.getDatabaseProvider().getConnection();
-        List<Client> clients = new ArrayList<>();
 
-        String clientsQuery = "SELECT id, firstname, lastname, birthdate FROM ais.clients ORDER BY id";
+        List<Client> clientList = new ArrayList<>();
+        String passengerQuery = "SELECT id, firstname, lastname, birthdate FROM ais.clients";
         try {
-            Statement clientstatement = connection.createStatement();
-            ResultSet clientResultSet = clientstatement.executeQuery(clientsQuery);
+            Statement passengerStatement = connection.createStatement();
+            ResultSet passengerResult = passengerStatement.executeQuery(passengerQuery);
 
-            while (clientResultSet.next()) {
-                Integer clientId = clientResultSet.getInt(1);
-                String firstname = clientResultSet.getString(2);
-                String lastname = clientResultSet.getString(3);
-                LocalDate birthdate = clientResultSet.getDate(4).toLocalDate();
-
-                clients.add(new Client(clientId, firstname, lastname, birthdate));
+            while (passengerResult.next()) {
+                Integer id = passengerResult.getInt(1);
+                String firstname = passengerResult.getString(2);
+                String lastname = passengerResult.getString(3);
+                LocalDate birthdate = passengerResult.getDate(4).toLocalDate();
+                clientList.add(new Client(id, firstname, lastname, birthdate));
             }
         } catch (SQLException e) {
-            throw PersistenceDatabaseQueryException.queryError(clientsQuery, e.getMessage());
+            throw PersistenceDatabaseQueryException.queryError(passengerQuery, e.getMessage());
         }
-
-        return clients;
+        return clientList;
     }
 
-//    @Override
-//    public List<Passenger> getAllPassenger() {
-//        Connection connection = persistence.getDatabaseProvider().getConnection();
-//
-//        List<Passenger> passengerList = new ArrayList<>();
-//        String passengerQuery = "SELECT id, firstname, lastname, birthdate, passportnum FROM ais.clients WHERE ais.clients.passportnum IS NOT NULL";
-//        try {
-//            Statement passengerStatement = connection.createStatement();
-//            ResultSet passengerResult = passengerStatement.executeQuery(passengerQuery);
-//
-//            while (passengerResult.next()) {
-//                Integer id = passengerResult.getInt(1);
-//                String firstname = passengerResult.getString(2);
-//                String lastname = passengerResult.getString(3);
-//                Date birthdate = passengerResult.getDate(4);
-//                String passportnum = passengerResult.getString(5);
-//
-//                passengerList.add(new Passenger(id, firstname, lastname, birthdate, passportnum));
-//            }
-//        } catch (SQLException e) {
-//            throw PersistenceDatabaseQueryException.queryError(passengerQuery);
-//        }
-//        return passengerList;
-//    }
+    @Override
+    public List<Client> getByName(String name) {
+        Connection connection = persistence.getDatabaseProvider().getConnection();
+        List<Client> clientList = new ArrayList<>();
+        //String searchQuery = "SELECT * FROM ais.clients where firstname = ? or lastname = ?";
+        String searchQuery = "SELECT * FROM ais.clients WHERE LOWER(firstname) ILIKE ? OR LOWER(lastname) ILIKE ?";
+        try (PreparedStatement searchStatement = connection.prepareStatement(searchQuery)){
+            System.out.println("hallo from getByName persistence");
+            String searchPattern = "%" + name.toLowerCase() + "%";
+            System.out.println(searchPattern);
+            searchStatement.setString(1, searchPattern);
+            searchStatement.setString(2, searchPattern);
+            ResultSet searchResult = searchStatement.executeQuery();
+
+            while (searchResult.next()) {
+               Integer id = searchResult.getInt(1);
+                String firstname = searchResult.getString(2);
+                String lastname = searchResult.getString(3);
+                LocalDate birthdate = searchResult.getDate(4).toLocalDate();
+                clientList.add(new Client(id, firstname, lastname, birthdate));
+            }
+
+        } catch (SQLException e) {
+            throw PersistenceDatabaseQueryException.queryError(searchQuery, e.getMessage());
+        }
+        return clientList;
+    }
 
     @Override
     public Client getById(int id) {
@@ -93,6 +94,8 @@ public class ClientServiceImpl implements ClientService {
         return new Client(id, firstname, lastname, birthdate);
     }
 
+
+
     @Override
     public Client insert(Client client) {
         if (client == null) {
@@ -103,7 +106,22 @@ public class ClientServiceImpl implements ClientService {
             throw new IllegalArgumentException("ID provided");
         }
 
-        return null;
+        Connection connection = persistence.getDatabaseProvider().getConnection();
+        String passengerInsert = "INSERT INTO ais.clients (firstname, lastname, birthdate) VALUES (?, ?, ?)";
+        try {
+            PreparedStatement clientStatement = connection.prepareStatement(passengerInsert);
+            clientStatement.setString(1, client.firstname);
+            clientStatement.setString(2, client.lastname);
+            java.sql.Date sqlDate = java.sql.Date.valueOf(client.getBirthdate());
+            clientStatement.setDate(3, sqlDate);
+
+            clientStatement.executeUpdate();
+
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+
+        return client;
     }
 
     @Override
@@ -115,11 +133,37 @@ public class ClientServiceImpl implements ClientService {
         if (client.id == null) {
             throw new IllegalArgumentException("No ID provided");
         }
+        Connection connection = persistence.getDatabaseProvider().getConnection();
+        String passengerInsert = "UPDATE ais.clients SET firstname = ?, lastname = ?, birthdate = ? WHERE id = ?";
+        try {
+            PreparedStatement clientStatement = connection.prepareStatement(passengerInsert);
+            clientStatement.setString(1, client.firstname);
+            clientStatement.setString(2, client.lastname);
+            java.sql.Date sqlDate = java.sql.Date.valueOf(client.getBirthdate());
+            clientStatement.setDate(3, sqlDate);
+            clientStatement.setInt(4, client.id);
+
+            clientStatement.executeUpdate();
+
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
+
+
+
 
     }
 
     @Override
-    public void deleteById(int id) {
-
+    public void deleteById(Client client) {
+        Connection connection = persistence.getDatabaseProvider().getConnection();
+        String passengerInsert = "DELETE FROM ais.clients where id = ?";
+        try {
+            PreparedStatement clientStatement = connection.prepareStatement(passengerInsert);
+            clientStatement.setInt(1, client.id);
+            clientStatement.executeUpdate();
+        } catch (SQLException e) {
+            throw new RuntimeException(e);
+        }
     }
 }

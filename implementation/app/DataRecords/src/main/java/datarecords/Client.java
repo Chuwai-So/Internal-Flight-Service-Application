@@ -8,6 +8,32 @@ public class Client {
     public final String lastname;
     public final LocalDate birthdate;
 
+    public Integer getId() {
+        return id;
+    }
+
+    public String getFirstname() {
+        return firstname;
+    }
+
+    public String getLastname() {
+        return this.lastname;
+    }
+
+    public LocalDate getBirthdate() {
+        return this.birthdate;
+    }
+
+    @Override
+    public String toString() {
+        return "Client{" +
+                "id=" + id +
+                ", firstname='" + firstname + '\'' +
+                ", lastname='" + lastname + '\'' +
+                ", birthdate=" + birthdate +
+                '}';
+    }
+
     public Client(String firstname, String lastname, LocalDate birthdate) {
         this.firstname = firstname;
         this.lastname = lastname;
@@ -20,4 +46,6 @@ public class Client {
         this.lastname = lastname;
         this.birthdate = birthdate;
     }
+
+
 }
