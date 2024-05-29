@@ -21,3 +21,18 @@ VALUES ('Employee', '4');
 ALTER USER employee_4 WITH PASSWORD 'emp4'; /* SELECT ais.assign_employee_password(4, 'employee_4'); */
 INSERT INTO ais.employee_roles (employee, role)
 VALUES (4, 'ADMIN');
+
+INSERT INTO ais.employees (id, firstname, lastname)
+VALUES (5, 'AllAccess', 'SuperUser');
+ALTER USER employee_5 WITH PASSWORD 'emp5'; /* SELECT ais.assign_employee_password(4, 'employee_4'); */
+INSERT INTO ais.employee_roles (employee, role)
+VALUES (5, 'ADMIN');
+INSERT INTO ais.employee_roles (employee, role)
+VALUES (5, 'MANAGER');
+INSERT INTO ais.employee_roles (employee, role)
+VALUES (5, 'SALES');
+INSERT INTO ais.employee_roles (employee, role)
+VALUES (5, 'AGENT');
+
+
+
