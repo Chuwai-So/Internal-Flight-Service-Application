@@ -15,7 +15,6 @@ import javafx.util.Duration;
 import javafx.scene.text.Text;
 import org.controlsfx.control.tableview2.filter.filtereditor.SouthFilter;
 import org.controlsfx.control.textfield.TextFields;
-import java.time.Duration;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
@@ -34,6 +33,8 @@ public class CreateBookingController {
     private final BookingManager bookingManager;
     private final TicketManager ticketManager;
     private final ClientManager clientManager;
+
+    @FXML private TableView<Client> passengerTableView;
 
     @FXML private TableView<FlightPlan> tripTableView;
     @FXML private TableColumn<FlightPlan, Integer> tripNumberColumn;
@@ -86,8 +87,6 @@ public class CreateBookingController {
     //------
 
     //For Customer
-    @FXML
-    private Tab registerCustomerTab;
     @FXML
     private TableView<Client> customerTableView;
     @FXML
@@ -165,17 +164,13 @@ public class CreateBookingController {
     @FXML private Tab registerPassengerTab;
     @FXML private Tab registerCustomerTab;
     @FXML private Tab bookingOverviewTab;
+    @FXML private Tab tripSelectionTab;
 
-    @FXML
-    private TabPane bookingTabPane;
-    @FXML
-    private Tab tripSelectionTab;
-    @FXML
-    private Tab registerPassengerTab;
-    @FXML
-    private Tab registerCustomerTab;
-    @FXML
-    private Tab bookingOverviewTab;
+    @FXML private Pane passengerOverviewPane;
+    @FXML private Pane addMorePassengerPane;
+
+    @FXML private Button editPassengerButton;
+    @FXML private Pane eAndcPassengerPane;
 
     @FXML private Label overviewSelectedTrip;
     @FXML private Label overviewDateOfTrip;
