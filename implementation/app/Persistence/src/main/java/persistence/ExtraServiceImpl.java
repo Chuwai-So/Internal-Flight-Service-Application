@@ -28,7 +28,10 @@ public class ExtraServiceImpl implements ExtraService {
         String extraQuery = "SELECT extra, price FROM ais.ticket_extras JOIN ais.extras ON ais.extras.name = ais.ticket_extras.extra WHERE ticket = ?";
         try {
             PreparedStatement extraStatement = connection.prepareStatement(extraQuery);
+            extraStatement.setInt(1, id);
             ResultSet extraResultSet = extraStatement.executeQuery();
+
+            
 
             while (extraResultSet.next()) {
                 String name = extraResultSet.getString(1);
@@ -37,7 +40,7 @@ public class ExtraServiceImpl implements ExtraService {
                 extras.add(new Extra(price, ExtraType.valueOf(name.toUpperCase())));
             }
         } catch (SQLException e) {
-            throw PersistenceDatabaseQueryException.queryError(extraQuery);
+            throw PersistenceDatabaseQueryException.queryError(extraQuery, e.getMessage());
         }
 
         return extras;

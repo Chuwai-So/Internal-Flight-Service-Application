@@ -2,7 +2,9 @@ package businesslogic;
 
 import datarecords.Client;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Objects;
 import java.util.stream.Collectors;
 
 public class ClientManager {
@@ -61,7 +63,6 @@ public class ClientManager {
         businessLogic.getPersistence().getClientService().updateById(client);
         clients.removeIf(element -> Objects.equals(element.id, client.id));
         clients.add(client);
-        Collections.sort(clients, Comparator.comparing(Client::getId));
         return client;
     }
 
@@ -81,8 +82,12 @@ public class ClientManager {
         return this.updateById(client);
     }
 
+    public void deleteById(int id) {
+        businessLogic.getPersistence().getClientService().deleteById(id);
+        clients.removeIf(element -> element.id == id);
+    }
 
-
+    // TODO
     public void deleteById(Client client) {
         if (client.id == null) {
             throw new IllegalArgumentException("No ID provided");
@@ -90,5 +95,6 @@ public class ClientManager {
         businessLogic.getPersistence().getClientService().deleteById(client);
         clients.removeIf(element -> element.id == client.id);
 
+        this.deleteById(client.id);
     }
 }

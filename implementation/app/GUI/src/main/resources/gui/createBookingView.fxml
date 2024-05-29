@@ -33,11 +33,6 @@
                     </font>
                 </Label>
                 <Button fx:id="backToMenuButton" layoutX="555.0" layoutY="38.0" onAction="#switchToMenu" text="Back to Menu" />
-            <Label layoutX="194.0" layoutY="9.0" prefHeight="17.0" prefWidth="149.0" text="Role:" textFill="#515151">
-               <font>
-                  <Font name="System Bold" size="12.0" />
-               </font>
-            </Label>
             </children>
         </Pane>
       <TabPane fx:id="bookingTabPane" layoutY="100.0" prefHeight="411.0" prefWidth="730.0" tabClosingPolicy="UNAVAILABLE">
@@ -102,7 +97,7 @@
                   </AnchorPane>
             </content>
           </Tab>
-          <Tab fx:id="registerPassengerTab" text="Register Passenger">
+          <Tab fx:id="registerPassengerTab" disable="true" text="Register Passenger">
             <content>
               <AnchorPane fx:id="e_and_c_passenger_pane" minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
                      <children>
@@ -273,7 +268,7 @@
                      </children></AnchorPane>
             </content>
           </Tab>
-          <Tab fx:id="registerCustomerTab" onSelectionChanged="#customerDefault" text="Register Customer">
+          <Tab fx:id="registerCustomerTab" disable="true" onSelectionChanged="#customerDefault" text="Register Customer">
               <content>
                 <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="180.0" prefWidth="200.0">
                      <children>
@@ -415,10 +410,5 @@
             </Tab>
         </tabs>
       </TabPane>
-      <Label fx:id="firstnameErrMsg1" prefHeight="17.0" prefWidth="243.0" textFill="RED">
-         <font>
-            <Font size="11.0" />
-         </font>
-      </Label>
     </children>
 </AnchorPane>

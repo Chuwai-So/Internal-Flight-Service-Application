@@ -38,7 +38,7 @@ public class AircraftServiceImpl implements AircraftService {
                 aircrafts.add(new Aircraft(iata, icao, model));
             }
         } catch (SQLException e) {
-            throw PersistenceDatabaseQueryException.queryError(aircraftQuery);
+            throw PersistenceDatabaseQueryException.queryError(aircraftQuery, e.getMessage());
         }
 
         this.aircrafts = aircrafts;
@@ -56,7 +56,10 @@ public class AircraftServiceImpl implements AircraftService {
         String aircraftQuery = "SELECT icao, model FROM ais.aircrafts WHERE iata = ? LIMIT 1";
         try {
             PreparedStatement aircraftStatement = connection.prepareStatement(aircraftQuery);
-            ResultSet aircraftResult = aircraftStatement.executeQuery(aircraftQuery);
+            aircraftStatement.setString(1, iata);
+            ResultSet aircraftResult = aircraftStatement.executeQuery();
+
+            aircraftResult.next();
 
             String icao = aircraftResult.getString(1);
             String model = aircraftResult.getString(2);
@@ -64,7 +67,7 @@ public class AircraftServiceImpl implements AircraftService {
             return new Aircraft(iata, icao, model);
 
         } catch (SQLException e) {
-            throw PersistenceDatabaseQueryException.queryError(aircraftQuery);
+            throw PersistenceDatabaseQueryException.queryError(aircraftQuery, e.getMessage());
         }
     }
 }

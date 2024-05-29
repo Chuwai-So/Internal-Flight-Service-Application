@@ -1,9 +1,12 @@
 package gui;
 
 import businesslogic.AirportManager;
-import businesslogic.FlightManager;
 import businesslogic.ClientManager;
-import datarecords.*;
+import businesslogic.FlightManager;
+import datarecords.Airport;
+import datarecords.Client;
+import datarecords.Flight;
+import datarecords.FlightPlan;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
 import javafx.collections.FXCollections;
@@ -17,8 +20,6 @@ import javafx.util.Duration;
 import javafx.scene.text.Text;
 import org.controlsfx.control.tableview2.filter.filtereditor.SouthFilter;
 import org.controlsfx.control.textfield.TextFields;
-
-
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -183,14 +184,11 @@ public class CreateBookingController {
     private Tab tripSelectionTab;
     @FXML
     private Tab registerPassengerTab;
-
     @FXML
     private Tab bookingOverviewTab;
 
     @FXML
     private Pane passengerOverviewPane;
-
-    //For elements in addMorePassengerPane:
     @FXML
     private Pane addMorePassengerPane;
     @FXML
@@ -211,18 +209,21 @@ public class CreateBookingController {
 
     @FXML
     public void initialize() {
+
         tripNumberColumn.setCellValueFactory(new PropertyValueFactory<>("id"));
         flightsColumn.setCellValueFactory(new PropertyValueFactory<>("flights"));
         priceColumn.setCellValueFactory(new PropertyValueFactory<>("distance"));
         durationColumn.setCellValueFactory(new PropertyValueFactory<>("duration"));
 
-
         inputMaxStops.getItems().addAll(List.of(0, 1, 2, 3, 4, 5));
         System.out.println(tripObservableList.toString());
-       List<String> autoCompleteAirports = airportManager.getAllAirportNames();
-       TextFields.bindAutoCompletion(inputDepartureTextField, autoCompleteAirports);
-       TextFields.bindAutoCompletion(inputDestinationTextField, autoCompleteAirports);
-       setupTripSelectionOnClick();
+
+        List<String> autoCompleteAirports = airportManager.getAllAirportNames();
+
+        TextFields.bindAutoCompletion(inputDepartureTextField, autoCompleteAirports);
+        TextFields.bindAutoCompletion(inputDestinationTextField, autoCompleteAirports);
+
+        setupTripSelectionOnClick();
     }
 
     @FXML
@@ -661,7 +662,7 @@ public class CreateBookingController {
 
     @FXML
     private void switchToMenu() {
-        sceneManagerSupplier.get().changeScene("customerView");
+        sceneManagerSupplier.get().changeScene("home");
     }
 
     public CreateBookingController(Supplier<SceneManager> sceneManagerSupplier, FlightManager flightManager, AirportManager airportManager, ClientManager clientManager) {

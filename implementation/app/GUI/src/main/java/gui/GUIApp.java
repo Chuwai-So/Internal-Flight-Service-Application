@@ -11,21 +11,26 @@ import java.io.IOException;
 
 public class GUIApp extends Application {
 
-    private static final String INITIAL_VIEW = "loginView";
+    private static final String INITIAL_VIEW = "login";
     private BusinessLogic businessLogic;
     private SceneManager sceneManager;
     private final Callback<Class<?>, Object> controllerFactory = (Class<?> c)
             -> {
 
         return switch (c.getName()) {
-            case "gui.ClientController" -> new ClientController(this::getSceneManager, businessLogic.getClientManager());
-            case "gui.EmployeeController" -> new EmployeeController(this::getSceneManager, businessLogic.getEmployeeManager());
-            case "gui.PrimaryController" -> new PrimaryController(this::getSceneManager);
-            case "gui.LoginController" -> new LoginController(this::getSceneManager, businessLogic.getEmployeeManager());
-            case "gui.EmployeeManagerMenuController" -> new EmployeeManagerMenuController(this::getSceneManager, businessLogic.getEmployeeManager());
+            case "gui.HomeController" -> new HomeController(this::getSceneManager, businessLogic);
+            case "gui.LoginController" -> new LoginController(this::getSceneManager, businessLogic);
+            case "gui.EmployeeManagerController" ->
+                    new EmployeeManagerController(this::getSceneManager, businessLogic.getEmployeeManager());
+            case "gui.EmployeeManagerCreateController" ->
+                    new EmployeeManagerCreateController(this::getSceneManager, businessLogic.getEmployeeManager());
+            case "gui.EmployeeManagerEditController" ->
+                    new EmployeeManagerEditController(this::getSceneManager, businessLogic.getEmployeeManager());
             case "gui.ErrorController" -> new ErrorController(this::getSceneManager);
-            case "gui.CreateBookingController" -> new CreateBookingController(this::getSceneManager, businessLogic.getFlightManager(), businessLogic.getAirportManager(), businessLogic.getClientManager());
-            case "gui.DashboardController" -> new DashboardController(this::getSceneManager);
+            case "gui.CreateBookingController" ->
+                    new CreateBookingController(this::getSceneManager, businessLogic.getFlightManager(), businessLogic.getAirportManager());
+            case "gui.DashboardController" -> new DashboardController(this::getSceneManager, businessLogic.getDashboardManager());
+            case "gui.FinanceMenuController" -> new FinanceMenuController(this::getSceneManager, businessLogic);
             default -> null;
         };
     };
@@ -47,17 +52,15 @@ public class GUIApp extends Application {
      * @return GUIApp
      */
     public GUIApp show() {
-        return init(true);
+        return init(null);
     }
 
-    GUIApp init(boolean startJavaFXToolkit) {
-
-        if (startJavaFXToolkit) {
-
+    GUIApp init(String testView) {
+        if (testView == null) {
             Platform.startup(() -> {
             });
 
-            initializeSceneManager();
+            sceneManager = new SceneManager(controllerFactory, INITIAL_VIEW);
 
             Platform.runLater(() -> {
                 Stage stage = new Stage();
@@ -67,16 +70,11 @@ public class GUIApp extends Application {
                     throw new IllegalStateException(ex);
                 }
             });
-
         } else {
-            initializeSceneManager();
+            sceneManager = new SceneManager(controllerFactory, testView);
         }
 
         return this;
-    }
-
-    private void initializeSceneManager() {
-        sceneManager = new SceneManager(controllerFactory, INITIAL_VIEW);
     }
 
     @Override

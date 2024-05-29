@@ -39,7 +39,7 @@ public class TicketServiceImpl implements TicketService {
             bookingStatement.setInt(5, ticket.flight.id);
             bookingStatement.executeUpdate();
         } catch (SQLException e) {
-            throw PersistenceDatabaseQueryException.queryError(ticketQuery);
+            throw PersistenceDatabaseQueryException.queryError(ticketQuery, e.getMessage());
         }
 
         ticket.id = getLast();
@@ -83,7 +83,7 @@ public class TicketServiceImpl implements TicketService {
             }
             return tickets;
         } catch (SQLException e) {
-            throw PersistenceDatabaseQueryException.queryError(ticketsQuery);
+            throw PersistenceDatabaseQueryException.queryError(ticketsQuery, e.getMessage());
         }
     }
 }

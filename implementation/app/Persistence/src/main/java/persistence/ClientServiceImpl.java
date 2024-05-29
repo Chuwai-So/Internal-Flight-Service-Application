@@ -32,12 +32,11 @@ public class ClientServiceImpl implements ClientService {
                 clientList.add(new Client(id, firstname, lastname, birthdate));
             }
         } catch (SQLException e) {
-            throw PersistenceDatabaseQueryException.queryError(passengerQuery);
+            throw PersistenceDatabaseQueryException.queryError(passengerQuery, e.getMessage());
         }
         return clientList;
     }
 
-    //This is chuwai branch
     @Override
     public List<Client> getByName(String name) {
         Connection connection = persistence.getDatabaseProvider().getConnection();
@@ -61,7 +60,7 @@ public class ClientServiceImpl implements ClientService {
             }
 
         } catch (SQLException e) {
-            throw PersistenceDatabaseQueryException.queryError(searchQuery);
+            throw PersistenceDatabaseQueryException.queryError(searchQuery, e.getMessage());
         }
         return clientList;
     }
@@ -89,7 +88,7 @@ public class ClientServiceImpl implements ClientService {
             }
 
         } catch (SQLException e) {
-            throw PersistenceDatabaseQueryException.queryError(clientQuery);
+            throw PersistenceDatabaseQueryException.queryError(clientQuery, e.getMessage());
         }
 
         return new Client(id, firstname, lastname, birthdate);
@@ -102,6 +101,7 @@ public class ClientServiceImpl implements ClientService {
         if (client == null) {
             throw new IllegalArgumentException("Arguments missing");
         }
+
         if (client.id != null) {
             throw new IllegalArgumentException("ID provided");
         }

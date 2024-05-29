@@ -24,14 +24,11 @@ public class RouteManagerTest {
     @Mock
     RouteService routeService;
 
-    @Mock
-    BusinessLogic businessLogic;
-
     @BeforeEach
     public void init() {
 
         MockitoAnnotations.openMocks(this);
-        manager = new RouteManager(businessLogic);
+        manager = new RouteManager(routeService);
         // when(routeService.getRoutes()).thenReturn(routes);
 
         A = new Airport("A");
@@ -113,7 +110,7 @@ public class RouteManagerTest {
 
         when(routeService.getRoutesRaw()).thenReturn(routes2);
 
-        RouteManager manager2 = new RouteManager(businessLogic);
+        RouteManager manager2 = new RouteManager(routeService);
 
         ArrayList<RoutePlan> trips = manager2.searchRoutes(A, B, 1);
 
