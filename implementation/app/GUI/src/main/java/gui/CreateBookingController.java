@@ -3,10 +3,7 @@ package gui;
 import businesslogic.AirportManager;
 import businesslogic.FlightManager;
 import businesslogic.ClientManager;
-import datarecords.Airport;
-import datarecords.Flight;
-import datarecords.FlightPlan;
-import datarecords.Client;
+import datarecords.*;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
 import javafx.collections.FXCollections;
@@ -160,6 +157,13 @@ public class CreateBookingController {
     @FXML
     private Button saveCustomerEditBtn;
 
+    //For tripPassengerTableView
+    @FXML
+    private TableView<Client> tripPassengerTableView;
+    @FXML
+    private TableColumn<Client, Integer> trip_P_Col_ID;
+    @FXML
+    private ObservableList<Client> tripPassengerList = FXCollections.observableArrayList();
 
 
 
@@ -266,7 +270,20 @@ public class CreateBookingController {
     private void handleSelectPassengerButton() {
         addMorePassengerPane.setVisible(false);
         passengerOverviewPane.setVisible(true);
+        setTripPassengerTableView();
     }
+
+    @FXML
+    private void setTripPassengerTableView() {
+        if (selectedPassenger != null) {
+            trip_P_Col_ID.setCellValueFactory(new PropertyValueFactory<>("id"));
+            tripPassengerList.addAll(selectedPassenger);
+            tripPassengerTableView.setItems(tripPassengerList);
+        }
+
+    }
+
+
 
     @FXML
     private void handleFinalizePassengerButton() {

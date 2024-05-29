@@ -32,4 +32,6 @@ public class Booking {
         this.passengers = passengers;
         this.customer = customer;
     }
+
+
 }
