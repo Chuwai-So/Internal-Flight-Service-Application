@@ -1,4 +1,4 @@
-#createButton, #saveButton, #selectTripButton, #selectPassengerButton, #selectCustomerButton, #finalizePassengersButton {
+.primary-button, #createButton, #saveButton, #selectTripButton, #selectPassengerButton, #selectCustomerButton, #finalizePassengersButton, #buttonSaveBooking {
     -fx-background-color: #0A66C2;
     -fx-border: 0;
     -fx-border-radius: 5px;
@@ -6,7 +6,7 @@
     -fx-text-fill: #ffffff;
 }
 
-#resetButton, #searchButton, #addPassengerButton {
+.secondary-button, #resetButton, #searchButton, #addPassengerButton {
     -fx-background-color: #ffffff;
     -fx-border: 0;
     -fx-border-color: #0A66C2;
@@ -17,8 +17,8 @@
 
 .check-box .box {
     -fx-background-color: white;
-    -fx-border-color:grey;
-    -fx-border-radius:3px;
+    -fx-border-color: grey;
+    -fx-border-radius: 3px;
 }
 
 .check-box:selected .mark {
@@ -37,6 +37,7 @@
     /*-fx-background-color: #0A66C2;*/
     -fx-stroke: transparent;
 }
+
 .table-view:row-selection {
     -fx-background-color: transparent;
     -fx-text-fill: #ffffff;

@@ -3,7 +3,9 @@ package businesslogic;
 import datarecords.Client;
 
 import java.util.ArrayList;
+import java.util.List;
 import java.util.Objects;
+import java.util.stream.Collectors;
 
 public class ClientManager {
     private final BusinessLogic businessLogic;
@@ -16,16 +18,28 @@ public class ClientManager {
     }
 
     public void refresh() {
-        clients.clear();
-        try {
-            clients.addAll(businessLogic.getPersistence().getClientService().getAll());
-        } catch (Exception e) {
-            System.out.println(e);
+        List<Client> allClients = businessLogic.getPersistence().getClientService().getAllClient();
+        if (allClients != null) {
+            clients.clear();
+            clients.addAll(allClients);
+        }
+        else {
+            System.out.println("Went wrong with manager");
         }
     }
 
-    public ArrayList<Client> getAll() {
+    public List<Client> getAllClient() {
         return clients;
+    }
+
+    public List<Client> getByName(String name) {
+        String searchTerm = name.toLowerCase();
+        return clients.stream()
+                .filter(client -> (client.getFirstname() != null && client.getFirstname().toLowerCase().contains(searchTerm)) ||
+                        (client.getLastname() != null && client.getLastname().toLowerCase().contains(searchTerm)))
+                .collect(Collectors.toList());
+
+
     }
 
     public Client getById(int id) {
@@ -68,16 +82,11 @@ public class ClientManager {
         return this.updateById(client);
     }
 
-    public void deleteById(int id) {
-        businessLogic.getPersistence().getClientService().deleteById(id);
-        clients.removeIf(element -> element.id == id);
-    }
-
     public void deleteById(Client client) {
         if (client.id == null) {
             throw new IllegalArgumentException("No ID provided");
         }
-
-        this.deleteById(client.id);
+        businessLogic.getPersistence().getClientService().deleteById(client);
+        clients.removeIf(element -> element.id == client.id);
     }
 }

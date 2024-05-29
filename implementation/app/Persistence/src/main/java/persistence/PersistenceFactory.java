@@ -6,4 +6,8 @@ public interface PersistenceFactory {
         databaseProvider.establishConnectionUnauthenticated();
         return new PersistenceImpl(databaseProvider);
     }
+
+    static Persistence getFakeImplementation(DatabaseProvider databaseProvider, AuthenticationService authenticationService, ClientService clientService, EmployeeService employeeService, AirportService airportService, AirlineService airlineService, AircraftService aircraftService, FlightService flightService, RouteService routeService, BookingService bookingService, TicketService ticketService, FlightPriceService flightPriceService, ExtraService extraService) {
+        return new PersistenceImpl(databaseProvider, authenticationService, clientService, employeeService, airportService, airlineService, aircraftService, flightService, routeService, bookingService, ticketService, flightPriceService, extraService);
+    }
 }

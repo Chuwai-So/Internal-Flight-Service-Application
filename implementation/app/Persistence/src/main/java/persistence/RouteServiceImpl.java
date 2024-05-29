@@ -51,7 +51,7 @@ public class RouteServiceImpl implements RouteService {
                 routes.add(new Route(id, source, destination, airline));
             }
         } catch (SQLException e) {
-            throw PersistenceDatabaseQueryException.queryError(routeQuery);
+            throw PersistenceDatabaseQueryException.queryError(routeQuery, e.getMessage());
         }
 
         this.routes = routes;
@@ -85,7 +85,7 @@ public class RouteServiceImpl implements RouteService {
                 routes.add(new RouteRaw(source, destination));
             }
         } catch (SQLException e) {
-            throw PersistenceDatabaseQueryException.queryError(routeQuery);
+            throw PersistenceDatabaseQueryException.queryError(routeQuery, e.getMessage());
         }
 
         this.routesRaw = routes;
@@ -109,7 +109,7 @@ public class RouteServiceImpl implements RouteService {
             routeStatement.setInt(1, id);
             ResultSet routeResult = routeStatement.executeQuery();
             if (!routeResult.next()) {
-                throw PersistenceDatabaseQueryException.stateError(routeQuery);
+                throw PersistenceDatabaseQueryException.resultError(routeQuery);
             }
             String sourceIATA = routeResult.getString(1);
             String destinationIATA = routeResult.getString(2);
@@ -122,8 +122,7 @@ public class RouteServiceImpl implements RouteService {
             return new Route(id, source, destination, airline);
 
         } catch (SQLException e) {
-            System.out.println(e.getMessage());
-            throw PersistenceDatabaseQueryException.queryError(routeQuery);
+            throw PersistenceDatabaseQueryException.queryError(routeQuery, e.getMessage());
         }
     }
 }

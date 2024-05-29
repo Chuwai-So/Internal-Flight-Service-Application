@@ -38,7 +38,7 @@ public class AircraftServiceImpl implements AircraftService {
                 aircrafts.add(new Aircraft(iata, icao, model));
             }
         } catch (SQLException e) {
-            throw PersistenceDatabaseQueryException.queryError(aircraftQuery);
+            throw PersistenceDatabaseQueryException.queryError(aircraftQuery, e.getMessage());
         }
 
         this.aircrafts = aircrafts;
@@ -65,10 +65,10 @@ public class AircraftServiceImpl implements AircraftService {
 
                 return new Aircraft(iata, icao, model);
             } else {
-                throw PersistenceDatabaseQueryException.stateError(aircraftQuery);
+                throw PersistenceDatabaseQueryException.resultError(aircraftQuery);
             }
         } catch (SQLException e) {
-            throw PersistenceDatabaseQueryException.queryError(aircraftQuery);
+            throw PersistenceDatabaseQueryException.queryError(aircraftQuery, e.getMessage());
         }
     }
 }

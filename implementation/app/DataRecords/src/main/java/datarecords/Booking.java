@@ -6,8 +6,10 @@ import java.util.List;
 public class Booking {
     public Integer id;
     public final double price;
+
     public final Employee employee;
     public final DiscountIndividual discount;
+
     public final List<Ticket> tickets;
     public final List<Flight> flights;
     public final List<Client> passengers;
@@ -37,20 +39,39 @@ public class Booking {
         this.created = created;
     }
 
+    public Booking(Integer id, double price, DiscountIndividual discount, ZonedDateTime created) {
+        this.id = id;
+        this.price = price;
+        this.discount = discount;
+        this.created = created;
+
+        // not needed
+        this.employee = null;
+        this.tickets = null;
+        this.flights = null;
+        this.customer = null;
+        this.passengers = null;
+    }
+
+
+    public ZonedDateTime getCreated() {
+        return created;
+    }
+
     public Integer getId() {
         return id;
+    }
+
+    public List<Ticket> getTickets() {
+        return tickets;
     }
 
     public Double getPrice() {
         return price;
     }
 
-    public String getCustomerFirstname() {
-        return customer.firstname;
-    }
-
-    public String getCustomerLastname() {
-        return customer.lastname;
+    public Integer getEmployeeId() {
+        return employee.id;
     }
 
     public String getEmployeeFirstname() {
@@ -61,11 +82,16 @@ public class Booking {
         return employee.lastname;
     }
 
-    public Integer getEmployeeId() {
-        return employee.id;
+    public String getCustomerFirstname() {
+        return customer.firstname;
+    }
+
+    public String getCustomerLastname() {
+        return customer.lastname;
     }
 
     public String getFullCustomerName() {
         return (customer.firstname + " " + customer.lastname);
     }
+
 }
