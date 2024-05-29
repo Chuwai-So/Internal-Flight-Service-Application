@@ -260,7 +260,7 @@ create table if not exists ais.ticket_extras
             references ais.extras,
     ticket integer not null
         constraint ticket_extras_tickets_id_fk
-            references ais.tickets,
+            references ais.tickets on delete cascade,
     constraint ticket_extras_pk
         primary key (extra, ticket)
 );

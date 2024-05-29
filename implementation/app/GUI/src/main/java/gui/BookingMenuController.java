@@ -56,7 +56,6 @@ public class BookingMenuController {
 
     @FXML
     public void initialize() {
-
         tableColumnBookingId.setCellValueFactory(new PropertyValueFactory<>("id"));
         tableColumnCustomerFirstName.setCellValueFactory(new PropertyValueFactory<>("customerFirstname"));
         tableColumnCustomerLastName.setCellValueFactory(new PropertyValueFactory<>("customerLastname"));
@@ -117,7 +116,7 @@ public class BookingMenuController {
     }
 
     public void backToMenu() {
-        sceneManagerSupplier.get().changeScene("customerView");
+        sceneManagerSupplier.get().changeScene("home");
     }
 
     public BookingMenuController(Supplier<SceneManager> sceneManagerSupplier, BookingManager bookingManager) {
