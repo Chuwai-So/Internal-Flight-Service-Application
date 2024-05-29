@@ -2,13 +2,13 @@ package gui;
 
 import businesslogic.AuthenticationManager;
 import businesslogic.BusinessLogic;
-import businesslogic.EmployeeNotFoundException;
 import businesslogic.FinanceManager;
-import datarecords.Employee;
+import datarecords.DiscountTimed;
 import datarecords.User;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 
+import java.util.List;
 import java.util.function.Supplier;
 
 public class FinanceMenuController {
@@ -79,28 +79,36 @@ public class FinanceMenuController {
     }
 
     @FXML
+    private void switchToGlobalDiscountCreator() {
+        sceneManagerSupplier.get().changeScene("GlobalDiscountCreator");
+    }
+
+    @FXML
     private void editTimedDiscounts() {
         User user = authenticationManager.user();
-        try {
-
-            Employee employee = businessLogic.getEmployeeManager().getSpecific(user.employee); // might thorw an exception
-            if (earlyBirdPercent.getText().isEmpty() || earlyBirdMin.getText().isEmpty() || lastMinutePercent.getText().isEmpty() || lastMinuteMin.getText().isEmpty()) {
-                System.out.println("Pls fill in all the numbers");
-                return;
-            }
-            //DiscountTimed earlyBird = new DiscountTimed(Double.valueOf(earlyBirdPercent.getText()), Double.valueOf(earlyBirdMin.getText()), DiscountTimedTimeframe.BEFORE, employee);
-            //DiscountTimed lastMinute = new DiscountTimed(Double.valueOf(lastMinutePercent.getText()), Double.valueOf(lastMinuteMin.getText()), DiscountTimedTimeframe.AFTER, employee);
-            financeManager.insertTimedDiscounts(earlyBirdPercent.getText(), earlyBirdMin.getText(), lastMinutePercent.getText(), lastMinuteMin.getText(), employee);
-
-        } catch (EmployeeNotFoundException e) {
-            System.out.println("Could not find the employee.");
-        } catch (NumberFormatException e) {
-            System.out.println("Please insert valid data!");
+        if (earlyBirdPercent.getText().isEmpty() || earlyBirdMin.getText().isEmpty() || lastMinutePercent.getText().isEmpty() || lastMinuteMin.getText().isEmpty()) {
+            System.out.println("Pls fill in all the numbers");
+            return;
         }
+        financeManager.insertTimedDiscounts(earlyBirdPercent.getText(), earlyBirdMin.getText(), lastMinutePercent.getText(), lastMinuteMin.getText(), user.employee);
     }
 
     @FXML
     public void initialize() {
+
+        List<DiscountTimed> currentDiscounts = financeManager.getCurrentDiscounts();
+        if (currentDiscounts.isEmpty()) {
+            earlyBirdPercent.clear();
+            earlyBirdMin.clear();
+            lastMinutePercent.clear();
+            lastMinuteMin.clear();
+        } else {
+            earlyBirdPercent.setText("" + currentDiscounts.get(0).percentage);
+            earlyBirdMin.setText("" + currentDiscounts.get(0).delta);
+            lastMinutePercent.setText("" + currentDiscounts.get(1).percentage);
+            lastMinuteMin.setText("" + currentDiscounts.get(1).delta);
+        }
+
         // errorLabel.setVisible(false);
         // List<Double> ppk =  financeManager.getLatestPPK();
         // if (ppk.isEmpty()){

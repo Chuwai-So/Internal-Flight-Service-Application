@@ -2,8 +2,9 @@ package businesslogic;
 
 import datarecords.DiscountTimed;
 import datarecords.DiscountTimedTimeframe;
-import datarecords.Employee;
 import persistence.FinanceManagerService;
+
+import java.util.List;
 
 public class FinanceManager {
 
@@ -15,7 +16,7 @@ public class FinanceManager {
         this.businessLogic = businessLogic;
     }
 
-    public void insertTimedDiscounts(String earlyBirdPercentage, String earlyBirdTime, String lastMinutePercentage, String lastMinuteTime, Employee employee) {
+    public void insertTimedDiscounts(String earlyBirdPercentage, String earlyBirdTime, String lastMinutePercentage, String lastMinuteTime, int userId) {
         try {
             double earlyBirdPerD = Double.valueOf(earlyBirdPercentage);
             double earlyBirdTimeD = Double.valueOf(earlyBirdTime);
@@ -29,8 +30,8 @@ public class FinanceManager {
                 System.out.println("You cannot give negative percentages");
                 return;
             }
-            DiscountTimed earlyBird = new DiscountTimed(earlyBirdPerD, earlyBirdTimeD, DiscountTimedTimeframe.BEFORE, employee);
-            DiscountTimed lastMinute = new DiscountTimed(lastMinutePerD, lastMinuteTimeD, DiscountTimedTimeframe.AFTER, employee);
+            DiscountTimed earlyBird = new DiscountTimed(earlyBirdPerD, earlyBirdTimeD, DiscountTimedTimeframe.BEFORE, userId);
+            DiscountTimed lastMinute = new DiscountTimed(lastMinutePerD, lastMinuteTimeD, DiscountTimedTimeframe.AFTER, userId);
 
             // call the persistence Method
             FinanceManagerService financeManagerService = businessLogic.getPersistence().getFinanceManagerService();
@@ -42,11 +43,11 @@ public class FinanceManager {
         }
 
     }
+
+    public List<DiscountTimed> getCurrentDiscounts() {
+        return businessLogic.getPersistence().getFinanceManagerService().getCurrentDiscounts();
+    }
     //yet to implement
-    // public DiscountTimed getEarlyBird(){}
-
-    // public DiscountTimed getLastMinute(){}
-
     // public List<DiscountGlobal> getAllGlobalDiscounts(){}
 
     // public void insertGlobalDiscount(DiscountGlobal discountGlobal){}
