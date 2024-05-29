@@ -281,6 +281,7 @@ public class CreateBookingController {
             tripPassengerList.addAll(selectedPassenger);
             tripPassengerTableView.setItems(tripPassengerList);
         }
+        registerCustomerTab.setDisable(false);
 
     }
 

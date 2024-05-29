@@ -82,19 +82,11 @@ public class ClientManager {
         return this.updateById(client);
     }
 
-    public void deleteById(int id) {
-        businessLogic.getPersistence().getClientService().deleteById(id);
-        clients.removeIf(element -> element.id == id);
-    }
-
-    // TODO
     public void deleteById(Client client) {
         if (client.id == null) {
             throw new IllegalArgumentException("No ID provided");
         }
         businessLogic.getPersistence().getClientService().deleteById(client);
         clients.removeIf(element -> element.id == client.id);
-
-        this.deleteById(client.id);
     }
 }
