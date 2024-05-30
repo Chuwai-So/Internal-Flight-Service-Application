@@ -34,4 +34,9 @@ public class FinanceManager {
     public void insertPPK (Double price, Double percentage, Integer employee){
         businessLogic.getPersistence().getFlightPriceService().insertPPK(price,percentage,employee);
     }
+
+    public boolean checkInputFormat(String input){
+        String regex = "^\\d{2}\\.\\d{2}$";
+        return input.matches(regex);
+    }
 }
