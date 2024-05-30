@@ -12,6 +12,7 @@ import javax.management.relation.RoleList;
 import java.time.LocalDate;
 import java.time.ZoneId;
 import java.time.ZonedDateTime;
+import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -77,15 +78,14 @@ class DashboardManagerTest {
         Airport airportStart = new Airport("a", "b", "c", "d", 10, 10);
         Airport airportEnd = new Airport("d", "c", "b", "a", 100, 100);
         Airline airline = new Airline("a", "b", "c", "d", "e");
-        Route route = new Route(1, airportStart, airportEnd, airline );
+        Route route = new Route(1, airportStart, airportEnd, airline);
         Aircraft aircraft = new Aircraft("a", "b", "c");
-        Flight flight = new Flight(1, ZonedDateTime.now().minusDays(1),ZonedDateTime.now().plusDays(1),route,aircraft);
+        Flight flight = new Flight(1, ZonedDateTime.now().minusDays(1), ZonedDateTime.now().plusDays(1), route, aircraft);
         DiscountIndividual discount = new DiscountIndividual(10.0);
         ArrayList<Client> passangers = new ArrayList<>();
         ArrayList<Extra> extras = new ArrayList<>();
         Extra extra = new Extra(10, ExtraType.LEGROOM);
         extras.add(extra);
-
 
 
         //Create different Bookings with different Clients
@@ -101,15 +101,12 @@ class DashboardManagerTest {
         Client passanger3 = new Client("My", "Passanger3", LocalDate.of(2000, 5, 10));
         passangers.add(passanger3);
 
-        ZonedDateTime created1 = ZonedDateTime.of(2000, 10, 10, 10, 10, 10, 10, ZoneId.systemDefault());
-        ZonedDateTime created2 = ZonedDateTime.of(2010, 10, 10, 10, 10, 10, 10, ZoneId.systemDefault());
-        ZonedDateTime created3 = ZonedDateTime.of(2020, 10, 10, 10, 10, 10, 10, ZoneId.systemDefault());
-
-
+        ZonedDateTime created1 = ZonedDateTime.parse("2000-10-10T10:10:10.000000010+02:00[Europe/Berlin]");
+        ZonedDateTime created2 = ZonedDateTime.parse("2010-10-10T10:10:10.000000010+02:00[Europe/Berlin]");
+        ZonedDateTime created3 = ZonedDateTime.parse("2020-10-10T10:10:10.000000010+02:00[Europe/Berlin]");
 
         ArrayList<Ticket> tickets = new ArrayList<>();
-        Ticket ticket = new Ticket(1, passanger1, flight,"seat", false, extras, bookings.get(0));
-        tickets.add(ticket);
+
 
         // Create / Add Bookings
         Booking booking1 = new Booking(1, 1.0, employee, tickets, flights, discount, passangers, customer1, created1);
@@ -125,17 +122,48 @@ class DashboardManagerTest {
 
     @ParameterizedTest
     @CsvSource({
-            "1, 1",
-            "2, 2",
-            "3, 3"
+            "1, 1990-10-10T10:10:10.000000010+02:00[Europe/Berlin], 2005-10-10T10:10:10.000000010+02:00[Europe/Berlin]",
+            "2, 2005-10-10T10:10:10.000000010+02:00[Europe/Berlin], 2025-10-10T10:10:10.000000010+02:00[Europe/Berlin]",
+            "3, 1990-10-10T10:10:10.000000010+02:00[Europe/Berlin], 2030-10-10T10:10:10.000000010+02:00[Europe/Berlin]"
     })
-    void getBookingsInTimeframeTest(String Booking, String expectedResult, ZonedDateTime startDate, ZonedDateTime endDate) {
+    void getBookingsInTimeframeTest(String expectedResult, String startDate, String endDate) {
+
+        ZonedDateTime start = convertStringToZonedDateTime(startDate);
+        ZonedDateTime end = convertStringToZonedDateTime(endDate);
 
         when(businessLogic.getPersistence().getBookingService().getAll()).thenReturn(bookingArrayList);
 
-       List<Booking> bookingsInTimeframe = businessLogic.getDashboardManager().getBookingsInTimeframe(startDate, endDate);
-
-       assertThat(bookingsInTimeframe).isNotNull();
-
+        List<Booking> bookingsInTimeframe = businessLogic.getDashboardManager().getBookingsInTimeframe(start, end);
+        assertThat(bookingsInTimeframe.size()).isEqualTo(Integer.valueOf(expectedResult));
     }
+
+    @ParameterizedTest
+    @CsvSource({
+            "1, 1990-10-10T10:10:10.000000010+02:00[Europe/Berlin], 2005-10-10T10:10:10.000000010+02:00[Europe/Berlin]",
+            "2, 2005-10-10T10:10:10.000000010+02:00[Europe/Berlin], 2015-10-10T10:10:10.000000010+02:00[Europe/Berlin]",
+            "3, 2015-10-10T10:10:10.000000010+02:00[Europe/Berlin], 2025-10-10T10:10:10.000000010+02:00[Europe/Berlin]"
+    })
+    void getExactBookingInTimeframeTest(String expectedResult, String startDate, String endDate) {
+
+        ZonedDateTime start = convertStringToZonedDateTime(startDate);
+        ZonedDateTime end = convertStringToZonedDateTime(endDate);
+
+        when(businessLogic.getPersistence().getBookingService().getAll()).thenReturn(bookingArrayList);
+
+        List<Booking> bookingsInTimeframe = businessLogic.getDashboardManager().getBookingsInTimeframe(start, end);
+        assertThat(bookingsInTimeframe.getFirst().getId()).isEqualTo(bookingArrayList.get(Integer.valueOf(expectedResult)- 1).getId());
+    }
+
+    public static ZonedDateTime convertStringToZonedDateTime(String source) {
+        if (source == null || source.isEmpty()) {
+            throw new IllegalArgumentException("Source string is null or empty");
+        }
+        try {
+            return ZonedDateTime.parse(source);
+        } catch (DateTimeParseException e) {
+            throw new IllegalArgumentException("Failed to convert String to ZonedDateTime", e);
+        }
+    }
+
+
 }
