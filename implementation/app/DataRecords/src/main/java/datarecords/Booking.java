@@ -53,9 +53,6 @@ public class Booking {
         this.passengers = null;
     }
 
-    public double getPrice() {
-        return price;
-    }
 
     public ZonedDateTime getCreated() {
         return created;
@@ -67,6 +64,34 @@ public class Booking {
 
     public List<Ticket> getTickets() {
         return tickets;
+    }
+
+    public Double getPrice() {
+        return price;
+    }
+
+    public Integer getEmployeeId() {
+        return employee.id;
+    }
+
+    public String getEmployeeFirstname() {
+        return employee.firstname;
+    }
+
+    public String getEmployeeLastname() {
+        return employee.lastname;
+    }
+
+    public String getCustomerFirstname() {
+        return customer.firstname;
+    }
+
+    public String getCustomerLastname() {
+        return customer.lastname;
+    }
+
+    public String getFullCustomerName() {
+        return (customer.firstname + " " + customer.lastname);
     }
 
 }
