@@ -80,26 +80,20 @@ public class BookingServiceImpl implements BookingService {
     }
 
     @Override
-    public void updateById(Booking booking) {
-        if (booking == null) {
-            throw new IllegalArgumentException("Arguments missing");
-        }
-
-        if (booking.id == null) {
-            throw new IllegalArgumentException("No ID provided");
+    public boolean updateById(Integer bookingId, Integer employeeId, Double discount, Double price) {
+        if (bookingId == null || employeeId == null || discount == null || price == null) {
+            throw new IllegalArgumentException("bookingId, employeeId, discount or price is null");
         }
 
         Connection connection = persistence.getDatabaseProvider().getConnection();
 
-        String bookingQuery = "UPDATE ais.bookings SET price = ?, employee = ?, discount = ?, customer = ? WHERE id = ?";
+        String bookingQuery = "UPDATE ais.bookings SET price = ?, employee = ?, discount = ? WHERE id = ?";
         try {
             PreparedStatement bookingStatement = connection.prepareStatement(bookingQuery);
-            bookingStatement.setDouble(1, booking.price);
-            bookingStatement.setInt(2, booking.employee.id);
-            bookingStatement.setDouble(3, booking.discount.percentage);
-            bookingStatement.setInt(4, booking.customer.id);
-            bookingStatement.setInt(5, booking.id);
-
+            bookingStatement.setDouble(1, price);
+            bookingStatement.setInt(2, employeeId);
+            bookingStatement.setDouble(3, discount);
+            bookingStatement.setInt(4, bookingId);
 
             if (bookingStatement.executeUpdate() != 1) {
                 throw PersistenceDatabaseQueryException.resultError(bookingQuery);
@@ -107,6 +101,7 @@ public class BookingServiceImpl implements BookingService {
         } catch (SQLException e) {
             throw PersistenceDatabaseQueryException.queryError(bookingQuery, e.getMessage());
         }
+        return true;
     }
 
     @Override

@@ -1,7 +1,7 @@
 package gui;
 
 import businesslogic.BookingManager;
-import javafx.event.ActionEvent;
+import datarecords.Booking;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.TextField;
@@ -9,35 +9,33 @@ import javafx.scene.control.TextField;
 import java.util.function.Supplier;
 
 public class BookingEditController {
-    private final Supplier<SceneManager> sceneManagerSupplier;
-    private final BookingManager bookingManager;
 
     @FXML
-    private TextField customerFirstname;
+    private Button backToBookingMenuButton;
 
     @FXML
-    private TextField customerLastname;
+    private TextField customerNameBirthdate;
 
     @FXML
     private TextField discount;
 
     @FXML
-    private TextField employeeFirstname;
+    private TextField employeeId;
 
     @FXML
-    private TextField employeeLastname;
+    private TextField employeeName;
 
     @FXML
     private TextField price;
-
-    @FXML
-    private Button backToMenuButton;
 
     @FXML
     private Button resetButton;
 
     @FXML
     private Button saveButton;
+    private final Supplier<SceneManager> sceneManagerSupplier;
+    private final BookingManager bookingManager;
+    private Booking booking;
 
 
     public BookingEditController(Supplier<SceneManager> sceneManagerSupplier, BookingManager bookingManager) {
@@ -47,37 +45,46 @@ public class BookingEditController {
 
     @FXML
     public void initialize() {
+        booking = bookingManager.getSelectedBooking();
+        employeeId.setText(booking.employee.id + "");
+        employeeName.setText(booking.employee.firstname + " " + booking.employee.lastname);
+        discount.setText(booking.discount.percentage + "%");
+        price.setText(booking.price + "€");
 
-
-        //   employeeFirstname.setText(initialEmployeeFirstname);
-        //   employeeLastname.setText(initialEmployeeLastname);
-        //   customerFirstname.setText(initialCustomerFirstname);
-        //   customerLastname.setText(initialCustomerLastname);
-        //   discount.setText(initialDiscount);
-        //   price.setText(initialPrice);
-//
-        //   bookingsObservableList.addAll(bookingManager.getAll());
-        //   //bookingsObservableList.sort(Comparator.comparing(Booking::getId));
-        //   bookingTableView.setItems(bookingsObservableList);
-//
-        //   setupBookingSelectionOnClick();
-        //   bookingTableView.refresh();
-
-    }
-
-    @FXML
-    void backToMenu(ActionEvent event) {
+        discount.textProperty().addListener((obs, oldText, newText) -> {
+            if (discount.getText().matches("^(([0-1])([0-9]).([0-9])%)|((2)([0-5]).(0)%)$")) {
+                Double newDiscount = Double.parseDouble(discount.getText().replaceAll("%", "").replaceAll(" ", ""));
+                price.setText((booking.price * ((newDiscount - booking.discount.percentage) / 100 + 1)) + "€");
+            } else {
+                throw new IllegalArgumentException("Please provide a discount in the format \"00.0%\" with max 25.0%");
+            }
+        });
 
     }
 
     @FXML
-    void editBooking(ActionEvent event) {
-
+    void backToBookingMenu() {
+        sceneManagerSupplier.get().changeScene("bookingMenu");
     }
 
     @FXML
-    void resetEditBookingFields(ActionEvent event) {
+    void editBooking() {
 
+        Integer newEmployeeId = Integer.parseInt(employeeId.getText().replaceAll(" ", ""));
+        Double newDiscount = Double.parseDouble(discount.getText().replaceAll("%", "").replaceAll(" ", ""));
+        Double newPrice = Double.parseDouble(price.getText().replaceAll("€", "").replaceAll(" ", ""));
+        boolean changedBooking = bookingManager.editBooking(booking.id, newEmployeeId, newDiscount, newPrice);
+        if (changedBooking) {
+            gui.Notifications.notifyInformation("Booking successfully updated");
+
+            System.out.println("This should be a notification that it worked");
+        }
+        sceneManagerSupplier.get().changeScene("bookingMenu");
+    }
+
+    @FXML
+    void resetEditBookingFields() {
+        initialize();
     }
 
 }

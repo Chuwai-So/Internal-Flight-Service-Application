@@ -17,23 +17,18 @@
                         <Font name="System Bold" size="20.0" />
                     </font>
                 </Label>
-                <Button fx:id="backToMenuButton" layoutX="555.0" layoutY="38.0" onAction="#backToMenu" text="Back to Menu" />
+                <Button fx:id="backToBookingMenuButton" layoutX="521.0" layoutY="38.0" onAction="#backToBookingMenu" text="Back to Booking Menu" />
             </children>
         </Pane>
-        <Pane layoutX="45.0" layoutY="98.0" prefHeight="300.0" prefWidth="327.0">
+        <Pane layoutX="45.0" layoutY="98.0" prefHeight="300.0" prefWidth="435.0">
             <children>
-                <TextField fx:id="discount" layoutX="105.0" layoutY="150.0" prefHeight="25.0" prefWidth="220.0" promptText="0.0%" />
-                <Label layoutX="-16.0" layoutY="154.0" prefHeight="17.0" prefWidth="65.0" text="Discount">
+                <TextField fx:id="discount" layoutX="105.0" layoutY="90.0" prefHeight="30.0" prefWidth="89.0" promptText="0.0%" />
+                <Label layoutY="97.0" prefHeight="17.0" prefWidth="65.0" text="Discount">
                     <font>
                         <Font name="System Bold" size="12.0" />
                     </font>
                 </Label>
-                <Label layoutX="-16.0" layoutY="189.0" prefHeight="17.0" prefWidth="65.0" text="Price" textFill="#515151">
-                    <font>
-                        <Font name="System Bold" size="12.0" />
-                    </font>
-                </Label>
-                <Label layoutX="-16.0" layoutY="90.0" prefHeight="17.0" prefWidth="65.0" text="Customer" textFill="#515151">
+                <Label layoutY="142.0" prefHeight="17.0" prefWidth="65.0" text="Price">
                     <font>
                         <Font name="System Bold" size="12.0" />
                     </font>
@@ -43,7 +38,7 @@
                         <Font name="System Bold" size="12.0" />
                     </font>
                 </Button>
-                <Label layoutX="-16.0" layoutY="27.0" prefHeight="17.0" prefWidth="65.0" text="Employee" textFill="#515151">
+                <Label layoutY="52.0" prefHeight="17.0" prefWidth="65.0" text="Employee">
                     <font>
                         <Font name="System Bold" size="12.0" />
                     </font>
@@ -53,13 +48,9 @@
                         <Font name="System Bold" size="12.0" />
                     </font>
                 </Button>
-            <TextField fx:id="price" layoutX="105.0" layoutY="185.0" prefHeight="25.0" prefWidth="220.0" promptText="0.00€" />
-            <TextField fx:id="employeeFirstname" layoutX="105.0" layoutY="23.0" prefHeight="25.0" prefWidth="220.0" promptText="Firstname" />
-            <TextField fx:id="employeeLastname" layoutX="105.0" layoutY="48.0" prefHeight="25.0" prefWidth="220.0" promptText="Lastname" />
-            <TextField fx:id="customerFirstname" layoutX="105.0" layoutY="86.0" prefHeight="25.0" prefWidth="220.0" promptText="Firstname" />
-            <TextField fx:id="customerLastname" layoutX="105.0" layoutY="111.0" prefHeight="25.0" prefWidth="220.0" promptText="Lastname" />
-            <Label layoutX="-16.0" layoutY="52.0" prefHeight="17.0" prefWidth="110.0" text="Firstname, Lastname" textFill="#515151" />
-            <Label layoutX="-16.0" layoutY="115.0" prefHeight="17.0" prefWidth="110.0" text="Firstname, Lastname" textFill="#515151" />
+                <TextField fx:id="price" editable="false" layoutX="105.0" layoutY="135.0" prefHeight="30.0" prefWidth="89.0" />
+                <TextField fx:id="employeeName" editable="false" layoutX="201.0" layoutY="45.0" prefHeight="30.0" prefWidth="220.0" promptText="0.0%" text="Firstname Lastname" />
+                <TextField fx:id="employeeId" layoutX="105.0" layoutY="45.0" prefHeight="30.0" prefWidth="89.0" promptText="Employee ID" />
             </children>
         </Pane>
 

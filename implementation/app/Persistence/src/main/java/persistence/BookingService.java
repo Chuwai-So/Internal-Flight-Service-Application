@@ -2,7 +2,6 @@ package persistence;
 
 import datarecords.Booking;
 
-import java.time.ZonedDateTime;
 import java.util.List;
 
 public interface BookingService {
@@ -11,7 +10,7 @@ public interface BookingService {
 
     Booking insert(Booking booking);
 
-    void updateById(Booking booking);
+    boolean updateById(Integer bookingId, Integer employeeId, Double discount, Double price);
 
     Booking getById(int id);
 

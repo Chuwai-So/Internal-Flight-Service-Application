@@ -59,13 +59,11 @@ public class BookingManager {
         }
     }
 
-    public Booking searchById(int id) {
-        try {
-            return businessLogic.getPersistence().getBookingService().getById(id);
-        } catch (IllegalArgumentException e) {
-            System.out.println(e.getMessage());
-            return null;
+    public Booking getSelectedBooking() {
+        if (selectedBooking == null) {
+            throw new Error(); //TODO
         }
+        return selectedBooking;
     }
 
     public List<Booking> searchByCustomer(String firstname, String lastname) {
@@ -79,5 +77,9 @@ public class BookingManager {
 
     public void setSelectedBooking(Booking booking) {
         this.selectedBooking = booking;
+    }
+
+    public boolean editBooking(int bookingId, int employeeId, double discount, double price) {
+        return businessLogic.getPersistence().getBookingService().updateById(bookingId, employeeId, discount, price);
     }
 }
