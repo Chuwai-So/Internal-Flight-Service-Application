@@ -46,12 +46,7 @@ public class ClientManager {
         return clients.stream().filter(element -> element.id == id).findFirst().orElse(null);
     }
 
-    public Client getByIdFresh(int id) {
-        Client remoteClient = businessLogic.getPersistence().getClientService().getById(id);
-        clients.removeIf(element -> element.id == id);
-        clients.add(remoteClient);
-        return remoteClient;
-    }
+
 
     public Client insert(Client client) {
         Client clientRemote = businessLogic.getPersistence().getClientService().insert(client);
@@ -66,21 +61,7 @@ public class ClientManager {
         return client;
     }
 
-    public Client updateById(Client client, Integer id) {
-        if (id != null && client.id != null) {
-            throw new IllegalArgumentException("Both ID and client ID provided");
-        }
-
-        if (id == null && client.id == null) {
-            throw new IllegalArgumentException("No ID provided");
-        }
-
-        if (id != null) {
-            client.id = id;
-        }
-
-        return this.updateById(client);
-    }
+    
 
     public void deleteById(Client client) {
         if (client.id == null) {
