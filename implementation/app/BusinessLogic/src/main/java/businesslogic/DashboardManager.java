@@ -106,21 +106,15 @@ public class DashboardManager {
             currentDate = currentDate.plusDays(1);
         }
 
-        // Füge die Endgrenze zur Liste hinzu
-        daysList.add(endBoundary);
-
         return daysList;
     }
 
 
-    public static String formatZonedDateTime(ZonedDateTime zonedDateTime) {
+    public String formatZonedDateTime(ZonedDateTime zonedDateTime) {
         // Create a DateTimeFormatter for the desired format
         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
-
         // Format the ZonedDateTime object using the formatter
-        String formattedDate = zonedDateTime.format(formatter);
-
-        return formattedDate;
+        return zonedDateTime.format(formatter);
     }
 
 
@@ -166,12 +160,6 @@ public class DashboardManager {
         return result;
     }
 
-
-    //    public Integer getBookingsCountInTimeframe(ZonedDateTime startBoundary, ZonedDateTime endBoundary){
-//        // return all bookings in the given timeframe to get ticket count, date and upgrades(price)
-//        Integer integer = businessLogic.getPersistence().getBookingService().getCountInTimeframe(startBoundary, endBoundary);
-//        return integer;
-//    }
 
 
 }

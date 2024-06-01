@@ -59,13 +59,14 @@ public class AircraftServiceImpl implements AircraftService {
             aircraftStatement.setString(1, iata);
             ResultSet aircraftResult = aircraftStatement.executeQuery();
 
-            aircraftResult.next();
+            if (aircraftResult.next()) {
+                String icao = aircraftResult.getString(1);
+                String model = aircraftResult.getString(2);
 
-            String icao = aircraftResult.getString(1);
-            String model = aircraftResult.getString(2);
-
-            return new Aircraft(iata, icao, model);
-
+                return new Aircraft(iata, icao, model);
+            } else {
+                throw PersistenceDatabaseQueryException.resultError(aircraftQuery);
+            }
         } catch (SQLException e) {
             throw PersistenceDatabaseQueryException.queryError(aircraftQuery, e.getMessage());
         }

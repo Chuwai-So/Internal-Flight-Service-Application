@@ -27,10 +27,13 @@ public class GUIApp extends Application {
             case "gui.EmployeeManagerEditController" ->
                     new EmployeeManagerEditController(this::getSceneManager, businessLogic.getEmployeeManager());
             case "gui.ErrorController" -> new ErrorController(this::getSceneManager);
-            case "gui.CreateBookingController" ->
-                    new CreateBookingController(this::getSceneManager, businessLogic.getFlightManager(), businessLogic.getAirportManager(), businessLogic.getClientManager());
-            case "gui.DashboardController" -> new DashboardController(this::getSceneManager, businessLogic.getDashboardManager());
+            case "gui.DashboardController" ->
+                    new DashboardController(this::getSceneManager, businessLogic.getDashboardManager());
             case "gui.FinanceMenuController" -> new FinanceMenuController(this::getSceneManager, businessLogic);
+            case "gui.CreateBookingController" ->
+                    new CreateBookingController(this::getSceneManager, businessLogic.getFlightManager(), businessLogic.getAirportManager(), businessLogic.getBookingManager(), businessLogic.getTicketManager(), businessLogic.getClientManager());
+            case "gui.BookingMenuController" ->
+                    new BookingMenuController(this::getSceneManager, businessLogic.getBookingManager());
             default -> null;
         };
     };

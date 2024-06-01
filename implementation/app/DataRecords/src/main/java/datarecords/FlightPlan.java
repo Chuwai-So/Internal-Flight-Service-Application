@@ -7,7 +7,7 @@ import java.util.stream.Collectors;
 public class FlightPlan {
 
     private int id;
-    ArrayList<Flight> list = new ArrayList<>();
+    public ArrayList<Flight> list = new ArrayList<>();
 
     ArrayList<Flight> flightsNames = new ArrayList<>();
 
@@ -79,6 +79,10 @@ public class FlightPlan {
             }
         }
         return flights.toString();
+    }
+
+    public ArrayList<Flight> getFlightsAsList() {
+        return list;
     }
 
 }
