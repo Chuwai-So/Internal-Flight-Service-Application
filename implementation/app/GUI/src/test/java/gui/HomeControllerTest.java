@@ -4,6 +4,7 @@ import businesslogic.*;
 import datarecords.Employee;
 import datarecords.EmployeeRole;
 import javafx.stage.Stage;
+import org.assertj.core.api.SoftAssertions;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -40,6 +41,10 @@ class HomeControllerTest {
     EmployeeManager employeeManager;
     FlightManager flightManager;
     RouteManager routeManager;
+    DashboardManager dashboardManager;
+    FinanceManager financeManager;
+    BookingManager bookingManager;
+    TicketManager ticketManager;
 
     BusinessLogic businessLogic;
 
@@ -56,8 +61,12 @@ class HomeControllerTest {
         employeeManager = mock(EmployeeManager.class);
         flightManager = mock(FlightManager.class);
         routeManager = mock(RouteManager.class);
+        dashboardManager = mock(DashboardManager.class);
+        financeManager = mock(FinanceManager.class);
+        bookingManager = mock(BookingManager.class);
+        ticketManager = mock(TicketManager.class);
 
-        businessLogic = BusinessLogicFactory.getFakeImplementation(persistence, authenticationManager, clientManager, employeeManager, routeManager, flightManager, airportManager);
+        businessLogic = BusinessLogicFactory.getFakeImplementation(persistence, authenticationManager, clientManager, employeeManager, routeManager, flightManager, airportManager, dashboardManager, financeManager, bookingManager, ticketManager);
     }
 
 
@@ -74,12 +83,14 @@ class HomeControllerTest {
         void testAgentAccess() {
             FxRobot robot = new FxRobot();
 
-            assertThat(robot.lookup("#routeEmployeeManager").queryButton().isDisabled()).isTrue();
-            assertThat(robot.lookup("#routeCreateBooking").queryButton().isDisabled()).isFalse();
-            assertThat(robot.lookup("#routeDashboard").queryButton().isDisabled()).isTrue();
-            assertThat(robot.lookup("#routeFinance").queryButton().isDisabled()).isTrue();
-            assertThat(robot.lookup("#routeCustomers").queryButton().isDisabled()).isFalse();
-            assertThat(robot.lookup("#routeLogin").queryButton().isDisabled()).isFalse();
+            SoftAssertions softly = new SoftAssertions();
+            softly.assertThat(robot.lookup("#routeEmployeeManager").queryButton().isDisabled()).isTrue();
+            softly.assertThat(robot.lookup("#routeBookingMenu").queryButton().isDisabled()).isFalse();
+            softly.assertThat(robot.lookup("#routeDashboard").queryButton().isDisabled()).isTrue();
+            softly.assertThat(robot.lookup("#routeFinance").queryButton().isDisabled()).isTrue();
+            softly.assertThat(robot.lookup("#routeCustomers").queryButton().isDisabled()).isFalse();
+            softly.assertThat(robot.lookup("#routeLogin").queryButton().isDisabled()).isFalse();
+            softly.assertAll();
         }
     }
 
@@ -96,12 +107,14 @@ class HomeControllerTest {
         void testSalesAccess() {
             FxRobot robot = new FxRobot();
 
-            assertThat(robot.lookup("#routeEmployeeManager").queryButton().isDisabled()).isTrue();
-            assertThat(robot.lookup("#routeCreateBooking").queryButton().isDisabled()).isTrue();
-            assertThat(robot.lookup("#routeDashboard").queryButton().isDisabled()).isTrue();
-            assertThat(robot.lookup("#routeFinance").queryButton().isDisabled()).isTrue();
-            assertThat(robot.lookup("#routeCustomers").queryButton().isDisabled()).isFalse();
-            assertThat(robot.lookup("#routeLogin").queryButton().isDisabled()).isFalse();
+            SoftAssertions softly = new SoftAssertions();
+            softly.assertThat(robot.lookup("#routeEmployeeManager").queryButton().isDisabled()).isTrue();
+            softly.assertThat(robot.lookup("#routeBookingMenu").queryButton().isDisabled()).isTrue();
+            softly.assertThat(robot.lookup("#routeDashboard").queryButton().isDisabled()).isTrue();
+            softly.assertThat(robot.lookup("#routeFinance").queryButton().isDisabled()).isFalse();
+            softly.assertThat(robot.lookup("#routeCustomers").queryButton().isDisabled()).isTrue();
+            softly.assertThat(robot.lookup("#routeLogin").queryButton().isDisabled()).isFalse();
+            softly.assertAll();
         }
     }
 
@@ -118,12 +131,14 @@ class HomeControllerTest {
         void testManagerAccess() {
             FxRobot robot = new FxRobot();
 
-            assertThat(robot.lookup("#routeEmployeeManager").queryButton().isDisabled()).isTrue();
-            assertThat(robot.lookup("#routeCreateBooking").queryButton().isDisabled()).isTrue();
-            assertThat(robot.lookup("#routeDashboard").queryButton().isDisabled()).isFalse();
-            assertThat(robot.lookup("#routeFinance").queryButton().isDisabled()).isFalse();
-            assertThat(robot.lookup("#routeCustomers").queryButton().isDisabled()).isTrue();
-            assertThat(robot.lookup("#routeLogin").queryButton().isDisabled()).isFalse();
+            SoftAssertions softly = new SoftAssertions();
+            softly.assertThat(robot.lookup("#routeEmployeeManager").queryButton().isDisabled()).isTrue();
+            softly.assertThat(robot.lookup("#routeBookingMenu").queryButton().isDisabled()).isTrue();
+            softly.assertThat(robot.lookup("#routeDashboard").queryButton().isDisabled()).isFalse();
+            softly.assertThat(robot.lookup("#routeFinance").queryButton().isDisabled()).isTrue();
+            softly.assertThat(robot.lookup("#routeCustomers").queryButton().isDisabled()).isTrue();
+            softly.assertThat(robot.lookup("#routeLogin").queryButton().isDisabled()).isFalse();
+            softly.assertAll();
         }
     }
 
@@ -140,12 +155,14 @@ class HomeControllerTest {
         void testAdminAccess() {
             FxRobot robot = new FxRobot();
 
-            assertThat(robot.lookup("#routeEmployeeManager").queryButton().isDisabled()).isFalse();
-            assertThat(robot.lookup("#routeCreateBooking").queryButton().isDisabled()).isTrue();
-            assertThat(robot.lookup("#routeDashboard").queryButton().isDisabled()).isTrue();
-            assertThat(robot.lookup("#routeFinance").queryButton().isDisabled()).isTrue();
-            assertThat(robot.lookup("#routeCustomers").queryButton().isDisabled()).isTrue();
-            assertThat(robot.lookup("#routeLogin").queryButton().isDisabled()).isFalse();
+            SoftAssertions softly = new SoftAssertions();
+            softly.assertThat(robot.lookup("#routeEmployeeManager").queryButton().isDisabled()).isFalse();
+            softly.assertThat(robot.lookup("#routeBookingMenu").queryButton().isDisabled()).isFalse();
+            softly.assertThat(robot.lookup("#routeDashboard").queryButton().isDisabled()).isTrue();
+            softly.assertThat(robot.lookup("#routeFinance").queryButton().isDisabled()).isTrue();
+            softly.assertThat(robot.lookup("#routeCustomers").queryButton().isDisabled()).isTrue();
+            softly.assertThat(robot.lookup("#routeLogin").queryButton().isDisabled()).isFalse();
+            softly.assertAll();
         }
     }
 
