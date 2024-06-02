@@ -31,6 +31,8 @@ public class GUIApp extends Application {
                     new CreateBookingController(this::getSceneManager, businessLogic.getFlightManager(), businessLogic.getAirportManager(), businessLogic.getBookingManager(), businessLogic.getTicketManager(), businessLogic.getEmployeeManager(), businessLogic.getClientManager(), businessLogic.getAuthenticationManager());
             case "gui.DashboardController" -> new DashboardController(this::getSceneManager);
             case "gui.FinanceMenuController" -> new FinanceMenuController(this::getSceneManager, businessLogic);
+            case "gui.GlobalDiscountCreationController" ->
+                    new GlobalDiscountCreationController(this::getSceneManager, businessLogic);
             default -> null;
         };
     };

@@ -6,7 +6,7 @@
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.text.Font?>
 <AnchorPane xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="gui.GlobalDiscountCreator">
+            fx:controller="gui.GlobalDiscountCreationController">
     <children>
         <Pane prefHeight="100.0" prefWidth="679.0" style="-fx-background-color: #3e81ed;">
             <children>

@@ -1,8 +1,6 @@
 package gui;
 
-import businesslogic.AuthenticationManager;
-import businesslogic.BusinessLogic;
-import businesslogic.FinanceManager;
+import businesslogic.*;
 import datarecords.DiscountTimed;
 import datarecords.User;
 import javafx.fxml.FXML;
@@ -41,6 +39,8 @@ public class FinanceMenuController {
 
     @FXML
     private Label errorLabel;
+    @FXML
+    private Label discountErrorLabel;
 
     @FXML
     private Button saveGlobalDiscount;
@@ -85,17 +85,27 @@ public class FinanceMenuController {
 
     @FXML
     private void editTimedDiscounts() {
+        discountErrorLabel.setStyle("-fx-text-fill: red;");
         User user = authenticationManager.user();
         if (earlyBirdPercent.getText().isEmpty() || earlyBirdMin.getText().isEmpty() || lastMinutePercent.getText().isEmpty() || lastMinuteMin.getText().isEmpty()) {
-            System.out.println("Pls fill in all the numbers");
+            discountErrorLabel.setText("Please fill out all the fields!");
             return;
         }
-        financeManager.insertTimedDiscounts(earlyBirdPercent.getText(), earlyBirdMin.getText(), lastMinutePercent.getText(), lastMinuteMin.getText(), user.employee);
+        try {
+            financeManager.insertTimedDiscounts(earlyBirdPercent.getText(), earlyBirdMin.getText(), lastMinutePercent.getText(), lastMinuteMin.getText(), user.employee);
+            discountErrorLabel.setStyle("-fx-text-fill: green;");
+            discountErrorLabel.setText("saved!");
+        } catch (NumberFormatException e) {
+            discountErrorLabel.setText("Please only insert numbers");
+        } catch (NegativeNumberException e) {
+            discountErrorLabel.setText(e.getMessage());
+        } catch (NumberToHighException e) {
+            discountErrorLabel.setText(e.getMessage());
+        }
     }
 
     @FXML
     public void initialize() {
-
         List<DiscountTimed> currentDiscounts = financeManager.getCurrentDiscounts();
         if (currentDiscounts.isEmpty()) {
             earlyBirdPercent.clear();

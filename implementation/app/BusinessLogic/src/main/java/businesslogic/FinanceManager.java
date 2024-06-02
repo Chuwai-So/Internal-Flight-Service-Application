@@ -16,31 +16,25 @@ public class FinanceManager {
         this.businessLogic = businessLogic;
     }
 
-    public void insertTimedDiscounts(String earlyBirdPercentage, String earlyBirdTime, String lastMinutePercentage, String lastMinuteTime, int userId) {
-        try {
-            double earlyBirdPerD = Double.valueOf(earlyBirdPercentage);
-            double earlyBirdTimeD = Double.valueOf(earlyBirdTime);
-            double lastMinutePerD = Double.valueOf(lastMinutePercentage);
-            double lastMinuteTimeD = Double.valueOf(lastMinuteTime);
-            if (earlyBirdPerD > 100 || earlyBirdTimeD > 100 || lastMinutePerD > 100 || lastMinuteTimeD > 100) {
-                System.out.println("You cannot give a percentage over 100");
-                return;
-            }
-            if (earlyBirdPerD < 0 || earlyBirdTimeD < 0 || lastMinutePerD < 0 || lastMinuteTimeD < 0) {
-                System.out.println("You cannot give negative percentages");
-                return;
-            }
-            DiscountTimed earlyBird = new DiscountTimed(earlyBirdPerD, earlyBirdTimeD, DiscountTimedTimeframe.BEFORE, userId);
-            DiscountTimed lastMinute = new DiscountTimed(lastMinutePerD, lastMinuteTimeD, DiscountTimedTimeframe.AFTER, userId);
+    public void insertTimedDiscounts(String earlyBirdPercentage, String earlyBirdTime, String lastMinutePercentage, String lastMinuteTime, int userId) throws NumberToHighException, NegativeNumberException, NumberFormatException {
 
-            // call the persistence Method
-            FinanceManagerService financeManagerService = businessLogic.getPersistence().getFinanceManagerService();
-            financeManagerService.insertTimedDiscount(earlyBird);
-            financeManagerService.insertTimedDiscount(lastMinute);
-
-        } catch (NumberFormatException e) {
-            System.out.println("Pls insert a number");
+        double earlyBirdPerD = Double.valueOf(earlyBirdPercentage);
+        double earlyBirdTimeD = Double.valueOf(earlyBirdTime);
+        double lastMinutePerD = Double.valueOf(lastMinutePercentage);
+        double lastMinuteTimeD = Double.valueOf(lastMinuteTime);
+        if (earlyBirdPerD > 100 || earlyBirdTimeD > 100 || lastMinutePerD > 100 || lastMinuteTimeD > 100) {
+            throw new NumberToHighException("The number inserted should not be higher\nthan 100");
         }
+        if (earlyBirdPerD < 0 || earlyBirdTimeD < 0 || lastMinutePerD < 0 || lastMinuteTimeD < 0) {
+            throw new NegativeNumberException("You can not insert negative numbers");
+        }
+        DiscountTimed earlyBird = new DiscountTimed(earlyBirdPerD, earlyBirdTimeD, DiscountTimedTimeframe.BEFORE, userId);
+        DiscountTimed lastMinute = new DiscountTimed(lastMinutePerD, lastMinuteTimeD, DiscountTimedTimeframe.AFTER, userId);
+
+        // call the persistence Method
+        FinanceManagerService financeManagerService = businessLogic.getPersistence().getFinanceManagerService();
+        financeManagerService.insertTimedDiscount(earlyBird);
+        financeManagerService.insertTimedDiscount(lastMinute);
 
     }
 
