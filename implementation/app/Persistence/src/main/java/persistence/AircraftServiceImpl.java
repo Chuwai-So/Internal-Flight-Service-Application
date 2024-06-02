@@ -56,13 +56,17 @@ public class AircraftServiceImpl implements AircraftService {
         String aircraftQuery = "SELECT icao, model FROM ais.aircrafts WHERE iata = ? LIMIT 1";
         try {
             PreparedStatement aircraftStatement = connection.prepareStatement(aircraftQuery);
-            ResultSet aircraftResult = aircraftStatement.executeQuery(aircraftQuery);
+            aircraftStatement.setString(1, iata);
+            ResultSet aircraftResult = aircraftStatement.executeQuery();
 
-            String icao = aircraftResult.getString(1);
-            String model = aircraftResult.getString(2);
+            if (aircraftResult.next()) {
+                String icao = aircraftResult.getString(1);
+                String model = aircraftResult.getString(2);
 
-            return new Aircraft(iata, icao, model);
-
+                return new Aircraft(iata, icao, model);
+            } else {
+                throw PersistenceDatabaseQueryException.resultError(aircraftQuery);
+            }
         } catch (SQLException e) {
             throw PersistenceDatabaseQueryException.queryError(aircraftQuery, e.getMessage());
         }

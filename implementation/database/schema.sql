@@ -130,8 +130,7 @@ create table if not exists ais.employee_roles
 (
     employee integer           not null
         constraint employee_roles_employees_id_fk
-            references ais.employees
-                on delete cascade,
+            references ais.employees,
     role     ais.employee_role not null,
     constraint employee_roles_pk
         primary key (employee, role)
@@ -152,7 +151,8 @@ create table if not exists ais.bookings
     discount double precision,
     customer integer          not null
         constraint bookings_clients_id_fk
-            references ais.clients
+            references ais.clients,
+    created  timestamp with time zone default now() not null
 );
 
 alter table ais.bookings
@@ -162,7 +162,7 @@ create table if not exists ais.booking_passengers
 (
     booking   integer not null
         constraint booking_passengers_bookings_id_fk
-            references ais.bookings,
+            references ais.bookings on delete cascade,
     passenger integer not null
         constraint booking_passengers_clients_id_fk
             references ais.clients,
@@ -210,9 +210,9 @@ create table if not exists ais.flight_prices
     id           serial
         constraint flight_prices_pk
             primary key,
-    price_per_km double precision         not null,
-    "from"       timestamp with time zone not null,
-    until        timestamp with time zone not null,
+    price_per_km_e double precision         not null,
+    b_class_percentage double precision         not null,
+    created        timestamp with time zone default now() not null,
     employee     integer
         constraint flight_prices_employees_id_fk
             references ais.employees
@@ -244,7 +244,7 @@ create table if not exists ais.tickets
             references ais.clients,
     booking   integer               not null
         constraint tickets_bookings_id_fk
-            references ais.bookings,
+            references ais.bookings on delete cascade,
     flight    integer               not null
         constraint tickets_flights_id_fk
             references ais.flights
@@ -260,7 +260,7 @@ create table if not exists ais.ticket_extras
             references ais.extras,
     ticket integer not null
         constraint ticket_extras_tickets_id_fk
-            references ais.tickets,
+            references ais.tickets on delete cascade,
     constraint ticket_extras_pk
         primary key (extra, ticket)
 );
@@ -411,4 +411,23 @@ END LOOP;
 END;
 $$
 LANGUAGE plpgsql;
+
+
 */
+/* price change of past date constraint */
+
+CREATE OR REPLACE FUNCTION check_created_constraint()
+    RETURNS TRIGGER AS $$
+BEGIN
+    IF NEW.created < NOW() THEN
+        RAISE EXCEPTION 'Cannot insert or update records with a date older than the current date';
+    END IF;
+    RETURN NEW;
+END;
+$$ LANGUAGE plpgsql;
+
+
+CREATE TRIGGER check_created_before_insert_update
+    BEFORE INSERT OR UPDATE ON ais.flight_prices
+    FOR EACH ROW
+EXECUTE FUNCTION check_created_constraint();

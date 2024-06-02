@@ -1,7 +1,8 @@
 package businesslogic;
 
-import datarecords.Booking;
+import datarecords.*;
 
+import java.time.ZonedDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -10,9 +11,24 @@ public class BookingManager {
     private final BusinessLogic businessLogic;
 
     private final ArrayList<Booking> bookingList = new ArrayList<>();
+    private Booking selectedBooking;
+
 
     public BookingManager(BusinessLogic businessLogic) {
         this.businessLogic = businessLogic;
+    }
+
+    public Booking saveBooking(ArrayList<Ticket> tickets, ArrayList<Flight> flights, Client customer) {
+        double price = 300;
+        double discount = 0;
+        DiscountIndividual discountIndividual = new DiscountIndividual(discount);
+        ZonedDateTime created = ZonedDateTime.now();
+        Employee employee = businessLogic.getAuthenticationManager().employee();
+        ArrayList<Client> passengers = null;
+
+        Booking newBooking = new Booking(price, employee, tickets, flights, discountIndividual, passengers, customer, created);
+        businessLogic.getPersistence().getBookingService().insert(newBooking);
+        return newBooking;
     }
 
     public Booking insert(Booking booking) {
@@ -60,4 +76,9 @@ public class BookingManager {
             return null;
         }
     }
+
+    public void setSelectedBooking(Booking booking) {
+        this.selectedBooking = booking;
+    }
 }
+

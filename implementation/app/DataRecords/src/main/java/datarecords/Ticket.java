@@ -3,11 +3,13 @@ package datarecords;
 import java.util.List;
 
 public class Ticket {
+
     public Integer id;
     public final Client passenger;
     public final Flight flight;
     public final String seat;
     public final boolean upgraded;
+
     public final List<Extra> extras;
 
     public Booking booking;
@@ -43,4 +45,10 @@ public class Ticket {
     public void addBooking(Booking booking) {
         this.booking = booking;
     }
+
+    public List<Extra> getExtras() {
+        return extras;
+    }
+
+
 }

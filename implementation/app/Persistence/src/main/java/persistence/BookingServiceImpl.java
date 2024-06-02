@@ -3,6 +3,7 @@ package persistence;
 import datarecords.*;
 
 import java.sql.*;
+import java.time.ZonedDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -19,10 +20,12 @@ public class BookingServiceImpl implements BookingService {
         Connection connection = persistence.getDatabaseProvider().getConnection();
         List<Booking> bookings = new ArrayList<>();
 
-        String bookingsQuery = "SELECT id, price, employee, discount, customer FROM ais.bookings ORDER BY id";
+        String bookingsQuery = "SELECT id, price, employee, discount, customer, created FROM ais.bookings ORDER BY id";
         try {
             Statement bookingsStatement = connection.createStatement();
             ResultSet bookingsResultSet = bookingsStatement.executeQuery(bookingsQuery);
+
+            // System.out.println("got executed");
 
             while (bookingsResultSet.next()) {
                 Integer bookingId = bookingsResultSet.getInt(1);
@@ -39,8 +42,9 @@ public class BookingServiceImpl implements BookingService {
                     flights.add(ticket.flight);
                     passengers.add(ticket.passenger);
                 }
+                ZonedDateTime created = ZonedDateTime.parse(bookingsResultSet.getString(6).replace(" ", "T"));
 
-                bookings.add(new Booking(bookingId, price, employee, tickets, flights, discount, passengers, customer));
+                bookings.add(new Booking(bookingId, price, employee, tickets, flights, discount, passengers, customer, created));
                 for (Ticket ticket : tickets) {
                     ticket.addBooking(bookings.getLast());
                 }
@@ -57,21 +61,33 @@ public class BookingServiceImpl implements BookingService {
     @Override
     public Booking insert(Booking booking) {
         Connection connection = persistence.getDatabaseProvider().getConnection();
-        String insertBookingQuery = "INSERT INTO ais.bookings (price, employee, discount, customer) VALUES (?, ?, ?, ?)";
-
+        String insertBookingQuery = "INSERT INTO ais.bookings (price, employee, discount, customer, created) VALUES (?, ?, ?, ? ,?)";
         try {
+
+            System.out.println("Inserting booking with values: ");
+            System.out.println("Price: " + booking.price);
+            System.out.println("Employee ID: " + booking.employee.id);
+            System.out.println("Discount: " + booking.discount.percentage);
+            System.out.println("Customer ID: " + booking.customer.id);
+
+            System.out.println("Last ID: " + getLast());
+
             PreparedStatement bookingStatement = connection.prepareStatement(insertBookingQuery);
             bookingStatement.setDouble(1, booking.price);
             bookingStatement.setInt(2, booking.employee.id);
             bookingStatement.setDouble(3, booking.discount.percentage);
             bookingStatement.setInt(4, booking.customer.id);
+
+            ZonedDateTime now = ZonedDateTime.now();
+            Timestamp timestamp = Timestamp.from(now.toInstant());
+            bookingStatement.setTimestamp(5, timestamp);
+
             bookingStatement.executeUpdate();
         } catch (SQLException e) {
             throw PersistenceDatabaseQueryException.queryError(insertBookingQuery, e.getMessage());
         }
 
         booking.id = getLast();
-
         return getById(booking.id);
     }
 
@@ -108,7 +124,7 @@ public class BookingServiceImpl implements BookingService {
     @Override
     public Booking getById(int id) {
         Connection connection = persistence.getDatabaseProvider().getConnection();
-        return new Booking(id, null, null, null, null, null, null);
+        return new Booking(id, null, null, null, null, null, null, null);
     }
 
     @Override
@@ -134,7 +150,7 @@ public class BookingServiceImpl implements BookingService {
         Connection connection = persistence.getDatabaseProvider().getConnection();
         List<Booking> bookings = new ArrayList<>();
 
-        String bookingsQuery = "SELECT b.id, price, employee, discount, customer, c.id, firstname, lastname, birthdate FROM ais.bookings b JOIN ais.clients c ON b.customer = c.id WHERE firstname ILIKE ? AND lastname ILIKE ? ORDER BY lastname;";
+        String bookingsQuery = "SELECT b.id, price, employee, discount, customer, created, c.id, firstname, lastname, birthdate FROM ais.bookings b JOIN ais.clients c ON b.customer = c.id WHERE firstname ILIKE ? AND lastname ILIKE ? ORDER BY lastname;";
         try {
             PreparedStatement bookingsStatement = connection.prepareStatement(bookingsQuery);
             bookingsStatement.setString(1, firstName);
@@ -146,7 +162,7 @@ public class BookingServiceImpl implements BookingService {
                 Double price = bookingsResultSet.getDouble(2);
                 Employee employee = (Employee) bookingsResultSet.getObject(3);
                 DiscountIndividual discount = (DiscountIndividual) bookingsResultSet.getObject(4);
-                Client customer = new Client(bookingsResultSet.getInt(6), bookingsResultSet.getString(7), bookingsResultSet.getString(8), new java.sql.Date(bookingsResultSet.getDate(9).getTime()).toLocalDate());
+                Client customer = new Client(bookingsResultSet.getInt(7), bookingsResultSet.getString(8), bookingsResultSet.getString(9), new java.sql.Date(bookingsResultSet.getDate(10).getTime()).toLocalDate());
                 List<Ticket> tickets = persistence.getTicketService().getByBookingId(bookingId);
 
                 List<Flight> flights = new ArrayList<>();
@@ -156,8 +172,9 @@ public class BookingServiceImpl implements BookingService {
                     flights.add(ticket.flight);
                     passengers.add(ticket.passenger);
                 }
+                ZonedDateTime created = ZonedDateTime.parse(bookingsResultSet.getString(6).replace(" ", "T"));
 
-                bookings.add(new Booking(bookingId, price, employee, tickets, flights, discount, passengers, customer));
+                bookings.add(new Booking(bookingId, price, employee, tickets, flights, discount, passengers, customer, created));
                 for (Ticket ticket : tickets) {
                     ticket.addBooking(bookings.getLast());
                 }
