@@ -2,7 +2,6 @@ package businesslogic;
 
 import datarecords.*;
 import org.assertj.core.api.SoftAssertions;
-import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Order;
 import org.junit.jupiter.api.Test;
@@ -10,9 +9,6 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 import persistence.*;
 
-import javax.management.relation.Role;
-import javax.management.relation.RoleList;
-import javax.sound.midi.Soundbank;
 import java.time.LocalDate;
 import java.time.ZoneId;
 import java.time.ZonedDateTime;
@@ -20,9 +16,9 @@ import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-import java.util.Locale;
 
 import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
+import static org.assertj.core.api.AssertionsForClassTypes.assertThatThrownBy;
 import static org.mockito.Mockito.*;
 
 class DashboardManagerTest {
@@ -156,6 +152,18 @@ class DashboardManagerTest {
     }
 
     @Order(2)
+    @Test
+    void testGetBookingsInTimeframeEmptyParameters() {
+
+        ZonedDateTime start = null;
+        ZonedDateTime end = null;
+
+        when(businessLogic.getPersistence().getBookingService().getAll()).thenReturn(bookingArrayList);
+
+        assertThatThrownBy(()-> businessLogic.getDashboardManager().getBookingsInTimeframe(start, end)).isInstanceOf(IllegalArgumentException.class);
+    }
+
+    @Order(3)
     @ParameterizedTest
     @CsvSource({
             "1, 1990-10-10T10:10:10.000000010+02:00[Europe/Berlin], 2005-10-10T10:10:10.000000010+02:00[Europe/Berlin]",
@@ -173,7 +181,7 @@ class DashboardManagerTest {
         assertThat(bookingsInTimeframe.getFirst().getId()).isEqualTo(bookingArrayList.get(Integer.valueOf(expectedResult) - 1).getId());
     }
 
-    @Order(3)
+    @Order(4)
     @ParameterizedTest
     @CsvSource({
             "2040-10-10T10:10:10.000000010+02:00[Europe/Berlin], 2050-10-10T10:10:10.000000010+02:00[Europe/Berlin]",
@@ -189,7 +197,7 @@ class DashboardManagerTest {
         assertThat(bookingsInTimeframe).isEqualTo(Collections.EMPTY_LIST);
     }
 
-    @Order(4)
+    @Order(5)
     @Test
     void testGetAllBookingStatisticsPrice() {
         when(businessLogic.getPersistence().getBookingService().getAll()).thenReturn(bookingArrayList);
@@ -198,7 +206,7 @@ class DashboardManagerTest {
         assertThat(salesVolume).isEqualTo(10.0);
     }
 
-    @Order(5)
+    @Order(6)
     @Test
     void getAllBookingStatisticsCount() {
         when(businessLogic.getPersistence().getBookingService().getAll()).thenReturn(bookingArrayList);
@@ -207,7 +215,7 @@ class DashboardManagerTest {
         assertThat(count).isEqualTo(4);
     }
 
-    @Order(6)
+    @Order(7)
     @ParameterizedTest
     @CsvSource({
             "2000-10-10T10:10:10.000000010+02:00[Europe/Berlin], 1",
@@ -222,7 +230,7 @@ class DashboardManagerTest {
         assertThat(count).isEqualTo(Integer.valueOf(expected));
     }
 
-    @Order(7)
+    @Order(8)
     @ParameterizedTest
     @CsvSource({
             "2000-10-10T10:10:10.000000010+02:00[Europe/Berlin], 1, 1",
@@ -238,7 +246,7 @@ class DashboardManagerTest {
     }
 
 
-    @Order(8)
+    @Order(9)
     @ParameterizedTest
     @CsvSource({
             "2000-10-10T10:10:10.000000010+02:00[Europe/Berlin], 2000-10-11T10:10:10.000000010+02:00[Europe/Berlin], 2",
@@ -256,7 +264,7 @@ class DashboardManagerTest {
     }
 
 
-    @Order(9)
+    @Order(10)
     @Test
     void testFormatZonedDateTime() {
         ZonedDateTime date = ZonedDateTime.of(2005, 10, 10, 10, 10, 10, 10, ZoneId.systemDefault());
@@ -264,7 +272,7 @@ class DashboardManagerTest {
         assertThat(formattedDate).isEqualTo("2005-10-10");
     }
 
-    @Order(10)
+    @Order(11)
     @ParameterizedTest
     @CsvSource({
             "LEGROOM, 3",
@@ -287,7 +295,7 @@ class DashboardManagerTest {
 
     }
 
-    @Order(11)
+    @Order(12)
     @ParameterizedTest
     @CsvSource({
             "2005-10-10, 2005-10-12, 2005-10-10T00:00+02:00, 2005-10-12T00:00+02:00",
@@ -297,8 +305,8 @@ class DashboardManagerTest {
     })
     void testDateConverter(String localDateStart, String localDateEnd, String zonedDateStart, String zonedDateEnd) {
 
-        String zonedStart = zonedDateStart + "[" +  ZoneId.systemDefault() + "]";
-        String zonedEnd =  zonedDateEnd + "[" + ZoneId.systemDefault() + "]";
+        String zonedStart = zonedDateStart + "[" + ZoneId.systemDefault() + "]";
+        String zonedEnd = zonedDateEnd + "[" + ZoneId.systemDefault() + "]";
 
 
         LocalDate start = LocalDate.parse(localDateStart);
