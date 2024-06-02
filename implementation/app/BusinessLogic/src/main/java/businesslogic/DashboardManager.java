@@ -24,7 +24,12 @@ public class DashboardManager {
     }
 
 
-    public List<Booking> getBookingsInTimeframe(ZonedDateTime startBoundary, ZonedDateTime endBoundary) {
+    public List<Booking> getBookingsInTimeframe(ZonedDateTime startBoundary, ZonedDateTime endBoundary) throws IllegalArgumentException {
+
+        if (startBoundary == null || endBoundary == null) {
+            throw new IllegalArgumentException("StartBoundary and EndBoundary cannot be null");
+        }
+
         List<Booking> allBookingsList = businessLogic.getPersistence().getBookingService().getAll();
         List<Booking> allBookingsInTimeframe = new ArrayList<>();
 
