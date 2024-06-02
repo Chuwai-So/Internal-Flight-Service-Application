@@ -24,16 +24,19 @@ class EmployeeManagerTest {
     EmployeeService employeeService;
     FlightService flightService;
     RouteService routeService;
-
     TicketService ticketService;
-
     FlightPriceService flightPriceService;
-
     ExtraService extraService;
 
     Persistence persistence;
     BusinessLogic businessLogic;
 
+    List<Employee> sampleEmployees = Lists.newArrayList(List.of(
+            new Employee(1, "John", "Doe", List.of(EmployeeRole.AGENT)),
+            new Employee(2, "Jane", "Doe", List.of(EmployeeRole.SALES)),
+            new Employee(3, "John", "Smith", List.of(EmployeeRole.MANAGER)),
+            new Employee(4, "Jane", "Smith", List.of(EmployeeRole.ADMIN))
+    ));
 
     @BeforeEach
     void setUp() {
@@ -91,9 +94,9 @@ class EmployeeManagerTest {
         Employee employee = new Employee(null, "Max", "Doe", List.of(EmployeeRole.AGENT));
         Employee employeeInserted = new Employee(0, "Max", "Doe", List.of(EmployeeRole.AGENT));
 
-        doReturn(employeeInserted).when(employeeService).insert(employee, "password");
-        businessLogic.getEmployeeManager().insert(employee, "password");
-        verify(employeeService, times(1)).insert(employee, "password");
+        doReturn(employeeInserted).when(employeeService).insert(employee, "passw0rd");
+        businessLogic.getEmployeeManager().insert(employee, "passw0rd");
+        verify(employeeService, times(1)).insert(employee, "passw0rd");
 
         assertThat(businessLogic.getEmployeeManager().employees().size()).isEqualTo(5);
         assertThat(businessLogic.getEmployeeManager().employees().contains(employeeInserted)).isTrue();
@@ -142,8 +145,8 @@ class EmployeeManagerTest {
 
         Employee employee = new Employee(2, "Jane", "Doe", List.of(EmployeeRole.SALES, EmployeeRole.ADMIN));
 
-        businessLogic.getEmployeeManager().update(employee, "password");
-        verify(employeeService, times(1)).updateById(employee, "password");
+        businessLogic.getEmployeeManager().update(employee, "passw0rd");
+        verify(employeeService, times(1)).updateById(employee, "passw0rd");
 
         assertThat(businessLogic.getEmployeeManager().employees().size()).isEqualTo(4);
         assertThat(businessLogic.getEmployeeManager().employees().contains(employee)).isTrue();
