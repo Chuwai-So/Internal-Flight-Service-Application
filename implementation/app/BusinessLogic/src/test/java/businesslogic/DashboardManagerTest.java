@@ -77,12 +77,16 @@ class DashboardManagerTest {
 
         //Create some things for creation of
         ArrayList<Flight> flights = new ArrayList<>();
+        //initialize route
         Airport airportStart = new Airport("a", "b", "c", "d", 10, 10);
         Airport airportEnd = new Airport("d", "c", "b", "a", 100, 100);
         Airline airline = new Airline("a", "b", "c", "d", "e");
         Route route = new Route(1, airportStart, airportEnd, airline);
+        //initialize flight
         Aircraft aircraft = new Aircraft("a", "b", "c");
         Flight flight = new Flight(1, ZonedDateTime.now().minusDays(1), ZonedDateTime.now().plusDays(1), route, aircraft);
+
+        //initialize customers and passangers with their chosen extras
         DiscountIndividual discount = new DiscountIndividual(10.0);
         ArrayList<Client> passangers = new ArrayList<>();
         ArrayList<Extra> extras1 = new ArrayList<>();
@@ -93,24 +97,17 @@ class DashboardManagerTest {
         extras2.add(extra2);
 
 
-        //Create different Bookings with different Clients
+        //Create different Bookings
         Client customer1 = new Client("My", "Client1", LocalDate.of(2000, 5, 10));
         Client passanger1 = new Client("My", "Passanger1", LocalDate.of(2000, 5, 10));
         passangers.add(passanger1);
 
-        Client customer2 = new Client("My", "Client2", LocalDate.of(2000, 5, 10));
-        Client passanger2 = new Client("My", "Passanger2", LocalDate.of(2000, 5, 10));
-        passangers.add(passanger2);
-
-        Client customer3 = new Client("My", "Client3", LocalDate.of(2000, 5, 10));
-        Client passanger3 = new Client("My", "Passanger3", LocalDate.of(2000, 5, 10));
-        passangers.add(passanger3);
 
         ZonedDateTime created1 = ZonedDateTime.parse("2000-10-10T10:10:10.000000010+02:00[Europe/Berlin]");
         ZonedDateTime created2 = ZonedDateTime.parse("2010-10-10T10:10:10.000000010+02:00[Europe/Berlin]");
         ZonedDateTime created3 = ZonedDateTime.parse("2020-10-10T10:10:10.000000010+02:00[Europe/Berlin]");
 
-
+        //Creating tickets
         ArrayList<Ticket> tickets = new ArrayList<>();
         ArrayList<Ticket> tickets2 = new ArrayList<>();
         Ticket ticket1 = new Ticket(passanger1, flight, "20C", false, extras1, new Booking(1, 1, null, null, null, null, null, null, null));
@@ -120,9 +117,9 @@ class DashboardManagerTest {
 
         // Create / Add Bookings
         Booking booking1 = new Booking(1, 1.0, employee, tickets, flights, discount, passangers, customer1, created1);
-        Booking booking2 = new Booking(2, 2.0, employee, tickets2, flights, discount, passangers, customer2, created2);
-        Booking booking3 = new Booking(3, 3.0, employee, tickets, flights, discount, passangers, customer3, created3);
-        Booking booking4 = new Booking(4, 4.0, employee, tickets, flights, discount, passangers, customer3, created3);
+        Booking booking2 = new Booking(2, 2.0, employee, tickets2, flights, discount, passangers, customer1, created2);
+        Booking booking3 = new Booking(3, 3.0, employee, tickets, flights, discount, passangers, customer1, created3);
+        Booking booking4 = new Booking(4, 4.0, employee, tickets, flights, discount, passangers, customer1, created3);
         bookings.add(booking1);
         bookings.add(booking2);
         bookings.add(booking3);
@@ -160,7 +157,7 @@ class DashboardManagerTest {
 
         when(businessLogic.getPersistence().getBookingService().getAll()).thenReturn(bookingArrayList);
 
-        assertThatThrownBy(()-> businessLogic.getDashboardManager().getBookingsInTimeframe(start, end)).isInstanceOf(IllegalArgumentException.class);
+        assertThatThrownBy(() -> businessLogic.getDashboardManager().getBookingsInTimeframe(start, end)).isInstanceOf(IllegalArgumentException.class);
     }
 
     @Order(3)
