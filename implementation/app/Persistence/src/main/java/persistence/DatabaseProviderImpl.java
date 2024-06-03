@@ -13,12 +13,15 @@ import java.util.logging.Logger;
 
 public class DatabaseProviderImpl implements DatabaseProvider {
     private Connection connection;
+    private User user;
 
     public Connection getConnection() throws PersistenceDatabaseException {
         try {
             if (connection != null && !connection.isClosed()) return connection;
         } catch (SQLException exception) {
             Logger.getLogger(DatabaseProviderImpl.class.getName()).log(Level.SEVERE, "Connection is broken. Rebuilding...", exception);
+            if (user != null) establishConnectionAuthenticated(user);
+            else establishConnectionUnauthenticated();
         }
 
         return connection;
@@ -29,20 +32,22 @@ public class DatabaseProviderImpl implements DatabaseProvider {
             if (connection != null && !connection.isClosed()) connection.close();
             else throw PersistenceDatabaseConnectionException.terminationError();
             connection = null;
+            user = null;
         } catch (SQLException exception) {
             throw PersistenceDatabaseConnectionException.terminationError();
         }
     }
 
     public void establishConnectionUnauthenticated() throws PersistenceDatabaseException {
-        if (connection != null) closeConnection();
-
         Properties properties = properties();
         String url = url(properties);
         Properties params = paramsUnauthenticated(properties);
 
         try {
-            connection = DriverManager.getConnection(url, params);
+            Connection newConnection = DriverManager.getConnection(url, params);
+            if (connection != null) closeConnection();
+            connection = newConnection;
+            user = null;
         } catch (SQLException exception) {
             throw PersistenceDatabaseConnectionException.connectionError();
         }
@@ -51,14 +56,15 @@ public class DatabaseProviderImpl implements DatabaseProvider {
     }
 
     public void establishConnectionAuthenticated(User user) throws PersistenceDatabaseException {
-        if (connection != null) closeConnection();
-
         Properties properties = properties();
         String url = url(properties);
         Properties params = paramsAuthenticated(properties, user);
 
         try {
-            connection = DriverManager.getConnection(url, params);
+            Connection newConnection = DriverManager.getConnection(url, params);
+            if (connection != null) closeConnection();
+            connection = newConnection;
+            this.user = user;
         } catch (SQLException exception) {
             throw PersistenceDatabaseConnectionException.connectionError();
         }
