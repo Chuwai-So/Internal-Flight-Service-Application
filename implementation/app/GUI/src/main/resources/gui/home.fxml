@@ -83,7 +83,7 @@
                         </ImageView>
                     </graphic>
                 </Button>
-                <Button fx:id="routeCustomers" disable="true" mnemonicParsing="false" prefHeight="100.0"
+                <Button fx:id="routeCustomers" onAction="#navigateToCustomer" disable="true" mnemonicParsing="false" prefHeight="100.0"
                         prefWidth="150.0" text="Customers"
                         GridPane.columnIndex="1" GridPane.halignment="CENTER" GridPane.rowIndex="1"/>
                 <Button fx:id="routeLogin" contentDisplay="TOP" mnemonicParsing="false" onAction="#navigateToLogin"

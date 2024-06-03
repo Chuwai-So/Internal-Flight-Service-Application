@@ -58,7 +58,7 @@ public class ClientManagerTest {
 
     @Test
     public void testGetByName() {
-        List<Client> result = manager.getByName("gogo");
+        List<Client> result = manager.getByName("Gogo");
         assertThat(result.size()).isEqualTo(2);
     }
 }
