@@ -702,10 +702,14 @@ public class CreateBookingController {
         ArrayList<Flight> flights = selectedFLightPlan.getFlightsAsList();
         Client customer = clientManager.getById(3);
 
-        Booking newBooking = bookingManager.saveBooking(tickets, flights, customer);
-        saveTickets(newBooking);
-
-        System.out.println("You saved the booking and tickets!");
+        try {
+            Booking newBooking = bookingManager.saveBooking(tickets, flights, customer);
+            saveTickets(newBooking);
+            Notifications.notifyConfirm("Successfully saved the booking!");
+        } catch (NoPassengersSelectedException e) {
+            Notifications.notifyError("You have to select at least one passenger!");
+            System.out.println(e.getMessage());
+        }
     }
 
     private void saveTickets(Booking booking) {
