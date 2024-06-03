@@ -1,19 +1,23 @@
 package businesslogic;
 
+import datarecords.DiscountGlobal;
 import datarecords.DiscountTimed;
 import datarecords.DiscountTimedTimeframe;
 import persistence.FinanceManagerService;
 
+import java.time.LocalDate;
 import java.util.List;
 
 public class FinanceManager {
 
     BusinessLogic businessLogic;
+    FinanceManagerService financeManagerService;
 
     //yet to implement
 
     public FinanceManager(BusinessLogic businessLogic) {
         this.businessLogic = businessLogic;
+        this.financeManagerService = businessLogic.getPersistence().getFinanceManagerService();
     }
 
     public void insertTimedDiscounts(String earlyBirdPercentage, String earlyBirdTime, String lastMinutePercentage, String lastMinuteTime, int userId) throws NumberToHighException, NegativeNumberException, NumberFormatException {
@@ -32,19 +36,28 @@ public class FinanceManager {
         DiscountTimed lastMinute = new DiscountTimed(lastMinutePerD, lastMinuteTimeD, DiscountTimedTimeframe.AFTER, userId);
 
         // call the persistence Method
-        FinanceManagerService financeManagerService = businessLogic.getPersistence().getFinanceManagerService();
         financeManagerService.insertTimedDiscount(earlyBird);
         financeManagerService.insertTimedDiscount(lastMinute);
 
     }
 
-    public List<DiscountTimed> getCurrentDiscounts() {
-        return businessLogic.getPersistence().getFinanceManagerService().getCurrentDiscounts();
+    public List<DiscountTimed> getCurrentTimedDiscounts() {
+        return businessLogic.getPersistence().getFinanceManagerService().getCurrentTimedDiscounts();
     }
-    //yet to implement
-    // public List<DiscountGlobal> getAllGlobalDiscounts(){}
 
-    // public void insertGlobalDiscount(DiscountGlobal discountGlobal){}
+    //yet to implement
+    public List<DiscountGlobal> getCurrentGlobalDiscounts() {
+        return businessLogic.getPersistence().getFinanceManagerService().getCurrentGlobalDiscounts();
+    }
+
+    public void insertGlobalDiscount(String percentage, LocalDate from, LocalDate to, double id) {
+
+        double percentageDiscount = Double.valueOf(percentage);
+
+        DiscountGlobal discount = new DiscountGlobal(percentageDiscount, from, to, (int) id);
+
+        financeManagerService.insertGlobalDiscount(discount);
+    }
 
     // public List<Double> getLatestPPK(){
     //     return businessLogic.getPersistence().getFlightPriceService().getLatestPPK();

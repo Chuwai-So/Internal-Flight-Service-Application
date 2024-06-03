@@ -1,5 +1,6 @@
 package persistence;
 
+import datarecords.DiscountGlobal;
 import datarecords.DiscountTimed;
 import datarecords.DiscountTimedTimeframe;
 
@@ -44,13 +45,12 @@ public class FinanceManagerServiceImpl implements FinanceManagerService {
     }
 
     @Override
-    public List<DiscountTimed> getCurrentDiscounts() {
+    public List<DiscountTimed> getCurrentTimedDiscounts() {
         Connection connection = persistence.getDatabaseProvider().getConnection();
         String discountQuery = "SELECT * FROM ais.discounts_timed";
         try {
             Statement discountStatement = connection.createStatement();
             ResultSet resultSet = discountStatement.executeQuery(discountQuery);
-            System.out.println(resultSet);
 
             List<DiscountTimed> finalReturn = new ArrayList<>();
             while (resultSet.next()) {
@@ -62,6 +62,47 @@ public class FinanceManagerServiceImpl implements FinanceManagerService {
                 }
                 DiscountTimed discountTimed = new DiscountTimed(resultSet.getInt("id"), resultSet.getDouble("percentage"), resultSet.getDouble("delta"), timeframe, resultSet.getInt("employee"));
                 finalReturn.add(discountTimed);
+            }
+            return finalReturn;
+        } catch (SQLException e) {
+            throw PersistenceDatabaseQueryException.queryError(discountQuery, e.getMessage());
+        }
+    }
+
+    @Override
+    public void insertGlobalDiscount(DiscountGlobal discountGlobal) {
+
+        Connection connection = persistence.getDatabaseProvider().getConnection();
+        String query = "INSERT INTO ais.discounts_global(percentage, \"from\", until, employee) VALUES (?,?,?,?)";
+        try {
+            PreparedStatement employeeStatement = connection.prepareStatement(query);
+            employeeStatement.setDouble(1, discountGlobal.percentage);
+            employeeStatement.setDate(2, Date.valueOf(discountGlobal.from));
+            employeeStatement.setDate(3, Date.valueOf(discountGlobal.until));
+            employeeStatement.setInt(4, discountGlobal.employeeId);
+            employeeStatement.executeUpdate();
+        } catch (SQLException e) {
+            throw PersistenceDatabaseQueryException.queryError(query, e.getMessage());
+        }
+    }
+
+    @Override
+    public List<DiscountGlobal> getCurrentGlobalDiscounts() {
+        System.out.println("1");
+        Connection connection = persistence.getDatabaseProvider().getConnection();
+        System.out.println("2");
+        String discountQuery = "SELECT * FROM ais.discounts_global";
+        System.out.println("3");
+        try {
+            Statement discountStatement = connection.createStatement();
+            System.out.println("4");
+            ResultSet resultSet = discountStatement.executeQuery(discountQuery);
+            System.out.println("5");
+
+            List<DiscountGlobal> finalReturn = new ArrayList<>();
+            while (resultSet.next()) {
+                DiscountGlobal discountGlobal = new DiscountGlobal(resultSet.getInt("id"), resultSet.getInt("percentage"), resultSet.getDate("from").toLocalDate(), resultSet.getDate("until").toLocalDate(), resultSet.getInt("employee"));
+                finalReturn.add(discountGlobal);
             }
             return finalReturn;
         } catch (SQLException e) {

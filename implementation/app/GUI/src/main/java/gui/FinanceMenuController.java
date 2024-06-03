@@ -1,11 +1,16 @@
 package gui;
 
 import businesslogic.*;
+import datarecords.DiscountGlobal;
 import datarecords.DiscountTimed;
 import datarecords.User;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
+import javafx.scene.control.cell.PropertyValueFactory;
 
+import java.time.LocalDate;
 import java.util.List;
 import java.util.function.Supplier;
 
@@ -20,7 +25,7 @@ public class FinanceMenuController {
     private TextField bcPercentField;
 
     @FXML
-    private TableView<?> discountTableView;
+    private TableView<DiscountGlobal> discountTableView;
 
     @FXML
     private TextField earlyBirdMin;
@@ -52,25 +57,21 @@ public class FinanceMenuController {
     private Button secondaryButton;
 
     @FXML
-    private TableColumn<?, ?> tableColumnFirstName;
-
+    private TableColumn<DiscountGlobal, Integer> tableColumnId;
     @FXML
-    private TableColumn<?, ?> tableColumnID;
-
+    private TableColumn<DiscountGlobal, Double> tableColumnPercentage;
     @FXML
-    private TableColumn<?, ?> tableColumnID1;
-
+    private TableColumn<DiscountGlobal, LocalDate> tableColumnFrom;
     @FXML
-    private TableColumn<?, ?> tableColumnLastName;
-
+    private TableColumn<DiscountGlobal, LocalDate> tableColumnUntil;
     @FXML
-    private TableColumn<?, ?> tableColumnRoles;
+    private TableColumn<DiscountGlobal, Integer> tableColumnEmployeeId;
 
     public FinanceMenuController(Supplier<SceneManager> sceneManagerSupplier, BusinessLogic businessLogic) {
         this.sceneManagerSupplier = sceneManagerSupplier;
         this.businessLogic = businessLogic;
-        this.authenticationManager = new AuthenticationManager(businessLogic);
-        this.financeManager = new FinanceManager(businessLogic);
+        this.authenticationManager = businessLogic.getAuthenticationManager();
+        this.financeManager = businessLogic.getFinanceManager();
     }
 
     @FXML
@@ -106,18 +107,28 @@ public class FinanceMenuController {
 
     @FXML
     public void initialize() {
-        List<DiscountTimed> currentDiscounts = financeManager.getCurrentDiscounts();
-        if (currentDiscounts.isEmpty()) {
+        List<DiscountTimed> currentTimedDiscounts = financeManager.getCurrentTimedDiscounts();
+        if (currentTimedDiscounts.isEmpty()) {
             earlyBirdPercent.clear();
             earlyBirdMin.clear();
             lastMinutePercent.clear();
             lastMinuteMin.clear();
         } else {
-            earlyBirdPercent.setText("" + currentDiscounts.get(0).percentage);
-            earlyBirdMin.setText("" + currentDiscounts.get(0).delta);
-            lastMinutePercent.setText("" + currentDiscounts.get(1).percentage);
-            lastMinuteMin.setText("" + currentDiscounts.get(1).delta);
+            earlyBirdPercent.setText("" + currentTimedDiscounts.get(0).percentage);
+            earlyBirdMin.setText("" + currentTimedDiscounts.get(0).delta);
+            lastMinutePercent.setText("" + currentTimedDiscounts.get(1).percentage);
+            lastMinuteMin.setText("" + currentTimedDiscounts.get(1).delta);
         }
+
+        tableColumnId.setCellValueFactory(new PropertyValueFactory<>("id"));
+        tableColumnPercentage.setCellValueFactory(new PropertyValueFactory<>("percentage"));
+        tableColumnFrom.setCellValueFactory(new PropertyValueFactory<>("from"));
+        tableColumnUntil.setCellValueFactory(new PropertyValueFactory<>("until"));
+        tableColumnEmployeeId.setCellValueFactory(new PropertyValueFactory<>("employeeId"));
+
+        ObservableList<DiscountGlobal> currentGlobalDiscounts = FXCollections.observableArrayList();
+        currentGlobalDiscounts.addAll(financeManager.getCurrentGlobalDiscounts());
+        discountTableView.setItems(currentGlobalDiscounts);
 
         // errorLabel.setVisible(false);
         // List<Double> ppk =  financeManager.getLatestPPK();

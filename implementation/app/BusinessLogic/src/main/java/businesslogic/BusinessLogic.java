@@ -20,4 +20,6 @@ public interface BusinessLogic {
     BookingManager getBookingManager();
 
     TicketManager getTicketManager();
+
+    FinanceManager getFinanceManager();
 }
