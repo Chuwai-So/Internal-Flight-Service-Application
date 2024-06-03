@@ -329,7 +329,7 @@
                               <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
                            </padding>
                         </VBox>
-                        <Button fx:id="selectCustomerButton" contentDisplay="RIGHT" layoutX="14.0" layoutY="339.0" mnemonicParsing="false" onAction="#handleSelectCustomerButton" prefHeight="30.0" prefWidth="701.0" text="Select Customer">
+                        <Button fx:id="selectCustomerButton" contentDisplay="RIGHT" disable="true" layoutX="14.0" layoutY="339.0" mnemonicParsing="false" onAction="#handleSelectCustomerButton" prefHeight="30.0" prefWidth="701.0" text="Select Customer">
                            <graphic>
                               <ImageView fitHeight="18.0" fitWidth="48.0" pickOnBounds="true" preserveRatio="true">
                                  <image>

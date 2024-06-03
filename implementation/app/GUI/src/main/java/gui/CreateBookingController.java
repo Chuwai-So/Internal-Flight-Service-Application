@@ -700,7 +700,7 @@ public class CreateBookingController {
     private void saveBooking() {
         ArrayList<Ticket> tickets = null;
         ArrayList<Flight> flights = selectedFLightPlan.getFlightsAsList();
-        Client customer = clientManager.getById(3);
+        Client customer = selectedCustomer;
 
         try {
             Booking newBooking = bookingManager.saveBooking(tickets, flights, customer);
@@ -726,6 +726,7 @@ public class CreateBookingController {
             selectedCustomer = customerTableView.getItems().get(row);
             System.out.println("Customer selected " + selectedCustomer.getId());
             editCustomerButton.setDisable(false);
+            selectCustomerButton.setDisable(false);
         });
     }
 
