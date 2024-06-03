@@ -74,6 +74,8 @@ public class CustomerController{
     private Label birthdateErrMsg;
     @FXML
     private Label successMsg;
+    @FXML
+    private Label exceptionErrMsg;
 
 
 
@@ -194,9 +196,8 @@ public class CustomerController{
                 clientManager.insert(newClient);
                 showSuccessMsg("Customer Created successfully!");
                 handleCustomerReset();
-            } catch (Exception e) {
-                System.out.println("Error when creating new passenger!");
-                System.out.println(e.getMessage());
+            } catch (IllegalArgumentException e) {
+                showExceptionErrorMsg(e.getMessage());
 
             }
         }
@@ -231,8 +232,8 @@ public class CustomerController{
                 clientManager.updateById(newClient);
                 showSuccessMsg("Passenger edited successfully!");
                 handleCustomerReset();
-            } catch (Exception e) {
-                System.out.println(e.getMessage());
+            } catch (IllegalArgumentException e) {
+               showExceptionErrorMsg(e.getMessage());
             }
         }
 
@@ -244,6 +245,16 @@ public class CustomerController{
         successMsg.setVisible(true);
         Timeline timeline = new Timeline();
         timeline.getKeyFrames().add(new KeyFrame(Duration.seconds(2), e -> successMsg.setVisible(false)));
+        timeline.setCycleCount(1);
+        timeline.play();
+    }
+
+    @FXML
+    private void showExceptionErrorMsg(String message) {
+        exceptionErrMsg.setText(message);
+        exceptionErrMsg.setVisible(true);
+        Timeline timeline = new Timeline();
+        timeline.getKeyFrames().add(new KeyFrame(Duration.seconds(2), e -> exceptionErrMsg.setVisible(false)));
         timeline.setCycleCount(1);
         timeline.play();
     }

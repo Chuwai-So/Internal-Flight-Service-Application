@@ -259,7 +259,12 @@
                                     <Font size="11.0" />
                                  </font>
                               </Label>
-                              <Label fx:id="passengerSuccessMsg" layoutX="4.0" layoutY="200.0" prefHeight="17.0" prefWidth="243.0" text="Please give a first name!" textFill="#25e157" visible="false">
+                              <Label fx:id="passengerSuccessMsg" layoutX="4.0" layoutY="200.0" prefHeight="17.0" prefWidth="243.0" text="success" textFill="#25e157" visible="false">
+                                 <font>
+                                    <Font size="11.0" />
+                                 </font>
+                              </Label>
+                              <Label fx:id="passengerExceptionMsg" layoutX="4.0" layoutY="192.0" prefHeight="17.0" prefWidth="243.0" text="fail" textFill="RED" visible="false">
                                  <font>
                                     <Font size="11.0" />
                                  </font>
@@ -399,6 +404,11 @@
                                     <Font name="System Bold" size="12.0" />
                                  </font>
                               </Button>
+                              <Label fx:id="customerExceptionMsg" layoutX="4.0" layoutY="215.0" prefHeight="17.0" prefWidth="243.0" text="fail" textFill="RED" visible="false">
+                                 <font>
+                                    <Font size="11.0" />
+                                 </font>
+                              </Label>
                            </children>
                         </Pane>
                      </children></AnchorPane>
