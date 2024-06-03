@@ -142,7 +142,7 @@ class DashboardManagerTest {
         ZonedDateTime start = convertStringToZonedDateTime(startDate);
         ZonedDateTime end = convertStringToZonedDateTime(endDate);
 
-        when(businessLogic.getPersistence().getBookingService().getAll()).thenReturn(bookingArrayList);
+        when(businessLogic.getPersistence().getBookingService().getAllInTimeframe(start, end)).thenReturn(bookingArrayList);
 
         List<Booking> bookingsInTimeframe = businessLogic.getDashboardManager().getBookingsInTimeframe(start, end);
         assertThat(bookingsInTimeframe.size()).isEqualTo(Integer.valueOf(expectedResult));
@@ -155,7 +155,7 @@ class DashboardManagerTest {
         ZonedDateTime start = null;
         ZonedDateTime end = null;
 
-        when(businessLogic.getPersistence().getBookingService().getAll()).thenReturn(bookingArrayList);
+        when(businessLogic.getPersistence().getBookingService().getAllInTimeframe(start,end)).thenReturn(bookingArrayList);
 
         assertThatThrownBy(() -> businessLogic.getDashboardManager().getBookingsInTimeframe(start, end)).isInstanceOf(IllegalArgumentException.class);
     }
@@ -172,10 +172,11 @@ class DashboardManagerTest {
         //setup and training
         ZonedDateTime start = convertStringToZonedDateTime(startDate);
         ZonedDateTime end = convertStringToZonedDateTime(endDate);
-        when(businessLogic.getPersistence().getBookingService().getAll()).thenReturn(bookingArrayList);
+        when(businessLogic.getPersistence().getBookingService().getAllInTimeframe(start, end)).thenReturn(bookingArrayList);
 
         List<Booking> bookingsInTimeframe = businessLogic.getDashboardManager().getBookingsInTimeframe(start, end);
-        assertThat(bookingsInTimeframe.getFirst().getId()).isEqualTo(bookingArrayList.get(Integer.valueOf(expectedResult) - 1).getId());
+        System.out.println(bookingsInTimeframe);
+        assertThat(bookingsInTimeframe.getFirst().id).isEqualTo(bookingArrayList.get(Integer.valueOf(expectedResult) - 1).getId());
     }
 
     @Order(4)
@@ -188,7 +189,7 @@ class DashboardManagerTest {
         //setup and training
         ZonedDateTime start = convertStringToZonedDateTime(startDate);
         ZonedDateTime end = convertStringToZonedDateTime(endDate);
-        when(businessLogic.getPersistence().getBookingService().getAll()).thenReturn(bookingArrayList);
+        when(businessLogic.getPersistence().getBookingService().getAllInTimeframe(start, end)).thenReturn(bookingArrayList);
 
         List<Booking> bookingsInTimeframe = businessLogic.getDashboardManager().getBookingsInTimeframe(start, end);
         assertThat(bookingsInTimeframe).isEqualTo(Collections.EMPTY_LIST);
@@ -319,7 +320,7 @@ class DashboardManagerTest {
     }
 
 
-    public static ZonedDateTime convertStringToZonedDateTime(String source) {
+    public ZonedDateTime convertStringToZonedDateTime(String source) {
         if (source == null || source.isEmpty()) {
             throw new IllegalArgumentException("Source string is null or empty");
         }

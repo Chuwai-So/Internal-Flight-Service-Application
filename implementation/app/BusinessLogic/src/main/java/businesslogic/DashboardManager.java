@@ -30,7 +30,7 @@ public class DashboardManager {
             throw new IllegalArgumentException("StartBoundary and EndBoundary cannot be null");
         }
 
-        List<Booking> allBookingsList = businessLogic.getPersistence().getBookingService().getAll();
+        List<Booking> allBookingsList = businessLogic.getPersistence().getBookingService().getAllInTimeframe(startBoundary, endBoundary);
         List<Booking> allBookingsInTimeframe = new ArrayList<>();
 
         for (Booking booking : allBookingsList) {

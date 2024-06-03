@@ -4,6 +4,7 @@ import datarecords.*;
 
 import java.sql.*;
 import java.time.ZonedDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -55,6 +56,58 @@ public class BookingServiceImpl implements BookingService {
 
         return bookings;
 
+    }
+
+
+    @Override
+    public List<Booking> getAllInTimeframe(ZonedDateTime start, ZonedDateTime end) {
+
+        Timestamp startTimestamp = Timestamp.from(start.toInstant());
+        Timestamp endTimestamp = Timestamp.from(end.toInstant());
+
+
+        Connection connection = persistence.getDatabaseProvider().getConnection();
+        List<Booking> bookings = new ArrayList<>();
+
+
+        String bookingsQuery = "SELECT id, price, employee, discount, customer, created FROM ais.bookings WHERE created >= ? AND created <= ? ORDER BY id";
+
+        try (PreparedStatement bookingsStatement = connection.prepareStatement(bookingsQuery)) {
+            bookingsStatement.setTimestamp(1, startTimestamp);
+            bookingsStatement.setTimestamp(2, endTimestamp);
+
+            ResultSet bookingsResultSet = bookingsStatement.executeQuery();
+
+            while (bookingsResultSet.next()) {
+                Integer bookingId = bookingsResultSet.getInt("id");
+                Double price = bookingsResultSet.getDouble("price");
+                Employee employee = persistence.getEmployeeService().getById(bookingsResultSet.getInt("employee"));
+                DiscountIndividual discount = new DiscountIndividual(bookingsResultSet.getDouble("discount"));
+                Client customer = persistence.getClientService().getById(bookingsResultSet.getInt("customer"));
+                List<Ticket> tickets = persistence.getTicketService().getByBookingId(bookingId);
+
+                List<Flight> flights = new ArrayList<>();
+                List<Client> passengers = new ArrayList<>();
+
+                for (Ticket ticket : tickets) {
+                    flights.add(ticket.flight);
+                    passengers.add(ticket.passenger);
+                }
+
+                ZonedDateTime created = bookingsResultSet.getTimestamp("created").toInstant().atZone(start.getZone());
+
+                Booking booking = new Booking(bookingId, price, employee, tickets, flights, discount, passengers, customer, created);
+                bookings.add(booking);
+
+                for (Ticket ticket : tickets) {
+                    ticket.addBooking(booking);
+                }
+            }
+        } catch (SQLException e) {
+            throw PersistenceDatabaseQueryException.queryError(bookingsQuery, e.getMessage());
+        }
+
+        return bookings;
     }
 
 
