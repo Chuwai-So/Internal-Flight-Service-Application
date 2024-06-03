@@ -2,6 +2,7 @@ package businesslogic;
 
 import datarecords.*;
 
+import java.lang.reflect.Array;
 import java.time.ZonedDateTime;
 import java.util.ArrayList;
 import java.util.List;
@@ -16,17 +17,36 @@ public class BookingManager {
         this.businessLogic = businessLogic;
     }
 
-    public Booking saveBooking(ArrayList<Ticket> tickets, ArrayList<Flight> flights, Client customer) {
-        double price = 300;
+    public Booking saveBooking(ArrayList<Ticket> tickets, ArrayList<Flight> flights, Client customer) throws NoPassengersSelectedException {
+        double price = calculatePrice(flights);
         double discount = 0;
         DiscountIndividual discountIndividual = new DiscountIndividual(discount);
         ZonedDateTime created = ZonedDateTime.now();
         Employee employee = businessLogic.getAuthenticationManager().employee();
-        ArrayList<Client> passengers = null;
+        ArrayList<Client> passengers = new ArrayList<>();
+        passengers.add(businessLogic.getClientManager().getById(1));
+        passengers.add(businessLogic.getClientManager().getById(2));
 
-        Booking newBooking = new Booking(price, employee, tickets, flights, discountIndividual, passengers, customer, created);
-        businessLogic.getPersistence().getBookingService().insert(newBooking);
-        return newBooking;
+        if (!passengers.isEmpty()) {
+            Booking newBooking = new Booking(price, employee, tickets, flights, discountIndividual, passengers, customer, created);
+            businessLogic.getPersistence().getBookingService().insert(newBooking);
+            return newBooking;
+        } else {
+            throw new NoPassengersSelectedException("Select at least one passenger to save the booking!");
+        }
+    }
+
+    public double calculatePrice(ArrayList<Flight> flights) {
+        double totalDistance = 0;
+        double pricePerKm = businessLogic.getFinanceManager().getLatestPPK().getFirst();
+        for (Flight flight : flights) {
+            if (flight.route != null) {
+                totalDistance = totalDistance + flight.route.getDistance();
+            }
+        }
+        System.out.println("Distance: " + totalDistance);
+        System.out.println("Price per km " + pricePerKm);
+        return totalDistance * pricePerKm;
     }
 
     public Booking insert(Booking booking) {
