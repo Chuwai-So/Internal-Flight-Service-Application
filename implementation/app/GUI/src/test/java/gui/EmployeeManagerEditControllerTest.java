@@ -41,6 +41,10 @@ class EmployeeManagerEditControllerTest {
     EmployeeManager employeeManager;
     FlightManager flightManager;
     RouteManager routeManager;
+    DashboardManager dashboardManager;
+    FinanceManager financeManager;
+    BookingManager bookingManager;
+    TicketManager ticketManager;
 
     BusinessLogic businessLogic;
 
@@ -53,12 +57,16 @@ class EmployeeManagerEditControllerTest {
         authenticationManager = mock(AuthenticationManager.class);
         clientManager = mock(ClientManager.class);
         employeeManager = mock(EmployeeManager.class);
-        employeeManager.selected = selected;
         flightManager = mock(FlightManager.class);
         routeManager = mock(RouteManager.class);
+        dashboardManager = mock(DashboardManager.class);
+        financeManager = mock(FinanceManager.class);
+        bookingManager = mock(BookingManager.class);
+        ticketManager = mock(TicketManager.class);
 
-        //businessLogic = BusinessLogicFactory.getFakeImplementation(persistence, authenticationManager, clientManager, employeeManager, routeManager, flightManager, airportManager);
-        businessLogic = mock(BusinessLogic.class);
+        employeeManager.selected = selected;
+
+        businessLogic = BusinessLogicFactory.getFakeImplementation(persistence, authenticationManager, clientManager, employeeManager, routeManager, flightManager, airportManager, dashboardManager, financeManager, bookingManager, ticketManager);
 
         new GUIApp(businessLogic).init("employeeManagerEdit").start(stage);
     }

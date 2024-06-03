@@ -12,6 +12,8 @@ public class BookingManager {
     private final BusinessLogic businessLogic;
 
     private final ArrayList<Booking> bookingList = new ArrayList<>();
+    private Booking selectedBooking;
+
 
     public BookingManager(BusinessLogic businessLogic) {
         this.businessLogic = businessLogic;
@@ -93,6 +95,10 @@ public class BookingManager {
             System.out.println(e.getMessage());
             return null;
         }
+    }
+
+    public void setSelectedBooking(Booking booking) {
+        this.selectedBooking = booking;
     }
 }
 

@@ -2,11 +2,11 @@ CREATE ROLE ais_agent;
 GRANT USAGE ON SCHEMA ais TO ais_agent;
 GRANT USAGE, SELECT ON ALL SEQUENCES IN SCHEMA ais TO ais_agent;
 GRANT SELECT ON ALL TABLES IN SCHEMA ais TO ais_agent;
-GRANT INSERT, UPDATE ON ais.bookings TO ais_agent;
-GRANT INSERT, UPDATE ON ais.booking_passengers TO ais_agent;
-GRANT INSERT, UPDATE ON ais.clients TO ais_agent;
-GRANT INSERT, UPDATE ON ais.tickets TO ais_agent;
-GRANT INSERT, UPDATE ON ais.ticket_extras TO ais_agent;
+GRANT INSERT, UPDATE, DELETE ON ais.bookings TO ais_agent;
+GRANT INSERT, UPDATE, DELETE ON ais.booking_passengers TO ais_agent;
+GRANT INSERT, UPDATE, DELETE ON ais.clients TO ais_agent;
+GRANT INSERT, UPDATE, DELETE ON ais.tickets TO ais_agent;
+GRANT INSERT, UPDATE, DELETE ON ais.ticket_extras TO ais_agent;
 
 CREATE ROLE ais_sales;
 GRANT USAGE ON SCHEMA ais TO ais_sales;

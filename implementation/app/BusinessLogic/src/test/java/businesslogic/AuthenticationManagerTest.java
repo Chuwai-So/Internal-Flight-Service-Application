@@ -31,6 +31,12 @@ class AuthenticationManagerTest {
     FinanceManager financeManager;
     DashboardManager dashboardManager;
 
+    TicketService ticketService;
+
+    FlightPriceService flightPriceService;
+
+    ExtraService extraService;
+
     Persistence persistence;
     BusinessLogic businessLogic;
 
