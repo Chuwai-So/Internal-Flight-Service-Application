@@ -392,8 +392,8 @@ public class CreateBookingController {
             clientManager.updateById(newClient);
             showPassengerSuccessMsg("Passenger edited successfully!");
             handleResetPassengerBtn();
-        } catch (Exception e) {
-            System.out.println(e.getMessage());
+        } catch (IllegalArgumentException e) {
+            showExceptionMsg(passengerExceptionMsg, e.getMessage());
         }
     }
 
