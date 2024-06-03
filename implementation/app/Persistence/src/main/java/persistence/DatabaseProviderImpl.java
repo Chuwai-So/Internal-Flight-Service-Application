@@ -75,8 +75,7 @@ public class DatabaseProviderImpl implements DatabaseProvider {
     private Properties properties() throws PersistenceDatabaseException {
         Properties properties = new Properties();
 
-        try {
-            InputStream fileInputStream = DatabaseProviderImpl.class.getClassLoader().getResourceAsStream("application.properties");
+        try (InputStream fileInputStream = DatabaseProviderImpl.class.getClassLoader().getResourceAsStream("application.properties")) {
             properties.load(fileInputStream);
         } catch (IOException exception) {
             throw PersistenceDatabaseConnectionException.configurationError();
