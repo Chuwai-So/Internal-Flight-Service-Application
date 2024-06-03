@@ -17,7 +17,7 @@ public class FinanceManagerServiceImpl implements FinanceManagerService {
     }
 
     @Override
-    public void insertTimedDiscount(DiscountTimed discountTimed) {
+    public void insertTimedDiscount(DiscountTimed discountTimed) throws PersistenceDatabaseQueryException {
 
         Connection connection = persistence.getDatabaseProvider().getConnection();
         //delete old discount
@@ -88,16 +88,11 @@ public class FinanceManagerServiceImpl implements FinanceManagerService {
 
     @Override
     public List<DiscountGlobal> getCurrentGlobalDiscounts() {
-        System.out.println("1");
         Connection connection = persistence.getDatabaseProvider().getConnection();
-        System.out.println("2");
         String discountQuery = "SELECT * FROM ais.discounts_global";
-        System.out.println("3");
         try {
             Statement discountStatement = connection.createStatement();
-            System.out.println("4");
             ResultSet resultSet = discountStatement.executeQuery(discountQuery);
-            System.out.println("5");
 
             List<DiscountGlobal> finalReturn = new ArrayList<>();
             while (resultSet.next()) {

@@ -4,6 +4,7 @@ import datarecords.DiscountGlobal;
 import datarecords.DiscountTimed;
 import datarecords.DiscountTimedTimeframe;
 import persistence.FinanceManagerService;
+import persistence.PersistenceDatabaseQueryException;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -20,7 +21,7 @@ public class FinanceManager {
         this.financeManagerService = businessLogic.getPersistence().getFinanceManagerService();
     }
 
-    public void insertTimedDiscounts(String earlyBirdPercentage, String earlyBirdTime, String lastMinutePercentage, String lastMinuteTime, int userId) throws NumberToHighException, NegativeNumberException, NumberFormatException {
+    public void insertTimedDiscounts(String earlyBirdPercentage, String earlyBirdTime, String lastMinutePercentage, String lastMinuteTime, int userId) throws NumberToHighException, NegativeNumberException, NumberFormatException, PersistenceDatabaseQueryException {
 
         double earlyBirdPerD = Double.valueOf(earlyBirdPercentage);
         double earlyBirdTimeD = Double.valueOf(earlyBirdTime);

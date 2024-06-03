@@ -7,7 +7,7 @@ import java.util.List;
 
 public interface FinanceManagerService {
 
-    public void insertTimedDiscount(DiscountTimed discountTimed);
+    public void insertTimedDiscount(DiscountTimed discountTimed) throws PersistenceDatabaseQueryException;
 
     public List<DiscountTimed> getCurrentTimedDiscounts();
 
