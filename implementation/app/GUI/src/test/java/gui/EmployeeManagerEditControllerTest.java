@@ -57,7 +57,8 @@ class EmployeeManagerEditControllerTest {
         flightManager = mock(FlightManager.class);
         routeManager = mock(RouteManager.class);
 
-        businessLogic = BusinessLogicFactory.getFakeImplementation(persistence, authenticationManager, clientManager, employeeManager, routeManager, flightManager, airportManager);
+        //businessLogic = BusinessLogicFactory.getFakeImplementation(persistence, authenticationManager, clientManager, employeeManager, routeManager, flightManager, airportManager);
+        businessLogic = mock(BusinessLogic.class);
 
         new GUIApp(businessLogic).init("employeeManagerEdit").start(stage);
     }

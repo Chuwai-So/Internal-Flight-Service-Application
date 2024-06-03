@@ -695,6 +695,7 @@ public class CreateBookingController {
         Booking newBooking = bookingManager.saveBooking(tickets, flights, customer);
         saveTickets(newBooking);
 
+
         System.out.println("You saved the booking and tickets!");
     }
 

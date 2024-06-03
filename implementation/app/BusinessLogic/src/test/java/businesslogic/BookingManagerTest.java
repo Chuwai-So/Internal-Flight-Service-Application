@@ -6,6 +6,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import persistence.*;
 import java.time.LocalDate;
+import java.time.ZonedDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import static org.mockito.Mockito.mock;
@@ -39,8 +40,9 @@ public class BookingManagerTest {
         ArrayList<Flight> flights = new ArrayList<Flight>();
         DiscountIndividual discountIndividual = new DiscountIndividual(0);
         ArrayList<Client> passengers = new ArrayList<>();
+        ZonedDateTime created = ZonedDateTime.now();
 
-        Booking booking = new Booking(300, employee, tickets, flights, discountIndividual, passengers, customer);
+        Booking booking = new Booking(300, employee, tickets, flights, discountIndividual, passengers, customer, created);
 
         when(bookingService.insert(booking)).thenReturn(booking);
 
@@ -60,9 +62,10 @@ public class BookingManagerTest {
         ArrayList<Flight> flights = new ArrayList<Flight>();
         DiscountIndividual discountIndividual = new DiscountIndividual(0);
         ArrayList<Client> passengers = new ArrayList<>();
+        ZonedDateTime created = ZonedDateTime.now();
 
-        Booking booking1 = new Booking(300, employee, tickets, flights, discountIndividual, passengers, customer);
-        Booking booking2 = new Booking(300, employee, tickets, flights, discountIndividual, passengers, customer);
+        Booking booking1 = new Booking(300, employee, tickets, flights, discountIndividual, passengers, customer, created);
+        Booking booking2 = new Booking(300, employee, tickets, flights, discountIndividual, passengers, customer, created);
 
         List<Booking> bookings = List.of(booking1, booking2);
 
