@@ -83,6 +83,8 @@ public class CreateBookingController {
     private Label birthdateErrMsg;
     @FXML
     private Label passengerSuccessMsg;
+    @FXML
+    private Label passengerExceptionMsg;
     //
     //------
 
@@ -142,6 +144,8 @@ public class CreateBookingController {
     private Label customerCreateSuccessMsg;
     @FXML
     private Button saveCustomerEditBtn;
+    @FXML
+    private Label customerExceptionMsg;
 
     //For tripPassengerTableView
     @FXML
@@ -340,10 +344,8 @@ public class CreateBookingController {
                 clientManager.insert(newClient);
                 showPassengerSuccessMsg("Passenger created successfully!");
                 handleResetPassengerBtn();
-            } catch (Exception e) {
-                System.out.println("Error when creating new passenger!");
-                System.out.println(e.getMessage());
-
+            } catch (IllegalArgumentException e) {
+                showExceptionMsg(passengerExceptionMsg, e.getMessage());
             }
         }
 
@@ -390,8 +392,8 @@ public class CreateBookingController {
             clientManager.updateById(newClient);
             showPassengerSuccessMsg("Passenger edited successfully!");
             handleResetPassengerBtn();
-        } catch (Exception e) {
-            System.out.println(e.getMessage());
+        } catch (IllegalArgumentException e) {
+            showExceptionMsg(passengerExceptionMsg, e.getMessage());
         }
     }
 
@@ -460,6 +462,16 @@ public class CreateBookingController {
         passengerSuccessMsg.setVisible(true);
         Timeline timeline = new Timeline();
         timeline.getKeyFrames().add(new KeyFrame(Duration.seconds(2), e -> passengerSuccessMsg.setVisible(false)));
+        timeline.setCycleCount(1);
+        timeline.play();
+    }
+
+    @FXML
+    private void showExceptionMsg(Label label, String message) {
+        label.setText(message);
+        label.setVisible(true);
+        Timeline timeline = new Timeline();
+        timeline.getKeyFrames().add(new KeyFrame(Duration.seconds(2), e -> label.setVisible(false)));
         timeline.setCycleCount(1);
         timeline.play();
     }
@@ -548,9 +560,8 @@ public class CreateBookingController {
                 clientManager.insert(newClient);
                 showCustomerSuccessMsg("Customer Created successfully!");
                 handleCustomerResetBtn();
-            } catch (Exception e) {
-                System.out.println("Error when creating new passenger!");
-                System.out.println(e.getMessage());
+            } catch (IllegalArgumentException e) {
+                showExceptionMsg(customerExceptionMsg, e.getMessage());
 
             }
         }
@@ -584,9 +595,8 @@ public class CreateBookingController {
                 clientManager.updateById(newClient);
                 showCustomerSuccessMsg("Customer Edited successfully!");
                 handleCustomerResetBtn();
-            } catch (Exception e) {
-                System.out.println("Error when creating new passenger!");
-                System.out.println(e.getMessage());
+            } catch (IllegalArgumentException e) {
+                showExceptionMsg(customerExceptionMsg, e.getMessage());
 
             }
         }
@@ -692,10 +702,14 @@ public class CreateBookingController {
         ArrayList<Flight> flights = selectedFLightPlan.getFlightsAsList();
         Client customer = clientManager.getById(3);
 
-        Booking newBooking = bookingManager.saveBooking(tickets, flights, customer);
-        saveTickets(newBooking);
-
-        System.out.println("You saved the booking and tickets!");
+        try {
+            Booking newBooking = bookingManager.saveBooking(tickets, flights, customer);
+            saveTickets(newBooking);
+            Notifications.notifyConfirm("Successfully saved the booking!");
+        } catch (NoPassengersSelectedException e) {
+            Notifications.notifyError("You have to select at least one passenger!");
+            System.out.println(e.getMessage());
+        }
     }
 
     private void saveTickets(Booking booking) {
