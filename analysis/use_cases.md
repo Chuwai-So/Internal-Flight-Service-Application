@@ -194,25 +194,25 @@
 | Exceptions:    | None                                                                                                                                                                                                                                                               |
 #### Accounting manager
 
-| Name:          | View Dashboard                                                                   |
-| -------------- | -------------------------------------------------------------------------------- |
-| Actor:         | Accounting manager                                                               |
-| Description:   | Accounting manager views the dashboard.                                          |
-| Pre-condition: | Accounting manager logged in.                                                    |
-| Scenario:      | 1. Actor shows interest in viewing the dashboard<br>2.System shows the Dashboard |
-| Result:        | Accounting manager sees the dashboard.                                           |
-| Extensions:    | None                                                                             |
-| Exceptions:    | None                                                                             |
+| Name:          | View Dashboard                                                                                                                           |
+| -------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| Actor:         | Accounting manager                                                                                                                       |
+| Description:   | Accounting manager views the dashboard.                                                                                                  |
+| Pre-condition: | Accounting manager logged in.                                                                                                            |
+| Scenario:      | 1. Actor shows interest in viewing the dashboard<br>2.System shows the Dashboard with the overall salesvolume and count of all bookings. |
+| Result:        | Accounting manager sees the dashboard.                                                                                                   |
+| Extensions:    | None                                                                                                                                     |
+| Exceptions:    | None                                                                                                                                     |
 
-| Name:          | Filter Dashboard                                                                                                                                                        |
-| -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Actor:         | Accounting manager                                                                                                                                                      |
-| Description:   | Accounting manager filters the dashboard.                                                                                                                               |
-| Pre-condition: | Accounting manager logged in.                                                                                                                                           |
-| Scenario:      | 1. <u>View dashboard</u><br>2. System shows option to filter by timeframe<br>3. Actor enters the timeframe<br>4. System shows the information for the entered timeframe |
-| Result:        | Accounting manager sees the dashboard for a certain timeframe.                                                                                                          |
-| Extensions:    | None                                                                                                                                                                    |
-| Exceptions:    | None                                                                                                                                                                    |
+| Name:          | Filter Dashboard                                                                                                                                                                                                                                                                                                                                                             |
+| -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Actor:         | Accounting manager                                                                                                                                                                                                                                                                                                                                                           |
+| Description:   | Accounting manager filters the dashboard.                                                                                                                                                                                                                                                                                                                                    |
+| Pre-condition: | Accounting manager logged in.                                                                                                                                                                                                                                                                                                                                                |
+| Scenario:      | 1. <u>View dashboard</u>                                                                              2. Actor chooses to see the booking count and salesvolume <br>3. System shows option to filter by timeframe<br>4. Actor enters the timeframe<br>5. System shows the information about the count of bookings and the salesvolume for every day in the entered timeframe |
+| Result:        | Accounting manager sees the dashboard for a certain timeframe.                                                                                                                                                                                                                                                                                                               |
+| Extensions:    | 2a. Actor chooses to see the count of of extras                             1. System shows option to filter by timeframe                                  2. Actor enters the timeframe                                                              3. System shows the information about the count of extras for the bookings in the entered timeframe                    |
+| Exceptions:    | None                                                                                                                                                                                                                                                                                                                                                                         |
 
 ##### Admin
 
