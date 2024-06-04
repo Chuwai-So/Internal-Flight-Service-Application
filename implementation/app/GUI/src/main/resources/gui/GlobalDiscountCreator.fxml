@@ -30,6 +30,7 @@
                 <Button fx:id="saveButton" layoutX="314.0" layoutY="176.0" mnemonicParsing="false" onAction="#addGlobalDiscount" text="Save" />
                 <DatePicker fx:id="toDatePicker" layoutX="261.0" layoutY="139.0" prefHeight="25.0" prefWidth="149.0" promptText="Select Date" />
                 <DatePicker fx:id="fromDatePicker" layoutX="261.0" layoutY="87.0" prefHeight="25.0" prefWidth="149.0" promptText="Select Date" />
+            <Label fx:id="errorLabel" layoutX="152.0" layoutY="209.0" prefHeight="25.0" prefWidth="367.0" />
             </children>
         </Pane>
     </children>

@@ -1,11 +1,10 @@
 package gui;
 
-import businesslogic.AuthenticationManager;
-import businesslogic.BusinessLogic;
-import businesslogic.FinanceManager;
+import businesslogic.*;
 import datarecords.User;
 import javafx.fxml.FXML;
 import javafx.scene.control.DatePicker;
+import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 
 import java.util.function.Supplier;
@@ -22,11 +21,12 @@ public class GlobalDiscountCreationController {
     private DatePicker fromDatePicker;
     @FXML
     private DatePicker toDatePicker;
+    @FXML
+    private Label errorLabel;
 
     @FXML
     public void initialize() {
-
-
+        
     }
 
     public GlobalDiscountCreationController(Supplier<SceneManager> sceneManagerSupplier, BusinessLogic businessLogic) {
@@ -41,11 +41,23 @@ public class GlobalDiscountCreationController {
     }
 
     public void addGlobalDiscount() {
+        errorLabel.setStyle("-fx-text-fill: red;");
         User user = authenticationManager.user();
         if (percentageTextField.getText().isEmpty() || fromDatePicker.getValue() == null || toDatePicker.getValue() == null) {
-            System.out.println("You must fill out all the fields");
+            errorLabel.setText("All of the fields must be filled out!");
             return;
         }
-        financeManager.insertGlobalDiscount(percentageTextField.getText(), fromDatePicker.getValue(), toDatePicker.getValue(), user.employee);
+        try {
+            financeManager.insertGlobalDiscount(percentageTextField.getText(), fromDatePicker.getValue(), toDatePicker.getValue(), user.employee);
+        } catch (NumberFormatException e) {
+            errorLabel.setText("You inserted the wrong type in the fields");
+        } catch (NumberToHighException e) {
+            errorLabel.setText(e.getMessage());
+        } catch (NegativeNumberException e) {
+            errorLabel.setText(e.getMessage());
+        } catch (DateWrongOrderException e) {
+            errorLabel.setText(e.getMessage());
+        }
+
     }
 }

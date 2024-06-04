@@ -51,10 +51,17 @@ public class FinanceManager {
         return businessLogic.getPersistence().getFinanceManagerService().getCurrentGlobalDiscounts();
     }
 
-    public void insertGlobalDiscount(String percentage, LocalDate from, LocalDate to, double id) {
-
+    public void insertGlobalDiscount(String percentage, LocalDate from, LocalDate to, double id) throws NumberToHighException, NegativeNumberException, NumberFormatException, DateWrongOrderException {
         double percentageDiscount = Double.valueOf(percentage);
-
+        if (percentageDiscount > 100) {
+            throw new NumberToHighException("The number inserted should not be higher than 100");
+        }
+        if (percentageDiscount < 0) {
+            throw new NegativeNumberException("You can not insert negative numbers");
+        }
+        if (to.isBefore(from)) {
+            throw new DateWrongOrderException("The end date is before the start date!");
+        }
         DiscountGlobal discount = new DiscountGlobal(percentageDiscount, from, to, (int) id);
 
         financeManagerService.insertGlobalDiscount(discount);
