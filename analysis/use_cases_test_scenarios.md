@@ -100,27 +100,13 @@ Scenario: 1. <u>view dashboard</u>
 ———————————————————————————————————
 ### Agent
 
-#### Name: create booking
-	Precondition: Actor is logged in
-	Scenario:     1. <u>search trips</u>
-			   2. Actor selects one trip based on the users preferences (shortest)
-			   3. System displays the selected trip (from Budapest to Amsterdam, beginning at 15:00 that costs 350€)
-			   4. 3. System asks for the extra information 
-			   5. Actor inserts all the extra information that the customer prefers. (extra legroom and vegan food option)
-			   6. System asks if the Actor wants to add a trip discount 
-			   7. Actor says no and confirms the booking 
-			   8. <u>Actor storing customer info</u>
-			   9. <u>Actor storing passenger info</u>
-			   10. System saves all this information in the System creating a booking
-			   
-			    
-Result: A booking was created
-Extensions:     6a Actor confirms that he wants a discount
-				1. System asks for how much discount he wants
-				2. Actor inserts a percentage (10%)
-				3. System reduces the final price by the percentage (10%) and returns to step 7
-							
-
+| Name:          | Create Booking                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Actor:         | Agent                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| Pre-condition: | Actor is logged in.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| Scenario:      | 1. <u>Search trips</u><br>2. Actor selects one trip based on the users preferences (shortest)<br>3. System displays the selected trip (from Budapest to Amsterdam, beginning at 15:00 that costs 350€)<br>4. System asks for the extra information<br>5. Actor inserts all the extra information that the customer prefers. (extra legroom and vegan food option)<br>6. System asks if the Actor wants to add a trip discount <br>7. Actor says no and confirms the booking <br>8. <u>Actor storing customer info</u><br>9. <u>Actor storing passenger info</u><br>10. System saves all this information in the System creating a booking |
+| Result:        | A booking was created                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| Extensions:    | 6a Actor confirms that he wants a discount<br>1. System asks for how much discount he wants<br>2. Actor inserts a percentage (10%)<br>3. System reduces the final price by the percentage (10%) and returns to step 7                                                                                                                                                                                                                                                                                                                                                                                                                     |
 
 #### Search customer
  Name: Search customer
@@ -179,7 +165,6 @@ Exceptions: 4a. System displays that no matching results where found
     4. System shows option to filter through the name and birthdate 
     5. Actor enters the name and birthdate (Hans Doe, 20.09.1988)
     6. System displays matching result (Displays all all the passengers that are called: Hans Doe and were born at 20.09.1988)
-
 
 #### cancel Booking
 	
