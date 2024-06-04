@@ -19,44 +19,35 @@ public class FinanceMenuController {
     private final Supplier<SceneManager> sceneManagerSupplier;
     BusinessLogic businessLogic;
     AuthenticationManager authenticationManager;
-
     FinanceManager financeManager;
-
+    DiscountGlobal selectedDiscount;
+    ObservableList<DiscountGlobal> currentGlobalDiscounts = FXCollections.observableArrayList();
     @FXML
     private TextField bcPercentField;
-
     @FXML
     private TableView<DiscountGlobal> discountTableView;
-
     @FXML
     private TextField earlyBirdMin;
-
     @FXML
     private TextField earlyBirdPercent;
-
     @FXML
     private TextField ecPriceField;
-
     @FXML
     private TextField lastMinuteMin;
-
     @FXML
     private TextField lastMinutePercent;
-
     @FXML
     private Label errorLabel;
     @FXML
     private Label discountErrorLabel;
-
     @FXML
     private Button saveGlobalDiscount;
-
     @FXML
     private Button savePPK;
-
     @FXML
     private Button secondaryButton;
-
+    @FXML
+    private Button globalDeleteButton;
     @FXML
     private TableColumn<DiscountGlobal, Integer> tableColumnId;
     @FXML
@@ -129,9 +120,13 @@ public class FinanceMenuController {
         tableColumnUntil.setCellValueFactory(new PropertyValueFactory<>("until"));
         tableColumnEmployeeId.setCellValueFactory(new PropertyValueFactory<>("employeeId"));
 
-        ObservableList<DiscountGlobal> currentGlobalDiscounts = FXCollections.observableArrayList();
-        currentGlobalDiscounts.addAll(financeManager.getCurrentGlobalDiscounts());
-        discountTableView.setItems(currentGlobalDiscounts);
+        refresh();
+
+        globalDeleteButton.setDisable(true);
+        discountTableView.setOnMouseClicked(event -> {
+            selectedDiscount = discountTableView.getSelectionModel().getSelectedItem();
+            globalDeleteButton.setDisable(selectedDiscount == null);
+        });
 
         // errorLabel.setVisible(false);
         // List<Double> ppk =  financeManager.getLatestPPK();
@@ -143,6 +138,18 @@ public class FinanceMenuController {
         //     bcPercentField.setText(String.valueOf(ppk.get(1)));
         // }
 
+    }
+
+    public void refresh() {
+        currentGlobalDiscounts.clear();
+        currentGlobalDiscounts.addAll(financeManager.getCurrentGlobalDiscounts());
+        discountTableView.setItems(currentGlobalDiscounts);
+    }
+
+    @FXML
+    private void deleteSelectedGlobalDiscount() {
+        financeManager.deleteSelectedGlobalDiscount(selectedDiscount);
+        refresh();
     }
 
     @FXML

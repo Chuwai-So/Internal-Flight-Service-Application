@@ -67,6 +67,10 @@ public class FinanceManager {
         financeManagerService.insertGlobalDiscount(discount);
     }
 
+    public void deleteSelectedGlobalDiscount(DiscountGlobal discountGlobal) {
+        financeManagerService.deleteSelectedGlobalDiscount(discountGlobal);
+    }
+
     // public List<Double> getLatestPPK(){
     //     return businessLogic.getPersistence().getFlightPriceService().getLatestPPK();
     // }

@@ -26,7 +26,7 @@ public class GlobalDiscountCreationController {
 
     @FXML
     public void initialize() {
-        
+
     }
 
     public GlobalDiscountCreationController(Supplier<SceneManager> sceneManagerSupplier, BusinessLogic businessLogic) {
@@ -49,6 +49,8 @@ public class GlobalDiscountCreationController {
         }
         try {
             financeManager.insertGlobalDiscount(percentageTextField.getText(), fromDatePicker.getValue(), toDatePicker.getValue(), user.employee);
+            errorLabel.setStyle("-fx-text-fill: green;");
+            errorLabel.setText("saved!");
         } catch (NumberFormatException e) {
             errorLabel.setText("You inserted the wrong type in the fields");
         } catch (NumberToHighException e) {

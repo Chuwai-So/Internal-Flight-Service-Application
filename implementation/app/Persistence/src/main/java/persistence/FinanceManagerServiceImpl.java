@@ -104,4 +104,17 @@ public class FinanceManagerServiceImpl implements FinanceManagerService {
             throw PersistenceDatabaseQueryException.queryError(discountQuery, e.getMessage());
         }
     }
+
+    @Override
+    public void deleteSelectedGlobalDiscount(DiscountGlobal discountGlobal) {
+        Connection connection = persistence.getDatabaseProvider().getConnection();
+        String deleteQuery = "delete from ais.discounts_global where id = ?";
+        try {
+            PreparedStatement deleteStatement = connection.prepareStatement(deleteQuery);
+            deleteStatement.setInt(1, discountGlobal.id);
+            deleteStatement.executeUpdate();
+        } catch (SQLException e) {
+            throw PersistenceDatabaseQueryException.queryError(deleteQuery, e.getMessage());
+        }
+    }
 }

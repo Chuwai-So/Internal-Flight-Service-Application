@@ -38,7 +38,7 @@
                         <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
                     </columnResizePolicy>
                 </TableView>
-                <Button layoutX="15.0" layoutY="210.0" mnemonicParsing="false" text="Delete" />
+                <Button fx:id="globalDeleteButton" layoutX="15.0" layoutY="210.0" mnemonicParsing="false" onAction="#deleteSelectedGlobalDiscount" text="Delete" />
                 <Button fx:id="newDiscountButton" layoutX="90.0" layoutY="210.0" mnemonicParsing="false" onAction="#switchToGlobalDiscountCreator" text="New Discount" />
                 <TabPane layoutX="381.0" layoutY="2.0" prefHeight="284.0" prefWidth="298.0" tabClosingPolicy="UNAVAILABLE">
                     <tabs>

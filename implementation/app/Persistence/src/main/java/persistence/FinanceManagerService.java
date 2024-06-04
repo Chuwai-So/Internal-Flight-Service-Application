@@ -15,4 +15,6 @@ public interface FinanceManagerService {
 
     public List<DiscountGlobal> getCurrentGlobalDiscounts();
 
+    public void deleteSelectedGlobalDiscount(DiscountGlobal discountGlobal);
+
 }
