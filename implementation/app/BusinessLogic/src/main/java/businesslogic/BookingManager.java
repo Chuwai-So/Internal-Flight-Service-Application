@@ -1,7 +1,6 @@
 package businesslogic;
 
 import datarecords.*;
-
 import java.lang.reflect.Array;
 import java.time.ZonedDateTime;
 import java.util.ArrayList;
