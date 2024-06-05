@@ -1,10 +1,12 @@
 package businesslogic;
 
 import datarecords.*;
-import java.lang.reflect.Array;
+
+import java.text.DecimalFormat;
 import java.time.ZonedDateTime;
 import java.util.ArrayList;
 import java.util.List;
+import static datarecords.ExtraType.*;
 
 public class BookingManager {
 
@@ -12,6 +14,8 @@ public class BookingManager {
 
     private final ArrayList<Booking> bookingList = new ArrayList<>();
     private Booking selectedBooking;
+
+    private final List<Ticket> tripPassengerList = new ArrayList<>();
 
 
     public BookingManager(BusinessLogic businessLogic) {
@@ -24,12 +28,11 @@ public class BookingManager {
         DiscountIndividual discountIndividual = new DiscountIndividual(discount);
         ZonedDateTime created = ZonedDateTime.now();
         Employee employee = businessLogic.getAuthenticationManager().employee();
-        ArrayList<Client> passengers = new ArrayList<>();
-        passengers.add(businessLogic.getClientManager().getById(1));
-        passengers.add(businessLogic.getClientManager().getById(2));
+        List<Client> passengers = getTripPassengersClient();
 
         if (!passengers.isEmpty()) {
             Booking newBooking = new Booking(price, employee, tickets, flights, discountIndividual, passengers, customer, created);
+            bookingList.add(newBooking);
             businessLogic.getPersistence().getBookingService().insert(newBooking);
             return newBooking;
         } else {
@@ -40,14 +43,25 @@ public class BookingManager {
     public double calculatePrice(ArrayList<Flight> flights) {
         double totalDistance = 0;
         double pricePerKm = businessLogic.getFinanceManager().getLatestPPK().getFirst();
+        double amountOfPassengers = tripPassengerList.size();
+        double totalExtraPrice = 0;
+
         for (Flight flight : flights) {
             if (flight.route != null) {
                 totalDistance = totalDistance + flight.route.getDistance();
             }
         }
-        System.out.println("Distance: " + totalDistance);
-        System.out.println("Price per km " + pricePerKm);
-        return totalDistance * pricePerKm;
+
+        for (Ticket ticket : tripPassengerList) {
+            List<Extra> selectedExtras = ticket.getExtras();
+            for (Extra extra : selectedExtras) {
+                totalExtraPrice += extra.price;
+            }
+        }
+
+        double totalPrice = (totalDistance * pricePerKm * amountOfPassengers) + totalExtraPrice;
+        totalPrice = Math.round(totalPrice * 100.00) / 100.00; //round
+        return totalPrice;
     }
 
     public Booking insert(Booking booking) {
@@ -98,6 +112,54 @@ public class BookingManager {
 
     public void setSelectedBooking(Booking booking) {
         this.selectedBooking = booking;
+    }
+
+    public List<Extra> getSelectedExtras(boolean vegan, boolean vegetarian, boolean normalFood, boolean legroom, boolean luggage) {
+        List<Extra> extras = new ArrayList<>();
+        if (vegan) extras.add(new Extra(20, FOOD_VEGAN));
+        if (vegetarian) extras.add(new Extra(20, FOOD_VEGETARIAN));
+        if (normalFood) extras.add(new Extra(20, FOOD_NORMAL));
+        if (legroom) extras.add(new Extra(20, LEGROOM));
+        if (luggage) extras.add(new Extra(20, LUGGAGE));
+        return extras;
+    }
+
+    public void addPassengerToTrip(Ticket ticket) throws PassengerAlreadyAddedException {
+        if (!tripPassengerList.stream().anyMatch(t -> t.getPassengerID() == ticket.getPassengerID())) {
+            tripPassengerList.add(ticket);
+        } else {
+            throw new PassengerAlreadyAddedException("This passenger is already added to the trip!");
+        }
+    }
+
+    public void removePassengerFromTrip(Ticket ticket) {
+        tripPassengerList.remove(ticket);
+    }
+
+    public List<Ticket> getTripPassengers() {
+        return new ArrayList<>(tripPassengerList);
+    }
+
+    public List<Client> getTripPassengersClient() {
+        List<Client> clients = new ArrayList<>();
+        tripPassengerList.forEach(client -> clients.add(client.passenger));
+        return clients;
+    }
+
+    public String getTripPassengersAsString() {
+        StringBuilder passengers = new StringBuilder();
+        for (int i = 0; i < tripPassengerList.size(); i++) {
+            Client passenger = tripPassengerList.get(i).passenger;
+            passengers.append(passenger.firstname).append(" ").append(passenger.lastname);
+            if (i < tripPassengerList.size() - 1) {
+                passengers.append(", ");
+            }
+        }
+        return passengers.toString();
+    }
+
+    public void clearPassengers() {
+        tripPassengerList.clear();
     }
 }
 
