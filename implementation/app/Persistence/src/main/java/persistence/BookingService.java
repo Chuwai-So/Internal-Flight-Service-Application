@@ -9,6 +9,8 @@ public interface BookingService {
 
     List<Booking> getAll();
 
+    List<Booking> getAllInTimeframe(ZonedDateTime start, ZonedDateTime end);
+
     Booking insert(Booking booking);
 
     void updateById(Booking booking);
