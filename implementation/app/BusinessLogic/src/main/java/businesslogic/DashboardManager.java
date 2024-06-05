@@ -5,6 +5,8 @@ import datarecords.Extra;
 import datarecords.ExtraType;
 import datarecords.Ticket;
 
+import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.time.LocalDate;
 import java.time.ZoneId;
 import java.time.ZonedDateTime;
@@ -48,19 +50,18 @@ public class DashboardManager {
 
     public Double getAllBookingsSalesVolume() {
         List<Booking> allBookings = businessLogic.getPersistence().getBookingService().getAll();
-        Double price = 0.0;
+        double price = 0.0;
 
         for (Booking booking : allBookings) {
             double bookingPrice = booking.getPrice();
             price = price + bookingPrice;
         }
-        return price;
+        return roundTo2Digits(price);
     }
 
     public Integer getAllBookingsCount() {
         List<Booking> allBookings = businessLogic.getPersistence().getBookingService().getAll();
-        Integer count = allBookings.size();
-        return count;
+        return allBookings.size();
     }
 
 
@@ -165,6 +166,13 @@ public class DashboardManager {
         return result;
     }
 
+    public double roundTo2Digits(double toRound) {
+
+        BigDecimal bd = new BigDecimal(Double.toString(toRound));
+        bd = bd.setScale(2, RoundingMode.HALF_UP);
+
+        return bd.doubleValue();
+    }
 
 
 }
