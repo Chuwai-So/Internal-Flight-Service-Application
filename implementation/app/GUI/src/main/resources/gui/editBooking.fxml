@@ -22,13 +22,13 @@
         </Pane>
         <Pane layoutX="45.0" layoutY="98.0" prefHeight="300.0" prefWidth="435.0">
             <children>
-                <TextField fx:id="discount" layoutX="105.0" layoutY="90.0" prefHeight="30.0" prefWidth="89.0" promptText="0.0%" />
-                <Label layoutY="97.0" prefHeight="17.0" prefWidth="65.0" text="Discount">
+                <TextField fx:id="discount" layoutX="105.0" layoutY="99.0" prefHeight="30.0" prefWidth="89.0" promptText="0.0%" />
+                <Label layoutY="106.0" prefHeight="17.0" prefWidth="65.0" text="Discount">
                     <font>
                         <Font name="System Bold" size="12.0" />
                     </font>
                 </Label>
-                <Label layoutY="142.0" prefHeight="17.0" prefWidth="65.0" text="Price">
+                <Label layoutY="158.0" prefHeight="17.0" prefWidth="65.0" text="Price">
                     <font>
                         <Font name="System Bold" size="12.0" />
                     </font>
@@ -48,9 +48,14 @@
                         <Font name="System Bold" size="12.0" />
                     </font>
                 </Button>
-                <TextField fx:id="price" editable="false" layoutX="105.0" layoutY="135.0" prefHeight="30.0" prefWidth="89.0" />
+                <TextField fx:id="price" editable="false" layoutX="105.0" layoutY="151.0" prefHeight="30.0" prefWidth="89.0" />
                 <TextField fx:id="employeeName" editable="false" layoutX="201.0" layoutY="45.0" prefHeight="30.0" prefWidth="220.0" promptText="0.0%" text="Firstname Lastname" />
                 <TextField fx:id="employeeId" layoutX="105.0" layoutY="45.0" prefHeight="30.0" prefWidth="89.0" promptText="Employee ID" />
+            <Label fx:id="discountErrorLabel" layoutX="105.0" layoutY="129.0" prefHeight="17.0" prefWidth="242.0" text="Please enter a valid Discount, max 25.0%" textFill="RED" visible="false">
+               <font>
+                  <Font name="System Bold" size="12.0" />
+               </font>
+            </Label>
             </children>
         </Pane>
 

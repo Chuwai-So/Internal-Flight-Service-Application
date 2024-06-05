@@ -4,6 +4,7 @@ import businesslogic.BookingManager;
 import datarecords.Booking;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
+import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
 
 import java.util.function.Supplier;
@@ -12,7 +13,8 @@ public class BookingEditController {
 
     @FXML
     private Button backToBookingMenuButton;
-
+    @FXML
+    private Label discountErrorLabel;
     @FXML
     private TextField customerNameBirthdate;
 
@@ -45,6 +47,7 @@ public class BookingEditController {
 
     @FXML
     public void initialize() {
+        discountErrorLabel.setVisible(false);
         booking = bookingManager.getSelectedBooking();
         employeeId.setText(booking.employee.id + "");
         employeeName.setText(booking.employee.firstname + " " + booking.employee.lastname);
@@ -52,10 +55,12 @@ public class BookingEditController {
         price.setText(booking.price + "€");
 
         discount.textProperty().addListener((obs, oldText, newText) -> {
-            if (discount.getText().matches("^(([0-1])([0-9]).([0-9])%)|((2)([0-5]).(0)%)$")) {
+            if ((bookingManager.validateDiscount(discount.getText()))) {
+                discountErrorLabel.setVisible(false);
                 Double newDiscount = Double.parseDouble(discount.getText().replaceAll("%", "").replaceAll(" ", ""));
-                price.setText((booking.price * ((newDiscount - booking.discount.percentage) / 100 + 1)) + "€");
+                price.setText((booking.price * (1 - ((newDiscount - booking.discount.percentage) / 100))) + "€");
             } else {
+                discountErrorLabel.setVisible(true);
                 throw new IllegalArgumentException("Please provide a discount in the format \"00.0%\" with max 25.0%");
             }
         });
@@ -72,10 +77,14 @@ public class BookingEditController {
 
         Integer newEmployeeId = Integer.parseInt(employeeId.getText().replaceAll(" ", ""));
         Double newDiscount = Double.parseDouble(discount.getText().replaceAll("%", "").replaceAll(" ", ""));
+        Double temp = newDiscount * 100;
+        newDiscount = temp.shortValue() / 100.0;
         Double newPrice = Double.parseDouble(price.getText().replaceAll("€", "").replaceAll(" ", ""));
+        temp = newPrice * 100;
+        newPrice = temp.shortValue() / 100.0;
         boolean changedBooking = bookingManager.editBooking(booking.id, newEmployeeId, newDiscount, newPrice);
         if (changedBooking) {
-            gui.Notifications.notifyInformation("Booking successfully updated");
+            gui.Notifications.notifyConfirm("Booking successfully updated");
 
             System.out.println("This should be a notification that it worked");
         }

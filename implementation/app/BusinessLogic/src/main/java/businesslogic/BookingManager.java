@@ -82,4 +82,9 @@ public class BookingManager {
     public boolean editBooking(int bookingId, int employeeId, double discount, double price) {
         return businessLogic.getPersistence().getBookingService().updateById(bookingId, employeeId, discount, price);
     }
+
+    public boolean validateDiscount(String discount) {
+
+        return discount.matches("^(([0-1])([0-9]).([0-9])%)|((2)([0-5]).(0)%)$");
+    }
 }
