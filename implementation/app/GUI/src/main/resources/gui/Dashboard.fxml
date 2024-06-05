@@ -40,7 +40,7 @@
                   <Label fx:id="BookingCountLabel" layoutX="262.0" layoutY="185.0" text="Label" />
                </children></AnchorPane>
          </content></Tab>
-    <Tab text="Sales Volume" fx:id="SalesVolumeTab">
+    <Tab fx:id="SalesVolumeTab" text="Sales Volume">
          <content>
             <AnchorPane prefHeight="336.0" prefWidth="588.0">
                <children>
@@ -59,10 +59,11 @@
                   <CheckBox fx:id="salesValueDivider100" layoutX="480.0" layoutY="295.0" mnemonicParsing="false" text="/100" />
                   <CheckBox fx:id="salesValueDivider1000" layoutX="530.0" layoutY="295.0" mnemonicParsing="false" text="/1000" />
                   <Label layoutX="378.0" layoutY="295.0" text="SalesValueDivider" />
+                  <Label fx:id="errorLabelLineChart" layoutX="40.0" layoutY="295.0" prefHeight="17.0" prefWidth="327.0" text="Label" />
                </children>
             </AnchorPane>
          </content></Tab>
-      <Tab text="Upgrade KPI" fx:id="UpgradeKPITab">
+      <Tab fx:id="UpgradeKPITab" text="Upgrade KPI">
          <content>
             <AnchorPane prefHeight="200.0" prefWidth="200.0">
                <children>
@@ -72,6 +73,7 @@
                   <Button fx:id="UpdatePieChart" layoutX="495.0" layoutY="320.0" mnemonicParsing="false" onAction="#updatePieChart" text="Update Chart" />
                   <Button fx:id="clearPieChartButton" layoutX="449.0" layoutY="320.0" mnemonicParsing="false" onAction="#clearPieChart" text="Clear" />
                   <Label fx:id="bookingsFoundLabel" layoutX="25.0" layoutY="15.0" text="Label" />
+                  <Label fx:id="errorLabelPieChart" layoutX="40.0" layoutY="297.0" prefHeight="17.0" prefWidth="375.0" text="Label" />
                </children>
             </AnchorPane>
          </content>
