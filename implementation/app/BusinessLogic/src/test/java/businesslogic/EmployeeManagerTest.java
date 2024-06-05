@@ -91,6 +91,8 @@ class EmployeeManagerTest {
         businessLogic.getEmployeeManager().refresh();
         assertThat(businessLogic.getEmployeeManager().employees()).isEqualTo(sampleEmployees);
         assertThat(businessLogic.getEmployeeManager().filter("John")).isEqualTo(List.of(sampleEmployees.get(0), sampleEmployees.get(2)));
+        assertThat(businessLogic.getEmployeeManager().filter("Doe")).isEqualTo(List.of(sampleEmployees.get(0), sampleEmployees.get(1)));
+        assertThat(businessLogic.getEmployeeManager().filter("3")).isEqualTo(List.of(sampleEmployees.get(2)));
     }
 
     @Test
