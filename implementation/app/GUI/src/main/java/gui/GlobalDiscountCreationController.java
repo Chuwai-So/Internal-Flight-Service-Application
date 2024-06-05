@@ -6,6 +6,7 @@ import javafx.fxml.FXML;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
+import persistence.PersistenceDatabaseException;
 
 import java.util.function.Supplier;
 
@@ -44,7 +45,7 @@ public class GlobalDiscountCreationController {
         errorLabel.setStyle("-fx-text-fill: red;");
         User user = authenticationManager.user();
         if (percentageTextField.getText().isEmpty() || fromDatePicker.getValue() == null || toDatePicker.getValue() == null) {
-            errorLabel.setText("All of the fields must be filled out!");
+            errorLabel.setText("All of the fields must be filled out, with the right format!");
             return;
         }
         try {
@@ -59,6 +60,8 @@ public class GlobalDiscountCreationController {
             errorLabel.setText(e.getMessage());
         } catch (DateWrongOrderException e) {
             errorLabel.setText(e.getMessage());
+        } catch (PersistenceDatabaseException e) {
+            errorLabel.setText("Could not save the data!");
         }
 
     }

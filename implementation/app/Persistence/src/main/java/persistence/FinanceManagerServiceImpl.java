@@ -70,7 +70,7 @@ public class FinanceManagerServiceImpl implements FinanceManagerService {
     }
 
     @Override
-    public void insertGlobalDiscount(DiscountGlobal discountGlobal) {
+    public void insertGlobalDiscount(DiscountGlobal discountGlobal) throws PersistenceDatabaseQueryException {
 
         Connection connection = persistence.getDatabaseProvider().getConnection();
         String query = "INSERT INTO ais.discounts_global(percentage, \"from\", until, employee) VALUES (?,?,?,?)";

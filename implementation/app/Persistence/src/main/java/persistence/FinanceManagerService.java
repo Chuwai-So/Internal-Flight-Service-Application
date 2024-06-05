@@ -11,7 +11,7 @@ public interface FinanceManagerService {
 
     public List<DiscountTimed> getCurrentTimedDiscounts();
 
-    public void insertGlobalDiscount(DiscountGlobal discountGlobal);
+    public void insertGlobalDiscount(DiscountGlobal discountGlobal) throws PersistenceDatabaseQueryException;
 
     public List<DiscountGlobal> getCurrentGlobalDiscounts();
 

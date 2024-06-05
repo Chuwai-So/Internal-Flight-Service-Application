@@ -9,7 +9,7 @@ import javafx.collections.ObservableList;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
 import javafx.scene.control.cell.PropertyValueFactory;
-import persistence.PersistenceDatabaseQueryException;
+import persistence.PersistenceDatabaseException;
 
 import java.time.LocalDate;
 import java.util.List;
@@ -94,7 +94,7 @@ public class FinanceMenuController {
             discountErrorLabel.setText(e.getMessage());
         } catch (NumberToHighException e) {
             discountErrorLabel.setText(e.getMessage());
-        } catch (PersistenceDatabaseQueryException e) {
+        } catch (PersistenceDatabaseException e) {
             discountErrorLabel.setText("Could not save the data!");
         }
     }
@@ -150,6 +150,7 @@ public class FinanceMenuController {
     private void deleteSelectedGlobalDiscount() {
         financeManager.deleteSelectedGlobalDiscount(selectedDiscount);
         refresh();
+        globalDeleteButton.setDisable(true);
     }
 
     @FXML

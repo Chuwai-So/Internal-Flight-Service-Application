@@ -27,8 +27,8 @@ public class FinanceManager {
         double earlyBirdTimeD = Double.valueOf(earlyBirdTime);
         double lastMinutePerD = Double.valueOf(lastMinutePercentage);
         double lastMinuteTimeD = Double.valueOf(lastMinuteTime);
-        if (earlyBirdPerD > 100 || earlyBirdTimeD > 100 || lastMinutePerD > 100 || lastMinuteTimeD > 100) {
-            throw new NumberToHighException("The number inserted should not be higher\nthan 100");
+        if (earlyBirdPerD > 100 || lastMinutePerD > 100) {
+            throw new NumberToHighException("The percentage inserted should not be\nhigher than 100");
         }
         if (earlyBirdPerD < 0 || earlyBirdTimeD < 0 || lastMinutePerD < 0 || lastMinuteTimeD < 0) {
             throw new NegativeNumberException("You can not insert negative numbers");
@@ -51,7 +51,7 @@ public class FinanceManager {
         return businessLogic.getPersistence().getFinanceManagerService().getCurrentGlobalDiscounts();
     }
 
-    public void insertGlobalDiscount(String percentage, LocalDate from, LocalDate to, double id) throws NumberToHighException, NegativeNumberException, NumberFormatException, DateWrongOrderException {
+    public void insertGlobalDiscount(String percentage, LocalDate from, LocalDate to, double id) throws NumberToHighException, NegativeNumberException, NumberFormatException, DateWrongOrderException, PersistenceDatabaseQueryException {
         double percentageDiscount = Double.valueOf(percentage);
         if (percentageDiscount > 100) {
             throw new NumberToHighException("The number inserted should not be higher than 100");
