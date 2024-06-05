@@ -147,8 +147,8 @@ public class DashboardController implements Initializable {
             List<Booking> bookings = dashboardManager.getBookingsInTimeframe(start, end);
             List<ZonedDateTime> days = dashboardManager.getDaysInBetweenBoundaries(start, end);
 
-            XYChart.Series<String, Number> seriesBookings = new XYChart.Series();
-            XYChart.Series<String, Number> seriesSalesValue = new XYChart.Series();
+            XYChart.Series<String, Number> seriesBookings = new XYChart.Series<>();
+            XYChart.Series<String, Number> seriesSalesValue = new XYChart.Series<>();
 
 
             for (ZonedDateTime zonedDateTime : days) {
