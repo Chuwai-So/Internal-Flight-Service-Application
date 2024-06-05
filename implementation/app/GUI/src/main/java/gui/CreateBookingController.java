@@ -207,14 +207,13 @@ public class CreateBookingController {
         setTripPassengerTableView();
     }
 
-    @FXML
     private void setTripPassengerTableView() {
         if (selectedPassenger != null) {
             trip_P_Col_ID.setCellValueFactory(new PropertyValueFactory<>("passengerID"));
             trip_P_Col_Extras.setCellValueFactory(new PropertyValueFactory<>("extrasAsString"));
             trip_P_Col_Name.setCellValueFactory(new PropertyValueFactory<>("passengerFullName"));
 
-            if (tripPassengerList.stream().anyMatch(ticket -> ticket.passengerID == selectedPassenger.id)) { //TODO
+            if (tripPassengerList.stream().anyMatch(ticket -> ticket.passengerID == selectedPassenger.id)) {
                 Notifications.notifyWarning("This passenger is already added to the trip!");
             } else {
                 tripPassengerList.addAll(new Ticket(selectedPassenger, false, passengerExtraSelection()));
