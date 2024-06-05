@@ -22,6 +22,7 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
+import static datarecords.ExtraType.*;
 
 
 public class CreateBookingController {
@@ -42,18 +43,10 @@ public class CreateBookingController {
     @FXML private TableColumn<FlightPlan, Double> priceColumn;
     @FXML private TableColumn<FlightPlan, Duration> durationColumn;
 
-    @FXML
-    private TableColumn<Client, Integer> tableColumnID;
-
-    @FXML
-    private TableColumn<Client, String> tableColumnFirstName;
-
-    @FXML
-    private TableColumn<Client, String> tableColumnLastName;
-
-    @FXML
-    private TableColumn<Client, LocalDate> tableColumnPBirthdate ;
-
+    @FXML private TableColumn<Client, Integer> tableColumnID;
+    @FXML private TableColumn<Client, String> tableColumnFirstName;
+    @FXML private TableColumn<Client, String> tableColumnLastName;
+    @FXML private TableColumn<Client, LocalDate> tableColumnPBirthdate ;
 
     @FXML private TextField passengerSearchTextField;
 
@@ -65,104 +58,67 @@ public class CreateBookingController {
     @FXML private DatePicker dateDatePicker;
 
     //For Edit and Create Passenger:
-    @FXML
-    private TextField passengerFirstName;
-    @FXML
-    private TextField passengerLastName;
-    @FXML
-    private DatePicker passengerBirthDate;
-    @FXML
-    private Button saveNewPassengerBtn;
-    @FXML
-    private Button saveEditPassengerBtn;
-    @FXML
-    private Label firstNameErrMsg;
-    @FXML
-    private Label lastNameErrMsg;
-    @FXML
-    private Label birthdateErrMsg;
-    @FXML
-    private Label passengerSuccessMsg;
-    @FXML
-    private Label passengerExceptionMsg;
+    @FXML private TextField passengerFirstName;
+    @FXML private TextField passengerLastName;
+    @FXML private DatePicker passengerBirthDate;
+    @FXML private Button saveNewPassengerBtn;
+    @FXML private Button saveEditPassengerBtn;
+    @FXML private Label firstNameErrMsg;
+    @FXML private Label lastNameErrMsg;
+    @FXML private Label birthdateErrMsg;
+    @FXML private Label passengerSuccessMsg;
+    @FXML private Label passengerExceptionMsg;
     //
     //------
 
     //For Customer
-    @FXML
-    private TableView<Client> customerTableView;
-    @FXML
-     ObservableList<Client> customerObservableist = FXCollections.observableArrayList();
-    @FXML
-    private TableColumn<Client, Integer> customerColumnID;
+    @FXML private TableView<Client> customerTableView;
+    @FXML ObservableList<Client> customerObservableist = FXCollections.observableArrayList();
 
-    @FXML
-    private TableColumn<Client, String> customerColumnFN;
-
-    @FXML
-    private TableColumn<Client, String> customerColumnLN;
-
-    @FXML
-    private TableColumn<Client, LocalDate> customerColumnBD;
-    @FXML
-    private Client selectedCustomer;
-    @FXML
-    private Button editCustomerButton;
-    @FXML
-    private Button customerSearchBtn;
-    @FXML
-    private Button createCustomerBtn;
-    @FXML
-    private Button deleteCustomerBtn;
-    @FXML
-    private Pane eAndcCustomerPane;
-    @FXML
-    private Button selectCustomerButton;
-    @FXML
-    private VBox customerVBox;
-    @FXML
-    private Button customerBackToListBtn;
-    @FXML
-    private Button customerResetBtn;
-    @FXML
-    private Button customerSaveBtn;
-    @FXML
-    private TextField customerFirstName;
-    @FXML
-    private TextField customerLastName;
-    @FXML
-    private DatePicker customerBirthDate;
-    @FXML
-    private TextField customerSearchTextField;
-    @FXML
-    private Label customerFNErrMsg;
-    @FXML
-    private Label customerLNErrMsg;
-    @FXML
-    private Label customerBDErrMsg;
-    @FXML
-    private Label customerCreateSuccessMsg;
-    @FXML
-    private Button saveCustomerEditBtn;
-    @FXML
-    private Label customerExceptionMsg;
+    @FXML private TableColumn<Client, Integer> customerColumnID;
+    @FXML private TableColumn<Client, String> customerColumnFN;
+    @FXML private TableColumn<Client, String> customerColumnLN;
+    @FXML private TableColumn<Client, LocalDate> customerColumnBD;
+    @FXML private Client selectedCustomer;
+    @FXML private Button editCustomerButton;
+    @FXML private Button customerSearchBtn;
+    @FXML private Button createCustomerBtn;
+    @FXML private Button deleteCustomerBtn;
+    @FXML private Pane eAndcCustomerPane;
+    @FXML private Button selectCustomerButton;
+    @FXML private VBox customerVBox;
+    @FXML private Button customerBackToListBtn;
+    @FXML private Button customerResetBtn;
+    @FXML private Button customerSaveBtn;
+    @FXML private TextField customerFirstName;
+    @FXML private TextField customerLastName;
+    @FXML private DatePicker customerBirthDate;
+    @FXML private TextField customerSearchTextField;
+    @FXML private Label customerFNErrMsg;
+    @FXML private Label customerLNErrMsg;
+    @FXML private Label customerBDErrMsg;
+    @FXML private Label customerCreateSuccessMsg;
+    @FXML private Button saveCustomerEditBtn;
+    @FXML private Label customerExceptionMsg;
 
     //For tripPassengerTableView
-    @FXML
-    private TableView<Client> tripPassengerTableView;
-    @FXML
-    private TableColumn<Client, Integer> trip_P_Col_ID;
-    @FXML
-    private ObservableList<Client> tripPassengerList = FXCollections.observableArrayList();
+    @FXML private TableView<Ticket> tripPassengerTableView;
+    @FXML private TableColumn<Ticket, Integer> trip_P_Col_ID;
+    @FXML private TableColumn<Ticket, Integer> trip_P_Col_Extras;
+    @FXML private TableColumn<Ticket, String> trip_P_Col_Name;
 
+    @FXML private Button selectPassengerButton;
 
+    @FXML private CheckBox extraVegan;
+    @FXML private CheckBox extraVegetarian;
+    @FXML private CheckBox extraNormalFood;
+    @FXML private CheckBox extraLegroom;
+    @FXML private CheckBox extraLuggage;
 
+    @FXML private ObservableList<Ticket> tripPassengerList = FXCollections.observableArrayList();
 
-
-    @FXML
-    private Button selectTripButton;
-    @FXML
-    private ComboBox<Integer> inputMaxStops;
+    @FXML private Button selectTripButton;
+    @FXML private ComboBox<Integer> inputMaxStops;
 
     @FXML private TabPane bookingTabPane;
     @FXML private Tab registerPassengerTab;
@@ -184,8 +140,6 @@ public class CreateBookingController {
     private ArrayList<Client> passengers = new ArrayList<>();
 
     private Client selectedPassenger;
-
-
 
     @FXML
     public void initialize() {
@@ -256,15 +210,50 @@ public class CreateBookingController {
     @FXML
     private void setTripPassengerTableView() {
         if (selectedPassenger != null) {
-            trip_P_Col_ID.setCellValueFactory(new PropertyValueFactory<>("id"));
-            tripPassengerList.addAll(selectedPassenger);
+            trip_P_Col_ID.setCellValueFactory(new PropertyValueFactory<>("passengerID"));
+            trip_P_Col_Extras.setCellValueFactory(new PropertyValueFactory<>("extrasAsString"));
+            trip_P_Col_Name.setCellValueFactory(new PropertyValueFactory<>("passengerFullName"));
+
+            if (tripPassengerList.stream().anyMatch(ticket -> ticket.passengerID == selectedPassenger.id)) { //TODO
+                Notifications.notifyWarning("This passenger is already added to the trip!");
+            } else {
+                tripPassengerList.addAll(new Ticket(selectedPassenger, false, passengerExtraSelection()));
+            }
             tripPassengerTableView.setItems(tripPassengerList);
+
+            resetExtraCheckBoxes();
         }
         registerCustomerTab.setDisable(false);
 
     }
 
+    private List<Extra> passengerExtraSelection() {
+        List<Extra> extras = new ArrayList<>();
+        if (this.extraVegan.isSelected()) {
+            extras.add(new Extra(20, FOOD_VEGAN));
+        }
+        if (this.extraVegetarian.isSelected()) {
+            extras.add(new Extra(20, FOOD_VEGETARIAN));
+        }
+        if (this.extraNormalFood.isSelected()) {
+            extras.add(new Extra(20, FOOD_NORMAL));
+        }
+        if (this.extraLegroom.isSelected()) {
+            extras.add(new Extra(20, LEGROOM));
+        }
+        if (this.extraLuggage.isSelected()) {
+            extras.add(new Extra(20, LUGGAGE));
+        }
+        return extras;
+    }
 
+    private void resetExtraCheckBoxes() {
+        this.extraVegan.setSelected(false);
+        this.extraVegetarian.setSelected(false);
+        this.extraNormalFood.setSelected(false);
+        this.extraLegroom.setSelected(false);
+        this.extraLuggage.setSelected(false);
+    }
 
     @FXML
     private void handleFinalizePassengerButton() {
@@ -454,6 +443,7 @@ public class CreateBookingController {
         passengerDefault();
         handlePassengerSearchBtn();
         passengerOverviewPane.setVisible(false);
+        selectPassengerButton.setDisable(true);
     }
 
     @FXML
@@ -602,17 +592,12 @@ public class CreateBookingController {
         }
     }
 
-
-
-
     @FXML
     private void handleCustomerResetBtn() {
         customerFirstName.clear();
         customerLastName.clear();
         customerBirthDate.setValue(null);
     }
-
-
 
     @FXML
     private void handleEditCustomerBtn() {
@@ -646,10 +631,6 @@ public class CreateBookingController {
             customerDefault();
         }
     }
-
-
-
-
 
     @FXML
     private void switchToMenu() {
@@ -693,6 +674,7 @@ public class CreateBookingController {
             selectedPassenger = passengerTableView.getItems().get(row);
             System.out.println("Passenger selected: " + selectedPassenger.getId());
             editPassengerButton.setDisable(false);
+            selectPassengerButton.setDisable(false);
         });
     }
 
