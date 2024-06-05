@@ -15,6 +15,8 @@ import javafx.util.Duration;
 import javafx.scene.text.Text;
 import org.controlsfx.control.tableview2.filter.filtereditor.SouthFilter;
 import org.controlsfx.control.textfield.TextFields;
+import persistence.PersistenceDatabaseException;
+
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
@@ -344,7 +346,7 @@ public class CreateBookingController {
                 clientManager.insert(newClient);
                 showPassengerSuccessMsg("Passenger created successfully!");
                 handleResetPassengerBtn();
-            } catch (IllegalArgumentException e) {
+            } catch (IllegalArgumentException | PersistenceDatabaseException e) {
                 showExceptionMsg(passengerExceptionMsg, e.getMessage());
             }
         }
@@ -392,7 +394,7 @@ public class CreateBookingController {
             clientManager.updateById(newClient);
             showPassengerSuccessMsg("Passenger edited successfully!");
             handleResetPassengerBtn();
-        } catch (IllegalArgumentException e) {
+        } catch (IllegalArgumentException | PersistenceDatabaseException e) {
             showExceptionMsg(passengerExceptionMsg, e.getMessage());
         }
     }
@@ -560,7 +562,7 @@ public class CreateBookingController {
                 clientManager.insert(newClient);
                 showCustomerSuccessMsg("Customer Created successfully!");
                 handleCustomerResetBtn();
-            } catch (IllegalArgumentException e) {
+            } catch (IllegalArgumentException | PersistenceDatabaseException e) {
                 showExceptionMsg(customerExceptionMsg, e.getMessage());
 
             }
@@ -595,7 +597,7 @@ public class CreateBookingController {
                 clientManager.updateById(newClient);
                 showCustomerSuccessMsg("Customer Edited successfully!");
                 handleCustomerResetBtn();
-            } catch (IllegalArgumentException e) {
+            } catch (IllegalArgumentException | PersistenceDatabaseException e) {
                 showExceptionMsg(customerExceptionMsg, e.getMessage());
 
             }

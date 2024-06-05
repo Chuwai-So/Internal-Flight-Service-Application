@@ -107,9 +107,9 @@ public class ClientServiceImpl implements ClientService {
         }
 
         Connection connection = persistence.getDatabaseProvider().getConnection();
-        String passengerInsert = "INSERT INTO ais.clients (firstname, lastname, birthdate) VALUES (?, ?, ?)";
+        String clientInsert = "INSERT INTO ais.clients (firstname, lastname, birthdate) VALUES (?, ?, ?)";
         try {
-            PreparedStatement clientStatement = connection.prepareStatement(passengerInsert);
+            PreparedStatement clientStatement = connection.prepareStatement(clientInsert);
             clientStatement.setString(1, client.firstname);
             clientStatement.setString(2, client.lastname);
             java.sql.Date sqlDate = java.sql.Date.valueOf(client.getBirthdate());
@@ -118,7 +118,7 @@ public class ClientServiceImpl implements ClientService {
             clientStatement.executeUpdate();
 
         } catch (SQLException e) {
-            throw new RuntimeException(e);
+            throw PersistenceDatabaseQueryException.queryError(clientInsert, e.getMessage());
         }
 
         return client;
@@ -134,9 +134,9 @@ public class ClientServiceImpl implements ClientService {
             throw new IllegalArgumentException("No ID provided");
         }
         Connection connection = persistence.getDatabaseProvider().getConnection();
-        String passengerInsert = "UPDATE ais.clients SET firstname = ?, lastname = ?, birthdate = ? WHERE id = ?";
+        String clientUpdate = "UPDATE ais.clients SET firstname = ?, lastname = ?, birthdate = ? WHERE id = ?";
         try {
-            PreparedStatement clientStatement = connection.prepareStatement(passengerInsert);
+            PreparedStatement clientStatement = connection.prepareStatement(clientUpdate);
             clientStatement.setString(1, client.firstname);
             clientStatement.setString(2, client.lastname);
             java.sql.Date sqlDate = java.sql.Date.valueOf(client.getBirthdate());
@@ -146,7 +146,7 @@ public class ClientServiceImpl implements ClientService {
             clientStatement.executeUpdate();
 
         } catch (SQLException e) {
-            throw new RuntimeException(e);
+            throw PersistenceDatabaseQueryException.queryError(clientUpdate, e.getMessage());
         }
 
 
@@ -157,13 +157,13 @@ public class ClientServiceImpl implements ClientService {
     @Override
     public void deleteById(Client client) {
         Connection connection = persistence.getDatabaseProvider().getConnection();
-        String passengerInsert = "DELETE FROM ais.clients where id = ?";
+        String clientDelete = "DELETE FROM ais.clients where id = ?";
         try {
-            PreparedStatement clientStatement = connection.prepareStatement(passengerInsert);
+            PreparedStatement clientStatement = connection.prepareStatement(clientDelete);
             clientStatement.setInt(1, client.id);
             clientStatement.executeUpdate();
         } catch (SQLException e) {
-            throw new RuntimeException(e);
+            throw  PersistenceDatabaseQueryException.queryError(clientDelete, e.getMessage());
         }
     }
 }

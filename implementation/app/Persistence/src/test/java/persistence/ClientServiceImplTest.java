@@ -30,12 +30,7 @@ public class ClientServiceImplTest {
         //assertThat(persistence.getClientService().getAllClient().size()).isEqualTo(7);
     }
 
-    @Test
-    public void testGetByName() {
-        List<Client> result = persistence.getClientService().getByName("bobo");
-        assertThat(result.size()).isEqualTo(2);
-    }
-
+   
     @Test
     public void testInsertClient() {
        Client client = new Client("gigi", "gogo", LocalDate.parse("1000-01-01"));

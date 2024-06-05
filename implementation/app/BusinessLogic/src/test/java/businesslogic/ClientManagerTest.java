@@ -17,6 +17,8 @@ import java.util.Arrays;
 import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
+import static org.assertj.core.api.AssertionsForClassTypes.assertThatCode;
 import static org.mockito.Mockito.when;
 
 public class ClientManagerTest {
@@ -52,6 +54,12 @@ public class ClientManagerTest {
     }
 
     @Test
+    void testRefresh() {
+        manager.refresh();
+        assertThat(manager.getAllClient()).isEqualTo(dummies);
+    }
+
+    @Test
     public void testGetAllClient() {
         assertThat(manager.getAllClient().size()).isEqualTo(4);
     }
@@ -60,5 +68,73 @@ public class ClientManagerTest {
     public void testGetByName() {
         List<Client> result = manager.getByName("Gogo");
         assertThat(result.size()).isEqualTo(2);
+        assertThat(result).contains(cl1, cl2);
+
+        result = manager.getByName("lala");
+        assertThat(result.size()).isEqualTo(1);
+        assertThat(result).contains(cl4);
+
     }
+
+    @Test
+    void testGetById() {
+        Client result = manager.getById(1);
+        assertThat(result).isEqualTo(cl1);
+
+        result = manager.getById(4);
+        assertThat(result).isEqualTo(cl4);
+
+        result = manager.getById(5);
+        assertThat(result).isNull();
+    }
+
+    @Test
+    void testInsert() {
+        Client newClient = new Client(5, "new", "client", LocalDate.of(2000, 1, 1));
+        when(clientService.insert(newClient)).thenReturn(newClient);
+
+        Client result = manager.insert(newClient);
+        assertThat(result).isEqualTo(newClient);
+        assertThat(manager.getAllClient()).contains(newClient);
+    }
+
+    @Test
+    void testUpdateById() {
+        Client updatedClient = new Client(1, "updated", "client", LocalDate.of(1000, 1, 1));
+        manager.updateById(updatedClient);
+        assertThat(manager.getAllClient()).contains(updatedClient);
+    }
+
+    @Test
+    void testDeleteById() {
+        manager.deleteById(cl1);
+        assertThat(manager.getAllClient()).doesNotContain(cl1);
+    }
+
+    @Test
+    void testValidateClient() {
+        Client validClient = new Client(6, "valid", "client", LocalDate.of(1990, 1, 1));
+        assertThatCode(() -> manager.insert(validClient)).doesNotThrowAnyException();
+
+        Client invalidFirstNameClient = new Client(7, "123", "client", LocalDate.of(1990, 1, 1));
+        assertThatThrownBy(() -> manager.insert(invalidFirstNameClient))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessage("First name must only contain valid letters");
+
+        Client invalidLastNameClient = new Client(8, "valid", "123", LocalDate.of(1990, 1, 1));
+        assertThatThrownBy(() -> manager.insert(invalidLastNameClient))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessage("Last name must only contain valid letters");
+
+        Client futureBirthdateClient = new Client(9, "valid", "client", LocalDate.of(3000, 1, 1));
+        assertThatThrownBy(() -> manager.insert(futureBirthdateClient))
+                .isInstanceOf(IllegalArgumentException.class)
+                .hasMessage("Birthdate cannot be in the future");
+    }
+
+
+
+
+
+
 }
