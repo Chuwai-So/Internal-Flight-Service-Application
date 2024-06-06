@@ -36,6 +36,8 @@ public class FinanceManagerTest {
     FinanceManager financeManager;
     @Captor
     ArgumentCaptor<DiscountTimed> timedDiscountCaptor;
+    @Captor
+    ArgumentCaptor<DiscountGlobal> globalDiscountCaptor;
 
     @BeforeEach
     void setUp() {
@@ -144,26 +146,124 @@ public class FinanceManagerTest {
         //ASSERT
         assertThat(discountsList).containsAll(actual);
     }
+
     //still have to do!
     @Test
     public void getCurrentGlobalDiscountsTest() {
         //ARRANGE
-        int id = 1;
-        double percentage1 = 20.0;
-        LocalDate date =
+        double percentage = 20.0;
+        LocalDate from = LocalDate.of(2024, 8, 8);
+        LocalDate to = LocalDate.of(2024, 8, 8);
         int userId = 3;
 
-        DiscountGlobal firstGlobal = new DiscountGlobal();
-        DiscountGlobal firstGlobal = new DiscountGlobal();
-        List<DiscountTimed> discountsList = new ArrayList<>();
-        discountsList.add(earlyBird);
-        discountsList.add(lastMinute);
-        when(financeManagerService.getCurrentTimedDiscounts()).thenReturn(discountsList);
+        DiscountGlobal firstGlobal = new DiscountGlobal(percentage, from, to, userId);
+        DiscountGlobal secondGlobal = new DiscountGlobal(percentage, from, to, 2);
+        List<DiscountGlobal> discountsList = new ArrayList<>();
+        discountsList.add(firstGlobal);
+        discountsList.add(secondGlobal);
+        when(financeManagerService.getCurrentGlobalDiscounts()).thenReturn(discountsList);
 
         //ACT
-        List<DiscountTimed> actual = financeManager.getCurrentTimedDiscounts();
+        List<DiscountGlobal> actual = financeManager.getCurrentGlobalDiscounts();
 
         //ASSERT
         assertThat(discountsList).containsAll(actual);
+    }
+
+    @Test
+    public void insertGlobalDiscountTestSucceed() throws NumberToHighException, NegativeNumberException, DateWrongOrderException {
+        //ARRANGE
+        double percentage = 20.0;
+        LocalDate from = LocalDate.of(2024, 8, 8);
+        LocalDate to = LocalDate.of(2024, 8, 8);
+        int userId = 3;
+
+        DiscountGlobal firstGlobal = new DiscountGlobal(percentage, from, to, userId);
+
+        //ACT
+        financeManager.insertGlobalDiscount("" + percentage, from, to, userId);
+
+        //ASSERT
+        verify(financeManagerService, times(1)).insertGlobalDiscount(globalDiscountCaptor.capture());
+        assertThat(globalDiscountCaptor.getValue()).isEqualTo(firstGlobal);
+    }
+
+    @Test
+    public void insertGlobalDiscountTestNumberToHigh() {
+        //ARRANGE
+        double percentage = 234.0;
+        LocalDate from = LocalDate.of(2024, 8, 8);
+        LocalDate to = LocalDate.of(2024, 8, 8);
+        int userId = 3;
+
+        //ACT
+        ThrowableAssert.ThrowingCallable code = () -> {
+            financeManager.insertGlobalDiscount("" + percentage, from, to, userId);
+        };
+        //ASSERT
+        assertThatThrownBy(code).isExactlyInstanceOf(NumberToHighException.class);
+    }
+
+    @Test
+    public void insertGlobalDiscountTestNegativeNumber() {
+        //ARRANGE
+        double percentage = -2.0;
+        LocalDate from = LocalDate.of(2024, 8, 8);
+        LocalDate to = LocalDate.of(2024, 8, 8);
+        int userId = 3;
+
+        //ACT
+        ThrowableAssert.ThrowingCallable code = () -> {
+            financeManager.insertGlobalDiscount("" + percentage, from, to, userId);
+        };
+        //ASSERT
+        assertThatThrownBy(code).isExactlyInstanceOf(NegativeNumberException.class);
+    }
+
+    @Test
+    public void insertGlobalDiscountTestNumberFormat() {
+        //ARRANGE
+        LocalDate from = LocalDate.of(2024, 8, 8);
+        LocalDate to = LocalDate.of(2024, 8, 8);
+        int userId = 3;
+
+        //ACT
+        ThrowableAssert.ThrowingCallable code = () -> {
+            financeManager.insertGlobalDiscount("B", from, to, userId);
+        };
+        //ASSERT
+        assertThatThrownBy(code).isExactlyInstanceOf(NumberFormatException.class);
+    }
+
+    @Test
+    public void insertGlobalDiscountTestDateWrongOrder() {
+        //ARRANGE
+        double percentage = 2.0;
+        LocalDate from = LocalDate.of(2024, 8, 8);
+        LocalDate to = LocalDate.of(2024, 8, 7);
+        int userId = 3;
+
+        //ACT
+        ThrowableAssert.ThrowingCallable code = () -> {
+            financeManager.insertGlobalDiscount("" + percentage, from, to, userId);
+        };
+        //ASSERT
+        assertThatThrownBy(code).isExactlyInstanceOf(DateWrongOrderException.class);
+    }
+
+    @Test
+    public void deleteSelectedDiscountTest() {
+        //ARRANGE
+        double percentage = 20.0;
+        LocalDate from = LocalDate.of(2024, 8, 8);
+        LocalDate to = LocalDate.of(2024, 8, 8);
+        int userId = 3;
+        DiscountGlobal firstGlobal = new DiscountGlobal(percentage, from, to, userId);
+
+        //ACT
+        financeManager.deleteSelectedGlobalDiscount(firstGlobal);
+        //ASSERT
+        verify(financeManagerService, times(1)).deleteSelectedGlobalDiscount(globalDiscountCaptor.capture());
+        assertThat(globalDiscountCaptor.getValue()).isEqualTo(firstGlobal);
     }
 }
