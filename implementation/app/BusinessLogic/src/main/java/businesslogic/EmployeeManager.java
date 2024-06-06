@@ -6,7 +6,6 @@ import persistence.PersistenceDatabaseException;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Objects;
-import java.util.function.ToDoubleBiFunction;
 import java.util.stream.Collectors;
 
 public class EmployeeManager {
@@ -81,6 +80,5 @@ public class EmployeeManager {
 
     public Employee getSpecific(int employee) {
         return null;
-        //TODO
     }
 }

@@ -1,6 +1,7 @@
 package gui;
 
 import businesslogic.BookingManager;
+import businesslogic.EmployeeNotFoundException;
 import datarecords.Booking;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
@@ -16,7 +17,7 @@ public class BookingEditController {
     @FXML
     private Label discountErrorLabel;
     @FXML
-    private TextField customerNameBirthdate;
+    private Label employeeErrorLabel;
 
     @FXML
     private TextField discount;
@@ -47,25 +48,51 @@ public class BookingEditController {
 
     @FXML
     public void initialize() {
+        bookingManager.storeAllEmployees();
         discountErrorLabel.setVisible(false);
+        employeeErrorLabel.setVisible(false);
         booking = bookingManager.getSelectedBooking();
         employeeId.setText(booking.employee.id + "");
         employeeName.setText(booking.employee.firstname + " " + booking.employee.lastname);
-        discount.setText(booking.discount.percentage + "%");
-        price.setText(booking.price + "€");
+        discount.setText(booking.discount.percentage + "");
+        price.setText(booking.price + "");
 
         discount.textProperty().addListener((obs, oldText, newText) -> {
-            if ((bookingManager.validateDiscount(discount.getText()))) {
-                discountErrorLabel.setVisible(false);
-                Double newDiscount = Double.parseDouble(discount.getText().replaceAll("%", "").replaceAll(" ", ""));
-                price.setText((booking.price * (1 - ((newDiscount - booking.discount.percentage) / 100))) + "€");
-            } else {
+            try {
+                if ((bookingManager.validateDiscount(discount.getText()))) {
+                    discountErrorLabel.setVisible(false);
+                    Double newDiscount = Double.parseDouble(discount.getText().replaceAll(" ", ""));
+                    price.setText((booking.price * (1 - ((newDiscount - booking.discount.percentage) / 100))) + "");
+                }
+            } catch (IllegalArgumentException e) {
+                discountErrorLabel.setText(e.getMessage());
                 discountErrorLabel.setVisible(true);
-                throw new IllegalArgumentException("Please provide a discount in the format \"00.0%\" with max 25.0%");
             }
         });
 
+        employeeId.textProperty().addListener((obs, oldText, newText) -> {
+            try {
+                if ((bookingManager.validateEmployeeId(employeeId.getText()))) {
+                    employeeErrorLabel.setVisible(false);
+                    Integer newEmployeeId = Integer.parseInt(employeeId.getText().replaceAll(" ", ""));
+                    try {
+                        employeeName.setText(bookingManager.getEmployeeName(newEmployeeId));
+                    } catch (EmployeeNotFoundException e) {
+                        employeeName.setText("");
+                        employeeErrorLabel.setText(e.getMessage());
+                        employeeErrorLabel.setVisible(true);
+                    }
+                } else {
+                    employeeErrorLabel.setText("Please enter a number");
+                    employeeErrorLabel.setVisible(true);
+                }
+            } catch (IllegalArgumentException e) {
+                employeeErrorLabel.setText(e.getMessage());
+                employeeErrorLabel.setVisible(true);
+            }
+        });
     }
+
 
     @FXML
     void backToBookingMenu() {
@@ -74,26 +101,41 @@ public class BookingEditController {
 
     @FXML
     void editBooking() {
-
+        if (employeeErrorLabel.isVisible() || discountErrorLabel.isVisible()) {
+            String errorMessage = "Booking could not be updated.";
+            if (employeeErrorLabel.isVisible()) {
+                errorMessage += " " + employeeErrorLabel.getText() + ".";
+            }
+            if (discountErrorLabel.isVisible()) {
+                errorMessage += " " + discountErrorLabel.getText() + ".";
+            }
+            gui.Notifications.notifyError(errorMessage);
+            return;
+        }
         Integer newEmployeeId = Integer.parseInt(employeeId.getText().replaceAll(" ", ""));
-        Double newDiscount = Double.parseDouble(discount.getText().replaceAll("%", "").replaceAll(" ", ""));
+        Double newDiscount = Double.parseDouble(discount.getText().replaceAll(" ", ""));
         Double temp = newDiscount * 100;
         newDiscount = temp.shortValue() / 100.0;
-        Double newPrice = Double.parseDouble(price.getText().replaceAll("€", "").replaceAll(" ", ""));
+        Double newPrice = Double.parseDouble(price.getText().replaceAll(" ", ""));
         temp = newPrice * 100;
         newPrice = temp.shortValue() / 100.0;
         boolean changedBooking = bookingManager.editBooking(booking.id, newEmployeeId, newDiscount, newPrice);
         if (changedBooking) {
             gui.Notifications.notifyConfirm("Booking successfully updated");
-
-            System.out.println("This should be a notification that it worked");
+        } else {
+            gui.Notifications.notifyError("Something went wrong when updating. Please try again.");
         }
         sceneManagerSupplier.get().changeScene("bookingMenu");
     }
 
     @FXML
     void resetEditBookingFields() {
-        initialize();
+        employeeId.setText(booking.employee.id + "");
+        employeeName.setText(booking.employee.firstname + " " + booking.employee.lastname);
+        discount.setText(booking.discount.percentage + "");
+        price.setText(booking.price + "");
+        discountErrorLabel.setVisible(false);
+        employeeErrorLabel.setVisible(false);
     }
 
 }
