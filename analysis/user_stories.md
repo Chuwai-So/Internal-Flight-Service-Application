@@ -8,7 +8,8 @@ As a sales employee...
 -  I want to create global discounts, in order to tailor our offering to our customers demands.
 
 As a accounting manager... 
-- I want to view the dashboard, in order to monitor the sales volume of the company.
+- I want to view the dashboard, in order to monitor the sales volume, the count of bookings made and the amount of extras chosen of the company.
+- I want to be able to filter the dashboard, in order to see data for a specific timeframe
 
 As an **agent**... 
 - ... I want to be able to offer and sell individual trips based on a set of parameters to the customers at my desk / registry, in order to quickly offer them the trip that best suits their needs.
