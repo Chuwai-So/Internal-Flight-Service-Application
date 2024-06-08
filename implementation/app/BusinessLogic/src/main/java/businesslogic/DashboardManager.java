@@ -95,7 +95,7 @@ public class DashboardManager {
         if (divider != 0) {
             salesValueOfDay /= divider;
         }
-        return salesValueOfDay;
+        return salesValueOfDay  ;
     }
 
 

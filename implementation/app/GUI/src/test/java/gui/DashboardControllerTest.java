@@ -215,7 +215,7 @@ class DashboardControllerTest {
 
         assertThat(((CheckBox) robot.lookup("#salesValueDivider1000").query()).isSelected()).isFalse();
         assertThat(((CheckBox) robot.lookup("#salesValueDivider100").query()).isSelected()).isFalse();
-        
+
     }
 
 
