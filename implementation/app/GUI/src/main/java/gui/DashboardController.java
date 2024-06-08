@@ -141,6 +141,8 @@ public class DashboardController implements Initializable {
 
             LocalDate startDate = lineChartStart.getValue();
             LocalDate endDate = lineChartEnd.getValue();
+            pieChartStart.setValue(startDate);
+            pieChartEnd.setValue(endDate);
 
             ZonedDateTime start = dashboardManager.dateConverter(startDate, endDate).get(0);
             ZonedDateTime end = dashboardManager.dateConverter(startDate, endDate).get(1);
@@ -189,6 +191,8 @@ public class DashboardController implements Initializable {
 
             LocalDate startDate = pieChartStart.getValue();
             LocalDate endDate = pieChartEnd.getValue();
+            lineChartStart.setValue(startDate);
+            lineChartEnd.setValue(endDate);
 
             ZonedDateTime start = dashboardManager.dateConverter(startDate, endDate).get(0);
             ZonedDateTime end = dashboardManager.dateConverter(startDate, endDate).get(1);
@@ -201,11 +205,11 @@ public class DashboardController implements Initializable {
             Integer extraLuggage = dashboardManager.getExtraCount(bookings, ExtraType.LUGGAGE);
 
             PieChart.Data[] pieChartData = {
-                    new PieChart.Data("foodMeat", extrafoodNormal),
-                    new PieChart.Data("foodVegan", extrafoodVegan),
-                    new PieChart.Data("foodVegetarian", extrafoodVegetarian),
-                    new PieChart.Data("extraLegroom", extraLegroom),
-                    new PieChart.Data("extraLuggage", extraLuggage)
+                    new PieChart.Data("foodMeat: " + extrafoodNormal.toString(), extrafoodNormal),
+                    new PieChart.Data("foodVegan: " + extrafoodVegan.toString(), extrafoodVegan),
+                    new PieChart.Data("foodVegetarian: " + extrafoodVegetarian.toString(), extrafoodVegetarian),
+                    new PieChart.Data("extraLegroom: " + extraLegroom.toString(), extraLegroom),
+                    new PieChart.Data("extraLuggage: " + extraLuggage.toString(), extraLuggage)
             };
 
 
