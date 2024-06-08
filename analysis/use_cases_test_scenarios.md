@@ -84,7 +84,7 @@
 Name: View Dashboard
 Precondition: Actor logged in
 Scenario: 1. Actor shows interest in viewing the dashboard
-		2. System shows the Dashboard (**10% of the flights are sold, Revenue/Profit: 1 Mio.€/180k€**)
+		2. System shows the Dashboard (**10 bookings have been made, Revenue/Profit generated: 11.000€**)
 Result: Accounting manager sees the dashboard
 
 #### Filter Dashboard
@@ -93,8 +93,10 @@ Name: Filter Dashboard
 Precondition: Actor logged in
 Scenario: 1. <u>view dashboard</u>
         2. System shows option to filter by timeframe
-        3. Actor enters the timeframe **January-February**
-        4. System shows the information for the entered timeframe (**January-February, 25% of the flights are sold, Revenue/Profit: 200k€/45k€**)
+        3. Actor enters the timeframe **01.05.2024-31.05.2024**
+        4. System shows the information for the entered timeframe (**May 2024**), 
+        for each day in a line graph: count of bookings and revenue (**05.05.2024: 4 bookings / 2200€ revenue**) 
+Extension: 4a. System shows information about the chosen extras for all bookings found in the timeframe (**2x Luggage/ 4x Vegan Food / 0x Vegetarian Food / 10x Legspace, 3x Food: Meat and Fish)
 
 
 ———————————————————————————————————
