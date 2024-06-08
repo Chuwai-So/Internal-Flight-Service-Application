@@ -112,7 +112,6 @@ public class CustomerController{
     @FXML
     private void customerDefault() {
         try {
-            System.out.println("In customer pane");
             customerObservableist.clear();
             clientManager.refresh();
             customerObservableist.addAll(clientManager.getAllClient());
@@ -136,12 +135,8 @@ public class CustomerController{
     private void handleCustomerSearchBtn() {
         if (!searchTextField.getText().isBlank()) {
             customerObservableist.clear();
-            try {
                 customerObservableist.addAll(clientManager.getByName(searchTextField.getText()));
                 setCustomerTableView();
-            } catch (Exception e) {
-                System.out.println(e.getMessage());
-            }
         } else {
             customerDefault();
         }
