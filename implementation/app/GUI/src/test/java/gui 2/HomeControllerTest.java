@@ -40,7 +40,9 @@ class HomeControllerTest {
     EmployeeManager employeeManager;
     FlightManager flightManager;
     RouteManager routeManager;
-
+    BookingManager bookingManager;
+    TicketManager ticketManager;
+    FinanceManager financeManager;
     BusinessLogic businessLogic;
 
     public void start(Stage stage) throws IOException {
@@ -56,8 +58,11 @@ class HomeControllerTest {
         employeeManager = mock(EmployeeManager.class);
         flightManager = mock(FlightManager.class);
         routeManager = mock(RouteManager.class);
+        bookingManager = mock(BookingManager.class);
+        ticketManager = mock(TicketManager.class);
+        financeManager = mock(FinanceManager.class);
 
-        businessLogic = BusinessLogicFactory.getFakeImplementation(persistence, authenticationManager, clientManager, employeeManager, routeManager, flightManager, airportManager);
+        businessLogic = BusinessLogicFactory.getFakeImplementation(persistence, authenticationManager, clientManager, employeeManager, routeManager, flightManager, airportManager, bookingManager, ticketManager, financeManager);
     }
 
 
