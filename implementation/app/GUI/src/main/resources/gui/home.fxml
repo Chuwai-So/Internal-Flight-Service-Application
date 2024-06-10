@@ -53,7 +53,7 @@
                     <graphic>
                         <ImageView fitHeight="47.0" fitWidth="33.0" pickOnBounds="true" preserveRatio="true">
                             <image>
-                                <Image url="@../assets/icons/search.png" />
+                                <Image url="@../assets/icons/calendar-days.png" />
                             </image>
                         </ImageView>
                     </graphic>
