@@ -13,6 +13,7 @@ import persistence.RouteService;
 
 import java.util.ArrayList;
 
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.when;
 
 public class RouteManagerTest {
@@ -81,22 +82,19 @@ public class RouteManagerTest {
     }
 
     @Test
-    public void testCreateRoute() {
-
-
-        //ACT
+    public void testSearchRoute() {
         ArrayList<RoutePlan> trips = manager.searchRoutes(A, F, 4);
-
-        for (RoutePlan routePlan : trips) {
-
-            System.out.println(routePlan);
-
-        }
-
-        System.out.println(trips.size());
-
-
+        assertThat(trips.size()).isEqualTo(6);
     }
+
+    @Test
+    public void testGetFiveBest() {
+        ArrayList<RoutePlan> result = manager.getFiveBest(A, F, 3);
+        assertThat(result).hasSize(4);
+        assertThat(result.get(0).getFirstRoute().source).isEqualTo(A);
+        assertThat(result.get(0).getLastDestination()).isEqualTo(F);
+    }
+
 
 
 
