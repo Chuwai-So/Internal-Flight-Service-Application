@@ -195,6 +195,8 @@ public class CreateBookingController {
     private Label overviewRegisteredCustomer;
     @FXML
     private Label overviewTotalPrice;
+    @FXML
+    private TextField inputDiscount;
     private FlightPlan selectedFLightPlan;
     private Client selectedPassenger;
 
@@ -717,7 +719,8 @@ public class CreateBookingController {
     @FXML
     private void saveBooking() {
         try {
-            Booking newBooking = bookingManager.saveBooking(null, selectedFLightPlan.getFlightsAsList(), selectedCustomer);
+            double discount = Double.parseDouble(inputDiscount.getText());
+            Booking newBooking = bookingManager.saveBooking(selectedFLightPlan.getFlightsAsList(), selectedCustomer, discount);
             saveTickets(newBooking);
             Notifications.notifyConfirm("Successfully saved the booking!");
             sceneManagerSupplier.get().changeScene("home");

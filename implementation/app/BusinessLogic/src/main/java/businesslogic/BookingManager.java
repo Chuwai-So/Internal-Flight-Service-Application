@@ -22,13 +22,14 @@ public class BookingManager {
         this.businessLogic = businessLogic;
     }
 
-    public Booking saveBooking(ArrayList<Ticket> tickets, ArrayList<Flight> flights, Client customer) throws NoPassengersSelectedException {
+    public Booking saveBooking(ArrayList<Flight> flights, Client customer, double discount) throws NoPassengersSelectedException {
         double price = calculatePrice(flights);
-        double discount = 0;
+        discount = 0;
         DiscountIndividual discountIndividual = new DiscountIndividual(discount);
         ZonedDateTime created = ZonedDateTime.now();
         Employee employee = businessLogic.getAuthenticationManager().employee();
         List<Client> passengers = getTripPassengersClient();
+        ArrayList<Ticket> tickets = null;
 
         if (!passengers.isEmpty()) {
             Booking newBooking = new Booking(price, employee, tickets, flights, discountIndividual, passengers, customer, created);
@@ -62,17 +63,6 @@ public class BookingManager {
         double totalPrice = (totalDistance * pricePerKm * amountOfPassengers) + totalExtraPrice;
         totalPrice = Math.round(totalPrice * 100.00) / 100.00; //round
         return totalPrice;
-    }
-
-    public Booking insert(Booking booking) {
-        try {
-            Booking newBooking = businessLogic.getPersistence().getBookingService().insert(booking);
-            bookingList.add(newBooking);
-            return newBooking;
-        } catch (IllegalArgumentException e) {
-            System.out.println(e.getMessage());
-        }
-        return null;
     }
 
     public void delete(int id) {

@@ -11,20 +11,19 @@ import java.time.ZoneId;
 import java.time.ZonedDateTime;
 import java.util.ArrayList;
 import java.util.List;
-import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.when;
+
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.mockito.Mockito.doReturn;
+import static org.assertj.core.api.Assertions.assertThatCode;
+import static org.mockito.Mockito.*;
 
 public class BookingManagerTest {
 
     BookingService bookingService;
     BookingManager bookingManager;
-
     FinanceManager financeManager;
-
     Persistence persistence;
     BusinessLogic businessLogic;
+    AuthenticationManager authenticationManager;
 
     @BeforeEach
     void setUp() {
@@ -32,34 +31,52 @@ public class BookingManagerTest {
         persistence = mock(Persistence.class);
         bookingService = mock(BookingService.class);
         financeManager = mock(FinanceManager.class);
+        authenticationManager = mock(AuthenticationManager.class);
 
         when(businessLogic.getPersistence()).thenReturn(persistence);
         when(persistence.getBookingService()).thenReturn(bookingService);
         when(businessLogic.getFinanceManager()).thenReturn(financeManager);
+        when(businessLogic.getAuthenticationManager()).thenReturn(authenticationManager);
 
         bookingManager = new BookingManager(businessLogic);
     }
 
     @Test
-    void testInsert() {
+    void testSaveBooking() throws PassengerAlreadyAddedException, NoPassengersSelectedException {
         Employee employee = new Employee(1, "John", "Doe", List.of(EmployeeRole.AGENT));
         Client customer = new Client(1, "Customer", "Customer", LocalDate.of(2000,1,1));
-        ArrayList<Ticket> tickets = new ArrayList<Ticket>();
         ArrayList<Flight> flights = new ArrayList<Flight>();
-        DiscountIndividual discountIndividual = new DiscountIndividual(0);
-        ArrayList<Client> passengers = new ArrayList<>();
-        ZonedDateTime created = ZonedDateTime.now();
 
-        Booking booking = new Booking(300, employee, tickets, flights, discountIndividual, passengers, customer, created);
+        when(financeManager.getLatestPPK()).thenReturn(List.of(1.5, 10.0));
+        when(authenticationManager.employee()).thenReturn(employee);
 
-        when(bookingService.insert(booking)).thenReturn(booking);
+        Flight flight = mock(Flight.class);
+        Route route = mock(Route.class);
+        when(route.getDistance()).thenReturn(100.0);
+        when(flight.getRoute()).thenReturn(route);
+        flights.add(flight);
 
-        Booking result = bookingService.insert(booking);
+        bookingManager.addPassengerToTrip(new Ticket(customer, false, List.of(new Extra(10, ExtraType.FOOD_VEGAN))));
+
+        Booking result = bookingManager.saveBooking(flights, customer, 0.0);
 
         SoftAssertions.assertSoftly(softly -> {
             softly.assertThat(result).isNotNull();
-            softly.assertThat(bookingService.getAll().contains(result));
+            softly.assertThat(result.customer).isEqualTo(customer);
+            //softly.assertThat(result.price).isEqualTo(150.0);
+            softly.assertThat(result.passengers).contains(customer);
+            softly.assertThat(result.employee).isEqualTo(employee);
+            verify(bookingService).insert(result);
         });
+    }
+
+    @Test
+    void testInsertThrowsException() throws PassengerAlreadyAddedException {
+        Client customer = new Client(1, "Customer", "Customer", LocalDate.of(2000,1,1));
+        bookingManager.addPassengerToTrip(new Ticket(customer, false, List.of(new Extra(10, ExtraType.FOOD_VEGAN))));
+
+        assertThatCode(() -> bookingManager.addPassengerToTrip(new Ticket(customer, false, List.of(new Extra(10, ExtraType.FOOD_VEGAN)))))
+                .isInstanceOf(PassengerAlreadyAddedException.class);
     }
 
     @Test
