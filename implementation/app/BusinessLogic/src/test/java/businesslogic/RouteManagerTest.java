@@ -8,6 +8,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
+import persistence.Persistence;
 import persistence.RouteService;
 
 import java.util.ArrayList;
@@ -22,7 +23,11 @@ public class RouteManagerTest {
     Airport A, B, C, D, E, F;
 
     @Mock
+    Persistence persistence;
+    @Mock
     RouteService routeService;
+    @Mock
+    BusinessLogic businessLogic;
 
     @BeforeEach
     public void init() {
@@ -30,6 +35,8 @@ public class RouteManagerTest {
         MockitoAnnotations.openMocks(this);
         //manager = new RouteManager(routeService);
         // when(routeService.getRoutes()).thenReturn(routes);
+        when(businessLogic.getPersistence()).thenReturn(persistence);
+        when(persistence.getRouteService()).thenReturn(routeService);
 
         A = new Airport("A");
         B = new Airport("B");
@@ -69,13 +76,13 @@ public class RouteManagerTest {
 
         routes.add(routeEF);
 
-
-
+        when(routeService.getRoutesRaw()).thenReturn(routes);
+        manager = new RouteManager(businessLogic);
     }
 
     @Test
     public void testCreateRoute() {
-        when(routeService.getRoutesRaw()).thenReturn(routes);
+
 
         //ACT
         ArrayList<RoutePlan> trips = manager.searchRoutes(A, F, 4);
