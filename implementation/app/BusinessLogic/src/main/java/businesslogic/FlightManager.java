@@ -9,6 +9,7 @@ import java.time.LocalDate;
 import java.time.ZoneId;
 import java.time.ZonedDateTime;
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 
 // For the moment this is only for direct fllight!!!!
@@ -81,6 +82,12 @@ public class FlightManager {
             ZonedDateTime newEnd = flight.end.plusHours(maxOverlayHours);
             getBestFlightPlansRecursive(newPlan, finalResult, newTrip, newBeginn, newEnd, minOverlayHour, maxOverlayHours);
         }
+    }
+
+    public List<FlightPlan> searchFlightPlans(String departure, String destination, int maxStops, LocalDate date) throws FlightNotFoundException {
+        List<FlightPlan> flightPlans = getBestFlightPlans(new Airport(departure), new Airport(destination), maxStops, date, 1, 5);
+        flightPlans.sort(Comparator.comparing(FlightPlan::getId));
+        return flightPlans;
     }
 }
 

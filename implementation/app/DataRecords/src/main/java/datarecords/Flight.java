@@ -49,4 +49,8 @@ public class Flight {
         return "Flight{" + "id=" + id +
                 " }";
     }
+
+    public Route getRoute() {
+        return this.route;
+    }
 }
