@@ -78,7 +78,4 @@ public class EmployeeManager {
         employees.sort(Comparator.comparing(Employee::getId));
     }
 
-    public Employee getSpecific(int employee) {
-        return null;
-    }
 }

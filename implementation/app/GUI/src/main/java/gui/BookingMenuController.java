@@ -31,7 +31,7 @@ public class BookingMenuController {
     private TextField searchTextField;
 
     @FXML
-    private Button secondaryButton;
+    private Label editDeleteErrorLabel;
 
     @FXML
     private TableColumn<Booking, String> tableColumnBookingId;
@@ -56,6 +56,7 @@ public class BookingMenuController {
 
     @FXML
     public void initialize() {
+        editDeleteErrorLabel.setVisible(false);
         tableColumnBookingId.setCellValueFactory(new PropertyValueFactory<>("id"));
         tableColumnCustomerFirstName.setCellValueFactory(new PropertyValueFactory<>("customerFirstname"));
         tableColumnCustomerLastName.setCellValueFactory(new PropertyValueFactory<>("customerLastname"));
@@ -80,6 +81,7 @@ public class BookingMenuController {
                 int row = position.getRow();
                 selectedBooking = bookingTableView.getItems().get(row);
                 bookingManager.setSelectedBooking(selectedBooking);
+                editDeleteErrorLabel.setVisible(false);
                 // System.out.println("Booking selected: " + selectedBooking.() + " " + selectedBooking.() + " ID: " + bookingManager.getSelectedBooking().getId());
             }
         });
@@ -102,13 +104,29 @@ public class BookingMenuController {
     }
 
     public void switchToEditBookingScene() {
-        sceneManagerSupplier.get().changeScene("editBooking");
+        if (selectedBooking == null) {
+            editDeleteErrorLabel.setText("Please select a booking");
+            editDeleteErrorLabel.setVisible(true);
+        } else {
+            sceneManagerSupplier.get().changeScene("editBooking");
+        }
     }
 
     public void deleteBookingInMenu() {
-        bookingManager.delete(selectedBooking.id);
-        bookingsObservableList.remove(selectedBooking);
-        bookingTableView.refresh();
+
+        if (selectedBooking == null) {
+            editDeleteErrorLabel.setText("Please select a booking");
+            editDeleteErrorLabel.setVisible(true);
+        } else {
+            boolean deletedBooking = bookingManager.delete(selectedBooking.id);
+            if (deletedBooking) {
+                gui.Notifications.notifyConfirm("Booking successfully deleted");
+                bookingsObservableList.remove(selectedBooking);
+                bookingTableView.refresh();
+            } else {
+                gui.Notifications.notifyError("Something went wrong when deleting. Please try again.");
+            }
+        }
     }
 
     public void toCreateBooking() {

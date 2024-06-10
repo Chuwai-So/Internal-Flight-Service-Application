@@ -43,11 +43,13 @@ public class BookingManager {
         return null;
     }
 
-    public void delete(int id) {
+    public boolean delete(int id) {
         try {
             businessLogic.getPersistence().getBookingService().deleteById(id);
+            return true;
         } catch (IllegalArgumentException e) {
-            System.out.println(e.getMessage());
+            return false;
+            //System.out.println(e.getMessage());
         }
     }
 
@@ -55,15 +57,11 @@ public class BookingManager {
         try {
             return businessLogic.getPersistence().getBookingService().getAll();
         } catch (IllegalArgumentException e) {
-            System.out.println(e.getMessage());
             return null;
         }
     }
 
     public Booking getSelectedBooking() {
-        if (selectedBooking == null) {
-            throw new Error(); //TODO
-        }
         return selectedBooking;
     }
 

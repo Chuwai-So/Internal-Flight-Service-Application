@@ -111,7 +111,7 @@ public class BookingServiceImpl implements BookingService {
     }
 
     @Override
-    public void deleteById(int id) {
+    public boolean deleteById(int id) {
 
         Connection connection = persistence.getDatabaseProvider().getConnection();
 
@@ -126,8 +126,9 @@ public class BookingServiceImpl implements BookingService {
         } catch (SQLException e) {
             throw PersistenceDatabaseQueryException.queryError(bookingQuery, e.getMessage());
         }
+        return true;
     }
-    
+
 
     private Integer getLast() throws PersistenceDatabaseException {
         Connection connection = persistence.getDatabaseProvider().getConnection();

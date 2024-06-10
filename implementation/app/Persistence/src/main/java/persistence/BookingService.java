@@ -14,7 +14,7 @@ public interface BookingService {
 
     Booking getById(int id);
 
-    void deleteById(int id);
-    
+    boolean deleteById(int id);
+
 
 }

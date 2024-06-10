@@ -41,7 +41,7 @@ class AuthenticationManagerTest {
         flightService = mock(FlightService.class);
         routeService = mock(RouteService.class);
 
-        persistence = PersistenceFactory.getFakeImplementation(databaseProvider, authenticationService, clientService, employeeService, airportService, airlineService, aircraftService, flightService, routeService, bookingService);
+        persistence = PersistenceFactory.getFakeImplementation(databaseProvider, authenticationService, clientService, employeeService, airportService, airlineService, aircraftService, flightService, routeService, bookingService, null, null, null);
 
         businessLogic = BusinessLogicFactory.getImplementation(persistence);
     }

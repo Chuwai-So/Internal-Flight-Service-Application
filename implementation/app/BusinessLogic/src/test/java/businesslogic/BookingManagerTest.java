@@ -4,10 +4,13 @@ import datarecords.*;
 import org.assertj.core.api.SoftAssertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import persistence.*;
+import persistence.BookingService;
+import persistence.Persistence;
+
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
+
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
@@ -34,13 +37,13 @@ public class BookingManagerTest {
     @Test
     void testInsert() {
         Employee employee = new Employee(1, "John", "Doe", List.of(EmployeeRole.AGENT));
-        Client customer = new Client(1, "Customer", "Customer", LocalDate.of(2000,1,1));
+        Client customer = new Client(1, "Customer", "Customer", LocalDate.of(2000, 1, 1));
         ArrayList<Ticket> tickets = new ArrayList<Ticket>();
         ArrayList<Flight> flights = new ArrayList<Flight>();
         DiscountIndividual discountIndividual = new DiscountIndividual(0);
         ArrayList<Client> passengers = new ArrayList<>();
 
-        Booking booking = new Booking(300, employee, tickets, flights, discountIndividual, passengers, customer);
+        Booking booking = new Booking(300.0, employee, tickets, flights, discountIndividual, passengers, customer, null);
 
         when(bookingService.insert(booking)).thenReturn(booking);
 
@@ -55,14 +58,14 @@ public class BookingManagerTest {
     @Test
     void testGetAll() {
         Employee employee = new Employee(1, "John", "Doe", List.of(EmployeeRole.AGENT));
-        Client customer = new Client(1, "Customer", "Customer", LocalDate.of(2000,1,1));
+        Client customer = new Client(1, "Customer", "Customer", LocalDate.of(2000, 1, 1));
         ArrayList<Ticket> tickets = new ArrayList<Ticket>();
         ArrayList<Flight> flights = new ArrayList<Flight>();
         DiscountIndividual discountIndividual = new DiscountIndividual(0);
         ArrayList<Client> passengers = new ArrayList<>();
 
-        Booking booking1 = new Booking(300, employee, tickets, flights, discountIndividual, passengers, customer);
-        Booking booking2 = new Booking(300, employee, tickets, flights, discountIndividual, passengers, customer);
+        Booking booking1 = new Booking(300, employee, tickets, flights, discountIndividual, passengers, customer, null);
+        Booking booking2 = new Booking(300, employee, tickets, flights, discountIndividual, passengers, customer, null);
 
         List<Booking> bookings = List.of(booking1, booking2);
 
@@ -74,6 +77,11 @@ public class BookingManagerTest {
             softly.assertThat(result).isNotNull();
             softly.assertThat(result).containsExactlyInAnyOrderElementsOf(bookings);
         });
+    }
+
+    @Test
+    void testDeleteById() {
+
     }
 
 }
