@@ -95,8 +95,15 @@ Scenario: 1. <u>view dashboard</u>
         2. System shows option to filter by timeframe
         3. Actor enters the timeframe **01.05.2024-31.05.2024**
         4. System shows the information for the entered timeframe (**May 2024**), 
-        for each day in a line graph: count of bookings and revenue (**05.05.2024: 4 bookings / 2200€ revenue**) 
-Extension: 4a. System shows information about the chosen extras for all bookings found in the timeframe (**2x Luggage/ 4x Vegan Food / 0x Vegetarian Food / 10x Legspace, 3x Food: Meat and Fish)
+            for each day in a line graph: count of bookings and revenue (**05.05.2024: 4 bookings / 2200€ revenue**)
+         
+Result:     Accounting manager sees the filtered data
+
+Exception: 3. Actor enters wrong or empty filter(**yesterday - next week**)
+          3.1 System displays error message that filter is incorrect
+
+Extension: 4a. System shows information about the chosen extras for all bookings                     found in the timeframe (**2x Luggage/ 4x Vegan Food / 0x Vegetarian                       Food / 10x Legspace, 3x Food: Meat and Fish)
+
 
 
 ———————————————————————————————————
