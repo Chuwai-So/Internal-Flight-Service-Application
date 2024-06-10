@@ -27,9 +27,8 @@ public class RouteManagerTest {
 
     @BeforeEach
     public void init() {
-
-        when(businessLogic.getPersistence().getRouteService());
         MockitoAnnotations.openMocks(this);
+        when(businessLogic.getPersistence().getRouteService());
         manager = new RouteManager(businessLogic);
         // when(routeService.getRoutes()).thenReturn(routes);
 

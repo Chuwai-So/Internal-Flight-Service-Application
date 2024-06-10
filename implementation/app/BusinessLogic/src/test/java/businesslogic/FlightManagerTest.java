@@ -6,6 +6,7 @@ import org.junit.jupiter.api.Test;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
 import persistence.FlightService;
+import persistence.Persistence;
 import persistence.RouteService;
 
 import java.time.LocalDate;
@@ -33,6 +34,8 @@ public class FlightManagerTest {
     RouteService routeService;
     @Mock
     BusinessLogic businessLogic;
+    @Mock
+    Persistence persistence;
     RouteManager routeManager;
     ArrayList<RouteRaw> routeList;
 
@@ -40,9 +43,12 @@ public class FlightManagerTest {
 
     @BeforeEach
     public void setup() {
+        MockitoAnnotations.openMocks(this);
         when(businessLogic.getPersistence().getFlightService()).thenReturn(flightService);
         when(businessLogic.getPersistence().getRouteService()).thenReturn(routeService);
-        MockitoAnnotations.openMocks(this);
+        when(businessLogic.getPersistence()).thenReturn(persistence);
+        when(persistence.getRouteService()).thenReturn(routeService);
+        when(persistence.getFlightService()).thenReturn(flightService);
         flightManager = new FlightManager(businessLogic);
         routeManager = new RouteManager(businessLogic);
 
@@ -161,25 +167,20 @@ public class FlightManagerTest {
     }
 
     @Test
-    public void testSearchFlight() {
+    public void testSearchFlight() throws FlightNotFoundException {
 
         //       routeManager.refresh();
 //        routeManager.disctinctRoutes = routeList;
         LocalDate date = LocalDate.of(2024, 4, 19);
-        try {
-            ArrayList<FlightPlan> result = flightManager.getBestFlightPlans(A, B, 2, date, 1, 8);
-            for (FlightPlan flightPlan : result) {
 
-                System.out.println(flightPlan);
+        ArrayList<FlightPlan> result = flightManager.getBestFlightPlans(A, B, 2, date, 1, 8);
+        for (FlightPlan flightPlan : result) {
 
-            }
-            assertThat(result.size()).isEqualTo(4);
-
-        } catch (Exception e) {
-
-            System.out.println(e);
+            System.out.println(flightPlan);
 
         }
+        assertThat(result.size()).isEqualTo(4);
+
 
     }
 
