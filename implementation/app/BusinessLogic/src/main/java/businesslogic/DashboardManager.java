@@ -75,7 +75,7 @@ public class DashboardManager {
                 i++;
             }
         }
-        //Count bookings in List per day and return count (to generate data points in line graph)
+
         System.out.println("Count per Day: " + i);
         return i;
     }
@@ -90,7 +90,7 @@ public class DashboardManager {
                 salesValueOfDay += booking.getPrice();
             }
         }
-        //Count bookings in List per day and return total sales value for day (to generate data points in line graph)
+
         System.out.println("SalesValue of Day: " + salesValueOfDay);
         if (divider != 0) {
             salesValueOfDay /= divider;
@@ -102,10 +102,8 @@ public class DashboardManager {
     public List<ZonedDateTime> getDaysInBetweenBoundaries(ZonedDateTime startBoundary, ZonedDateTime endBoundary) {
         List<ZonedDateTime> daysList = new ArrayList<>();
 
-        // Füge die Startgrenze zur Liste hinzu
         daysList.add(startBoundary);
 
-        // Iteriere über jeden Tag in der Spanne und füge ihn der Liste hinzu
         ZonedDateTime currentDate = startBoundary.plusDays(1);
         while (currentDate.isBefore(endBoundary) || currentDate.isEqual(endBoundary)) {
             daysList.add(currentDate);
@@ -137,16 +135,14 @@ public class DashboardManager {
                 }
             }
         }
-        // gets bookings and retrieves extras per booking to calculate percentage of each extra compared to total amount
+
         return count;
     }
 
     public List<ZonedDateTime> dateConverter(LocalDate start, LocalDate end) {
-        // Datumswerte aus den DatePickers abrufen
 
-        // Zeitzone des Systems abrufen
         ZoneId zoneId = ZoneId.systemDefault();
-        // Start- und End-Datum in ZonedDateTime-Objekte umwandeln
+
         ZonedDateTime zonedStart = start.atStartOfDay(zoneId);
         ZonedDateTime zonedEnd = end.atStartOfDay(zoneId);
 
