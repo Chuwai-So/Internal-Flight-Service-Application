@@ -730,6 +730,9 @@ public class CreateBookingController {
         } catch (NoPassengersSelectedException e) {
             Notifications.notifyError("You have to select at least one passenger!");
             System.out.println(e.getMessage());
+        } catch (IllegalArgumentException e) {
+            Notifications.notifyWarning("Invalid discount input!");
+            System.out.println("Invalid discount input!");
         }
     }
 

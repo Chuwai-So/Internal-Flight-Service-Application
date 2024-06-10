@@ -24,11 +24,17 @@ public class BookingManager {
 
     public Booking saveBooking(ArrayList<Flight> flights, Client customer, double discount) throws NoPassengersSelectedException {
         double price = calculatePrice(flights);
-        DiscountIndividual discountIndividual = new DiscountIndividual(discount);
         ZonedDateTime created = ZonedDateTime.now();
+        DiscountIndividual discountIndividual;
         Employee employee = businessLogic.getAuthenticationManager().employee();
         List<Client> passengers = getTripPassengersClient();
         ArrayList<Ticket> tickets = null;
+
+        if (checkDiscountFormat(discount)) {
+            discountIndividual = new DiscountIndividual(discount);
+        } else {
+            throw new IllegalArgumentException("Invalid discount input!");
+        }
 
         if (!passengers.isEmpty()) {
             Booking newBooking = new Booking(price, employee, tickets, flights, discountIndividual, passengers, customer, created);
@@ -62,6 +68,17 @@ public class BookingManager {
         double totalPrice = (totalDistance * pricePerKm * amountOfPassengers) + totalExtraPrice;
         totalPrice = Math.round(totalPrice * 100.00) / 100.00; //round
         return totalPrice;
+    }
+
+    public boolean checkDiscountFormat(double input) {
+        String inputString = String.valueOf(input);
+        System.out.println(inputString);
+        String regex = "^\\d+(\\.\\d{1,2})?$";
+        if(inputString.matches(regex)) {
+            return true;
+        } else {
+            throw new IllegalArgumentException("Invalid discount input!");
+        }
     }
 
     public void delete(int id) {
