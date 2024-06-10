@@ -31,6 +31,9 @@ public class FinanceManagerTest {
     FlightService flightService;
     RouteService routeService;
     FinanceManagerService financeManagerService;
+    TicketService ticketService;
+    FlightPriceService flightPriceService;
+    ExtraService extraService;
     Persistence persistence;
     BusinessLogic businessLogic;
     FinanceManager financeManager;
@@ -53,8 +56,11 @@ public class FinanceManagerTest {
         flightService = mock(FlightService.class);
         routeService = mock(RouteService.class);
         financeManagerService = mock(FinanceManagerService.class);
+        ticketService = mock(TicketService.class);
+        flightPriceService = mock(FlightPriceService.class);
+        extraService = mock(ExtraService.class);
 
-        persistence = PersistenceFactory.getFakeImplementation(databaseProvider, authenticationService, clientService, employeeService, airportService, airlineService, aircraftService, flightService, routeService, bookingService, financeManagerService);
+        persistence = PersistenceFactory.getFakeImplementation(databaseProvider, authenticationService, clientService, employeeService, airportService, airlineService, aircraftService, flightService, routeService, bookingService, ticketService, flightPriceService, extraService, financeManagerService);
 
         businessLogic = BusinessLogicFactory.getImplementation(persistence);
         //ARRANGE
