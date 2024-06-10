@@ -23,7 +23,6 @@ public class BookingManager {
     }
 
     public Booking saveBooking(ArrayList<Flight> flights, Client customer, double discount) throws NoPassengersSelectedException {
-        double price = calculatePrice(flights);
         ZonedDateTime created = ZonedDateTime.now();
         DiscountIndividual discountIndividual;
         Employee employee = businessLogic.getAuthenticationManager().employee();
@@ -34,6 +33,13 @@ public class BookingManager {
             discountIndividual = new DiscountIndividual(discount);
         } else {
             throw new IllegalArgumentException("Invalid discount input!");
+        }
+
+        double price = calculatePrice(flights);
+        if (discount != 0) {
+            System.out.println("Price: " + price + " / Discount: " + discount);
+            price = price * (1 - discount/100);
+            System.out.println("FINAL PRICE: " + price);
         }
 
         if (!passengers.isEmpty()) {
