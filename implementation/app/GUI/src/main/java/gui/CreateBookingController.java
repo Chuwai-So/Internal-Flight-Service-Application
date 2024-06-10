@@ -719,7 +719,10 @@ public class CreateBookingController {
     @FXML
     private void saveBooking() {
         try {
-            double discount = Double.parseDouble(inputDiscount.getText());
+            double discount = 0;
+            if (!inputDiscount.getText().isEmpty()) {
+                discount = Double.parseDouble(inputDiscount.getText());
+            }
             Booking newBooking = bookingManager.saveBooking(selectedFLightPlan.getFlightsAsList(), selectedCustomer, discount);
             saveTickets(newBooking);
             Notifications.notifyConfirm("Successfully saved the booking!");

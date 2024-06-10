@@ -24,7 +24,6 @@ public class BookingManager {
 
     public Booking saveBooking(ArrayList<Flight> flights, Client customer, double discount) throws NoPassengersSelectedException {
         double price = calculatePrice(flights);
-        discount = 0;
         DiscountIndividual discountIndividual = new DiscountIndividual(discount);
         ZonedDateTime created = ZonedDateTime.now();
         Employee employee = businessLogic.getAuthenticationManager().employee();
