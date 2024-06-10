@@ -44,6 +44,8 @@ public class RouteManager {
 
         //All the routes that start at the right spot
         ArrayList<RouteRaw> startRoutes = getSourceRoutes(source);
+        System.out.println("start routes:");
+        System.out.println(startRoutes);
 
         // what we return at the end
         for (RouteRaw route : startRoutes) {
