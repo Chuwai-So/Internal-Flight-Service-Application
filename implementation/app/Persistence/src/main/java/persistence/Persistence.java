@@ -49,6 +49,10 @@ public interface Persistence {
         return null;
     }
 
+    default FlightPriceService getFlightPriceService() {
+        return null;
+    }
+
     default FinanceManagerService getFinanceManagerService() {
         return null;
     }

@@ -63,19 +63,24 @@ public class FinanceManager {
             throw new DateWrongOrderException("The end date is before the start date!");
         }
         DiscountGlobal discount = new DiscountGlobal(percentageDiscount, from, to, (int) id);
-
         financeManagerService.insertGlobalDiscount(discount);
+    }
+
+    public void insertPPK(Double price, Double percentage, Integer employee) {
+        businessLogic.getPersistence().getFlightPriceService().insertPPK(price, percentage, employee);
     }
 
     public void deleteSelectedGlobalDiscount(DiscountGlobal discountGlobal) {
         financeManagerService.deleteSelectedGlobalDiscount(discountGlobal);
     }
 
-    // public List<Double> getLatestPPK(){
-    //     return businessLogic.getPersistence().getFlightPriceService().getLatestPPK();
-    // }
-//
-    // public void insertPPK (Double price, Double percentage, Integer employee){
-    //     businessLogic.getPersistence().getFlightPriceService().insertPPK(price,percentage,employee);
-    // }
+    public boolean checkInputFormat(String input) {
+        String regex = "^\\d{2}\\.\\d{2}$";
+        return input.matches(regex);
+    }
+
+    public List<Double> getLatestPPK() {
+        return businessLogic.getPersistence().getFlightPriceService().getLatestPPK();
+    }
+
 }

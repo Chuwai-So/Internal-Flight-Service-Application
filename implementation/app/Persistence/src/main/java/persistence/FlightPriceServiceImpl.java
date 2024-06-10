@@ -26,7 +26,7 @@ public class FlightPriceServiceImpl implements FlightPriceService {
             priceStatement.setInt(3, employeeID);
             priceStatement.executeUpdate();
         } catch (SQLException e) {
-            throw PersistenceDatabaseQueryException.queryError(insertTicketPriceQuery, "FlightPriceServiceImpl");
+            throw PersistenceDatabaseQueryException.queryError(insertTicketPriceQuery, e.getMessage());
         }
 
     }
@@ -34,6 +34,7 @@ public class FlightPriceServiceImpl implements FlightPriceService {
 
     @Override
     public List<Double> getLatestPPK() {
+
         Connection connection = persistence.getDatabaseProvider().getConnection();
         List<Double> priceAndPercentage = new ArrayList<>();
 
@@ -44,10 +45,7 @@ public class FlightPriceServiceImpl implements FlightPriceService {
 
             System.out.println("got executed");
 
-
             while (priceResultSet.next()) {
-                System.out.println(priceResultSet.getDouble(1));
-
                 Double ppk = priceResultSet.getDouble(1);
                 Double percentage = priceResultSet.getDouble(2);
                 // ZonedDateTime created = ZonedDateTime.parse(priceResultSet.getString(3).replace(" ", "T"));
@@ -58,8 +56,7 @@ public class FlightPriceServiceImpl implements FlightPriceService {
 
             }
         } catch (SQLException e) {
-            System.out.println(e);
-            throw PersistenceDatabaseQueryException.queryError(priceQuery, "FlightpriceServiceImpl");
+            throw PersistenceDatabaseQueryException.queryError(priceQuery, e.getMessage());
         }
 
 

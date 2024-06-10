@@ -3,7 +3,7 @@ package datarecords;
 import java.util.Objects;
 
 public class User {
-    public final int employee; // id from employee
+    public final int employee;
     public final String password;
 
     public User(int employee, String password) {

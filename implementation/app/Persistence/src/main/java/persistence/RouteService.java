@@ -11,6 +11,4 @@ public interface RouteService {
     List<RouteRaw> getRoutesRaw();
 
     Route getById(int id);
-
-
 }

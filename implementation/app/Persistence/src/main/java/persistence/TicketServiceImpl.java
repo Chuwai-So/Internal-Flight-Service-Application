@@ -4,7 +4,6 @@ import datarecords.Client;
 import datarecords.Extra;
 import datarecords.Flight;
 import datarecords.Ticket;
-
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -42,9 +41,7 @@ public class TicketServiceImpl implements TicketService {
             throw PersistenceDatabaseQueryException.queryError(ticketQuery, e.getMessage());
         }
 
-        ticket.id = getLast();
-
-        return getById(ticket.id);
+        return ticket;
     }
 
     private Integer getLast() {

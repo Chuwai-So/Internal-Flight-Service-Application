@@ -72,6 +72,11 @@ public class FlightManagerTest {
         routeList.add(AD);
         routeList.add(DB);
 
+        //   trip1 = new RoutePlan(AB);
+        // trip2 = new RoutePlan(AD);
+        //trip2.addRoutes(DB);
+
+
         ArrayList<RoutePlan> tripList = new ArrayList<>();
         tripList.add(trip1);
         tripList.add(trip2);
@@ -82,16 +87,29 @@ public class FlightManagerTest {
         LocalDate date21 = LocalDate.of(2024, 4, 21);
 
         LocalTime clock0 = LocalTime.of(0, 0, 0);
+        LocalTime clock1 = LocalTime.of(1, 0, 0);
         LocalTime clock2 = LocalTime.of(2, 0, 0);
+        LocalTime clock3 = LocalTime.of(3, 0, 0);
         LocalTime clock4 = LocalTime.of(4, 0, 0);
         LocalTime clock5 = LocalTime.of(5, 0, 0);
         LocalTime clock6 = LocalTime.of(6, 0, 0);
         LocalTime clock7 = LocalTime.of(7, 0, 0);
+        LocalTime clock8 = LocalTime.of(8, 0, 0);
+        LocalTime clock9 = LocalTime.of(9, 0, 0);
+        LocalTime clock10 = LocalTime.of(10, 0, 0);
+        LocalTime clock11 = LocalTime.of(11, 0, 0);
         LocalTime clock12 = LocalTime.of(12, 0, 0);
         LocalTime clock13 = LocalTime.of(13, 0, 0);
         LocalTime clock14 = LocalTime.of(14, 0, 0);
+        LocalTime clock15 = LocalTime.of(15, 0, 0);
+        LocalTime clock16 = LocalTime.of(16, 0, 0);
+        LocalTime clock17 = LocalTime.of(17, 0, 0);
+        LocalTime clock18 = LocalTime.of(18, 0, 0);
+        LocalTime clock19 = LocalTime.of(19, 0, 0);
         LocalTime clock20 = LocalTime.of(20, 0, 0);
         LocalTime clock21 = LocalTime.of(21, 0, 0);
+        LocalTime clock22 = LocalTime.of(22, 0, 0);
+        LocalTime clock23 = LocalTime.of(23, 0, 0);
 
 
         Flight flight1 = new Flight(1, ZonedDateTime.of(date19, clock6, ZoneId.systemDefault()), ZonedDateTime.of(date19, clock20, ZoneId.systemDefault()), AB);
@@ -112,6 +130,7 @@ public class FlightManagerTest {
         flights.add(flight8);
 
         doReturn(routeManager).when(businessLogic).getRouteManager();
+        doReturn(tripList).when(routeService).getRoutes();
         doReturn(routeList).when(routeService).getRoutesRaw();
         List<Flight> abList = new ArrayList<>();
         abList.add(flight1);
@@ -134,6 +153,8 @@ public class FlightManagerTest {
     @Test
     public void testSearchFlight() throws FlightNotFoundException {
 
+        //       routeManager.refresh();
+//        routeManager.disctinctRoutes = routeList;
         LocalDate date = LocalDate.of(2024, 4, 19);
 
         ArrayList<FlightPlan> result = flightManager.getBestFlightPlans(A, B, 2, date, 1, 8);

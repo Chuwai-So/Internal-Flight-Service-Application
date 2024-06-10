@@ -58,7 +58,7 @@ UPDATE airports SET icao = null WHERE icao = '\N';
 
 
 
-/* aircrafts */
+/* aircrafts */ 
 
 UPDATE aircrafts SET iata = null WHERE length(iata) != 3;
 

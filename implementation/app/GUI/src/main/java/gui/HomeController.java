@@ -20,7 +20,7 @@ class HomeController implements Initializable {
     @FXML
     private Button routeEmployeeManager;
     @FXML
-    private Button routeCreateBooking;
+    private Button routeBookingMenu;
     @FXML
     private Button routeDashboard;
     @FXML
@@ -41,8 +41,8 @@ class HomeController implements Initializable {
     }
 
     @FXML
-    private void navigateToCreateBooking() {
-        sceneManagerSupplier.get().changeScene("createBookingView");
+    private void navigateToBookingMenu() {
+        sceneManagerSupplier.get().changeScene("BookingMenu");
     }
 
     @FXML
@@ -57,9 +57,12 @@ class HomeController implements Initializable {
     }
 
     @FXML
-    private void navigateToFinanceMenu() {
+    private void navigateToFinance() {
         sceneManagerSupplier.get().changeScene("financeMenu");
     }
+
+    @FXML
+    private void navigateToCustomer() { sceneManagerSupplier.get().changeScene("CustomerMenu");}
 
     @Override
     public void initialize(URL url, ResourceBundle rb) {
@@ -70,10 +73,10 @@ class HomeController implements Initializable {
         }
 
         routeEmployeeManager.setDisable(disabled(user, List.of(EmployeeRole.ADMIN)));
-        routeCreateBooking.setDisable(disabled(user, List.of(EmployeeRole.AGENT, EmployeeRole.ADMIN)));
+        routeBookingMenu.setDisable(disabled(user, List.of(EmployeeRole.AGENT, EmployeeRole.ADMIN)));
         routeDashboard.setDisable(disabled(user, List.of(EmployeeRole.MANAGER)));
         routeFinance.setDisable(disabled(user, List.of(EmployeeRole.SALES)));
-        routeCustomers.setDisable(disabled(user, List.of(EmployeeRole.AGENT, EmployeeRole.SALES)));
+        routeCustomers.setDisable(disabled(user, List.of(EmployeeRole.AGENT)));
         routeLogin.setDisable(false);
     }
 

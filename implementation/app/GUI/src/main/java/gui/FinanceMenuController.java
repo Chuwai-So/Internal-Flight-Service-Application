@@ -19,37 +19,55 @@ public class FinanceMenuController {
     private final Supplier<SceneManager> sceneManagerSupplier;
     BusinessLogic businessLogic;
     AuthenticationManager authenticationManager;
+
     FinanceManager financeManager;
     DiscountGlobal selectedDiscount;
     ObservableList<DiscountGlobal> currentGlobalDiscounts = FXCollections.observableArrayList();
     @FXML
     private TextField bcPercentField;
+
     @FXML
     private TableView<DiscountGlobal> discountTableView;
+
     @FXML
     private TextField earlyBirdMin;
+
     @FXML
     private TextField earlyBirdPercent;
+
     @FXML
     private TextField ecPriceField;
+
     @FXML
     private TextField lastMinuteMin;
+
     @FXML
     private TextField lastMinutePercent;
+
     @FXML
     private Label errorLabel;
+
     @FXML
     private Label discountErrorLabel;
+
     @FXML
     private Button saveGlobalDiscount;
+
     @FXML
     private Button savePPK;
+
     @FXML
     private Button secondaryButton;
+
+    @FXML
+    private TableColumn<?, ?> tableColumnFirstName;
+
     @FXML
     private Button globalDeleteButton;
+
     @FXML
     private TableColumn<DiscountGlobal, Integer> tableColumnId;
+
     @FXML
     private TableColumn<DiscountGlobal, Double> tableColumnPercentage;
     @FXML
@@ -128,16 +146,15 @@ public class FinanceMenuController {
             globalDeleteButton.setDisable(selectedDiscount == null);
         });
 
-        // errorLabel.setVisible(false);
-        // List<Double> ppk =  financeManager.getLatestPPK();
-        // if (ppk.isEmpty()){
-        //     ecPriceField.clear();
-        //     bcPercentField.clear();
-        // } else {
-        //     ecPriceField.setText(String.valueOf(ppk.get(0)));
-        //     bcPercentField.setText(String.valueOf(ppk.get(1)));
-        // }
-
+        errorLabel.setVisible(false);
+        List<Double> ppk = financeManager.getLatestPPK();
+        if (ppk.isEmpty()) {
+            ecPriceField.clear();
+            bcPercentField.clear();
+        } else {
+            ecPriceField.setText(String.valueOf(ppk.get(0)));
+            bcPercentField.setText(String.valueOf(ppk.get(1)));
+        }
     }
 
     public void refresh() {
@@ -156,28 +173,26 @@ public class FinanceMenuController {
     @FXML
     private void handlePriceSettingsSave() {
 
-        // if (isValidDouble(ecPriceField.getText()) && isValidDouble(bcPercentField.getText())) {
-        //     errorLabel.setText("Price has been set!");
-        //     errorLabel.setStyle("-fx-text-fill: green;");
-        //     errorLabel.setVisible(true);
-        //     financeManager.insertPPK(
-        //             Double.valueOf(ecPriceField.getText()),
-        //             Double.valueOf(bcPercentField.getText()),
-        //             1);
+        if (financeManager.checkInputFormat(ecPriceField.getText())
+                && financeManager.checkInputFormat(bcPercentField.getText())) {
+            errorLabel.setText("Price has been set!");
+            errorLabel.setStyle("-fx-text-fill: green;");
+            errorLabel.setVisible(true);
+            financeManager.insertPPK(
+                    Double.valueOf(ecPriceField.getText()),
+                    Double.valueOf(bcPercentField.getText()),
+                    1);
 
-        //     System.out.println(ecPriceField.getText());
-        //     System.out.println(bcPercentField.getText());
+            System.out.println(ecPriceField.getText());
+            System.out.println(bcPercentField.getText());
 
-        // } else {
-        //     errorLabel.setText("Invalid value! Format: Double");
-        //     errorLabel.setStyle("-fx-text-fill: red;");
-        //     errorLabel.setVisible(true);
+        } else {
+            errorLabel.setText("Invalid value! Format: XX.xx");
+            errorLabel.setStyle("-fx-text-fill: red;");
+            errorLabel.setVisible(true);
 
-        // }
+        }
     }
-
-    ;
-
 
     private boolean isValidDouble(String text) {
 

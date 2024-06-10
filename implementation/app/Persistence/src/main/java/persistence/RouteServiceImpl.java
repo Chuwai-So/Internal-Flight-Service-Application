@@ -107,8 +107,10 @@ public class RouteServiceImpl implements RouteService {
         try {
             PreparedStatement routeStatement = connection.prepareStatement(routeQuery);
             routeStatement.setInt(1, id);
-            ResultSet routeResult = routeStatement.executeQuery(routeQuery);
-
+            ResultSet routeResult = routeStatement.executeQuery();
+            if (!routeResult.next()) {
+                throw PersistenceDatabaseQueryException.resultError(routeQuery);
+            }
             String sourceIATA = routeResult.getString(1);
             String destinationIATA = routeResult.getString(2);
             String airlineIATA = routeResult.getString(3);

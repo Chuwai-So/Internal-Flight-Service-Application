@@ -6,13 +6,14 @@ import java.util.List;
 
 public interface EmployeeStorageServiceMock {
 
-    List<Employee> getAllEmployee();
+List<Employee> getAllEmployee();
 
-    void createEmployee(Employee employee);
+void createEmployee(Employee employee);
 
-    void deleteEmployee(int id);
+void deleteEmployee(int id);
 
-    void modifyEmployee(Employee employee);
+void modifyEmployee(Employee employee);
+
 
 
 }

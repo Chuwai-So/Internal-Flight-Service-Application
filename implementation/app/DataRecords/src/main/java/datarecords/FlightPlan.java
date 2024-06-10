@@ -2,6 +2,7 @@ package datarecords;
 
 import java.time.Duration;
 import java.util.ArrayList;
+import java.util.stream.Collectors;
 
 public class FlightPlan {
 

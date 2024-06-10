@@ -28,7 +28,7 @@ public class EmployeeManager {
     }
 
     public List<Employee> filter(String search) {
-        return employees.stream().filter(e -> e.firstname.toLowerCase().contains(search.toLowerCase()) || e.lastname.toLowerCase().contains(search.toLowerCase())).collect(Collectors.toList());
+        return employees.stream().filter(e -> e.id.toString().equals(search) || e.firstname.toLowerCase().contains(search.toLowerCase()) || e.lastname.toLowerCase().contains(search.toLowerCase())).collect(Collectors.toList());
     }
 
     public void insert(Employee employee, String password) throws PersistenceDatabaseException {
