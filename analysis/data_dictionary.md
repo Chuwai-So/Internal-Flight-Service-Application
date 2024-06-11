@@ -23,6 +23,7 @@
 | **Ticket**                       | A ticket for an individual flight for an individual passenger. Given out as part of a booking. Stores extras.                                                                      |
 | **Trip**                         | A combination of multiple flights, that is only calculated but not stored.                                                                                                         |
 | **Upgrade**                      | Moving to a higher class for an additional cost.                                                                                                                                   |
+| timed discounts                  | This includes last minute and early bird discounts                                                                                                                                 |
 
 | User                               | Definition                                                                                                                                                                                                                                  |
 | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
