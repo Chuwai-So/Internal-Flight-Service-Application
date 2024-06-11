@@ -92,7 +92,7 @@ public class BookingManagerTest {
     }
 
     @Test
-    void testInsertThrowsPassengerAlreadyAddedException() throws PassengerAlreadyAddedException {
+    void testSaveBookingThrowsPassengerAlreadyAddedException() throws PassengerAlreadyAddedException {
         Client customer = new Client(1, "Customer", "Customer", LocalDate.of(2000,1,1));
         bookingManager.addPassengerToTrip(new Ticket(customer, false, List.of(new Extra(10, ExtraType.FOOD_VEGAN))));
 
@@ -101,7 +101,7 @@ public class BookingManagerTest {
     }
 
     @Test
-    void testInsertThrowsNoPassengersSelectedException() {
+    void testSaveBookingThrowsNoPassengersSelectedException() {
         Employee employee = new Employee(1, "John", "Doe", List.of(EmployeeRole.AGENT));
         Client customer = new Client(1, "Customer", "Customer", LocalDate.of(2000,1,1));
         ArrayList<Flight> flights = new ArrayList<Flight>();
@@ -161,7 +161,7 @@ public class BookingManagerTest {
         double distance3 = route3.getDistance();
 
         double expectedPrice = Math.round((distance1 * 1.5 + distance2 * 1.5 + distance3 * 1.5) * 100.00) / 100.00 + 10;
-        double priceCalc = bookingManager.calculatePrice(flights);
+        double priceCalc = bookingManager.calculatePrice(flights, 0, null, null);
 
         assertThat(priceCalc).isEqualTo(expectedPrice);
     }

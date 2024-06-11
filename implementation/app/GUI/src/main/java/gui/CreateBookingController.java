@@ -310,7 +310,7 @@ public class CreateBookingController {
         overviewDateOfTrip.setText(selectedFLightPlan.list.getFirst().start.format(DateTimeFormatter.ofPattern("yyyy-MM-dd")));
         overviewRegisteredPassengers.setText(bookingManager.getTripPassengersAsString());
         overviewRegisteredCustomer.setText(selectedCustomer.firstname + " " + selectedCustomer.lastname);
-        overviewTotalPrice.setText(String.valueOf(bookingManager.calculatePrice(selectedFLightPlan.getFlightsAsList()))+"€");
+        overviewTotalPrice.setText(bookingManager.calculatePrice(selectedFLightPlan.getFlightsAsList(), 0, null, null) +"€");
     }
 
     @FXML
