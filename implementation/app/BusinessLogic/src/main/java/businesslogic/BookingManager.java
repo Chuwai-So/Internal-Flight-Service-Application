@@ -35,12 +35,10 @@ public class BookingManager {
             throw new IllegalArgumentException("Invalid discount input!");
         }
 
-        double price = calculatePrice(flights);
-        if (discount != 0) {
-            System.out.println("Price: " + price + " / Discount: " + discount);
-            price = price * (1 - discount/100);
-            System.out.println("FINAL PRICE: " + price);
-        }
+        List<DiscountTimed> currentTimedDiscounts = businessLogic.getFinanceManager().getCurrentTimedDiscounts();
+        List<DiscountGlobal> currentGlobalDiscounts = businessLogic.getFinanceManager().getCurrentGlobalDiscounts();
+
+        double price = calculatePrice(flights, discount, currentTimedDiscounts, currentGlobalDiscounts);
 
         if (!passengers.isEmpty()) {
             Booking newBooking = new Booking(price, employee, tickets, flights, discountIndividual, passengers, customer, created);
@@ -52,7 +50,7 @@ public class BookingManager {
         }
     }
 
-    public double calculatePrice(ArrayList<Flight> flights) {
+    public double calculatePrice(ArrayList<Flight> flights, double discount, List<DiscountTimed> timedDiscounts, List<DiscountGlobal> globalDiscounts) {
         double totalDistance = 0;
         double pricePerKm = businessLogic.getFinanceManager().getLatestPPK().getFirst();
         double amountOfPassengers = tripPassengerList.size();
@@ -72,13 +70,27 @@ public class BookingManager {
         }
 
         double totalPrice = (totalDistance * pricePerKm * amountOfPassengers) + totalExtraPrice;
-        totalPrice = Math.round(totalPrice * 100.00) / 100.00; //round
+
+        // individual discount
+        if (discount != 0) {
+            totalPrice = totalPrice * (1 - discount / 100);
+        }
+
+        if (timedDiscounts != null && globalDiscounts != null) {
+            for (DiscountTimed timedDiscount : timedDiscounts) {
+                totalPrice = totalPrice * (1 - timedDiscount.delta / 100);
+            }
+            for (DiscountGlobal globalDiscount : globalDiscounts) {
+                totalPrice = totalPrice * (1 - globalDiscount.percentage / 100);
+            }
+        }
+
+        totalPrice = Math.round(totalPrice * 100.00) / 100.00; // round
         return totalPrice;
     }
 
     public boolean checkDiscountFormat(double input) {
         String inputString = String.valueOf(input);
-        System.out.println(inputString);
         String regex = "^\\d+(\\.\\d{1,2})?$";
         if(inputString.matches(regex)) {
             return true;
