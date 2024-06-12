@@ -155,34 +155,25 @@ public class BookingManagerTest {
     }
 
     @Test
-    void testStoreAllEmployees() {
-        List<Employee> employeeList = new ArrayList<>();
-
-        employeeList.add(new Employee(1, "E", "A", List.of(EmployeeRole.AGENT)));
-        employeeList.add(new Employee(2, "B", "B", List.of(EmployeeRole.AGENT)));
-        when(businessLogic.getPersistence().getEmployeeService().getAll()).thenReturn(employeeList);
-        bookingManager.storeAllEmployees();
-        //fail("'allEmployee' is a private field :*");
-        assertThat(bookingManager.allEmployee).containsExactlyInAnyOrder(employeeList);
-
-    }
-
-    @Test
-    void testGetEmployeeName() {
+    void testGetEmployeeName() throws EmployeeNotFoundException {
         List<Employee> employeeList = new ArrayList<>();
 
         employeeList.add(new Employee(1, "A", "B", List.of(EmployeeRole.AGENT)));
         employeeList.add(new Employee(2, "C", "D", List.of(EmployeeRole.AGENT)));
-        when(businessLogic.getPersistence().getEmployeeService().getAll()).thenReturn(employeeList);
-        bookingManager.storeAllEmployees();
 
-        try {
-            assertThat(bookingManager.getEmployeeName(1)).isEqualTo(employeeList.get(0).firstname + " " + employeeList.get(0).lastname);
-        } catch (EmployeeNotFoundException e) {
-            fail("Employee exists, but not found");
-        }
+        when(businessLogic.getPersistence().getEmployeeService().getAll()).thenReturn(employeeList);
+
+        bookingManager.clear();
+
+        assertThat(bookingManager.getEmployeeName(1)).isEqualTo(employeeList.getFirst().firstname + " " + employeeList.getFirst().lastname);
 
         assertThatCode(() -> bookingManager.getEmployeeName(3)).isInstanceOf(EmployeeNotFoundException.class);
+
+        bookingManager.clear();
+
+        when(businessLogic.getPersistence().getEmployeeService().getAll()).thenReturn(List.of());
+
+        assertThatCode(() -> bookingManager.getEmployeeName(1)).isInstanceOf(EmployeeNotFoundException.class);
     }
 
     @Test

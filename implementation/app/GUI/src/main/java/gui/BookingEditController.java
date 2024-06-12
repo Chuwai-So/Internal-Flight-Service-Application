@@ -48,7 +48,7 @@ public class BookingEditController {
 
     @FXML
     public void initialize() {
-        bookingManager.storeAllEmployees();
+        bookingManager.clear();
         discountErrorLabel.setVisible(false);
         employeeErrorLabel.setVisible(false);
         booking = bookingManager.getSelectedBooking();

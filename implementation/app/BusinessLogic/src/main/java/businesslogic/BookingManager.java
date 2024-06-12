@@ -89,15 +89,15 @@ public class BookingManager {
         throw new IllegalArgumentException("Check your discount again");
     }
 
-    public void storeAllEmployees() {
+    public void clear() {
         allEmployee = null;
-        allEmployee = businessLogic.getPersistence().getEmployeeService().getAll();
-        //    if (allEmployee == null){
-        //        throw new Exception();
-        //    }
     }
 
     public String getEmployeeName(int employeeId) throws EmployeeNotFoundException {
+        if (allEmployee == null) {
+            allEmployee = businessLogic.getPersistence().getEmployeeService().getAll();
+        }
+
         Optional<Employee> newEmployee = allEmployee.stream().filter(employee -> employee.id == employeeId).findFirst();
         if (newEmployee.isEmpty()) {
             throw new EmployeeNotFoundException("Employee not found");
