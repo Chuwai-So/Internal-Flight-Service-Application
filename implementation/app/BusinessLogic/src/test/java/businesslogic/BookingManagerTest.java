@@ -52,7 +52,7 @@ public class BookingManagerTest {
         when(businessLogic.getFinanceManager()).thenReturn(financeManager);
         when(businessLogic.getAuthenticationManager()).thenReturn(authenticationManager);
         when(persistence.getEmployeeService()).thenReturn(employeeService);
-        persistence = PersistenceFactory.getFakeImplementation(null, null, null, employeeService, null, null, null, null, null, bookingService, null, null, null);
+        persistence = PersistenceFactory.getFakeImplementation(null, null, null, employeeService, null, null, null, null, null, bookingService, null, null, null, null);
 
         bookingManager = new BookingManager(businessLogic);
 

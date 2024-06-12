@@ -2,7 +2,6 @@ package businesslogic;
 
 import datarecords.*;
 
-import java.text.DecimalFormat;
 import java.time.ZonedDateTime;
 import java.util.ArrayList;
 import java.util.List;
@@ -218,54 +217,6 @@ public class BookingManager {
         } else {
             throw new IllegalArgumentException("Please enter only digits");
         }
-    }
-
-    public List<Extra> getSelectedExtras(boolean vegan, boolean vegetarian, boolean normalFood, boolean legroom, boolean luggage) {
-        List<Extra> extras = new ArrayList<>();
-        if (vegan) extras.add(new Extra(20, FOOD_VEGAN));
-        if (vegetarian) extras.add(new Extra(20, FOOD_VEGETARIAN));
-        if (normalFood) extras.add(new Extra(20, FOOD_NORMAL));
-        if (legroom) extras.add(new Extra(20, LEGROOM));
-        if (luggage) extras.add(new Extra(20, LUGGAGE));
-        return extras;
-    }
-
-    public void addPassengerToTrip(Ticket ticket) throws PassengerAlreadyAddedException {
-        if (!tripPassengerList.stream().anyMatch(t -> t.getPassengerID() == ticket.getPassengerID())) {
-            tripPassengerList.add(ticket);
-        } else {
-            throw new PassengerAlreadyAddedException("This passenger is already added to the trip!");
-        }
-    }
-
-    public void removePassengerFromTrip(Ticket ticket) {
-        tripPassengerList.remove(ticket);
-    }
-
-    public List<Ticket> getTripPassengers() {
-        return new ArrayList<>(tripPassengerList);
-    }
-
-    public List<Client> getTripPassengersClient() {
-        List<Client> clients = new ArrayList<>();
-        tripPassengerList.forEach(client -> clients.add(client.passenger));
-        return clients;
-    }
-
-    public String getTripPassengersAsString() {
-        StringBuilder passengers = new StringBuilder();
-        for (int i = 0; i < tripPassengerList.size(); i++) {
-            Client passenger = tripPassengerList.get(i).passenger;
-            passengers.append(passenger.firstname).append(" ").append(passenger.lastname);
-            if (i < tripPassengerList.size() - 1) {
-                passengers.append(", ");
-            }
-        }
-        return passengers.toString();
-    }
-
-    public void clearPassengers() {
-        tripPassengerList.clear();
     }
 }
 
