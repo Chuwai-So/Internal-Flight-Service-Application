@@ -199,7 +199,7 @@ public class CreateBookingController {
     private Label overviewTotalPrice;
     @FXML
     private TextField inputDiscount;
-    private FlightPlan selectedFLightPlan;
+
     private Client selectedPassenger;
 
     @FXML
@@ -254,7 +254,7 @@ public class CreateBookingController {
 
     @FXML
     private void handleSelectTripButton() {
-        System.out.println("You selected trip: " + selectedFLightPlan.getId() + " for the booking!");
+        System.out.println("You selected trip: " + bookingManager.getSelectedFLightPlan().getId() + " for the booking!");
         registerPassengerTab.setDisable(false);
         bookingTabPane.getSelectionModel().selectNext();
     }
@@ -308,11 +308,11 @@ public class CreateBookingController {
         bookingOverviewTab.setDisable(false);
         bookingTabPane.getSelectionModel().selectNext();
 
-        overviewSelectedTrip.setText(selectedFLightPlan.getFlights());
-        overviewDateOfTrip.setText(selectedFLightPlan.list.getFirst().start.format(DateTimeFormatter.ofPattern("yyyy-MM-dd")));
+        overviewSelectedTrip.setText(bookingManager.getSelectedFLightPlan().getFlights());
+        overviewDateOfTrip.setText(bookingManager.getSelectedFLightPlan().list.getFirst().start.format(DateTimeFormatter.ofPattern("yyyy-MM-dd")));
         overviewRegisteredPassengers.setText(bookingManager.getTripPassengersAsString());
         overviewRegisteredCustomer.setText(selectedCustomer.firstname + " " + selectedCustomer.lastname);
-        overviewTotalPrice.setText(bookingManager.calculatePrice(selectedFLightPlan.getFlightsAsList(), 0, null, null) +"€");
+        overviewTotalPrice.setText(bookingManager.calculatePrice(bookingManager.getSelectedFLightPlan().getFlightsAsList(), 0, null, null) +"€");
     }
 
     @FXML
@@ -698,8 +698,8 @@ public class CreateBookingController {
             if (event.getClickCount() == 1) {
                 TablePosition position = tripTableView.getSelectionModel().getSelectedCells().get(0);
                 int row = position.getRow();
-                selectedFLightPlan = tripTableView.getItems().get(row);
-                System.out.println("Trip selected: " + selectedFLightPlan.getId());
+                bookingManager.setSelectedFLightPlan(tripTableView.getItems().get(row));
+                System.out.println("Trip selected: " + bookingManager.getSelectedFLightPlan().getId());
                 selectTripButton.setDisable(false);
             }
         });
@@ -725,7 +725,7 @@ public class CreateBookingController {
             if (!inputDiscount.getText().isEmpty()) {
                 discount = Double.parseDouble(inputDiscount.getText());
             }
-            Booking newBooking = bookingManager.saveBooking(selectedFLightPlan.getFlightsAsList(), selectedCustomer, discount);
+            Booking newBooking = bookingManager.saveBooking(bookingManager.getSelectedFLightPlan().getFlightsAsList(), selectedCustomer, discount);
             saveTickets(newBooking);
             Notifications.notifyConfirm("Successfully saved the booking!");
             sceneManagerSupplier.get().changeScene("home");
@@ -740,7 +740,7 @@ public class CreateBookingController {
 
     private void saveTickets(Booking booking) {
         for (Client passenger : bookingManager.getTripPassengersClient()) {
-            for (Flight flight : selectedFLightPlan.getFlightsAsList()) {
+            for (Flight flight : bookingManager.getSelectedFLightPlan().getFlightsAsList()) {
                 //ticketManager.insert(passenger, flight, "", false, new ArrayList<Extra>(), booking);
             }
         }

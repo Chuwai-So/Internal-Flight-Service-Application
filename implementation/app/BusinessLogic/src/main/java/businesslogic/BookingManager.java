@@ -18,6 +18,8 @@ public class BookingManager {
     private List<Employee> allEmployee = new ArrayList<>();
     private final List<Ticket> tripPassengerList = new ArrayList<>();
 
+    public FlightPlan selectedFLightPlan;
+
     public BookingManager(BusinessLogic businessLogic) {
         this.businessLogic = businessLogic;
     }
@@ -229,6 +231,12 @@ public class BookingManager {
         return booking.price * (1 - ((newDiscount - booking.discount.percentage) / 100)) + "";
     }
 
+    public FlightPlan getSelectedFLightPlan() {
+        return selectedFLightPlan;
+    }
 
+    public void setSelectedFLightPlan(FlightPlan selectedFLightPlan) {
+        this.selectedFLightPlan = selectedFLightPlan;
+    }
 }
 
