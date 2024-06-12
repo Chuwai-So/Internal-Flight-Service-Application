@@ -2,8 +2,8 @@ create table if not exists aircrafts
 (
     icao  text,
     iata  text not null
-        constraint aircrafts_pk
-            primary key,
+    constraint aircrafts_pk
+    primary key,
     model text
 );
 
