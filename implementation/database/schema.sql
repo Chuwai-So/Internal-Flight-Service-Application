@@ -108,7 +108,8 @@ create table if not exists ais.clients
             primary key,
     firstname text,
     lastname  text,
-    birthdate date
+    birthdate date,
+    deleted timestamp with time zone
 );
 
 alter table ais.clients
