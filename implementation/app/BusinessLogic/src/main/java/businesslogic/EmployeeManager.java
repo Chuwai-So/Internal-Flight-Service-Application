@@ -78,8 +78,10 @@ public class EmployeeManager {
         employees.sort(Comparator.comparing(Employee::getId));
     }
 
-    public Employee getSpecific(int employee) {
-        return null;
-        //TODO
+    public Employee getSpecific(int id) throws EmployeeNotFoundException {
+        return employees().stream()
+                .filter(e -> e.getId() == id)
+                .findFirst()
+                .orElseThrow(() -> new EmployeeNotFoundException("Employee with ID " + id + " not found"));
     }
 }

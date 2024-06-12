@@ -5,6 +5,8 @@ import datarecords.Extra;
 import datarecords.ExtraType;
 import datarecords.Ticket;
 
+import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.time.LocalDate;
 import java.time.ZoneId;
 import java.time.ZonedDateTime;
@@ -48,19 +50,18 @@ public class DashboardManager {
 
     public Double getAllBookingsSalesVolume() {
         List<Booking> allBookings = businessLogic.getPersistence().getBookingService().getAll();
-        Double price = 0.0;
+        double price = 0.0;
 
         for (Booking booking : allBookings) {
             double bookingPrice = booking.getPrice();
             price = price + bookingPrice;
         }
-        return price;
+        return roundTo2Digits(price);
     }
 
     public Integer getAllBookingsCount() {
         List<Booking> allBookings = businessLogic.getPersistence().getBookingService().getAll();
-        Integer count = allBookings.size();
-        return count;
+        return allBookings.size();
     }
 
 
@@ -74,7 +75,7 @@ public class DashboardManager {
                 i++;
             }
         }
-        //Count bookings in List per day and return count (to generate data points in line graph)
+
         System.out.println("Count per Day: " + i);
         return i;
     }
@@ -89,22 +90,20 @@ public class DashboardManager {
                 salesValueOfDay += booking.getPrice();
             }
         }
-        //Count bookings in List per day and return total sales value for day (to generate data points in line graph)
+
         System.out.println("SalesValue of Day: " + salesValueOfDay);
         if (divider != 0) {
             salesValueOfDay /= divider;
         }
-        return salesValueOfDay;
+        return salesValueOfDay  ;
     }
 
 
     public List<ZonedDateTime> getDaysInBetweenBoundaries(ZonedDateTime startBoundary, ZonedDateTime endBoundary) {
         List<ZonedDateTime> daysList = new ArrayList<>();
 
-        // Füge die Startgrenze zur Liste hinzu
         daysList.add(startBoundary);
 
-        // Iteriere über jeden Tag in der Spanne und füge ihn der Liste hinzu
         ZonedDateTime currentDate = startBoundary.plusDays(1);
         while (currentDate.isBefore(endBoundary) || currentDate.isEqual(endBoundary)) {
             daysList.add(currentDate);
@@ -136,16 +135,14 @@ public class DashboardManager {
                 }
             }
         }
-        // gets bookings and retrieves extras per booking to calculate percentage of each extra compared to total amount
+
         return count;
     }
 
     public List<ZonedDateTime> dateConverter(LocalDate start, LocalDate end) {
-        // Datumswerte aus den DatePickers abrufen
 
-        // Zeitzone des Systems abrufen
         ZoneId zoneId = ZoneId.systemDefault();
-        // Start- und End-Datum in ZonedDateTime-Objekte umwandeln
+
         ZonedDateTime zonedStart = start.atStartOfDay(zoneId);
         ZonedDateTime zonedEnd = end.atStartOfDay(zoneId);
 
@@ -165,6 +162,13 @@ public class DashboardManager {
         return result;
     }
 
+    public double roundTo2Digits(double toRound) {
+
+        BigDecimal bd = new BigDecimal(Double.toString(toRound));
+        bd = bd.setScale(2, RoundingMode.HALF_UP);
+
+        return bd.doubleValue();
+    }
 
 
 }

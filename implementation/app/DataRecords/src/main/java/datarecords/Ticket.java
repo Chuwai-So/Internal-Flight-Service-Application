@@ -1,11 +1,14 @@
 package datarecords;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class Ticket {
 
     public Integer id;
     public final Client passenger;
+    public Integer passengerID;
+
     public final Flight flight;
     public final String seat;
     public final boolean upgraded;
@@ -42,6 +45,15 @@ public class Ticket {
         this.extras = extras;
     }
 
+    public Ticket(Client passenger, boolean upgraded, List<Extra> extras) {
+        this.passenger = passenger;
+        this.passengerID = passenger.id;
+        this.upgraded = upgraded;
+        this.extras = extras;
+        this.flight = null;
+        this.seat = null;
+    }
+
     public void addBooking(Booking booking) {
         this.booking = booking;
     }
@@ -50,5 +62,19 @@ public class Ticket {
         return extras;
     }
 
+    public Integer getPassengerID() {
+        return passengerID;
+    }
 
+    public List<ExtraType> getExtrasAsString() {
+        List<ExtraType> extraTypes = new ArrayList<>();
+        for (Extra extra : extras) {
+            extraTypes.add(extra.getType());
+        }
+        return extraTypes;
+    }
+
+    public String getPassengerFullName() {
+        return this.passenger.firstname + " " + this.passenger.lastname;
+    }
 }

@@ -98,33 +98,5 @@ public class RouteManagerTest {
 
 
 
-//    @Test
-//    public void testSearchRoute() {
-//        ArrayList<RouteRaw> routes2 = new ArrayList<>();
-//        A = new Airport("A");
-//        B = new Airport("B");
-//        C = new Airport("C");
-//        D = new Airport("D");
-//        RouteRaw route1 = new RouteRaw(A, B);
-//        RouteRaw route2 = new RouteRaw( A, D);
-//        RouteRaw route3 = new RouteRaw(D, B);
-//
-//        routes2.add(route1);
-//        routes2.add(route2);
-//        routes2.add(route3);
-//
-//        when(routeService.getRoutesRaw()).thenReturn(routes2);
-//
-//        RouteManager manager2 = new RouteManager(b);
-//
-//        ArrayList<RoutePlan> trips = manager2.searchRoutes(A, B, 1);
-//
-//        for (RoutePlan routePlan : trips) {
-//
-//            System.out.println(routePlan);
-//
-//        }
-//
-//    }
 
 }

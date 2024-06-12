@@ -67,8 +67,7 @@ public class ClientManager {
         if (client.lastname == null || !client.lastname.matches("^([a-zA-ZäöüÄÖÜß]+([ ,.-][a-zA-ZäöüÄÖÜß]+)*)+$")) {
             throw new IllegalArgumentException("Last name must only contain valid letters");
         }
-
-            if (client.birthdate.isAfter(LocalDate.now())) {
+        if (client.birthdate.isAfter(LocalDate.now())) {
                 throw new IllegalArgumentException("Birthdate cannot be in the future");
             }
 
