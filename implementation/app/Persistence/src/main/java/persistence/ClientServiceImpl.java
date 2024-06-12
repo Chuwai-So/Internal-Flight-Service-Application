@@ -4,6 +4,7 @@ import datarecords.*;
 
 import java.sql.*;
 import java.time.LocalDate;
+import java.time.ZonedDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -19,7 +20,7 @@ public class ClientServiceImpl implements ClientService {
         Connection connection = persistence.getDatabaseProvider().getConnection();
 
         List<Client> clientList = new ArrayList<>();
-        String passengerQuery = "SELECT id, firstname, lastname, birthdate FROM ais.clients";
+        String passengerQuery = "SELECT id, firstname, lastname, birthdate FROM ais.clients WHERE deleted is null";
         try {
             Statement passengerStatement = connection.createStatement();
             ResultSet passengerResult = passengerStatement.executeQuery(passengerQuery);
@@ -157,10 +158,12 @@ public class ClientServiceImpl implements ClientService {
     @Override
     public void deleteById(Client client) {
         Connection connection = persistence.getDatabaseProvider().getConnection();
-        String clientDelete = "DELETE FROM ais.clients where id = ?";
+        String clientDelete = "UPDATE ais.clients SET deleted = ? WHERE id = ?";
         try {
             PreparedStatement clientStatement = connection.prepareStatement(clientDelete);
-            clientStatement.setInt(1, client.id);
+            clientStatement.setInt(2, client.id);
+            clientStatement.setTimestamp(1, Timestamp.from(ZonedDateTime.now().toInstant()));
+            // Parse ZonedDateTime deleted into the database. Set ZoneDateTime as now.
             clientStatement.executeUpdate();
         } catch (SQLException e) {
             throw  PersistenceDatabaseQueryException.queryError(clientDelete, e.getMessage());
