@@ -6,6 +6,8 @@ import java.text.DecimalFormat;
 import java.time.ZonedDateTime;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
+
 import static datarecords.ExtraType.*;
 
 public class BookingManager {
@@ -14,13 +16,13 @@ public class BookingManager {
 
     private final ArrayList<Booking> bookingList = new ArrayList<>();
     private Booking selectedBooking;
-
+    private List<Employee> allEmployee = new ArrayList<>();
     private final List<Ticket> tripPassengerList = new ArrayList<>();
-
 
     public BookingManager(BusinessLogic businessLogic) {
         this.businessLogic = businessLogic;
     }
+
 
     public Booking saveBooking(ArrayList<Flight> flights, Client customer, double discount) throws NoPassengersSelectedException {
         ZonedDateTime created = ZonedDateTime.now();
@@ -92,18 +94,68 @@ public class BookingManager {
     public boolean checkDiscountFormat(double input) {
         String inputString = String.valueOf(input);
         String regex = "^\\d+(\\.\\d{1,2})?$";
-        if(inputString.matches(regex)) {
+        if (inputString.matches(regex)) {
             return true;
         } else {
             throw new IllegalArgumentException("Invalid discount input!");
         }
     }
 
-    public void delete(int id) {
+    public List<Extra> getSelectedExtras(boolean vegan, boolean vegetarian, boolean normalFood, boolean legroom, boolean luggage) {
+        List<Extra> extras = new ArrayList<>();
+        if (vegan) extras.add(new Extra(20, FOOD_VEGAN));
+        if (vegetarian) extras.add(new Extra(20, FOOD_VEGETARIAN));
+        if (normalFood) extras.add(new Extra(20, FOOD_NORMAL));
+        if (legroom) extras.add(new Extra(20, LEGROOM));
+        if (luggage) extras.add(new Extra(20, LUGGAGE));
+        return extras;
+    }
+
+    public void addPassengerToTrip(Ticket ticket) throws PassengerAlreadyAddedException {
+        if (!tripPassengerList.stream().anyMatch(t -> t.getPassengerID() == ticket.getPassengerID())) {
+            tripPassengerList.add(ticket);
+        } else {
+            throw new PassengerAlreadyAddedException("This passenger is already added to the trip!");
+        }
+    }
+
+    public void removePassengerFromTrip(Ticket ticket) {
+        tripPassengerList.remove(ticket);
+    }
+
+    public List<Ticket> getTripPassengers() {
+        return new ArrayList<>(tripPassengerList);
+    }
+
+    public List<Client> getTripPassengersClient() {
+        List<Client> clients = new ArrayList<>();
+        tripPassengerList.forEach(client -> clients.add(client.passenger));
+        return clients;
+    }
+
+    public String getTripPassengersAsString() {
+        StringBuilder passengers = new StringBuilder();
+        for (int i = 0; i < tripPassengerList.size(); i++) {
+            Client passenger = tripPassengerList.get(i).passenger;
+            passengers.append(passenger.firstname).append(" ").append(passenger.lastname);
+            if (i < tripPassengerList.size() - 1) {
+                passengers.append(", ");
+            }
+        }
+        return passengers.toString();
+    }
+
+    public void clearPassengers() {
+        tripPassengerList.clear();
+    }
+
+    public boolean delete(int id) {
         try {
             businessLogic.getPersistence().getBookingService().deleteById(id);
+            return true;
         } catch (IllegalArgumentException e) {
-            System.out.println(e.getMessage());
+            return false;
+            //System.out.println(e.getMessage());
         }
     }
 
@@ -111,31 +163,61 @@ public class BookingManager {
         try {
             return businessLogic.getPersistence().getBookingService().getAll();
         } catch (IllegalArgumentException e) {
-            System.out.println(e.getMessage());
             return null;
         }
     }
 
-    public Booking searchById(int id) {
-        try {
-            return businessLogic.getPersistence().getBookingService().getById(id);
-        } catch (IllegalArgumentException e) {
-            System.out.println(e.getMessage());
-            return null;
-        }
-    }
-
-    public List<Booking> searchByCustomer(String firstname, String lastname) {
-        try {
-            return businessLogic.getPersistence().getBookingService().getByCustomer(firstname, lastname);
-        } catch (IllegalArgumentException e) {
-            System.out.println(e.getMessage());
-            return null;
-        }
+    public Booking getSelectedBooking() {
+        return selectedBooking;
     }
 
     public void setSelectedBooking(Booking booking) {
         this.selectedBooking = booking;
+
+    }
+
+    public boolean editBooking(int bookingId, int employeeId, double discount, double price) {
+        return businessLogic.getPersistence().getBookingService().updateById(bookingId, employeeId, discount, price);
+    }
+
+    public boolean validateDiscount(String discount) {
+        discount = discount.replaceAll(" ", "");
+        String discountTemp = discount.replace(".", "");
+        if (discount.length() > 5) {
+            throw new IllegalArgumentException("Please follow this format: \"00.00\"");
+        } else if (!discountTemp.matches("^[0-9]+$")) {
+            throw new IllegalArgumentException("Please enter only numbers and one point (\"00.00\")");
+        } else if (discount.matches("^([0-1]?)[0-9](\\.[0-9]+)?|2[0-4](\\.[0-9][0-9]?)?|25(\\.00?)?$")) {
+            return true;
+        } else if (discount.matches("^[0-9]?2[6-9](\\.[0-9]+)?|[0-9]?[3-9][0-9](\\.[0-9]+)?|[3-9][0-9]\\.[0-9][0-9]|25\\.[0-9]?[1-9]+0?|[1-9][0-9]{2,3}(\\.[0-9]+)?|[1-9][0-9][0-9][0-9]|002[6-9]|[0-9][0-9][3-9][0-9]$")) {
+            throw new IllegalArgumentException("The discount should not exceed 25.00%");
+        }
+        throw new IllegalArgumentException("Check your discount again");
+    }
+
+    public void clear() {
+        allEmployee = null;
+    }
+
+    public String getEmployeeName(int employeeId) throws EmployeeNotFoundException {
+        if (allEmployee == null) {
+            allEmployee = businessLogic.getPersistence().getEmployeeService().getAll();
+        }
+
+        Optional<Employee> newEmployee = allEmployee.stream().filter(employee -> employee.id == employeeId).findFirst();
+        if (newEmployee.isEmpty()) {
+            throw new EmployeeNotFoundException("Employee not found");
+        } else {
+            return newEmployee.get().firstname + " " + newEmployee.get().lastname;
+        }
+    }
+
+    public boolean validateEmployeeId(String employeeId) {
+        if (employeeId.matches("^[0-9]+$")) {
+            return true;
+        } else {
+            throw new IllegalArgumentException("Please enter only digits");
+        }
     }
 
     public List<Extra> getSelectedExtras(boolean vegan, boolean vegetarian, boolean normalFood, boolean legroom, boolean luggage) {
