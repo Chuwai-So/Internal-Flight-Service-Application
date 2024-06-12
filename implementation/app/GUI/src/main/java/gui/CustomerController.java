@@ -14,10 +14,14 @@ import javafx.util.Duration;
 import javafx.scene.text.Text;
 import org.controlsfx.control.tableview2.filter.filtereditor.SouthFilter;
 import org.controlsfx.control.textfield.TextFields;
+import persistence.PersistenceDatabaseException;
+
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
 import java.util.Comparator;
+import java.util.Date;
 import java.util.List;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
@@ -108,7 +112,6 @@ public class CustomerController{
     @FXML
     private void customerDefault() {
         try {
-            System.out.println("In customer pane");
             customerObservableist.clear();
             clientManager.refresh();
             customerObservableist.addAll(clientManager.getAllClient());
@@ -132,12 +135,8 @@ public class CustomerController{
     private void handleCustomerSearchBtn() {
         if (!searchTextField.getText().isBlank()) {
             customerObservableist.clear();
-            try {
                 customerObservableist.addAll(clientManager.getByName(searchTextField.getText()));
                 setCustomerTableView();
-            } catch (Exception e) {
-                System.out.println(e.getMessage());
-            }
         } else {
             customerDefault();
         }
@@ -196,7 +195,7 @@ public class CustomerController{
                 clientManager.insert(newClient);
                 showSuccessMsg("Customer Created successfully!");
                 handleCustomerReset();
-            } catch (IllegalArgumentException e) {
+            } catch (IllegalArgumentException | PersistenceDatabaseException e) {
                 showExceptionErrorMsg(e.getMessage());
 
             }
@@ -232,7 +231,7 @@ public class CustomerController{
                 clientManager.updateById(newClient);
                 showSuccessMsg("Passenger edited successfully!");
                 handleCustomerReset();
-            } catch (IllegalArgumentException e) {
+            } catch (IllegalArgumentException | PersistenceDatabaseException e) {
                showExceptionErrorMsg(e.getMessage());
             }
         }

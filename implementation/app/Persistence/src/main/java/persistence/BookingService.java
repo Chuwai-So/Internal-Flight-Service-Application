@@ -13,11 +13,11 @@ public interface BookingService {
 
     Booking insert(Booking booking);
 
-    void updateById(Booking booking);
+    boolean updateById(Integer bookingId, Integer employeeId, Double discount, Double price);
 
     Booking getById(int id);
 
-    void deleteById(int id);
+    boolean deleteById(int id);
 
     List<Booking> getByCustomer(String firstName, String lastName);
 

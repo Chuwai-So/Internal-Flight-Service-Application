@@ -94,13 +94,13 @@ class DashboardControllerTest {
     }
 
 
-    @ParameterizedTest
-    @CsvSource({
-            "2024-06-01T00:00+02:00[Europe/Berlin], 2024-06-02T00:00+02:00[Europe/Berlin]"
-    })
-    void testOverallDataMethods(String start, String end) {
-        when(businessLogic.getDashboardManager().getAllBookingsCount()).thenReturn(50);
-        when(businessLogic.getDashboardManager().getAllBookingsSalesVolume()).thenReturn(1000.0);
+//    @ParameterizedTest
+//    @CsvSource({
+//            "2024-06-01T00:00+02:00[Europe/Berlin], 2024-06-02T00:00+02:00[Europe/Berlin]"
+//    })
+//    void testOverallDataMethods(String start, String end) {
+//        when(businessLogic.getDashboardManager().getAllBookingsCount()).thenReturn(50);
+//        when(businessLogic.getDashboardManager().getAllBookingsSalesVolume()).thenReturn(1000.0);
 //        ZonedDateTime zonedStart = ZonedDateTime.parse(start);
 //        ZonedDateTime zonedEnd = ZonedDateTime.parse(end);
 //        when(businessLogic.getDashboardManager().getBookingsInTimeframe(zonedStart, zonedEnd)).thenReturn(bookings);
@@ -108,6 +108,12 @@ class DashboardControllerTest {
 //        when(businessLogic.getDashboardManager().dpgSalesVolumePerDay(bookings, zonedEnd, 0)).thenReturn(200.0);
 //        when(businessLogic.getDashboardManager().dpgBookingCountPerDay(bookings, zonedStart)).thenReturn(1);
 //        when(businessLogic.getDashboardManager().dpgBookingCountPerDay(bookings, zonedEnd)).thenReturn(1);
+//    }
+
+    @Test
+    void testNavigation() {
+        when(businessLogic.getDashboardManager().getAllBookingsCount()).thenReturn(50);
+        when(businessLogic.getDashboardManager().getAllBookingsSalesVolume()).thenReturn(1000.0);
 
         FxRobot robot = new FxRobot();
 
@@ -154,6 +160,9 @@ class DashboardControllerTest {
 
         assertThat(((CheckBox) robot.lookup("#salesValueDivider1000").query()).isSelected()).isFalse();
         assertThat(((CheckBox) robot.lookup("#salesValueDivider100").query()).isSelected()).isFalse();
+
+        robot
+                .clickOn("#UpgradeKPITab");
 
 //        robot
 //                .clickOn("#lineChartStart")
@@ -163,60 +172,12 @@ class DashboardControllerTest {
 //                .clickOn("#UpdateLineChart");
 
 
+    
+
+
     }
 
     @Test
-    void testOverallDataMethods() {
-        when(businessLogic.getDashboardManager().getAllBookingsCount()).thenReturn(50);
-        when(businessLogic.getDashboardManager().getAllBookingsSalesVolume()).thenReturn(1000.0);
-
-        FxRobot robot = new FxRobot();
-
-        robot
-                .clickOn("#inputEmployeeID")
-                .write("5");
-        robot
-                .clickOn("#inputEmployeePassword")
-                .write("emp5")
-                .clickOn("#buttonLogin");
-        switch ("gui.HomeController") {
-            case "gui.HomeController" -> {
-            }
-        }
-        robot
-                .clickOn("#routeDashboard");
-
-        switch ("gui.DashboardController") {
-            case "gui.DashboardController" -> {
-            }
-        }
-
-        robot
-                .clickOn("#backToMenuButton");
-
-        switch ("gui.HomeController") {
-            case "gui.HomeController" -> {
-            }
-        }
-        robot
-                .clickOn("#routeDashboard");
-
-        switch ("gui.DashboardController") {
-            case "gui.DashboardController" -> {
-            }
-        }
-
-
-        assertThat(robot.lookup("#SalesVolumeLabel").queryLabeled().getText()).isEqualTo("1000.0€");
-        assertThat(robot.lookup("#BookingCountLabel").queryLabeled().getText()).isEqualTo("50");
-
-        robot
-                .clickOn("#SalesVolumeTab");
-
-        assertThat(((CheckBox) robot.lookup("#salesValueDivider1000").query()).isSelected()).isFalse();
-        assertThat(((CheckBox) robot.lookup("#salesValueDivider100").query()).isSelected()).isFalse();
-
-    }
-
+    void TestLineChart(){}
 
 }

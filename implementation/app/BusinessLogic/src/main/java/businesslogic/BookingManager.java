@@ -2,10 +2,11 @@ package businesslogic;
 
 import datarecords.*;
 
-import java.text.DecimalFormat;
 import java.time.ZonedDateTime;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
+
 import static datarecords.ExtraType.*;
 
 public class BookingManager {
@@ -14,13 +15,13 @@ public class BookingManager {
 
     private final ArrayList<Booking> bookingList = new ArrayList<>();
     private Booking selectedBooking;
-
+    private List<Employee> allEmployee = new ArrayList<>();
     private final List<Ticket> tripPassengerList = new ArrayList<>();
-
 
     public BookingManager(BusinessLogic businessLogic) {
         this.businessLogic = businessLogic;
     }
+
 
     public Booking saveBooking(ArrayList<Flight> flights, Client customer, double discount) throws NoPassengersSelectedException {
         ZonedDateTime created = ZonedDateTime.now();
@@ -92,50 +93,11 @@ public class BookingManager {
     public boolean checkDiscountFormat(double input) {
         String inputString = String.valueOf(input);
         String regex = "^\\d+(\\.\\d{1,2})?$";
-        if(inputString.matches(regex)) {
+        if (inputString.matches(regex)) {
             return true;
         } else {
             throw new IllegalArgumentException("Invalid discount input!");
         }
-    }
-
-    public void delete(int id) {
-        try {
-            businessLogic.getPersistence().getBookingService().deleteById(id);
-        } catch (IllegalArgumentException e) {
-            System.out.println(e.getMessage());
-        }
-    }
-
-    public List<Booking> getAll() {
-        try {
-            return businessLogic.getPersistence().getBookingService().getAll();
-        } catch (IllegalArgumentException e) {
-            System.out.println(e.getMessage());
-            return null;
-        }
-    }
-
-    public Booking searchById(int id) {
-        try {
-            return businessLogic.getPersistence().getBookingService().getById(id);
-        } catch (IllegalArgumentException e) {
-            System.out.println(e.getMessage());
-            return null;
-        }
-    }
-
-    public List<Booking> searchByCustomer(String firstname, String lastname) {
-        try {
-            return businessLogic.getPersistence().getBookingService().getByCustomer(firstname, lastname);
-        } catch (IllegalArgumentException e) {
-            System.out.println(e.getMessage());
-            return null;
-        }
-    }
-
-    public void setSelectedBooking(Booking booking) {
-        this.selectedBooking = booking;
     }
 
     public List<Extra> getSelectedExtras(boolean vegan, boolean vegetarian, boolean normalFood, boolean legroom, boolean luggage) {
@@ -185,5 +147,88 @@ public class BookingManager {
     public void clearPassengers() {
         tripPassengerList.clear();
     }
+
+    public boolean delete(int id) {
+        try {
+            businessLogic.getPersistence().getBookingService().deleteById(id);
+            return true;
+        } catch (IllegalArgumentException e) {
+            return false;
+            //System.out.println(e.getMessage());
+        }
+    }
+
+    public List<Booking> getAll() {
+        try {
+            return businessLogic.getPersistence().getBookingService().getAll();
+        } catch (IllegalArgumentException e) {
+            return null;
+        }
+    }
+
+    public Booking getSelectedBooking() {
+        return selectedBooking;
+    }
+
+    public void setSelectedBooking(Booking booking) {
+        this.selectedBooking = booking;
+
+    }
+
+    public boolean editBooking(int bookingId, int employeeId, double discount, double price) {
+        return businessLogic.getPersistence().getBookingService().updateById(bookingId, employeeId, discount, price);
+    }
+
+    public boolean validateDiscount(String discount) {
+        discount = discount.replaceAll(" ", "");
+        String discountTemp = discount.replace(".", "");
+        if (discount.length() > 5) {
+            throw new IllegalArgumentException("Please follow this format: \"00.00\"");
+        } else if (!discountTemp.matches("^[0-9]+$")) {
+            throw new IllegalArgumentException("Please enter only numbers and one point (\"00.00\")");
+        } else if (discount.matches("^([0-1]?)[0-9](\\.[0-9]+)?|2[0-4](\\.[0-9][0-9]?)?|25(\\.00?)?$")) {
+            return true;
+        } else if (discount.matches("^[0-9]?2[6-9](\\.[0-9]+)?|[0-9]?[3-9][0-9](\\.[0-9]+)?|[3-9][0-9]\\.[0-9][0-9]|25\\.[0-9]?[1-9]+0?|[1-9][0-9]{2,3}(\\.[0-9]+)?|[1-9][0-9][0-9][0-9]|002[6-9]|[0-9][0-9][3-9][0-9]$")) {
+            throw new IllegalArgumentException("The discount should not exceed 25.00%");
+        }
+        throw new IllegalArgumentException("Check your discount again");
+    }
+
+    public void clear() {
+        allEmployee = null;
+    }
+
+    public String getEmployeeName(int employeeId) throws EmployeeNotFoundException {
+        if (allEmployee == null) {
+            allEmployee = businessLogic.getPersistence().getEmployeeService().getAll();
+        }
+
+        Optional<Employee> newEmployee = allEmployee.stream().filter(employee -> employee.id == employeeId).findFirst();
+        if (newEmployee.isEmpty()) {
+            throw new EmployeeNotFoundException("Employee not found");
+        } else {
+            return newEmployee.get().firstname + " " + newEmployee.get().lastname;
+        }
+    }
+
+    public boolean validateEmployeeId(String employeeId) {
+        if (employeeId.matches("^[0-9]+$")) {
+            return true;
+        } else {
+            throw new IllegalArgumentException("Please enter only digits");
+        }
+    }
+
+    public double convertToTwoDecimal(double newNumber) {
+        Double temp = newNumber * 100;
+        newNumber = temp.intValue() / 100.0;
+        return newNumber;
+    }
+
+    public String calculateNewPrice(Booking booking, double newDiscount) {
+        return booking.price * (1 - ((newDiscount - booking.discount.percentage) / 100)) + "";
+    }
+
+
 }
 

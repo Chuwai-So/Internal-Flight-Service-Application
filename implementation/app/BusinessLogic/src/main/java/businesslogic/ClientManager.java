@@ -1,6 +1,7 @@
 package businesslogic;
 
 import datarecords.Client;
+import persistence.PersistenceDatabaseQueryException;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -29,7 +30,7 @@ public class ClientManager {
         }
     }
 
-    public List<Client> getAllClient() {
+    public List<Client> getAllClient() throws PersistenceDatabaseQueryException {
         return clients;
     }
 
@@ -49,7 +50,7 @@ public class ClientManager {
 
 
 
-    public Client insert(Client client) {
+    public Client insert(Client client) throws PersistenceDatabaseQueryException {
         validateClient(client);
         Client clientRemote = businessLogic.getPersistence().getClientService().insert(client);
         clients.add(clientRemote);
@@ -67,13 +68,16 @@ public class ClientManager {
             throw new IllegalArgumentException("Last name must only contain valid letters");
         }
         if (client.birthdate.isAfter(LocalDate.now())) {
-            throw new IllegalArgumentException("Birthdate cannot be in the future");
-        }
+                throw new IllegalArgumentException("Birthdate cannot be in the future");
+            }
+
+
+
 
 
     }
 
-    public Client updateById(Client client) {
+    public Client updateById(Client client) throws PersistenceDatabaseQueryException {
         validateClient(client);
         businessLogic.getPersistence().getClientService().updateById(client);
         clients.removeIf(element -> Objects.equals(element.id, client.id));
@@ -83,11 +87,11 @@ public class ClientManager {
 
     
 
-    public void deleteById(Client client) {
+    public void deleteById(Client client) throws PersistenceDatabaseQueryException {
         if (client.id == null) {
             throw new IllegalArgumentException("No ID provided");
         }
         businessLogic.getPersistence().getClientService().deleteById(client);
-        clients.removeIf(element -> element.id == client.id);
+        clients.removeIf(element -> Objects.equals(element.id, client.id));
     }
 }

@@ -74,9 +74,16 @@ public class FinanceManager {
         financeManagerService.deleteSelectedGlobalDiscount(discountGlobal);
     }
 
-    public boolean checkInputFormat(String input) {
-        String regex = "^\\d{2}\\.\\d{2}$";
-        return input.matches(regex);
+
+
+    public boolean isValidDouble(String text) {
+
+        try {
+            Double.parseDouble(text);
+            return true;
+        } catch (NumberFormatException e) {
+            return false;
+        }
     }
 
     public List<Double> getLatestPPK() {
