@@ -282,6 +282,7 @@ public class BookingManagerTest {
     @Test
     void testConvertionToDecimal() {
         assertThat(bookingManager.convertToTwoDecimal(2.2222)).isEqualTo(2.22);
+        assertThat(bookingManager.convertToTwoDecimal(8.88888)).isEqualTo(8.88);
     }
 
     @Test
