@@ -77,7 +77,11 @@ public class BookingMenuController {
         selectedBooking = null;
         bookingTableView.setOnMouseClicked(event -> {
             if (event.getClickCount() == 1) {
-                TablePosition position = bookingTableView.getSelectionModel().getSelectedCells().get(0);
+                if (bookingTableView.getSelectionModel().getSelectedCells().isEmpty()) {
+                    return;
+                }
+
+                TablePosition position = bookingTableView.getSelectionModel().getSelectedCells().getFirst();
                 int row = position.getRow();
                 selectedBooking = bookingTableView.getItems().get(row);
                 bookingManager.setSelectedBooking(selectedBooking);

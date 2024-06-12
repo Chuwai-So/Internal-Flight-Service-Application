@@ -86,7 +86,7 @@ public class BookingManager {
         } else if (discount.matches("^[0-9]?2[6-9](\\.[0-9]+)?|[0-9]?[3-9][0-9](\\.[0-9]+)?|[3-9][0-9]\\.[0-9][0-9]|25\\.[0-9]?[1-9]+0?|[1-9][0-9]{2,3}(\\.[0-9]+)?|[1-9][0-9][0-9][0-9]|002[6-9]|[0-9][0-9][3-9][0-9]$")) {
             throw new IllegalArgumentException("The discount should not exceed 25.00%");
         }
-        throw new IllegalArgumentException("Check your discount again.");
+        throw new IllegalArgumentException("Check your discount again");
     }
 
     public void storeAllEmployees() {
@@ -110,7 +110,7 @@ public class BookingManager {
         if (employeeId.matches("^[0-9]+$")) {
             return true;
         } else {
-            throw new IllegalArgumentException("Please enter only digits.");
+            throw new IllegalArgumentException("Please enter only digits");
         }
     }
 }
