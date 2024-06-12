@@ -18,6 +18,7 @@ class EmployeeManagerTest {
     AirlineService airlineService;
     AirportService airportService;
     AuthenticationService authenticationService;
+    FinanceManagerService financeManagerService;
     BookingService bookingService;
     ClientService clientService;
     DatabaseProvider databaseProvider;
@@ -61,8 +62,9 @@ class EmployeeManagerTest {
         ticketManager = mock(TicketManager.class);
         financeManager = mock(FinanceManager.class);
         dashboardManager = mock(DashboardManager.class);
+        financeManagerService = mock(FinanceManagerService.class);
 
-        persistence = PersistenceFactory.getFakeImplementation(databaseProvider, authenticationService, clientService, employeeService, airportService, airlineService, aircraftService, flightService, routeService, bookingService, ticketService, flightPriceService, extraService);
+        persistence = PersistenceFactory.getFakeImplementation(databaseProvider, authenticationService, clientService, employeeService, airportService, airlineService, aircraftService, flightService, routeService, bookingService, ticketService, flightPriceService, extraService, financeManagerService);
 
         businessLogic = BusinessLogicFactory.getImplementation(persistence);
     }

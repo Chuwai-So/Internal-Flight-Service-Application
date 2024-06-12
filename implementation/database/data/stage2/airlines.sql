@@ -2,8 +2,8 @@ create table if not exists airlines
 (
     name     text,
     iata     text not null
-        constraint airlines_pk
-            primary key,
+    constraint airlines_pk
+    primary key,
     icao     text,
     callsign text,
     country  text

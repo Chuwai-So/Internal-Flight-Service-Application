@@ -12,17 +12,13 @@ import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.VBox;
 import javafx.util.Duration;
-import javafx.scene.text.Text;
-import org.controlsfx.control.tableview2.filter.filtereditor.SouthFilter;
 import org.controlsfx.control.textfield.TextFields;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
-import java.util.function.Consumer;
 import java.util.function.Supplier;
-
 
 public class CreateBookingController {
 
@@ -34,35 +30,41 @@ public class CreateBookingController {
     private final TicketManager ticketManager;
     private final ClientManager clientManager;
 
-    @FXML private TableView<Client> passengerTableView;
+    @FXML
+    private TableView<Client> passengerTableView;
 
-    @FXML private TableView<FlightPlan> tripTableView;
-    @FXML private TableColumn<FlightPlan, Integer> tripNumberColumn;
-    @FXML private TableColumn<FlightPlan, List<Flight>> flightsColumn;
-    @FXML private TableColumn<FlightPlan, Double> priceColumn;
-    @FXML private TableColumn<FlightPlan, Duration> durationColumn;
+    @FXML
+    private TableView<FlightPlan> tripTableView;
+    @FXML
+    private TableColumn<FlightPlan, Integer> tripNumberColumn;
+    @FXML
+    private TableColumn<FlightPlan, List<Flight>> flightsColumn;
+    @FXML
+    private TableColumn<FlightPlan, Double> priceColumn;
+    @FXML
+    private TableColumn<FlightPlan, Duration> durationColumn;
 
     @FXML
     private TableColumn<Client, Integer> tableColumnID;
-
     @FXML
     private TableColumn<Client, String> tableColumnFirstName;
-
     @FXML
     private TableColumn<Client, String> tableColumnLastName;
+    @FXML
+    private TableColumn<Client, LocalDate> tableColumnPBirthdate;
 
     @FXML
-    private TableColumn<Client, LocalDate> tableColumnPBirthdate ;
-
-
-    @FXML private TextField passengerSearchTextField;
+    private TextField passengerSearchTextField;
 
     ObservableList<FlightPlan> tripObservableList = FXCollections.observableArrayList();
 
     ObservableList<Client> passengerObservableList = FXCollections.observableArrayList();
-    @FXML private TextField inputDepartureTextField;
-    @FXML private TextField inputDestinationTextField;
-    @FXML private DatePicker dateDatePicker;
+    @FXML
+    private TextField inputDepartureTextField;
+    @FXML
+    private TextField inputDestinationTextField;
+    @FXML
+    private DatePicker dateDatePicker;
 
     //For Edit and Create Passenger:
     @FXML
@@ -76,6 +78,8 @@ public class CreateBookingController {
     @FXML
     private Button saveEditPassengerBtn;
     @FXML
+    private Button finalizePassengersButton;
+    @FXML
     private Label firstNameErrMsg;
     @FXML
     private Label lastNameErrMsg;
@@ -85,45 +89,31 @@ public class CreateBookingController {
     private Label passengerSuccessMsg;
     @FXML
     private Label passengerExceptionMsg;
-    //
-    //------
 
     //For Customer
     @FXML
     private TableView<Client> customerTableView;
     @FXML
-     ObservableList<Client> customerObservableist = FXCollections.observableArrayList();
+    ObservableList<Client> customerObservableist = FXCollections.observableArrayList();
+
     @FXML
     private TableColumn<Client, Integer> customerColumnID;
-
     @FXML
     private TableColumn<Client, String> customerColumnFN;
-
     @FXML
     private TableColumn<Client, String> customerColumnLN;
-
     @FXML
     private TableColumn<Client, LocalDate> customerColumnBD;
-    @FXML
+
     private Client selectedCustomer;
     @FXML
     private Button editCustomerButton;
-    @FXML
-    private Button customerSearchBtn;
-    @FXML
-    private Button createCustomerBtn;
-    @FXML
-    private Button deleteCustomerBtn;
     @FXML
     private Pane eAndcCustomerPane;
     @FXML
     private Button selectCustomerButton;
     @FXML
     private VBox customerVBox;
-    @FXML
-    private Button customerBackToListBtn;
-    @FXML
-    private Button customerResetBtn;
     @FXML
     private Button customerSaveBtn;
     @FXML
@@ -149,51 +139,77 @@ public class CreateBookingController {
 
     //For tripPassengerTableView
     @FXML
-    private TableView<Client> tripPassengerTableView;
+    private TableView<Ticket> tripPassengerTableView;
     @FXML
-    private TableColumn<Client, Integer> trip_P_Col_ID;
+    private TableColumn<Ticket, Integer> trip_P_Col_ID;
     @FXML
-    private ObservableList<Client> tripPassengerList = FXCollections.observableArrayList();
+    private TableColumn<Ticket, Integer> trip_P_Col_Extras;
+    @FXML
+    private TableColumn<Ticket, String> trip_P_Col_Name;
 
+    @FXML
+    private Button selectPassengerButton;
 
-
-
+    @FXML
+    private CheckBox extraVegan;
+    @FXML
+    private CheckBox extraVegetarian;
+    @FXML
+    private CheckBox extraNormalFood;
+    @FXML
+    private CheckBox extraLegroom;
+    @FXML
+    private CheckBox extraLuggage;
 
     @FXML
     private Button selectTripButton;
     @FXML
     private ComboBox<Integer> inputMaxStops;
 
-    @FXML private TabPane bookingTabPane;
-    @FXML private Tab registerPassengerTab;
-    @FXML private Tab registerCustomerTab;
-    @FXML private Tab bookingOverviewTab;
-    @FXML private Tab tripSelectionTab;
+    @FXML
+    private TabPane bookingTabPane;
+    @FXML
+    private Tab registerPassengerTab;
+    @FXML
+    private Tab registerCustomerTab;
+    @FXML
+    private Tab bookingOverviewTab;
 
-    @FXML private Pane passengerOverviewPane;
-    @FXML private Pane addMorePassengerPane;
+    @FXML
+    private Pane passengerOverviewPane;
+    @FXML
+    private Pane addMorePassengerPane;
 
-    @FXML private Button editPassengerButton;
-    @FXML private Pane eAndcPassengerPane;
+    @FXML
+    private Button editPassengerButton;
+    @FXML
+    private Pane eAndcPassengerPane;
 
-    @FXML private Label overviewSelectedTrip;
-    @FXML private Label overviewDateOfTrip;
-    @FXML private Label overviewRegisteredPassengers;
-    @FXML private Label overviewRegisteredCustomer;
+    @FXML
+    private Label overviewSelectedTrip;
+    @FXML
+    private Label overviewDateOfTrip;
+    @FXML
+    private Label overviewRegisteredPassengers;
+    @FXML
+    private Label overviewRegisteredCustomer;
+    @FXML
+    private Label overviewTotalPrice;
+    @FXML
+    private TextField inputDiscount;
     private FlightPlan selectedFLightPlan;
-    private ArrayList<Client> passengers = new ArrayList<>();
-
     private Client selectedPassenger;
-
-
 
     @FXML
     public void initialize() {
-
         tripNumberColumn.setCellValueFactory(new PropertyValueFactory<>("id"));
         flightsColumn.setCellValueFactory(new PropertyValueFactory<>("flights"));
         priceColumn.setCellValueFactory(new PropertyValueFactory<>("distance"));
         durationColumn.setCellValueFactory(new PropertyValueFactory<>("duration"));
+
+        trip_P_Col_ID.setCellValueFactory(new PropertyValueFactory<>("passengerID"));
+        trip_P_Col_Extras.setCellValueFactory(new PropertyValueFactory<>("extrasAsString"));
+        trip_P_Col_Name.setCellValueFactory(new PropertyValueFactory<>("passengerFullName"));
 
         inputMaxStops.getItems().addAll(List.of(0, 1, 2, 3, 4, 5));
         System.out.println(tripObservableList.toString());
@@ -204,38 +220,33 @@ public class CreateBookingController {
         TextFields.bindAutoCompletion(inputDestinationTextField, autoCompleteAirports);
 
         setupTripSelectionOnClick();
+        bookingManager.clearPassengers();
     }
 
     @FXML
     private void handleSearchButton() {
-        if (!inputDepartureTextField.getText().isBlank()) {
-            if (!inputDestinationTextField.getText().isBlank()) {
-                if (dateDatePicker.getValue() != null) {
-                    if (!dateDatePicker.getValue().isBefore(LocalDate.now())) {
-                        try {
-                            tripObservableList.clear();
-                            tripObservableList.addAll(flightManager.getBestFlightPlans(
-                                    new Airport(inputDepartureTextField.getText()),
-                                    new Airport(inputDestinationTextField.getText()),
-                                    inputMaxStops.getValue(),
-                                    dateDatePicker.getValue(),
-                                    1, 5));
-                            tripObservableList.sort(Comparator.comparing(FlightPlan::getId));
-                            tripTableView.setItems(tripObservableList);
-                        } catch (Exception e) {
-                            System.out.println("No trips found!");
-                        }
-                    } else {
-                        System.out.println("You can't select a past date!");
-                    }
-                } else {
-                    System.out.println("Please choose a date!");
+        String departure = inputDepartureTextField.getText();
+        String destination = inputDestinationTextField.getText();
+        LocalDate date = dateDatePicker.getValue();
+        Integer maxStops = inputMaxStops.getValue();
+
+        if (!departure.isBlank() && !destination.isBlank() && date != null) {
+            if (!date.isBefore(LocalDate.now())) {
+                try {
+                    List<FlightPlan> flightPlans = flightManager.searchFlightPlans(departure, destination, maxStops, date);
+                    tripObservableList.setAll(flightPlans);
+                    tripTableView.setItems(tripObservableList);
+                } catch (FlightNotFoundException e) {
+                    System.out.println("No trips found!");
+                    Notifications.notifyInformation("No trips found!");
                 }
             } else {
-                System.out.println("Please enter a destination!");
+                System.out.println("You can't select a past date!");
+                Notifications.notifyWarning("You can't select a past date!");
             }
         } else {
-            System.out.println("Please enter a departure!");
+            System.out.println("Please fill in all search criteria!");
+            Notifications.notifyWarning("Please fill in all search criteria!");
         }
     }
 
@@ -253,18 +264,36 @@ public class CreateBookingController {
         setTripPassengerTableView();
     }
 
-    @FXML
     private void setTripPassengerTableView() {
         if (selectedPassenger != null) {
-            trip_P_Col_ID.setCellValueFactory(new PropertyValueFactory<>("id"));
-            tripPassengerList.addAll(selectedPassenger);
-            tripPassengerTableView.setItems(tripPassengerList);
+            try {
+                bookingManager.addPassengerToTrip(new Ticket(selectedPassenger, false, passengerExtraSelection()));
+            } catch (PassengerAlreadyAddedException e) {
+                Notifications.notifyWarning("This passenger is already added to the trip!");
+            }
+            tripPassengerTableView.setItems(FXCollections.observableArrayList(bookingManager.getTripPassengers()));
+            resetExtraCheckBoxes();
         }
         registerCustomerTab.setDisable(false);
-
     }
 
+    private List<Extra> passengerExtraSelection() {
+        return bookingManager.getSelectedExtras(
+                extraVegan.isSelected(),
+                extraVegetarian.isSelected(),
+                extraNormalFood.isSelected(),
+                extraLegroom.isSelected(),
+                extraLuggage.isSelected()
+        );
+    }
 
+    private void resetExtraCheckBoxes() {
+        this.extraVegan.setSelected(false);
+        this.extraVegetarian.setSelected(false);
+        this.extraNormalFood.setSelected(false);
+        this.extraLegroom.setSelected(false);
+        this.extraLuggage.setSelected(false);
+    }
 
     @FXML
     private void handleFinalizePassengerButton() {
@@ -277,11 +306,11 @@ public class CreateBookingController {
         bookingOverviewTab.setDisable(false);
         bookingTabPane.getSelectionModel().selectNext();
 
-        System.out.println("loading booking details..");
         overviewSelectedTrip.setText(selectedFLightPlan.getFlights());
         overviewDateOfTrip.setText(selectedFLightPlan.list.getFirst().start.format(DateTimeFormatter.ofPattern("yyyy-MM-dd")));
-        overviewRegisteredPassengers.setText("-");
-        overviewRegisteredCustomer.setText("-");
+        overviewRegisteredPassengers.setText(bookingManager.getTripPassengersAsString());
+        overviewRegisteredCustomer.setText(selectedCustomer.firstname + " " + selectedCustomer.lastname);
+        overviewTotalPrice.setText(bookingManager.calculatePrice(selectedFLightPlan.getFlightsAsList(), 0, null, null) +"€");
     }
 
     @FXML
@@ -361,66 +390,64 @@ public class CreateBookingController {
         passengerLastName.setText(selectedPassenger.lastname);
         LocalDate birthDate = selectedPassenger.birthdate;
         passengerBirthDate.setValue(birthDate);
-   }
-
-   @FXML
-   private void handleSaveEditPassengerBtn() {
-        int id = selectedPassenger.id;
-       firstNameErrMsg.setVisible(false);
-       lastNameErrMsg.setVisible(false);
-       birthdateErrMsg.setVisible(false);
-       boolean isValid = true;
-       if (passengerFirstName.getText().isEmpty()) {
-           firstNameErrMsg.setVisible(true);
-           isValid = false;
-       }
-       if (passengerLastName.getText().isEmpty()) {
-           lastNameErrMsg.setVisible(true);
-           isValid = false;
-       }
-       if (passengerBirthDate.getValue() == null) {
-           birthdateErrMsg.setVisible(true);
-           isValid = false;
-       }
-
-    if (isValid) {
-        String firstname = passengerFirstName.getText();
-        String lastname = passengerLastName.getText();
-        LocalDate birthdate = passengerBirthDate.getValue();
-        Client newClient = new Client(id, firstname, lastname, birthdate);
-        try {
-            clientManager.updateById(newClient);
-            showPassengerSuccessMsg("Passenger edited successfully!");
-            handleResetPassengerBtn();
-        } catch (IllegalArgumentException e) {
-            showExceptionMsg(passengerExceptionMsg, e.getMessage());
-        }
     }
 
-       System.out.println("edit saved!");
-   }
+    @FXML
+    private void handleSaveEditPassengerBtn() {
+        int id = selectedPassenger.id;
+        firstNameErrMsg.setVisible(false);
+        lastNameErrMsg.setVisible(false);
+        birthdateErrMsg.setVisible(false);
+        boolean isValid = true;
+        if (passengerFirstName.getText().isEmpty()) {
+            firstNameErrMsg.setVisible(true);
+            isValid = false;
+        }
+        if (passengerLastName.getText().isEmpty()) {
+            lastNameErrMsg.setVisible(true);
+            isValid = false;
+        }
+        if (passengerBirthDate.getValue() == null) {
+            birthdateErrMsg.setVisible(true);
+            isValid = false;
+        }
 
+        if (isValid) {
+            String firstname = passengerFirstName.getText();
+            String lastname = passengerLastName.getText();
+            LocalDate birthdate = passengerBirthDate.getValue();
+            Client newClient = new Client(id, firstname, lastname, birthdate);
+            try {
+                clientManager.updateById(newClient);
+                showPassengerSuccessMsg("Passenger edited successfully!");
+                handleResetPassengerBtn();
+            } catch (IllegalArgumentException e) {
+                showExceptionMsg(passengerExceptionMsg, e.getMessage());
+            }
+        }
 
+        System.out.println("edit saved!");
+    }
 
     @FXML
-   private void toEandCPassenger() {
-   addMorePassengerPane.setVisible(false);
-   eAndcPassengerPane.setVisible(true);
-   }
+    private void toEandCPassenger() {
+        addMorePassengerPane.setVisible(false);
+        eAndcPassengerPane.setVisible(true);
+    }
 
-   @FXML
-   private void handleBackListBtn() {
+    @FXML
+    private void handleBackListBtn() {
         eAndcPassengerPane.setVisible(false);
         addMorePassengerPane.setVisible(true);
         passengerDefault();
-   }
+    }
 
-   @FXML
-   private void handleResetPassengerBtn() {
+    @FXML
+    private void handleResetPassengerBtn() {
         passengerFirstName.clear();
         passengerLastName.clear();
         passengerBirthDate.setValue(null);
-   }
+    }
 
     @FXML
     private void passengerDefault() {
@@ -454,6 +481,8 @@ public class CreateBookingController {
         passengerDefault();
         handlePassengerSearchBtn();
         passengerOverviewPane.setVisible(false);
+        selectPassengerButton.setDisable(true);
+        finalizePassengersButton.setDisable(false);
     }
 
     @FXML
@@ -486,8 +515,6 @@ public class CreateBookingController {
         timeline.setCycleCount(1);
         timeline.play();
     }
-
-
 
     //For Customer
     @FXML
@@ -535,10 +562,10 @@ public class CreateBookingController {
 
     @FXML
     private void handleCustomerSaveBtn() {
-       customerFNErrMsg.setVisible(false);
-       customerLNErrMsg.setVisible(false);
-       customerBDErrMsg.setVisible(false);
-       boolean isValid = true;
+        customerFNErrMsg.setVisible(false);
+        customerLNErrMsg.setVisible(false);
+        customerBDErrMsg.setVisible(false);
+        boolean isValid = true;
         if (customerFirstName.getText().isEmpty()) {
             customerFNErrMsg.setVisible(true);
             isValid = false;
@@ -590,7 +617,7 @@ public class CreateBookingController {
             String firstname = customerFirstName.getText();
             String lastname = customerLastName.getText();
             LocalDate birthdate = customerBirthDate.getValue();
-            Client newClient = new Client(id,firstname, lastname, birthdate);
+            Client newClient = new Client(id, firstname, lastname, birthdate);
             try {
                 clientManager.updateById(newClient);
                 showCustomerSuccessMsg("Customer Edited successfully!");
@@ -602,9 +629,6 @@ public class CreateBookingController {
         }
     }
 
-
-
-
     @FXML
     private void handleCustomerResetBtn() {
         customerFirstName.clear();
@@ -612,18 +636,16 @@ public class CreateBookingController {
         customerBirthDate.setValue(null);
     }
 
-
-
     @FXML
     private void handleEditCustomerBtn() {
         customerVBox.setVisible(false);
         selectCustomerButton.setVisible(false);
         eAndcCustomerPane.setVisible(true);
-       customerFirstName.setText(selectedCustomer.firstname);
-       customerLastName.setText(selectedCustomer.lastname);
-       customerBirthDate.setValue(selectedCustomer.birthdate);
-       customerSaveBtn.setVisible(false);
-       saveCustomerEditBtn.setVisible(true);
+        customerFirstName.setText(selectedCustomer.firstname);
+        customerLastName.setText(selectedCustomer.lastname);
+        customerBirthDate.setValue(selectedCustomer.birthdate);
+        customerSaveBtn.setVisible(false);
+        saveCustomerEditBtn.setVisible(true);
     }
 
     @FXML
@@ -646,10 +668,6 @@ public class CreateBookingController {
             customerDefault();
         }
     }
-
-
-
-
 
     @FXML
     private void switchToMenu() {
@@ -686,6 +704,7 @@ public class CreateBookingController {
 
 
     }
+
     private void setupPassengerSelectionOnClick() {
         passengerTableView.setOnMouseClicked(e -> {
             TablePosition position = passengerTableView.getSelectionModel().getSelectedCells().get(0);
@@ -693,29 +712,35 @@ public class CreateBookingController {
             selectedPassenger = passengerTableView.getItems().get(row);
             System.out.println("Passenger selected: " + selectedPassenger.getId());
             editPassengerButton.setDisable(false);
+            selectPassengerButton.setDisable(false);
         });
     }
 
     @FXML
     private void saveBooking() {
-        ArrayList<Ticket> tickets = null;
-        ArrayList<Flight> flights = selectedFLightPlan.getFlightsAsList();
-        Client customer = clientManager.getById(3);
-
         try {
-            Booking newBooking = bookingManager.saveBooking(tickets, flights, customer);
+            double discount = 0;
+            if (!inputDiscount.getText().isEmpty()) {
+                discount = Double.parseDouble(inputDiscount.getText());
+            }
+            Booking newBooking = bookingManager.saveBooking(selectedFLightPlan.getFlightsAsList(), selectedCustomer, discount);
             saveTickets(newBooking);
             Notifications.notifyConfirm("Successfully saved the booking!");
+            sceneManagerSupplier.get().changeScene("home");
         } catch (NoPassengersSelectedException e) {
             Notifications.notifyError("You have to select at least one passenger!");
             System.out.println(e.getMessage());
+        } catch (IllegalArgumentException e) {
+            Notifications.notifyWarning("Invalid discount input!");
+            System.out.println("Invalid discount input!");
         }
     }
 
     private void saveTickets(Booking booking) {
-        for (Client passenger : passengers) {
-            for (Flight flight : selectedFLightPlan.getFlightsAsList())
-                ticketManager.insert(passenger, flight, "", false, new ArrayList<Extra>(), booking);
+        for (Client passenger : bookingManager.getTripPassengersClient()) {
+            for (Flight flight : selectedFLightPlan.getFlightsAsList()) {
+                //ticketManager.insert(passenger, flight, "", false, new ArrayList<Extra>(), booking);
+            }
         }
     }
 
@@ -726,6 +751,7 @@ public class CreateBookingController {
             selectedCustomer = customerTableView.getItems().get(row);
             System.out.println("Customer selected " + selectedCustomer.getId());
             editCustomerButton.setDisable(false);
+            selectCustomerButton.setDisable(false);
         });
     }
 
