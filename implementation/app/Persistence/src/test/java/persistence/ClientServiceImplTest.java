@@ -2,62 +2,91 @@ package persistence;
 
 
 import datarecords.Client;
+import datarecords.User;
 import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.mockito.Mock;
 
+import java.sql.Connection;
+import java.sql.PreparedStatement;
+import java.sql.SQLException;
 import java.sql.SQLOutput;
 import java.time.LocalDate;
+import java.util.Arrays;
 import java.util.List;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyInt;
+import static org.mockito.Mockito.*;
 
-import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import org.mockito.MockitoAnnotations;
+import static org.assertj.core.api.Assertions.*;
 
 public class ClientServiceImplTest {
 
+
     static Persistence persistence;
 
-    @BeforeAll
-    static void setUp() {
+    @Mock
+    private DatabaseProvider databaseProvider;
+
+    @Mock
+    private ClientService clientService;
+
+    @InjectMocks
+    private ClientServiceImpl clientServiceImpl;
+    @Mock
+    private PreparedStatement preparedStatement;
+    @Mock
+    private Connection connection;
+
+
+
+    @BeforeEach
+    void setUp() {
         persistence = PersistenceFactory.getImplementation();
+        persistence.getDatabaseProvider().establishConnectionAuthenticated(new User(1, "emp1"));
     }
 
     @Test
-    public void testForAllClient() {
-        System.out.println(persistence.getClientService().getAllClient());
-        Client client = new Client(16, "stupid", "guy", LocalDate.parse("2024-03-05"));
-        System.out.println("--------");
-        persistence.getClientService().deleteById(client);
-        System.out.println(persistence.getClientService().getAllClient());
-        //assertThat(persistence.getClientService().getAllClient().size()).isEqualTo(7);
+    void testGetAllClient() {
+        persistence.getClientService().getAllClient().forEach(client -> {
+            assertThat(client.id).isNotNull();
+            assertThat(client.firstname).isNotNull();
+            assertThat(client.lastname).isNotNull();
+            assertThat(client.birthdate).isNotNull();
+        });
     }
 
     @Test
-    public void testGetByName() {
-        List<Client> result = persistence.getClientService().getByName("bobo");
-        assertThat(result.size()).isEqualTo(2);
+    void testGetById() {
+        assertThat(persistence.getClientService().getById(1).firstname).isEqualTo("Akena");
     }
 
     @Test
-    public void testInsertClient() {
-       Client client = new Client("gigi", "gogo", LocalDate.parse("1000-01-01"));
-       persistence.getClientService().insert(client);
-       assertThat(persistence.getClientService().getAllClient().size()).isEqualTo(13);
+    void testInsert() {
+        Client newClient = new Client("new", "client", LocalDate.parse("2000-01-01"));
+        persistence.getClientService().insert(newClient);
+        assertThat(persistence.getClientService().getById(10).firstname).isEqualTo("new");
     }
 
     @Test
-    public void testUpdateClient() {
-        Client client = persistence.getClientService().getById(9);
-        System.out.println(client);
-        Client newClient = new Client(9, "new", "client", LocalDate.parse("1212-12-12"));
+    void testUpdate() {
+        Client newClient = new Client(10, "new", "cl", LocalDate.parse("2000-01-01"));
         persistence.getClientService().updateById(newClient);
-       assertThat(persistence.getClientService().getById(9).firstname).isEqualTo("new");
+        assertThat(persistence.getClientService().getById(10).lastname).isEqualTo("cl");
     }
 
     @Test
-    public void testDeleteById() {
-        Client client = new Client(15, "stupid", "guy", LocalDate.parse("2024-03-05"));
+    void testDelete() {
+        Client client = new Client(9, "new", "client", LocalDate.parse("2000-01-01"));
         persistence.getClientService().deleteById(client);
-       assertThat(persistence.getClientService().getById(15).firstname).isNotEqualTo("stupid");
-
+        List<Client> results = persistence.getClientService().getAllClient();
+        assertThat(results).doesNotContain(client);
     }
+
+
 
 }
