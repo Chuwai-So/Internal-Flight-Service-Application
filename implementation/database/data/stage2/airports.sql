@@ -4,8 +4,8 @@ create table if not exists airports
     city      text,
     country   text,
     iata      text not null
-        constraint airports_pk
-            primary key,
+    constraint airports_pk
+    primary key,
     icao      text,
     latitude  double precision,
     longitude double precision,

@@ -41,9 +41,7 @@ public class TicketServiceImpl implements TicketService {
             throw PersistenceDatabaseQueryException.queryError(ticketQuery, e.getMessage());
         }
 
-        ticket.id = getLast();
-
-        return getById(ticket.id);
+        return ticket;
     }
 
     private Integer getLast() {

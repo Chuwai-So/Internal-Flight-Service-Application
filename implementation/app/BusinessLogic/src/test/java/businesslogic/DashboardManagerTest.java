@@ -19,7 +19,8 @@ import java.util.List;
 
 import static org.assertj.core.api.AssertionsForClassTypes.assertThat;
 import static org.assertj.core.api.AssertionsForClassTypes.assertThatThrownBy;
-import static org.mockito.Mockito.*;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.when;
 
 class DashboardManagerTest {
     AircraftService aircraftService;
@@ -36,7 +37,7 @@ class DashboardManagerTest {
     TicketService ticketService;
     FlightPriceService flightPriceService;
     ExtraService extraService;
-
+    FinanceManagerService financeManagerService;
     Persistence persistence;
     BusinessLogic businessLogic;
 
@@ -58,8 +59,9 @@ class DashboardManagerTest {
         ticketService = mock(TicketService.class);
         flightPriceService = mock(FlightPriceService.class);
         extraService = mock(ExtraService.class);
+        financeManagerService = mock(FinanceManagerService.class);
 
-        persistence = PersistenceFactory.getFakeImplementation(databaseProvider, authenticationService, clientService, employeeService, airportService, airlineService, aircraftService, flightService, routeService, bookingService, ticketService, flightPriceService, extraService);
+        persistence = PersistenceFactory.getFakeImplementation(databaseProvider, authenticationService, clientService, employeeService, airportService, airlineService, aircraftService, flightService, routeService, bookingService, ticketService, flightPriceService, extraService, financeManagerService);
 
         businessLogic = BusinessLogicFactory.getImplementation(persistence);
 
@@ -155,7 +157,7 @@ class DashboardManagerTest {
         ZonedDateTime start = null;
         ZonedDateTime end = null;
 
-        when(businessLogic.getPersistence().getBookingService().getAllInTimeframe(start,end)).thenReturn(bookingArrayList);
+        when(businessLogic.getPersistence().getBookingService().getAllInTimeframe(start, end)).thenReturn(bookingArrayList);
 
         assertThatThrownBy(() -> businessLogic.getDashboardManager().getBookingsInTimeframe(start, end)).isInstanceOf(IllegalArgumentException.class);
     }
