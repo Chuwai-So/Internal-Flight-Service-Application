@@ -12,8 +12,6 @@ import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.layout.Pane;
 import javafx.scene.layout.VBox;
 import javafx.util.Duration;
-import javafx.scene.text.Text;
-import org.controlsfx.control.tableview2.filter.filtereditor.SouthFilter;
 import org.controlsfx.control.textfield.TextFields;
 import persistence.PersistenceDatabaseException;
 
@@ -22,9 +20,7 @@ import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
-import java.util.function.Consumer;
 import java.util.function.Supplier;
-
 
 public class CreateBookingController {
 
@@ -204,7 +200,6 @@ public class CreateBookingController {
     @FXML
     private TextField inputDiscount;
     private FlightPlan selectedFLightPlan;
-
     private Client selectedPassenger;
 
     @FXML
@@ -271,7 +266,6 @@ public class CreateBookingController {
         setTripPassengerTableView();
     }
 
-    @FXML
     private void setTripPassengerTableView() {
         if (selectedPassenger != null) {
             try {
