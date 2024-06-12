@@ -278,4 +278,24 @@ public class BookingManagerTest {
 
         assertThat(priceCalc).isEqualTo(expectedPrice);
     }
+
+    @Test
+    void testConvertionToDecimal() {
+        assertThat(bookingManager.convertToTwoDecimal(2.2222)).isEqualTo(2.22);
+    }
+
+    @Test
+    void testCalculateNewPrice() {
+
+        Employee employee = new Employee(1, "John", "Doe", List.of(EmployeeRole.AGENT));
+        Client customer = new Client(1, "Customer", "Customer", LocalDate.of(2000, 1, 1));
+        ArrayList<Ticket> tickets = new ArrayList<Ticket>();
+        ArrayList<Flight> flights = new ArrayList<Flight>();
+        DiscountIndividual discountIndividual = new DiscountIndividual(0);
+        ArrayList<Client> passengers = new ArrayList<>();
+
+        Booking booking1 = new Booking(300, employee, tickets, flights, discountIndividual, passengers, customer, null);
+
+        assertThat(bookingManager.calculateNewPrice(booking1, 10.0)).isEqualTo("270");
+    }
 }

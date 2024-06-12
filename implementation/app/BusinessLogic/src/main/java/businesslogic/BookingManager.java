@@ -218,4 +218,16 @@ public class BookingManager {
             throw new IllegalArgumentException("Please enter only digits");
         }
     }
+
+    public double convertToTwoDecimal(double newNumber) {
+        Double temp = newNumber * 100;
+        newNumber = temp.intValue() / 100.0;
+        return newNumber;
+    }
+
+    public String calculateNewPrice(Booking booking, double newDiscount) {
+        return booking.price * (1 - ((newDiscount - booking.discount.percentage) / 100)) + "";
+    }
+
+
 }
