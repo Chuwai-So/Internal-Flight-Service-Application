@@ -297,6 +297,6 @@ public class BookingManagerTest {
 
         Booking booking1 = new Booking(300, employee, tickets, flights, discountIndividual, passengers, customer, null);
 
-        assertThat(bookingManager.calculateNewPrice(booking1, 10.0)).isEqualTo("270");
+        assertThat(bookingManager.calculateNewPrice(booking1, 10.0)).isEqualTo("270.0");
     }
 }
