@@ -62,7 +62,8 @@ public class BookingEditController {
                 if ((bookingManager.validateDiscount(discount.getText()))) {
                     discountErrorLabel.setVisible(false);
                     Double newDiscount = Double.parseDouble(discount.getText().replaceAll(" ", ""));
-                    price.setText((booking.price * (1 - ((newDiscount - booking.discount.percentage) / 100))) + "");
+                    newDiscount = bookingManager.convertToTwoDecimal(newDiscount);
+                    price.setText(bookingManager.calculateNewPrice(booking, newDiscount));
                 }
             } catch (IllegalArgumentException e) {
                 discountErrorLabel.setText(e.getMessage());
@@ -114,11 +115,10 @@ public class BookingEditController {
         }
         Integer newEmployeeId = Integer.parseInt(employeeId.getText().replaceAll(" ", ""));
         Double newDiscount = Double.parseDouble(discount.getText().replaceAll(" ", ""));
-        Double temp = newDiscount * 100;
-        newDiscount = temp.shortValue() / 100.0;
         Double newPrice = Double.parseDouble(price.getText().replaceAll(" ", ""));
-        temp = newPrice * 100;
-        newPrice = temp.shortValue() / 100.0;
+        newPrice = bookingManager.convertToTwoDecimal(newPrice);
+        newDiscount = bookingManager.convertToTwoDecimal(newDiscount);
+        
         boolean changedBooking = bookingManager.editBooking(booking.id, newEmployeeId, newDiscount, newPrice);
         if (changedBooking) {
             gui.Notifications.notifyConfirm("Booking successfully updated");
