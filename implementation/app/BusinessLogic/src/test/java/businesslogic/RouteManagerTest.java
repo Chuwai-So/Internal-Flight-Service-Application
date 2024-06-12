@@ -8,10 +8,12 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
+import persistence.Persistence;
 import persistence.RouteService;
 
 import java.util.ArrayList;
 
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.when;
 
 public class RouteManagerTest {
@@ -22,7 +24,11 @@ public class RouteManagerTest {
     Airport A, B, C, D, E, F;
 
     @Mock
+    Persistence persistence;
+    @Mock
     RouteService routeService;
+    @Mock
+    BusinessLogic businessLogic;
 
     @BeforeEach
     public void init() {
@@ -30,6 +36,8 @@ public class RouteManagerTest {
         MockitoAnnotations.openMocks(this);
         //manager = new RouteManager(routeService);
         // when(routeService.getRoutes()).thenReturn(routes);
+        when(businessLogic.getPersistence()).thenReturn(persistence);
+        when(persistence.getRouteService()).thenReturn(routeService);
 
         A = new Airport("A");
         B = new Airport("B");
@@ -69,57 +77,26 @@ public class RouteManagerTest {
 
         routes.add(routeEF);
 
-
-
+        when(routeService.getRoutesRaw()).thenReturn(routes);
+        manager = new RouteManager(businessLogic);
     }
 
     @Test
-    public void testCreateRoute() {
-        when(routeService.getRoutesRaw()).thenReturn(routes);
-
-        //ACT
+    public void testSearchRoute() {
         ArrayList<RoutePlan> trips = manager.searchRoutes(A, F, 4);
+        assertThat(trips.size()).isEqualTo(6);
+    }
 
-        for (RoutePlan routePlan : trips) {
-
-            System.out.println(routePlan);
-
-        }
-
-        System.out.println(trips.size());
-
-
+    @Test
+    public void testGetFiveBest() {
+        ArrayList<RoutePlan> result = manager.getFiveBest(A, F, 3);
+        assertThat(result).hasSize(4);
+        assertThat(result.get(0).getFirstRoute().source).isEqualTo(A);
+        assertThat(result.get(0).getLastDestination()).isEqualTo(F);
     }
 
 
 
-//    @Test
-//    public void testSearchRoute() {
-//        ArrayList<RouteRaw> routes2 = new ArrayList<>();
-//        A = new Airport("A");
-//        B = new Airport("B");
-//        C = new Airport("C");
-//        D = new Airport("D");
-//        RouteRaw route1 = new RouteRaw(A, B);
-//        RouteRaw route2 = new RouteRaw( A, D);
-//        RouteRaw route3 = new RouteRaw(D, B);
-//
-//        routes2.add(route1);
-//        routes2.add(route2);
-//        routes2.add(route3);
-//
-//        when(routeService.getRoutesRaw()).thenReturn(routes2);
-//
-//        RouteManager manager2 = new RouteManager(b);
-//
-//        ArrayList<RoutePlan> trips = manager2.searchRoutes(A, B, 1);
-//
-//        for (RoutePlan routePlan : trips) {
-//
-//            System.out.println(routePlan);
-//
-//        }
-//
-//    }
+
 
 }

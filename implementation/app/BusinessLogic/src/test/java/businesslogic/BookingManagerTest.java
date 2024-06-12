@@ -4,7 +4,11 @@ import datarecords.*;
 import org.assertj.core.api.SoftAssertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import persistence.*;
+import persistence.BookingService;
+import persistence.EmployeeService;
+import persistence.Persistence;
+import persistence.PersistenceFactory;
+
 import java.time.LocalDate;
 import java.time.LocalTime;
 import java.time.ZoneId;
@@ -14,11 +18,13 @@ import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatCode;
+import static org.junit.jupiter.api.Assertions.fail;
 import static org.mockito.Mockito.*;
 
 public class BookingManagerTest {
 
     BookingService bookingService;
+    EmployeeService employeeService;
     BookingManager bookingManager;
     FinanceManager financeManager;
     Persistence persistence;
@@ -26,7 +32,7 @@ public class BookingManagerTest {
     AuthenticationManager authenticationManager;
 
     //variables
-    Airport A,B,D;
+    Airport A, B, D;
     Route route1, route2, route3;
     LocalDate date1, date2, date3;
     LocalTime clock1, clock2, clock3;
@@ -37,6 +43,7 @@ public class BookingManagerTest {
         businessLogic = mock(BusinessLogic.class);
         persistence = mock(Persistence.class);
         bookingService = mock(BookingService.class);
+        employeeService = mock(EmployeeService.class);
         financeManager = mock(FinanceManager.class);
         authenticationManager = mock(AuthenticationManager.class);
 
@@ -44,6 +51,8 @@ public class BookingManagerTest {
         when(persistence.getBookingService()).thenReturn(bookingService);
         when(businessLogic.getFinanceManager()).thenReturn(financeManager);
         when(businessLogic.getAuthenticationManager()).thenReturn(authenticationManager);
+        when(persistence.getEmployeeService()).thenReturn(employeeService);
+        persistence = PersistenceFactory.getFakeImplementation(null, null, null, employeeService, null, null, null, null, null, bookingService, null, null, null, null);
 
         bookingManager = new BookingManager(businessLogic);
 
@@ -72,7 +81,7 @@ public class BookingManagerTest {
     @Test
     void testSaveBooking() throws PassengerAlreadyAddedException, NoPassengersSelectedException {
         Employee employee = new Employee(1, "John", "Doe", List.of(EmployeeRole.AGENT));
-        Client customer = new Client(1, "Customer", "Customer", LocalDate.of(2000,1,1));
+        Client customer = new Client(1, "Customer", "Customer", LocalDate.of(2000, 1, 1));
         ArrayList<Flight> flights = new ArrayList<Flight>();
 
         when(financeManager.getLatestPPK()).thenReturn(List.of(1.5, 10.0));
@@ -93,7 +102,7 @@ public class BookingManagerTest {
 
     @Test
     void testSaveBookingThrowsPassengerAlreadyAddedException() throws PassengerAlreadyAddedException {
-        Client customer = new Client(1, "Customer", "Customer", LocalDate.of(2000,1,1));
+        Client customer = new Client(1, "Customer", "Customer", LocalDate.of(2000, 1, 1));
         bookingManager.addPassengerToTrip(new Ticket(customer, false, List.of(new Extra(10, ExtraType.FOOD_VEGAN))));
 
         assertThatCode(() -> bookingManager.addPassengerToTrip(new Ticket(customer, false, List.of(new Extra(10, ExtraType.FOOD_VEGAN)))))
@@ -103,7 +112,7 @@ public class BookingManagerTest {
     @Test
     void testSaveBookingThrowsNoPassengersSelectedException() {
         Employee employee = new Employee(1, "John", "Doe", List.of(EmployeeRole.AGENT));
-        Client customer = new Client(1, "Customer", "Customer", LocalDate.of(2000,1,1));
+        Client customer = new Client(1, "Customer", "Customer", LocalDate.of(2000, 1, 1));
         ArrayList<Flight> flights = new ArrayList<Flight>();
 
         when(financeManager.getLatestPPK()).thenReturn(List.of(1.5, 10.0));
@@ -121,7 +130,7 @@ public class BookingManagerTest {
     @Test
     void testGetAll() {
         Employee employee = new Employee(1, "John", "Doe", List.of(EmployeeRole.AGENT));
-        Client customer = new Client(1, "Customer", "Customer", LocalDate.of(2000,1,1));
+        Client customer = new Client(1, "Customer", "Customer", LocalDate.of(2000, 1, 1));
         ArrayList<Ticket> tickets = new ArrayList<Ticket>();
         ArrayList<Flight> flights = new ArrayList<Flight>();
         DiscountIndividual discountIndividual = new DiscountIndividual(0);
@@ -144,6 +153,110 @@ public class BookingManagerTest {
     }
 
     @Test
+    void testDeleteById() {
+        assertThat(bookingManager.delete(1)).isTrue();
+        when(bookingService.deleteById(anyInt())).thenThrow(new IllegalArgumentException("Error while deleting"));
+        assertThat(bookingManager.delete(1)).isFalse();
+    }
+
+    @Test
+    void testGetAndSetSelectedBooking() {
+        assertThat(bookingManager.getSelectedBooking()).isNull();
+
+        Employee employee = new Employee(1, "John", "Doe", List.of(EmployeeRole.AGENT));
+        Client customer = new Client(1, "Customer", "Customer", LocalDate.of(2000, 1, 1));
+        ArrayList<Ticket> tickets = new ArrayList<Ticket>();
+        ArrayList<Flight> flights = new ArrayList<Flight>();
+        DiscountIndividual discountIndividual = new DiscountIndividual(0);
+        ArrayList<Client> passengers = new ArrayList<>();
+
+        Booking booking1 = new Booking(300, employee, tickets, flights, discountIndividual, passengers, customer, null);
+
+        bookingManager.setSelectedBooking(booking1);
+        assertThat(bookingManager.getSelectedBooking()).isEqualTo(booking1);
+    }
+
+    @Test
+    void testEditBooking() {
+        when(bookingService.updateById(anyInt(), anyInt(), anyDouble(), anyDouble())).thenReturn(true);
+        assertThat(bookingManager.editBooking(1, 1, 2.0, 22.2)).isTrue();
+        when(bookingService.updateById(anyInt(), anyInt(), anyDouble(), anyDouble())).thenReturn(false);
+        assertThat(bookingManager.editBooking(1, 1, 2.0, 22.2)).isFalse();
+    }
+
+    @Test
+    void testValidateDiscount() {
+        //assertThat(bookingManager.validateDiscount("00.2304")).isInstanceOf(IllegalArgumentException.class);
+        //assertThrows(IllegalArgumentException.class, bookingManager.validateDiscount("00.1234"), "Please follow this format: \"00.00\"")
+        try {
+            bookingManager.validateDiscount("00.1234");
+            fail("The discount should not be valid");
+        } catch (IllegalArgumentException e) {
+            assertThat(e.getMessage()).isEqualTo("Please follow this format: \"00.00\"");
+        }
+        try {
+            bookingManager.validateDiscount("ew,bd");
+            fail("The discount should not be valid");
+        } catch (IllegalArgumentException e) {
+            assertThat(e.getMessage()).isEqualTo("Please enter only numbers and one point (\"00.00\")");
+        }
+        try {
+            assertThat(bookingManager.validateDiscount("12.13")).isTrue();
+        } catch (IllegalArgumentException e) {
+            fail("The discount should be valid.");
+        }
+        try {
+            bookingManager.validateDiscount("25.01");
+            fail("The discount should not be valid");
+        } catch (IllegalArgumentException e) {
+            assertThat(e.getMessage()).isEqualTo("The discount should not exceed 25.00%");
+        }
+        try {
+            bookingManager.validateDiscount("00.");
+            fail("The discount should not be valid");
+        } catch (IllegalArgumentException e) {
+            assertThat(e.getMessage()).isEqualTo("Check your discount again");
+        }
+    }
+
+    @Test
+    void testGetEmployeeName() throws EmployeeNotFoundException {
+        List<Employee> employeeList = new ArrayList<>();
+
+        employeeList.add(new Employee(1, "A", "B", List.of(EmployeeRole.AGENT)));
+        employeeList.add(new Employee(2, "C", "D", List.of(EmployeeRole.AGENT)));
+
+        when(businessLogic.getPersistence().getEmployeeService().getAll()).thenReturn(employeeList);
+
+        bookingManager.clear();
+
+        assertThat(bookingManager.getEmployeeName(1)).isEqualTo(employeeList.getFirst().firstname + " " + employeeList.getFirst().lastname);
+
+        assertThatCode(() -> bookingManager.getEmployeeName(3)).isInstanceOf(EmployeeNotFoundException.class);
+
+        bookingManager.clear();
+
+        when(businessLogic.getPersistence().getEmployeeService().getAll()).thenReturn(List.of());
+
+        assertThatCode(() -> bookingManager.getEmployeeName(1)).isInstanceOf(EmployeeNotFoundException.class);
+    }
+
+    @Test
+    void testValidateEmployeeId() {
+        try {
+            assertThat(bookingManager.validateEmployeeId("1")).isTrue();
+        } catch (IllegalArgumentException e) {
+            fail("Input should be valid");
+        }
+        try {
+            bookingManager.validateEmployeeId("A");
+            fail("Input should not be valid");
+        } catch (IllegalArgumentException e) {
+            assertThat(e.getMessage()).isEqualTo("Please enter only digits");
+        }
+    }
+
+    @Test
     void testPriceCalculation() throws PassengerAlreadyAddedException {
         ArrayList<Flight> flights = new ArrayList<>();
 
@@ -153,7 +266,7 @@ public class BookingManagerTest {
 
         when(financeManager.getLatestPPK()).thenReturn(List.of(1.5, 10.0));
 
-        Client customer = new Client(1, "Customer", "Customer", LocalDate.of(2000,1,1));
+        Client customer = new Client(1, "Customer", "Customer", LocalDate.of(2000, 1, 1));
         bookingManager.addPassengerToTrip(new Ticket(customer, false, List.of(new Extra(10, ExtraType.FOOD_VEGAN))));
 
         double distance1 = route1.getDistance();
@@ -165,5 +278,4 @@ public class BookingManagerTest {
 
         assertThat(priceCalc).isEqualTo(expectedPrice);
     }
-
 }
