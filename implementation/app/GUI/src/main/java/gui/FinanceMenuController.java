@@ -173,8 +173,8 @@ public class FinanceMenuController {
     @FXML
     private void handlePriceSettingsSave() {
 
-        if (financeManager.checkInputFormat(ecPriceField.getText())
-                && financeManager.checkInputFormat(bcPercentField.getText())) {
+        if (financeManager.isValidDouble(ecPriceField.getText())
+                && financeManager.isValidDouble(bcPercentField.getText())) {
             errorLabel.setText("Price has been set!");
             errorLabel.setStyle("-fx-text-fill: green;");
             errorLabel.setVisible(true);
@@ -196,13 +196,5 @@ public class FinanceMenuController {
 
 
 
-    private boolean isValidDouble(String text) {
 
-        try {
-            Double.parseDouble(text);
-            return true;
-        } catch (NumberFormatException e) {
-            return false;
-        }
-    }
 }

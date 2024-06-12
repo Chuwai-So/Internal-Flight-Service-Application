@@ -5,6 +5,7 @@ import datarecords.Employee;
 import datarecords.EmployeeRole;
 import javafx.scene.Node;
 import javafx.scene.control.TableView;
+import javafx.scene.input.KeyCode;
 import javafx.stage.Stage;
 import org.assertj.core.util.Lists;
 import org.junit.jupiter.api.Test;
@@ -103,8 +104,13 @@ class EmployeeManagerControllerTest {
 
         robot.clickOn("#buttonRefresh");
 
-        Node node = robot.lookup("#.table-row-cell").nth(1).query();
-        robot.clickOn(node);
+        Node node0 = robot.lookup("#.table-row-cell").nth(0).query();
+        robot.clickOn(node0);
+        
+        robot.press(KeyCode.DOWN);
+
+        Node node1 = robot.lookup("#.table-row-cell").nth(1).query();
+        robot.clickOn(node1);
 
         robot.clickOn("#buttonDelete");
 
