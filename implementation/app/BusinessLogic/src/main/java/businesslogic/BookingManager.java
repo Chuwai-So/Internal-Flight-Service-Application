@@ -18,6 +18,8 @@ public class BookingManager {
     private List<Employee> allEmployee = new ArrayList<>();
     private final List<Ticket> tripPassengerList = new ArrayList<>();
 
+    public FlightPlan selectedFLightPlan;
+
     public BookingManager(BusinessLogic businessLogic) {
         this.businessLogic = businessLogic;
     }
@@ -217,6 +219,24 @@ public class BookingManager {
         } else {
             throw new IllegalArgumentException("Please enter only digits");
         }
+    }
+
+    public double convertToTwoDecimal(double newNumber) {
+        Double temp = newNumber * 100;
+        newNumber = temp.intValue() / 100.0;
+        return newNumber;
+    }
+
+    public String calculateNewPrice(Booking booking, double newDiscount) {
+        return booking.price * (1 - ((newDiscount - booking.discount.percentage) / 100)) + "";
+    }
+
+    public FlightPlan getSelectedFLightPlan() {
+        return selectedFLightPlan;
+    }
+
+    public void setSelectedFLightPlan(FlightPlan selectedFLightPlan) {
+        this.selectedFLightPlan = selectedFLightPlan;
     }
 }
 
