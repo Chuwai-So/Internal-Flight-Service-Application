@@ -14,7 +14,6 @@ import java.time.LocalTime;
 import java.time.ZoneId;
 import java.time.ZonedDateTime;
 import java.util.ArrayList;
-import java.util.Collection;
 import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
@@ -155,6 +154,8 @@ public class BookingManagerTest {
             softly.assertThat(result).isNotNull();
             softly.assertThat(result).containsExactlyInAnyOrderElementsOf(bookings);
         });
+        when(bookingService.getAll()).thenThrow(new IllegalArgumentException());
+        assertThat(bookingManager.getAll()).isNull();
     }
 
     @Test
@@ -332,7 +333,7 @@ public class BookingManagerTest {
         ArrayList<DiscountGlobal> discountGlobalList = new ArrayList<>();
 
         DiscountTimed discountTimed = new DiscountTimed(5, 5, DiscountTimedTimeframe.BEFORE, 1);
-        DiscountGlobal discountGlobal = new DiscountGlobal(5, LocalDate.of(2024,1,1), LocalDate.of(2025,1,1), 1);
+        DiscountGlobal discountGlobal = new DiscountGlobal(5, LocalDate.of(2024, 1, 1), LocalDate.of(2025, 1, 1), 1);
         discountTimedList.add(discountTimed);
         discountGlobalList.add(discountGlobal);
 
@@ -385,4 +386,5 @@ public class BookingManagerTest {
 
         assertThat(retrievedFlightPlan).isEqualTo(flightPlan);
     }
+    
 }
