@@ -16,6 +16,7 @@ class BusinessLogicImpl implements BusinessLogic {
     final FinanceManager financeManager;
     final DashboardManager dashboardManager;
 
+
     BusinessLogicImpl(Persistence persistence) {
         this.persistence = persistence;
         this.authenticationManager = new AuthenticationManager(this);
@@ -42,36 +43,46 @@ class BusinessLogicImpl implements BusinessLogic {
         this.bookingManager = bookingManager;
         this.ticketManager = ticketManager;
     }
+
     @Override
     public Persistence getPersistence() {
         return persistence;
     }
+
     @Override
     public AuthenticationManager getAuthenticationManager() {
         return authenticationManager;
     }
+
     @Override
     public ClientManager getClientManager() {
         return clientManager;
     }
+
     @Override
     public EmployeeManager getEmployeeManager() {
         return employeeManager;
     }
+
     @Override
     public RouteManager getRouteManager() {
         return routeManager;
     }
+
     @Override
     public FlightManager getFlightManager() {
         return flightManager;
     }
+
     @Override
     public AirportManager getAirportManager() {
         return airportManager;
     }
+
     @Override
-    public FinanceManager getFinanceManager(){return financeManager;}
+    public FinanceManager getFinanceManager() {
+        return financeManager;
+    }
 
     @Override
     public DashboardManager getDashboardManager(){return dashboardManager;}

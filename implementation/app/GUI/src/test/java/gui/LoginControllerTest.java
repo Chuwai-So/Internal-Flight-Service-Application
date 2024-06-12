@@ -38,6 +38,10 @@ class LoginControllerTest {
     EmployeeManager employeeManager;
     FlightManager flightManager;
     RouteManager routeManager;
+    BookingManager bookingManager;
+    TicketManager ticketManager;
+    FinanceManager financeManager;
+    DashboardManager dashboardManager;
 
     BusinessLogic businessLogic;
 
@@ -52,8 +56,12 @@ class LoginControllerTest {
         employeeManager = mock(EmployeeManager.class);
         flightManager = mock(FlightManager.class);
         routeManager = mock(RouteManager.class);
+        bookingManager = mock(BookingManager.class);
+        ticketManager = mock(TicketManager.class);
+        financeManager = mock(FinanceManager.class);
+        dashboardManager = mock(DashboardManager.class);
 
-        businessLogic = BusinessLogicFactory.getFakeImplementation(persistence, authenticationManager, clientManager, employeeManager, routeManager, flightManager, airportManager);
+        businessLogic = BusinessLogicFactory.getFakeImplementation(persistence, authenticationManager, clientManager, employeeManager, routeManager, flightManager, airportManager, dashboardManager, financeManager, bookingManager, ticketManager);
 
         new GUIApp(businessLogic).init("login").start(stage);
     }

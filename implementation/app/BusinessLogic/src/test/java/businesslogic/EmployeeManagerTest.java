@@ -18,12 +18,20 @@ class EmployeeManagerTest {
     AirlineService airlineService;
     AirportService airportService;
     AuthenticationService authenticationService;
+    FinanceManagerService financeManagerService;
     BookingService bookingService;
     ClientService clientService;
     DatabaseProvider databaseProvider;
     EmployeeService employeeService;
     FlightService flightService;
     RouteService routeService;
+    TicketService ticketService;
+    FlightPriceService flightPriceService;
+    ExtraService extraService;
+    BookingManager bookingManager;
+    TicketManager ticketManager;
+    FinanceManager financeManager;
+    DashboardManager dashboardManager;
 
     Persistence persistence;
     BusinessLogic businessLogic;
@@ -47,8 +55,16 @@ class EmployeeManagerTest {
         employeeService = mock(EmployeeService.class);
         flightService = mock(FlightService.class);
         routeService = mock(RouteService.class);
+        ticketService = mock(TicketService.class);
+        flightPriceService = mock(FlightPriceService.class);
+        extraService = mock(ExtraService.class);
+        bookingManager = mock(BookingManager.class);
+        ticketManager = mock(TicketManager.class);
+        financeManager = mock(FinanceManager.class);
+        dashboardManager = mock(DashboardManager.class);
+        financeManagerService = mock(FinanceManagerService.class);
 
-        persistence = PersistenceFactory.getFakeImplementation(databaseProvider, authenticationService, clientService, employeeService, airportService, airlineService, aircraftService, flightService, routeService, bookingService, null, null, null);
+        persistence = PersistenceFactory.getFakeImplementation(databaseProvider, authenticationService, clientService, employeeService, airportService, airlineService, aircraftService, flightService, routeService, bookingService, ticketService, flightPriceService, extraService, financeManagerService);
 
         businessLogic = BusinessLogicFactory.getImplementation(persistence);
     }
@@ -77,6 +93,8 @@ class EmployeeManagerTest {
         businessLogic.getEmployeeManager().refresh();
         assertThat(businessLogic.getEmployeeManager().employees()).isEqualTo(sampleEmployees);
         assertThat(businessLogic.getEmployeeManager().filter("John")).isEqualTo(List.of(sampleEmployees.get(0), sampleEmployees.get(2)));
+        assertThat(businessLogic.getEmployeeManager().filter("Doe")).isEqualTo(List.of(sampleEmployees.get(0), sampleEmployees.get(1)));
+        assertThat(businessLogic.getEmployeeManager().filter("3")).isEqualTo(List.of(sampleEmployees.get(2)));
     }
 
     @Test
@@ -88,9 +106,9 @@ class EmployeeManagerTest {
         Employee employee = new Employee(null, "Max", "Doe", List.of(EmployeeRole.AGENT));
         Employee employeeInserted = new Employee(0, "Max", "Doe", List.of(EmployeeRole.AGENT));
 
-        doReturn(employeeInserted).when(employeeService).insert(employee, "password");
-        businessLogic.getEmployeeManager().insert(employee, "password");
-        verify(employeeService, times(1)).insert(employee, "password");
+        doReturn(employeeInserted).when(employeeService).insert(employee, "passw0rd");
+        businessLogic.getEmployeeManager().insert(employee, "passw0rd");
+        verify(employeeService, times(1)).insert(employee, "passw0rd");
 
         assertThat(businessLogic.getEmployeeManager().employees().size()).isEqualTo(5);
         assertThat(businessLogic.getEmployeeManager().employees().contains(employeeInserted)).isTrue();
@@ -139,8 +157,8 @@ class EmployeeManagerTest {
 
         Employee employee = new Employee(2, "Jane", "Doe", List.of(EmployeeRole.SALES, EmployeeRole.ADMIN));
 
-        businessLogic.getEmployeeManager().update(employee, "password");
-        verify(employeeService, times(1)).updateById(employee, "password");
+        businessLogic.getEmployeeManager().update(employee, "passw0rd");
+        verify(employeeService, times(1)).updateById(employee, "passw0rd");
 
         assertThat(businessLogic.getEmployeeManager().employees().size()).isEqualTo(4);
         assertThat(businessLogic.getEmployeeManager().employees().contains(employee)).isTrue();

@@ -16,6 +16,8 @@ import javafx.scene.control.Button;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.Label;
 
+import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.net.URL;
 import java.util.ResourceBundle;
 import java.time.LocalDate;
@@ -33,6 +35,10 @@ public class DashboardController implements Initializable {
 
     public Tab UpgradeKPITab;
     public Tab SalesVolumeTab;
+    @FXML
+    public Label errorLabelLineChart;
+    @FXML
+    public Label errorLabelPieChart;
 
     @FXML
     private Label BookingCountLabel;
@@ -106,57 +112,63 @@ public class DashboardController implements Initializable {
                 salesValueDivider100.setSelected(false);
             }
         });
+
+        errorLabelPieChart.setVisible(false);
+        errorLabelLineChart.setVisible(false);
     }
 
 
     public void updateLineChart() {
 
+        errorLabelLineChart.setVisible(false);
         clearLineChart();
 
         //check if salesValue should be divided for better visibility
-       double divider = 0.0;
+        double divider = 0.0;
         if (salesValueDivider100.isSelected()) {
             divider = 100.0;
         } else if (salesValueDivider1000.isSelected()) {
             divider = 1000.0;
         }
-        
-        // Datumswerte aus den DatePickers abrufen
-        LocalDate startDate = lineChartStart.getValue();
-        LocalDate endDate = lineChartEnd.getValue();
-        ZonedDateTime start = dashboardManager.dateConverter(startDate,endDate).get(0);
-        ZonedDateTime end = dashboardManager.dateConverter(startDate,endDate).get(1);
-
-        // check
-        System.out.println(end);
-        System.out.println(start);
 
 
-        List<Booking> bookings = dashboardManager.getBookingsInTimeframe(start, end);
-        //get all bookings in the timeframe
+        if (lineChartStart.getValue() == null || lineChartEnd.getValue() == null) {
+            String s = "Start date and/or end date cannot be empty";
+            errorLabelLineChart.setText(s);
+            errorLabelLineChart.setVisible(true);
+            throw new IllegalArgumentException(s);
+        } else {
 
-        List<ZonedDateTime> days = dashboardManager.getDaysInBetweenBoundaries(start, end);
-        // list with all the dates of the days in the boundaries
+            LocalDate startDate = lineChartStart.getValue();
+            LocalDate endDate = lineChartEnd.getValue();
+            pieChartStart.setValue(startDate);
+            pieChartEnd.setValue(endDate);
 
-        XYChart.Series<String, Number> seriesBookings = new XYChart.Series();
-        XYChart.Series<String, Number> seriesSalesValue = new XYChart.Series();
+            ZonedDateTime start = dashboardManager.dateConverter(startDate, endDate).get(0);
+            ZonedDateTime end = dashboardManager.dateConverter(startDate, endDate).get(1);
+            List<Booking> bookings = dashboardManager.getBookingsInTimeframe(start, end);
+            List<ZonedDateTime> days = dashboardManager.getDaysInBetweenBoundaries(start, end);
+
+            XYChart.Series<String, Number> seriesBookings = new XYChart.Series<>();
+            XYChart.Series<String, Number> seriesSalesValue = new XYChart.Series<>();
 
 
-        for (ZonedDateTime zonedDateTime : days) {
-            int bookingCountForDay = dashboardManager.dpgBookingCountPerDay(bookings, zonedDateTime);
-            Double salesValueForDay = dashboardManager.dpgSalesVolumePerDay(bookings, zonedDateTime, divider);
+            for (ZonedDateTime zonedDateTime : days) {
+                int bookingCountForDay = dashboardManager.dpgBookingCountPerDay(bookings, zonedDateTime);
+                Double salesValueForDay = dashboardManager.dpgSalesVolumePerDay(bookings, zonedDateTime, divider);
 
-            DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
-            String dateString = zonedDateTime.format(formatter);
+                DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd");
+                String dateString = zonedDateTime.format(formatter);
 
-            seriesBookings.getData().add(new XYChart.Data<>(dateString, bookingCountForDay));
-            seriesSalesValue.getData().add(new XYChart.Data<>(dateString, salesValueForDay));
+                seriesBookings.getData().add(new XYChart.Data<>(dateString, bookingCountForDay));
+                seriesSalesValue.getData().add(new XYChart.Data<>(dateString, salesValueForDay));
+            }
+
+            seriesBookings.setName("Bookings");
+            seriesSalesValue.setName("Sales Value");
+            salesLineChart.getData().add(seriesBookings);
+            salesLineChart.getData().add(seriesSalesValue);
         }
-
-        seriesBookings.setName("Bookings");
-        seriesSalesValue.setName("Sales Value");
-        salesLineChart.getData().add(seriesBookings);
-        salesLineChart.getData().add(seriesSalesValue);
     }
 
 
@@ -164,44 +176,54 @@ public class DashboardController implements Initializable {
         salesLineChart.getData().clear();
     }
 
-    public void updatePieChart(){
+    public void updatePieChart() {
 
+        errorLabelPieChart.setVisible(false);
         clearPieChart();
 
-        // Datumswerte aus den DatePickers abrufen
-        LocalDate startDate = pieChartStart.getValue();
-        LocalDate endDate = pieChartEnd.getValue();
-        ZonedDateTime start = dashboardManager.dateConverter(startDate,endDate).get(0);
-        ZonedDateTime end = dashboardManager.dateConverter(startDate,endDate).get(1);
 
-        List<Booking> bookings = dashboardManager.getBookingsInTimeframe(start, end);
+        if (pieChartStart.getValue() == null || pieChartEnd.getValue() == null) {
+            String s = "Start date and/or end date cannot be empty";
+            errorLabelPieChart.setText(s);
+            errorLabelPieChart.setVisible(true);
+            throw new IllegalArgumentException(s);
+        } else {
 
-        Integer extrafoodNormal = dashboardManager.getExtraCount(bookings, ExtraType.FOOD_NORMAL);
-        Integer extrafoodVegan = dashboardManager.getExtraCount(bookings, ExtraType.FOOD_VEGAN);
-        Integer extrafoodVegetarian = dashboardManager.getExtraCount(bookings, ExtraType.FOOD_VEGETARIAN);
-        Integer extraLegroom = dashboardManager.getExtraCount(bookings, ExtraType.LEGROOM);
-        Integer extraLuggage = dashboardManager.getExtraCount(bookings, ExtraType.LUGGAGE);
+            LocalDate startDate = pieChartStart.getValue();
+            LocalDate endDate = pieChartEnd.getValue();
+            lineChartStart.setValue(startDate);
+            lineChartEnd.setValue(endDate);
 
-        // Daten für das Pie-Chart
-        PieChart.Data[] pieChartData = {
-                new PieChart.Data("foodMeat", extrafoodNormal),
-                new PieChart.Data("foodVegan", extrafoodVegan),
-                new PieChart.Data("foodVegetarian", extrafoodVegetarian),
-                new PieChart.Data("extraLegroom", extraLegroom),
-                new PieChart.Data("extraLuggage", extraLuggage)
-        };
+            ZonedDateTime start = dashboardManager.dateConverter(startDate, endDate).get(0);
+            ZonedDateTime end = dashboardManager.dateConverter(startDate, endDate).get(1);
+            List<Booking> bookings = dashboardManager.getBookingsInTimeframe(start, end);
 
-        // Pie-Chart erstellen und Daten hinzufügen
-        extraPieChart.getData().addAll(Arrays.asList(pieChartData));
-        Integer countBookings = bookings.size();
-        bookingsFoundLabel.setText(String.valueOf(countBookings) + " bookings were found.");
+            Integer extrafoodNormal = dashboardManager.getExtraCount(bookings, ExtraType.FOOD_NORMAL);
+            Integer extrafoodVegan = dashboardManager.getExtraCount(bookings, ExtraType.FOOD_VEGAN);
+            Integer extrafoodVegetarian = dashboardManager.getExtraCount(bookings, ExtraType.FOOD_VEGETARIAN);
+            Integer extraLegroom = dashboardManager.getExtraCount(bookings, ExtraType.LEGROOM);
+            Integer extraLuggage = dashboardManager.getExtraCount(bookings, ExtraType.LUGGAGE);
 
-        // Pie-Chart anzeigen
-        extraPieChart.setVisible(true);
-        bookingsFoundLabel.setVisible(true);
+            PieChart.Data[] pieChartData = {
+                    new PieChart.Data("foodMeat: " + extrafoodNormal.toString(), extrafoodNormal),
+                    new PieChart.Data("foodVegan: " + extrafoodVegan.toString(), extrafoodVegan),
+                    new PieChart.Data("foodVegetarian: " + extrafoodVegetarian.toString(), extrafoodVegetarian),
+                    new PieChart.Data("extraLegroom: " + extraLegroom.toString(), extraLegroom),
+                    new PieChart.Data("extraLuggage: " + extraLuggage.toString(), extraLuggage)
+            };
+
+
+            extraPieChart.getData().addAll(Arrays.asList(pieChartData));
+            Integer countBookings = bookings.size();
+            bookingsFoundLabel.setText(String.valueOf(countBookings) + " bookings were found.");
+
+
+            extraPieChart.setVisible(true);
+            bookingsFoundLabel.setVisible(true);
+        }
     }
 
-    public void clearPieChart(){
+    public void clearPieChart() {
         extraPieChart.getData().clear();
         bookingsFoundLabel.setVisible(false);
     }
