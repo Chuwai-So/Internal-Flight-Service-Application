@@ -185,48 +185,58 @@ Exceptions: 4a. System displays that no matching results where found
     5. Actor enters the name and birthdate (Hans Doe, 20.09.1988)
     6. System displays matching result (Displays all all the passengers that are called: Hans Doe and were born at 20.09.1988)
 
-#### cancel Booking
-	
-Name: cancel Booking
-Precondition: Agent is logged in
-Scenario: 
-	1. Actor indicates interest to cancel a booking (with the trip id: 632408)
-	2. <u>search booking</u> 
-	5. Actor chooses the result
-	6. System displays all the related information (632408, Peter-Doe, HL56-2hours-700€, KGB16-5hours-20€)
-	7. Actor cancelles the booking
-	8. System asks for a confirmation
-	9. Actor confirms
-	10. System deletes the booking 
-	
-Result: The booking has been deleted from the system
-		   
-Exceptions: 4a. System displays that no matching results where found
-				4.1 return to step 3
+| Name:          | Cancel Booking                                                                                                                                                                                                                                                                           |
+| -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Actor:         | Agent                                                                                                                                                                                                                                                                                    |
+| Pre-condition: | Agent is logged in                                                                                                                                                                                                                                                                       |
+| Scenario:      | 1. Actor indicates interest to cancel a booking<br>2. <u>search booking</u><br>3. Actor chooses one booking of the result<br>4. System shows option to cancel the booking<br>5. Actor cancels the booking<br>6. System deletes the booking<br>7. System confirms successful cancellation |
+| Result:        | The booking has been deleted from the system                                                                                                                                                                                                                                             |
+
+| Name:          | Cancel Booking Unsuccessful                                                                                                                                                                                                                                                                        |
+| -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Actor:         | Agent                                                                                                                                                                                                                                                                                              |
+| Pre-condition: | Agent is logged in                                                                                                                                                                                                                                                                                 |
+| Scenario:      | 1. Actor indicates interest to cancel a booking<br>2. <u>search booking</u><br>3. Actor chooses one booking of the result <br>4. System shows option to cancel the booking<br>5. Actor cancels the booking<br>6. System cannot delete the booking<br>7. System informs about unsuccessful deletion |
+| Result:        | The system informs the actor about unsuccessful deletion of the booking                                                                                                                                                                                                                            |
+  
+| Name:          | Search Booking                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Actor:         | Agent                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| Pre-condition: | Agent is logged in                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| Scenario:      | 1. System shows all bookings with their booking number (1, 2) and all editable attributes (employee Id 1,2; customer first name John, Jane; customer last name Doe, Doe; discount 0.0%, 12.5%; price 520€, 630€)<br>2. System shows option to search for bookings<br>3. System shows option to filter through the booking number or customer name<br>4. Actor enters a booking number (1)<br>5. System displays matching result with its booking number and all editable attributes (employee Id 1; customer first name John; customer last name Doe; discount 0.0%; price 520€) |
+| Result:        | The bookings that match the given parameters are displayed.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| Extensions:    | 3a. System shows option to filter through the booking number or customer name<br>   1. Actor enters a customer name (John Doe)<br>   2. System displays matching result (employee Id 1; customer first name <br>     John; customer last name Doe; discount 0.0%; price 520€)                                                                                                                                                                                                                                                                                                    |
 
 
+| Name:          | Update Booking Information                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Actor:         | Agent                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| Pre-condition: | Agent is logged in and a booking has been created                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| Scenario:      | 1. <u>Search booking</u><br>2. Actor selects a booking (employee Id 1; customer first name John; customer last name Doe; discount 0.0%; price 520€)<br>3. System shows option to update the booking<br>4. Actor chooses the option to update the booking<br>5. System shows the employee ID and the discount to change (employee Id 1; discount 0.0%)<br>6. Actor enters new discount (10%)<br>7. System shows an updated price for the booking (468€)<br>8. Actor enters a new employee ID (2)<br>8. System shows option to save the changes<br>9. Actor indicates to save the changes<br>10. System confirms successful change |
+| Result:        | The booking information has been changed                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
 
-#### Delete booking information
-	
-Name: Delete booking information
-Actor: Agent
-Description: deleting information of a specific booking
-Precondition: Agent is logged in and a booking has been created
-Scenario: 
-	1. <u>Search for a booking</u> (id: 3678240)
-	2. Actor selects the booking
-	3. System displays an option to delete the booking
-	4. System asks for a confirm
-	5. Actor confirms
-	6. System deletes the booking
-	
-	
-Result: The information for the booking has been deleted.
-Exceptions: 6.a Actor denies
-     1. back to step 3
+| Name:          | Update Booking Information Invalid Discount                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Actor:         | Agent                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| Pre-condition: | Agent is logged in and a booking has been created                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| Scenario:      | 1. <u>Search booking</u><br>2. Actor selects a booking (employee Id 1; customer first name John; customer last name Doe; discount 0.0%; price 520€)<br>3. System shows option to update the booking<br>4. Actor chooses the option to update the booking<br>5. System shows the employee ID and the discount to change (employee Id 1; discount 0.0%)<br>6. Actor enters new discount in percentage (10.23456789)<br>7. System informs actor to follow this format (00.00)<br>8. System shows option to save the changes<br>9. Actor indicates to save the changes<br>10. System informs about the invalid discount                                                                                                                                                                       |
+| Result:        | System informs the actor about invalid discount input.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| Extension:     | 5a. System shows the employee ID and the discount to change (employee Id 1; discount 0.0%)<br>    5.1 Actor enters new discount in percentage (ab,c) <br>    5.2 System shows that the discount should only contain numbers and one <br>     point<br>5b. System shows the employee ID and the discount to change (employee Id 1; discount 0.0%)<br>    5.1 Actor enters new discount in percentage (.5) <br>    5.2 System shows that the entered discount is not valid<br>5c. System shows the employee ID and the discount to change (employee Id 1; discount 0.0%)<br>    5.1 Actor enters new discount in percentage (29.5) <br>    5.2 System shows that the entered discount should not exceed 25%<br>9.1 System informs about remaining invalid input<br>    9.2 Return to step 6 |
 
-
-##  Filter trip search
+| Name:          | Update Booking Information Invalid Employee ID                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Actor:         | Agent                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| Pre-condition: | Agent is logged in and a booking has been created.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| Scenario:      | 1. <u>Search booking</u><br>2. Actor selects a booking (employee Id 1; customer first name John; customer last name Doe; discount 0.0%; price 520€)<br>3. System shows option to update the booking<br>4. Actor chooses the option to update the booking<br>5. System shows the employee ID and the discount to change (employee Id 1; discount 0.0%)<br>6. Actor enters new employee ID (Abc)<br>7. System informs actor to only enter digits<br>8. System shows option to save the changes<br>9. Actor indicates to save the changes<br>10. System informs actor about the invalid employee ID |
+| Result:        | System informs the actor about invalid input of the employee ID.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+  
+| Name:          | Reset Entered Information For Updating Booking                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| -------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Actor:         | Agent                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| Pre-condition: | Agent is logged in and a booking has been created.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| Scenario:      | 1. <u>Search booking</u><br>2. Actor selects a booking (employee Id 1; customer first name John; customer last name Doe; discount 0.0%; price 520€)<br>3. System shows option to update the booking<br>4. Actor chooses the option to update the booking<br>5. System shows the employee ID and the discount to change (employee Id 1; discount 0.0%)<br>6. Actor enters new employee ID (2)<br>7. System shows option to reset changes<br>8. Actor chooses option to reset changes<br>9. System shows the booking with the original information (employee Id 1; customer first name John; customer last name Doe; discount 0.0%; price 520€) |
+| Result:        | Entered information for updating the booking are set to the origin.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+## Filter trip search
 
 Name: Filter trip search
 
@@ -319,55 +329,6 @@ Exceptions: 5a. Agent confirms information
 
 5.2 back to step 3
 
-  
-
-#### Search booking
-
- Name: Search booking
-
- Precondition: Agent is logged in
-
- Scenario:
-
-    1. System shows option to search for bookings
-
-    2. Actor indicates interest to search for a booking
-
-    3. System shows all bookings(123, 456, 789, 012…)
-
-    4. System shows option to search through a booking number 
-
-    5. Actor enters the booking number 123
-
-    6. System displays matching result(123)
-
-
-
-  
-
-#### Update Booking Information
-
-Name: Update Booking Information
-
-Precondition: Agent is logged in and a booking has been created
-
-Scenario: 
-
-1. <u>Search for a booking</u>
-
-2. Actor selects the booking with the booking id 90234
-
-3. System displays all information for this specific booking(90234-John-Doe-HL837-3hours-700$)
-
-4. Actor changes the booking information by choosing to add extra
-
-5. System asks for the extra information(luggage room: none; legroom: none; meal: none;)
-
-6. Actor gives the information that needs to be changed by stating “luggage room: yes, legroom: yes, and meal: vegan
-
-7. System stores the changes
-
-Result: The booking information has been changed
 
 
 
