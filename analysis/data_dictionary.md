@@ -25,6 +25,7 @@
 | **Upgrade**                      | Moving to a higher class for an additional cost.                                                                                                                                   |
 | timed discounts                  | This includes last minute and early bird discounts                                                                                                                                 |
 | Flight Plan                      | Combination of flights that connect start airport and destination airport                                                                                                          |
+| Route Plan                       | Combination of routes that connect start airport and destination airport                                                                                                           |
 
 | User                               | Definition                                                                                                                                                                                                                                  |
 | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
