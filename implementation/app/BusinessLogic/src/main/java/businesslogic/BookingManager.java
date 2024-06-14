@@ -18,6 +18,8 @@ public class BookingManager {
     private List<Employee> allEmployee = new ArrayList<>();
     private final List<Ticket> tripPassengerList = new ArrayList<>();
 
+    public FlightPlan selectedFLightPlan;
+
     public BookingManager(BusinessLogic businessLogic) {
         this.businessLogic = businessLogic;
     }
@@ -93,11 +95,7 @@ public class BookingManager {
     public boolean checkDiscountFormat(double input) {
         String inputString = String.valueOf(input);
         String regex = "^\\d+(\\.\\d{1,2})?$";
-        if (inputString.matches(regex)) {
-            return true;
-        } else {
-            throw new IllegalArgumentException("Invalid discount input!");
-        }
+        return inputString.matches(regex);
     }
 
     public List<Extra> getSelectedExtras(boolean vegan, boolean vegetarian, boolean normalFood, boolean legroom, boolean luggage) {
@@ -118,12 +116,8 @@ public class BookingManager {
         }
     }
 
-    public void removePassengerFromTrip(Ticket ticket) {
-        tripPassengerList.remove(ticket);
-    }
-
     public List<Ticket> getTripPassengers() {
-        return new ArrayList<>(tripPassengerList);
+        return new ArrayList<Ticket>(tripPassengerList);
     }
 
     public List<Client> getTripPassengersClient() {
@@ -217,6 +211,24 @@ public class BookingManager {
         } else {
             throw new IllegalArgumentException("Please enter only digits");
         }
+    }
+
+    public double convertToTwoDecimal(double newNumber) {
+        Double temp = newNumber * 100;
+        newNumber = temp.intValue() / 100.0;
+        return newNumber;
+    }
+
+    public String calculateNewPrice(Booking booking, double newDiscount) {
+        return booking.price * (1 - ((newDiscount - booking.discount.percentage) / 100)) + "";
+    }
+
+    public FlightPlan getSelectedFLightPlan() {
+        return selectedFLightPlan;
+    }
+
+    public void setSelectedFLightPlan(FlightPlan selectedFLightPlan) {
+        this.selectedFLightPlan = selectedFLightPlan;
     }
 }
 
