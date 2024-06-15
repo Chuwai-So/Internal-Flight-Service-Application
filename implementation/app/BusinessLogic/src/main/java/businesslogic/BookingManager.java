@@ -32,6 +32,10 @@ public class BookingManager {
         List<Client> passengers = getTripPassengersClient();
         ArrayList<Ticket> tickets = null;
 
+        if (discount > 100) {
+            throw new IllegalArgumentException("Invalid discount input!");
+        }
+
         if (checkDiscountFormat(discount)) {
             discountIndividual = new DiscountIndividual(discount);
         } else {

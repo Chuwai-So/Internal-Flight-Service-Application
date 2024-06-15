@@ -386,5 +386,34 @@ public class BookingManagerTest {
 
         assertThat(retrievedFlightPlan).isEqualTo(flightPlan);
     }
+
+    @Test
+    void testSaveBookingWithIllegalDiscount() throws NoPassengersSelectedException, PassengerAlreadyAddedException {
+        Employee employee = new Employee(1, "John", "Doe", List.of(EmployeeRole.AGENT));
+        Client customer = new Client(1, "Customer", "Customer", LocalDate.of(2000, 1, 1));
+        ArrayList<Flight> flights = new ArrayList<Flight>();
+
+        when(financeManager.getLatestPPK()).thenReturn(List.of(1.5, 10.0));
+        when(authenticationManager.employee()).thenReturn(employee);
+
+        bookingManager.addPassengerToTrip(new Ticket(customer, false, List.of(new Extra(10, ExtraType.FOOD_VEGAN))));
+
+        assertThatCode(() -> bookingManager.saveBooking(flights, customer, 120)).isInstanceOf(IllegalArgumentException.class);
+    }
+
+    @Test
+    void testClearPassenger() throws PassengerAlreadyAddedException {
+        Employee employee = new Employee(1, "John", "Doe", List.of(EmployeeRole.AGENT));
+        Client customer = new Client(1, "Customer", "Customer", LocalDate.of(2000, 1, 1));
+        ArrayList<Flight> flights = new ArrayList<Flight>();
+
+        when(financeManager.getLatestPPK()).thenReturn(List.of(1.5, 10.0));
+        when(authenticationManager.employee()).thenReturn(employee);
+
+        bookingManager.addPassengerToTrip(new Ticket(customer, false, List.of(new Extra(10, ExtraType.FOOD_VEGAN))));
+        bookingManager.clearPassengers();
+
+        assertThat(bookingManager.getTripPassengers()).isEmpty();
+    }
     
 }
