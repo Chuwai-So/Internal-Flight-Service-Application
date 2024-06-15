@@ -13,6 +13,7 @@ import java.sql.PreparedStatement;
 import java.sql.SQLException;
 import java.sql.SQLOutput;
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import static org.mockito.ArgumentMatchers.any;
@@ -44,6 +45,7 @@ public class ClientServiceImplTest {
 
 
 
+
     @BeforeEach
     void setUp() {
         persistence = PersistenceFactory.getImplementation();
@@ -69,14 +71,26 @@ public class ClientServiceImplTest {
     void testInsert() {
         Client newClient = new Client("new", "client", LocalDate.parse("2000-01-01"));
         persistence.getClientService().insert(newClient);
-        assertThat(persistence.getClientService().getById(10).firstname).isEqualTo("new");
+        List<Client> clients = persistence.getClientService().getByName("new");
+        assertThat(clients).usingRecursiveFieldByFieldElementComparatorIgnoringFields("id")
+                .contains(newClient);
     }
 
     @Test
     void testUpdate() {
-        Client newClient = new Client(10, "new", "cl", LocalDate.parse("2000-01-01"));
-        persistence.getClientService().updateById(newClient);
-        assertThat(persistence.getClientService().getById(10).lastname).isEqualTo("cl");
+        Client client = new Client("get", "modify", LocalDate.parse("2000-01-01"));
+        persistence.getClientService().insert(client);
+        List<Client> clients = persistence.getClientService().getByName("get");
+        List<Integer> ids = new ArrayList<>();
+        for (Client cl : clients) {
+            ids.add(cl.id);
+        }
+        Client newClient = new Client (ids.getFirst(), "is", "modify", LocalDate.parse("2000-01-01"));
+       persistence.getClientService().updateById(newClient);
+        List<Client> results = persistence.getClientService().getByName("is");
+        assertThat(results).usingRecursiveFieldByFieldElementComparatorIgnoringFields("id").contains(newClient);
+
+
     }
 
     @Test
@@ -86,6 +100,8 @@ public class ClientServiceImplTest {
         List<Client> results = persistence.getClientService().getAllClient();
         assertThat(results).doesNotContain(client);
     }
+
+
 
 
 
