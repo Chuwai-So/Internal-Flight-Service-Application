@@ -87,15 +87,19 @@ public class BookingManagerTest {
         when(financeManager.getLatestPPK()).thenReturn(List.of(1.5, 10.0));
         when(authenticationManager.employee()).thenReturn(employee);
 
-        bookingManager.addPassengerToTrip(new Ticket(customer, false, List.of(new Extra(10, ExtraType.FOOD_VEGAN))));
+        Ticket passengerTicket = new Ticket(customer, false, List.of(new Extra(10, ExtraType.FOOD_VEGAN)));
+        bookingManager.addPassengerToTrip(passengerTicket);
+        ArrayList<Ticket> tripPassengers = new ArrayList<>();
+        tripPassengers.add(passengerTicket);
 
-        Booking result = bookingManager.saveBooking(flights, customer, 0.0);
+        Booking result = bookingManager.saveBooking(flights, customer, 2.5);
 
         SoftAssertions.assertSoftly(softly -> {
             softly.assertThat(result).isNotNull();
             softly.assertThat(result.customer).isEqualTo(customer);
             softly.assertThat(result.passengers).contains(customer);
             softly.assertThat(result.employee).isEqualTo(employee);
+            softly.assertThat(bookingManager.getTripPassengers()).isEqualTo(tripPassengers);
             verify(bookingService).insert(result);
         });
     }
@@ -150,6 +154,8 @@ public class BookingManagerTest {
             softly.assertThat(result).isNotNull();
             softly.assertThat(result).containsExactlyInAnyOrderElementsOf(bookings);
         });
+        when(bookingService.getAll()).thenThrow(new IllegalArgumentException());
+        assertThat(bookingManager.getAll()).isNull();
     }
 
     @Test
@@ -299,4 +305,115 @@ public class BookingManagerTest {
 
         assertThat(bookingManager.calculateNewPrice(booking1, 10.0)).isEqualTo("270.0");
     }
+
+    @Test
+    void testSaveBookingWithIllegalDiscountValue() {
+        Employee employee = new Employee(1, "John", "Doe", List.of(EmployeeRole.AGENT));
+        Client customer = new Client(1, "Customer", "Customer", LocalDate.of(2000, 1, 1));
+        ArrayList<Flight> flights = new ArrayList<Flight>();
+
+        when(financeManager.getLatestPPK()).thenReturn(List.of(1.5, 10.0));
+        when(authenticationManager.employee()).thenReturn(employee);
+
+        SoftAssertions.assertSoftly(softly -> {
+            softly.assertThatCode(() -> bookingManager.saveBooking(flights, customer, -30))
+                    .isInstanceOf(IllegalArgumentException.class).hasMessage("Invalid discount input!");
+            softly.assertThatCode(() -> bookingManager.saveBooking(flights, customer, Double.valueOf("ff")))
+                    .isInstanceOf(IllegalArgumentException.class);
+        });
+
+    }
+
+    @Test
+    void testSaveBookingWithTimedGlobalDiscount() throws NoPassengersSelectedException, PassengerAlreadyAddedException {
+        Employee employee = new Employee(1, "John", "Doe", List.of(EmployeeRole.AGENT));
+        Client customer = new Client(1, "Customer", "Customer", LocalDate.of(2000, 1, 1));
+        ArrayList<Flight> flights = new ArrayList<Flight>();
+        ArrayList<DiscountTimed> discountTimedList = new ArrayList<>();
+        ArrayList<DiscountGlobal> discountGlobalList = new ArrayList<>();
+
+        DiscountTimed discountTimed = new DiscountTimed(5, 5, DiscountTimedTimeframe.BEFORE, 1);
+        DiscountGlobal discountGlobal = new DiscountGlobal(5, LocalDate.of(2024, 1, 1), LocalDate.of(2025, 1, 1), 1);
+        discountTimedList.add(discountTimed);
+        discountGlobalList.add(discountGlobal);
+
+        when(financeManager.getLatestPPK()).thenReturn(List.of(1.5, 10.0));
+        when(authenticationManager.employee()).thenReturn(employee);
+        when(businessLogic.getFinanceManager().getCurrentTimedDiscounts()).thenReturn(discountTimedList);
+        when(businessLogic.getFinanceManager().getCurrentGlobalDiscounts()).thenReturn(discountGlobalList);
+
+        bookingManager.addPassengerToTrip(new Ticket(customer, false, List.of(new Extra(10, ExtraType.FOOD_VEGAN))));
+
+        Booking result = bookingManager.saveBooking(flights, customer, 0);
+
+        double expected = 10 * (1 - discountTimed.delta / 100) * (1 - discountGlobal.percentage / 100);
+        assertThat(result.getPrice()).isEqualTo(Math.round(expected * 100.00) / 100.00);
+    }
+
+    @Test
+    void testGetSelectedExtras() {
+        List<Extra> extras = bookingManager.getSelectedExtras(false, false, false, true, false);
+        assertThat(extras.getFirst().getType()).isEqualTo(ExtraType.LEGROOM);
+    }
+
+    @Test
+    void testGetPassengersAsString() throws PassengerAlreadyAddedException {
+        Employee employee = new Employee(1, "John", "Doe", List.of(EmployeeRole.AGENT));
+        Client customer = new Client(1, "John", "Customer", LocalDate.of(2000, 1, 1));
+        Client passenger = new Client(2, "Alex", "Passenger", LocalDate.of(2000, 1, 1));
+
+        ArrayList<Flight> flights = new ArrayList<Flight>();
+
+        when(financeManager.getLatestPPK()).thenReturn(List.of(1.5, 10.0));
+        when(authenticationManager.employee()).thenReturn(employee);
+
+        Ticket passengerTicket = new Ticket(customer, false, List.of(new Extra(10, ExtraType.FOOD_VEGAN)));
+        Ticket passengerAlexTicket = new Ticket(passenger, false, List.of(new Extra(10, ExtraType.FOOD_VEGAN)));
+
+        bookingManager.addPassengerToTrip(passengerTicket);
+        bookingManager.addPassengerToTrip(passengerAlexTicket);
+
+        assertThat(bookingManager.getTripPassengersAsString()).isEqualTo("John Customer, Alex Passenger");
+
+    }
+
+    @Test
+    void testGetterSetterFlightPlan() {
+        FlightPlan flightPlan = new FlightPlan(flight1);
+        bookingManager.setSelectedFLightPlan(flightPlan);
+
+        FlightPlan retrievedFlightPlan = bookingManager.getSelectedFLightPlan();
+
+        assertThat(retrievedFlightPlan).isEqualTo(flightPlan);
+    }
+
+    @Test
+    void testSaveBookingWithIllegalDiscount() throws NoPassengersSelectedException, PassengerAlreadyAddedException {
+        Employee employee = new Employee(1, "John", "Doe", List.of(EmployeeRole.AGENT));
+        Client customer = new Client(1, "Customer", "Customer", LocalDate.of(2000, 1, 1));
+        ArrayList<Flight> flights = new ArrayList<Flight>();
+
+        when(financeManager.getLatestPPK()).thenReturn(List.of(1.5, 10.0));
+        when(authenticationManager.employee()).thenReturn(employee);
+
+        bookingManager.addPassengerToTrip(new Ticket(customer, false, List.of(new Extra(10, ExtraType.FOOD_VEGAN))));
+
+        assertThatCode(() -> bookingManager.saveBooking(flights, customer, 120)).isInstanceOf(IllegalArgumentException.class);
+    }
+
+    @Test
+    void testClearPassenger() throws PassengerAlreadyAddedException {
+        Employee employee = new Employee(1, "John", "Doe", List.of(EmployeeRole.AGENT));
+        Client customer = new Client(1, "Customer", "Customer", LocalDate.of(2000, 1, 1));
+        ArrayList<Flight> flights = new ArrayList<Flight>();
+
+        when(financeManager.getLatestPPK()).thenReturn(List.of(1.5, 10.0));
+        when(authenticationManager.employee()).thenReturn(employee);
+
+        bookingManager.addPassengerToTrip(new Ticket(customer, false, List.of(new Extra(10, ExtraType.FOOD_VEGAN))));
+        bookingManager.clearPassengers();
+
+        assertThat(bookingManager.getTripPassengers()).isEmpty();
+    }
+    
 }

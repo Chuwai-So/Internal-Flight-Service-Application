@@ -32,6 +32,10 @@ public class BookingManager {
         List<Client> passengers = getTripPassengersClient();
         ArrayList<Ticket> tickets = null;
 
+        if (discount > 100) {
+            throw new IllegalArgumentException("Invalid discount input!");
+        }
+
         if (checkDiscountFormat(discount)) {
             discountIndividual = new DiscountIndividual(discount);
         } else {
@@ -95,11 +99,7 @@ public class BookingManager {
     public boolean checkDiscountFormat(double input) {
         String inputString = String.valueOf(input);
         String regex = "^\\d+(\\.\\d{1,2})?$";
-        if (inputString.matches(regex)) {
-            return true;
-        } else {
-            throw new IllegalArgumentException("Invalid discount input!");
-        }
+        return inputString.matches(regex);
     }
 
     public List<Extra> getSelectedExtras(boolean vegan, boolean vegetarian, boolean normalFood, boolean legroom, boolean luggage) {
@@ -120,12 +120,8 @@ public class BookingManager {
         }
     }
 
-    public void removePassengerFromTrip(Ticket ticket) {
-        tripPassengerList.remove(ticket);
-    }
-
     public List<Ticket> getTripPassengers() {
-        return new ArrayList<>(tripPassengerList);
+        return new ArrayList<Ticket>(tripPassengerList);
     }
 
     public List<Client> getTripPassengersClient() {
