@@ -3,6 +3,7 @@ package persistence;
 import datarecords.Booking;
 import org.assertj.core.api.SoftAssertions;
 import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 
@@ -20,6 +21,17 @@ public class BookingServiceImplTest {
     @BeforeAll
     static void setUp() {
         persistence = PersistenceFactory.getImplementation();
+    }
+
+    @Test
+    void getAllBookingsTest() {
+
+        List<Booking> bookings = persistence.getBookingService().getAll();
+        SoftAssertions softly = new SoftAssertions();
+        softly.assertThat(bookings.size()).isEqualTo(12);
+        softly.assertThat(bookings.getFirst().getId()).isEqualTo(1);
+        softly.assertThat(bookings.getFirst().getEmployeeId()).isEqualTo(1);
+        softly.assertAll();
     }
 
     @ParameterizedTest
