@@ -57,7 +57,7 @@
       ><path d="M-0 0 L0 15 L78 15 L78 -0 L-0 0 Z"
       /></clipPath
       ><clipPath clipPathUnits="userSpaceOnUse" id="clipPath18"
-      ><path d="M-7 -7 L19 -7 L19 68 L-7 68 L-7 -7 Z"
+      ><path d="M-7 -7 L19 -7 L19 103 L-7 103 L-7 -7 Z"
       /></clipPath
       ><clipPath clipPathUnits="userSpaceOnUse" id="clipPath19"
       ><path d="M-7 -7 L380 -7 L380 344 L-7 344 L-7 -7 Z"
@@ -141,16 +141,16 @@
       ><path d="M0 0 L0 124 L134 124 L134 63 L102 63 L102 49 L134 49 L134 0 Z"
       /></clipPath
       ><clipPath clipPathUnits="userSpaceOnUse" id="clipPath46"
-      ><path d="M298 31 L298 45 L113 45 L113 31 ZM0 0 L0 104 L417 104 L417 103 L409 103 L409 89 L417 89 L417 57 L397 57 L397 37 L417 37 L417 0 Z"
+      ><path d="M298 31 L298 45 L113 45 L113 31 ZM0 0 L0 104 L417 104 L417 57 L397 57 L397 37 L417 37 L417 0 Z"
       /></clipPath
       ><clipPath clipPathUnits="userSpaceOnUse" id="clipPath47"
-      ><path d="M319 31 L319 45 L92 45 L92 31 ZM0 0 L0 104 L417 104 L417 12 L409 12 L409 0 Z"
+      ><path d="M319 31 L319 45 L92 45 L92 31 ZM293 76 L293 90 L116 90 L116 76 ZM0 0 L0 104 L417 104 L417 0 Z"
       /></clipPath
       ><clipPath clipPathUnits="userSpaceOnUse" id="clipPath48"
-      ><path d="M293 31 L293 45 L116 45 L116 31 ZM315 66 L315 80 L97 80 L97 66 ZM0 0 L0 104 L417 104 L417 71 L403 71 L403 57 L417 57 L417 0 Z"
+      ><path d="M293 31 L293 45 L116 45 L116 31 ZM0 0 L0 104 L409 104 L409 101 L417 101 L417 82 L407 82 L407 68 L417 68 L417 0 Z"
       /></clipPath
       ><clipPath clipPathUnits="userSpaceOnUse" id="clipPath49"
-      ><path d="M315 31 L315 45 L97 45 L97 31 ZM280 74 L280 88 L101 88 L101 74 ZM0 0 L0 104 L417 104 L417 36 L403 36 L403 22 L417 22 L417 0 L293 0 L293 10 L116 10 L116 0 Z"
+      ><path d="M315 31 L315 45 L97 45 L97 31 ZM280 74 L280 88 L101 88 L101 74 ZM0 0 L0 104 L417 104 L417 35 L409 35 L409 21 L417 21 L417 2 L407 2 L407 0 Z"
       /></clipPath
       ><clipPath clipPathUnits="userSpaceOnUse" id="clipPath50"
       ><path d="M0 0 L136 0 L136 124 L0 124 L0 0 Z"
@@ -165,16 +165,16 @@
       ><path d="M0 0 L0 124 L134 124 L134 67 L103 67 L103 53 L134 53 L134 21 L106 21 L106 7 L134 7 L134 0 Z"
       /></clipPath
       ><clipPath clipPathUnits="userSpaceOnUse" id="clipPath54"
-      ><path d="M0 0 L0 124 L134 124 L134 96 L88 96 L88 82 L134 82 L134 50 L76 50 L76 30 L134 30 L134 0 Z"
+      ><path d="M0 0 L0 124 L134 124 L134 50 L76 50 L76 30 L134 30 L134 0 Z"
       /></clipPath
       ><clipPath clipPathUnits="userSpaceOnUse" id="clipPath55"
-      ><path d="M0 0 L0 124 L134 124 L134 64 L82 64 L82 50 L134 50 L134 0 Z"
+      ><path d="M0 0 L0 124 L134 124 L134 95 L88 95 L88 81 L134 81 L134 62 L86 62 L86 48 L134 48 L134 0 Z"
       /></clipPath
       ><clipPath clipPathUnits="userSpaceOnUse" id="clipPath56"
       ><path d="M302 31 L302 45 L124 45 L124 31 ZM0 0 L0 104 L432 104 L432 0 Z"
       /></clipPath
       ><clipPath clipPathUnits="userSpaceOnUse" id="clipPath57"
-      ><path d="M0 0 L0 124 L134 124 L134 65 L88 65 L88 51 L134 51 L134 19 L76 19 L76 0 Z"
+      ><path d="M0 0 L0 124 L134 124 L134 65 L88 65 L88 51 L134 51 L134 32 L86 32 L86 18 L134 18 L134 0 Z"
       /></clipPath
       ><clipPath clipPathUnits="userSpaceOnUse" id="clipPath58"
       ><path d="M-154 -14 L308 -14 L308 28 L-154 28 L-154 -14 Z"
@@ -344,11 +344,11 @@
     ><text x="0" xml:space="preserve" y="11" clip-path="url(#clipPath17)" stroke="none"
       >for each day</text
     ></g
-    ><g font-size="11px" transform="translate(841,970)" fill-opacity="1" fill="rgb(122,207,245)" text-rendering="geometricPrecision" image-rendering="optimizeQuality" font-family="sans-serif" stroke="rgb(122,207,245)" stroke-opacity="1"
-    ><rect x="0" width="8" height="57" y="0" clip-path="url(#clipPath18)" stroke="none"
+    ><g font-size="11px" transform="translate(841,935)" fill-opacity="1" fill="rgb(122,207,245)" text-rendering="geometricPrecision" image-rendering="optimizeQuality" font-family="sans-serif" stroke="rgb(122,207,245)" stroke-opacity="1"
+    ><rect x="0" width="8" height="92" y="0" clip-path="url(#clipPath18)" stroke="none"
     /></g
-    ><g stroke-linecap="butt" font-size="11px" transform="translate(841,970)" fill-opacity="1" fill="black" text-rendering="geometricPrecision" image-rendering="optimizeQuality" font-family="sans-serif" stroke-linejoin="round" stroke="black" stroke-opacity="1" stroke-miterlimit="0"
-    ><rect fill="none" x="0" width="8" height="57" y="0" clip-path="url(#clipPath18)"
+    ><g stroke-linecap="butt" font-size="11px" transform="translate(841,935)" fill-opacity="1" fill="black" text-rendering="geometricPrecision" image-rendering="optimizeQuality" font-family="sans-serif" stroke-linejoin="round" stroke="black" stroke-opacity="1" stroke-miterlimit="0"
+    ><rect fill="none" x="0" width="8" height="92" y="0" clip-path="url(#clipPath18)"
     /></g
     ><g font-size="11px" transform="translate(164,75)" fill-opacity="1" fill="black" text-rendering="geometricPrecision" image-rendering="optimizeQuality" font-family="sans-serif" stroke="black" stroke-opacity="1"
     ><text x="10" xml:space="preserve" y="11" clip-path="url(#clipPath21)" stroke="none"
@@ -481,7 +481,7 @@
       /><line clip-path="url(#clipPath47)" fill="none" x1="50" x2="62" y1="50" y2="56" stroke-dasharray="none" stroke-miterlimit="10"
       /><line clip-path="url(#clipPath47)" fill="none" x1="50" x2="62" y1="50" y2="44" stroke-dasharray="none" stroke-miterlimit="10"
     /></g
-    ><g stroke-linecap="butt" font-size="11px" transform="translate(478,930)" fill-opacity="1" fill="black" text-rendering="geometricPrecision" image-rendering="optimizeQuality" font-family="sans-serif" stroke-linejoin="round" stroke="black" stroke-opacity="1"
+    ><g stroke-linecap="butt" font-size="11px" transform="translate(478,885)" fill-opacity="1" fill="black" text-rendering="geometricPrecision" image-rendering="optimizeQuality" font-family="sans-serif" stroke-linejoin="round" stroke="black" stroke-opacity="1"
     ><line y2="50" fill="none" x1="50" clip-path="url(#clipPath48)" x2="363" y1="50"
       /><polygon points=" 363 50 351 44 351 56" clip-path="url(#clipPath48)" stroke="none"
       /><polygon fill="none" points=" 363 50 351 44 351 56" clip-path="url(#clipPath48)"
@@ -519,7 +519,7 @@
       /><polygon points=" 50 70 62 76 62 64" clip-path="url(#clipPath54)" stroke="none"
       /><polygon fill="none" points=" 50 70 62 76 62 64" clip-path="url(#clipPath54)"
     /></g
-    ><g stroke-linecap="butt" font-size="11px" transform="translate(799,937)" fill-opacity="1" fill="black" text-rendering="geometricPrecision" image-rendering="optimizeQuality" font-family="sans-serif" stroke-linejoin="round" stroke="black" stroke-opacity="1"
+    ><g stroke-linecap="butt" font-size="11px" transform="translate(799,905)" fill-opacity="1" fill="black" text-rendering="geometricPrecision" image-rendering="optimizeQuality" font-family="sans-serif" stroke-linejoin="round" stroke="black" stroke-opacity="1"
     ><line y2="50" fill="none" x1="50" clip-path="url(#clipPath55)" x2="80" y1="50"
       /><line y2="70" fill="none" x1="80" clip-path="url(#clipPath55)" x2="80" y1="50"
       /><line y2="70" fill="none" x1="80" clip-path="url(#clipPath55)" x2="50" y1="70"
@@ -531,24 +531,24 @@
       /><line clip-path="url(#clipPath56)" fill="none" x1="50" x2="62" y1="50" y2="56" stroke-dasharray="none" stroke-miterlimit="10"
       /><line clip-path="url(#clipPath56)" fill="none" x1="50" x2="62" y1="50" y2="44" stroke-dasharray="none" stroke-miterlimit="10"
     /></g
-    ><g stroke-linecap="butt" font-size="11px" transform="translate(799,787)" fill-opacity="1" fill="black" text-rendering="geometricPrecision" image-rendering="optimizeQuality" font-family="sans-serif" stroke-linejoin="round" stroke="black" stroke-opacity="1"
+    ><g stroke-linecap="butt" font-size="11px" transform="translate(799,935)" fill-opacity="1" fill="black" text-rendering="geometricPrecision" image-rendering="optimizeQuality" font-family="sans-serif" stroke-linejoin="round" stroke="black" stroke-opacity="1"
     ><line y2="50" fill="none" x1="50" clip-path="url(#clipPath57)" x2="80" y1="50"
       /><line y2="70" fill="none" x1="80" clip-path="url(#clipPath57)" x2="80" y1="50"
       /><line y2="70" fill="none" x1="80" clip-path="url(#clipPath57)" x2="50" y1="70"
       /><polygon points=" 50 70 62 76 62 64" clip-path="url(#clipPath57)" stroke="none"
       /><polygon fill="none" points=" 50 70 62 76 62 64" clip-path="url(#clipPath57)"
     /></g
-    ><g font-size="11px" transform="translate(887,838)" fill-opacity="1" fill="white" text-rendering="geometricPrecision" image-rendering="optimizeQuality" font-family="sans-serif" stroke="white" stroke-opacity="1"
+    ><g font-size="11px" transform="translate(887,986)" fill-opacity="1" fill="white" text-rendering="geometricPrecision" image-rendering="optimizeQuality" font-family="sans-serif" stroke="white" stroke-opacity="1"
     ><rect x="0" width="154" height="14" y="0" clip-path="url(#clipPath58)" stroke="none"
       /><text fill="black" x="11" xml:space="preserve" y="11" clip-path="url(#clipPath58)" stroke="none"
-      >1.12.2: divide by divider</text
+      >1.12.3: divide by divider</text
     ></g
     ><g font-size="11px" transform="translate(266,1149)" fill-opacity="1" fill="white" text-rendering="geometricPrecision" image-rendering="optimizeQuality" font-family="sans-serif" stroke="white" stroke-opacity="1"
     ><rect x="0" width="178" height="14" y="0" clip-path="url(#clipPath59)" stroke="none"
       /><text fill="black" x="9" xml:space="preserve" y="11" clip-path="url(#clipPath59)" stroke="none"
       >1.17: show line chart to actor</text
     ></g
-    ><g font-size="11px" transform="translate(881,987)" fill-opacity="1" fill="white" text-rendering="geometricPrecision" image-rendering="optimizeQuality" font-family="sans-serif" stroke="white" stroke-opacity="1"
+    ><g font-size="11px" transform="translate(885,953)" fill-opacity="1" fill="white" text-rendering="geometricPrecision" image-rendering="optimizeQuality" font-family="sans-serif" stroke="white" stroke-opacity="1"
     ><rect x="0" width="274" height="14" y="0" clip-path="url(#clipPath60)" stroke="none"
       /><text fill="black" x="9" xml:space="preserve" y="11" clip-path="url(#clipPath60)" stroke="none"
       >1.13.1: calculate sales volume for specified day</text
@@ -578,7 +578,7 @@
       /><text fill="black" x="10" xml:space="preserve" y="11" clip-path="url(#clipPath65)" stroke="none"
       >1.13.2: retrieve sales volume per day</text
     ></g
-    ><g font-size="11px" transform="translate(594,961)" fill-opacity="1" fill="white" text-rendering="geometricPrecision" image-rendering="optimizeQuality" font-family="sans-serif" stroke="white" stroke-opacity="1"
+    ><g font-size="11px" transform="translate(594,916)" fill-opacity="1" fill="white" text-rendering="geometricPrecision" image-rendering="optimizeQuality" font-family="sans-serif" stroke="white" stroke-opacity="1"
     ><rect x="0" width="177" height="14" y="0" clip-path="url(#clipPath66)" stroke="none"
       /><text fill="black" x="9" xml:space="preserve" y="11" clip-path="url(#clipPath66)" stroke="none"
       >1.13: dpgSalesVolumePerDay</text
@@ -586,7 +586,7 @@
     ><g font-size="11px" transform="translate(570,871)" fill-opacity="1" fill="white" text-rendering="geometricPrecision" image-rendering="optimizeQuality" font-family="sans-serif" stroke="white" stroke-opacity="1"
     ><rect x="0" width="227" height="14" y="0" clip-path="url(#clipPath67)" stroke="none"
       /><text fill="black" x="9" xml:space="preserve" y="11" clip-path="url(#clipPath67)" stroke="none"
-      >1.12.3: retrieve booking count per day</text
+      >1.12.2: retrieve booking count per day</text
     ></g
     ><g font-size="11px" transform="translate(591,780)" fill-opacity="1" fill="white" text-rendering="geometricPrecision" image-rendering="optimizeQuality" font-family="sans-serif" stroke="white" stroke-opacity="1"
     ><rect x="0" width="185" height="14" y="0" clip-path="url(#clipPath68)" stroke="none"
