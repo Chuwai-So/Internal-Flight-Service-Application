@@ -25,9 +25,6 @@ public class ClientManager {
             clients.clear();
             clients.addAll(allClients);
         }
-        else {
-            System.out.println("Went wrong with manager");
-        }
     }
 
     public List<Client> getAllClient() throws PersistenceDatabaseQueryException {
@@ -49,7 +46,6 @@ public class ClientManager {
     }
 
 
-
     public Client insert(Client client) throws PersistenceDatabaseQueryException {
         validateClient(client);
         Client clientRemote = businessLogic.getPersistence().getClientService().insert(client);
@@ -68,11 +64,8 @@ public class ClientManager {
             throw new IllegalArgumentException("Last name must only contain valid letters");
         }
         if (client.birthdate.isAfter(LocalDate.now())) {
-                throw new IllegalArgumentException("Birthdate cannot be in the future");
-            }
-
-
-
+            throw new IllegalArgumentException("Birthdate cannot be in the future");
+        }
 
 
     }
@@ -85,7 +78,6 @@ public class ClientManager {
         return client;
     }
 
-    
 
     public void deleteById(Client client) throws PersistenceDatabaseQueryException {
         if (client.id == null) {

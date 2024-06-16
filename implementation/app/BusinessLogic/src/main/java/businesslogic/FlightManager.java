@@ -29,10 +29,6 @@ public class FlightManager {
         for (RoutePlan routeTrip : fiveBestRouteTrips) {
             List<Flight> flightsPossible = businessLogic.getPersistence().getFlightService().getSpecificFlight(routeTrip.getFirstRoute(), beginOfDate, endOfDate);
 
-            if (flightsPossible.isEmpty()) {
-                System.out.println("Persistence failed");
-            }
-
             for (Flight flight : flightsPossible) {
                 FlightPlan flightPlan = new FlightPlan(flight);
 

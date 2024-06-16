@@ -73,6 +73,7 @@ public class RouteManager {
                 result.add(route);
             }
         }
+        System.out.println(result);
 
         return result;
     }

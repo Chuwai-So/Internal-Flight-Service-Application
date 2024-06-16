@@ -17,6 +17,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatCode;
 import static org.mockito.Mockito.doReturn;
 import static org.mockito.Mockito.when;
 
@@ -25,7 +26,7 @@ public class FlightManagerTest {
 
     FlightManager flightManager;
     List<Flight> flights = new ArrayList<>();
-    Airport A, B, C, D, E;
+    Airport A, B, C, D, E, F;
     RouteRaw AB, AD, DB, AC, CE, EB;
     RoutePlan trip1, trip2;
     @Mock
@@ -59,6 +60,7 @@ public class FlightManagerTest {
         C = new Airport("C");
         D = new Airport("D");
         E = new Airport("E");
+        F = new Airport("F");
 
         AB = new RouteRaw(A, B);
         AD = new RouteRaw(A, D);
@@ -71,6 +73,9 @@ public class FlightManagerTest {
         routeList.add(AB);
         routeList.add(AD);
         routeList.add(DB);
+        routeList.add(AC);
+        routeList.add(CE);
+        routeList.add(EB);
 
         //   trip1 = new RoutePlan(AB);
         // trip2 = new RoutePlan(AD);
@@ -128,9 +133,12 @@ public class FlightManagerTest {
         flights.add(flight7);
         Flight flight8 = new Flight(8, ZonedDateTime.of(date19, clock21, ZoneId.systemDefault()), ZonedDateTime.of(date20, clock5, ZoneId.systemDefault()), DB);
         flights.add(flight8);
+        Flight flight9 = new Flight(9, ZonedDateTime.of(date19, clock6, ZoneId.systemDefault()), ZonedDateTime.of(date19, clock12, ZoneId.systemDefault()), AC);
+        flights.add(flight9);
+        Flight flight10 = new Flight(10, ZonedDateTime.of(date19, clock14, ZoneId.systemDefault()), ZonedDateTime.of(date19, clock20, ZoneId.systemDefault()), CE);
+        flights.add(flight10);
 
         doReturn(routeManager).when(businessLogic).getRouteManager();
-        doReturn(tripList).when(routeService).getRoutes();
         doReturn(routeList).when(routeService).getRoutesRaw();
         List<Flight> abList = new ArrayList<>();
         abList.add(flight1);
@@ -144,6 +152,9 @@ public class FlightManagerTest {
         dbList.add(flight8);
         doReturn(dbList).when(flightService).getSpecificFlight(DB, ZonedDateTime.of(date19, clock14, ZoneId.systemDefault()), ZonedDateTime.of(date19, clock21, ZoneId.systemDefault()));
         doReturn(dbList).when(flightService).getSpecificFlight(DB, ZonedDateTime.of(date19, clock21, ZoneId.systemDefault()), ZonedDateTime.of(date20, clock4, ZoneId.systemDefault()));
+
+        doReturn(List.of(flight9)).when(flightService).getSpecificFlight(AC, ZonedDateTime.of(date19, clock0, ZoneId.systemDefault()), ZonedDateTime.of(date20, clock0, ZoneId.systemDefault()));
+        doReturn(List.of(flight10)).when(flightService).getSpecificFlight(CE, ZonedDateTime.of(date19, clock13, ZoneId.systemDefault()), ZonedDateTime.of(date19, clock20, ZoneId.systemDefault()));
 
         doReturn(routeList).when(routeService).getRoutes();
         plan = new FlightPlan(flight1);
@@ -159,13 +170,15 @@ public class FlightManagerTest {
 
         ArrayList<FlightPlan> result = flightManager.getBestFlightPlans(A, B, 2, date, 1, 8);
         for (FlightPlan flightPlan : result) {
-
             System.out.println(flightPlan);
-
         }
         assertThat(result.size()).isEqualTo(4);
 
 
+        ArrayList<FlightPlan> resultIndirect = flightManager.getBestFlightPlans(A, E, 2, date, 1, 8);
+        assertThat(resultIndirect.size()).isEqualTo(1);
+
+        assertThatCode(() -> flightManager.getBestFlightPlans(A, F, 0, date, 1, 8)).isInstanceOf(FlightNotFoundException.class);
     }
 
     @Test
@@ -174,4 +187,9 @@ public class FlightManagerTest {
     }
 
 
+    @Test
+    void searchBestFlightPlans() {
+        assertThatCode(() -> flightManager.searchFlightPlans("A", "B", 2, LocalDate.of(2024, 4, 19))).doesNotThrowAnyException();
+        assertThatCode(() -> flightManager.searchFlightPlans("A", "F", 2, LocalDate.of(2024, 4, 19))).isInstanceOf(FlightNotFoundException.class);
+    }
 }

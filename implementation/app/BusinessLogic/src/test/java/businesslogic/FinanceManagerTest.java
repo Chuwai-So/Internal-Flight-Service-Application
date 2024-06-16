@@ -272,4 +272,24 @@ public class FinanceManagerTest {
         verify(financeManagerService, times(1)).deleteSelectedGlobalDiscount(globalDiscountCaptor.capture());
         assertThat(globalDiscountCaptor.getValue()).isEqualTo(firstGlobal);
     }
+
+
+    @Test
+    void isValidDouble() {
+        assertThat(financeManager.isValidDouble("1.0")).isTrue();
+        assertThat(financeManager.isValidDouble("?")).isFalse();
+    }
+
+    @Test
+    void getLatestPPK() {
+        when(flightPriceService.getLatestPPK()).thenReturn(List.of(1.0, 2.0, 3.0));
+        assertThat(financeManager.getLatestPPK()).containsExactlyInAnyOrderElementsOf(List.of(1.0, 2.0, 3.0));
+        verify(flightPriceService).getLatestPPK();
+    }
+
+    @Test
+    void insertPPK() {
+        financeManager.insertPPK(1.0, 1.0, 1);
+        verify(flightPriceService).insertPPK(1.0, 1.0, 1);
+    }
 }

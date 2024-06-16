@@ -1,18 +1,14 @@
 package businesslogic;
 
 import datarecords.Client;
-import org.checkerframework.checker.units.qual.C;
-import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mock;
 import org.mockito.MockitoAnnotations;
 import persistence.ClientService;
-import persistence.EmployeeService;
 import persistence.Persistence;
 
 import java.time.LocalDate;
-import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
@@ -23,24 +19,23 @@ import static org.mockito.Mockito.when;
 
 public class ClientManagerTest {
 
-    Client cl1 = new Client(1, "gogo", "gaga", LocalDate.of(1000,1,1));
-    Client cl2 = new Client(2, "gogo", "baba", LocalDate.of(1000,1,1));
-    Client cl3 = new Client(3, "lolo", "gaga", LocalDate.of(1000,1,1));
-    Client cl4 = new Client(4, "lolo", "lala", LocalDate.of(1000,1,1));
+    Client cl1 = new Client(1, "gogo", "gaga", LocalDate.of(1000, 1, 1));
+    Client cl2 = new Client(2, "gogo", "baba", LocalDate.of(1000, 1, 1));
+    Client cl3 = new Client(3, "lolo", "gaga", LocalDate.of(1000, 1, 1));
+    Client cl4 = new Client(4, "lolo", "lala", LocalDate.of(1000, 1, 1));
 
-     List<Client> dummies = Arrays.asList(cl1,cl2,cl3,cl4);
+    List<Client> dummies = Arrays.asList(cl1, cl2, cl3, cl4);
 
-     ClientManager manager;
-
-    @Mock
-     BusinessLogic businessLogic;
-
-  @Mock
-  Persistence persistence;
+    ClientManager manager;
 
     @Mock
-     ClientService clientService;
+    BusinessLogic businessLogic;
 
+    @Mock
+    Persistence persistence;
+
+    @Mock
+    ClientService clientService;
 
 
     @BeforeEach
@@ -93,6 +88,8 @@ public class ClientManagerTest {
         Client newClient = new Client(5, "new", "client", LocalDate.of(2000, 1, 1));
         when(clientService.insert(newClient)).thenReturn(newClient);
 
+        assertThatCode(() -> manager.insert(null)).isInstanceOf(IllegalArgumentException.class);
+
         Client result = manager.insert(newClient);
         assertThat(result).isEqualTo(newClient);
         assertThat(manager.getAllClient()).contains(newClient);
@@ -107,6 +104,7 @@ public class ClientManagerTest {
 
     @Test
     void testDeleteById() {
+        assertThatCode(() -> manager.deleteById(new Client(null, "gogo", "gaga", LocalDate.of(1000, 1, 1)))).isInstanceOf(IllegalArgumentException.class);
         manager.deleteById(cl1);
         assertThat(manager.getAllClient()).doesNotContain(cl1);
     }
@@ -131,10 +129,6 @@ public class ClientManagerTest {
                 .isInstanceOf(IllegalArgumentException.class)
                 .hasMessage("Birthdate cannot be in the future");
     }
-
-
-
-
 
 
 }
