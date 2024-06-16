@@ -1,0 +1,134 @@
+package businesslogic;
+
+import datarecords.Airport;
+import datarecords.RoutePlan;
+import datarecords.RouteRaw;
+
+import java.util.ArrayList;
+import java.util.Comparator;
+
+public class RouteManager {
+    private final BusinessLogic businessLogic;
+
+    public RouteManager(BusinessLogic businessLogic) {
+        this.businessLogic = businessLogic;
+    }
+
+    public void searchRoutes(Airport source, Airport destination, RoutePlan previous, int maxStopsLeft, ArrayList<RoutePlan> trips) {
+        ArrayList<RouteRaw> startRoutes = getSourceRoutes(source);
+
+        for (RouteRaw route : startRoutes) {
+            RoutePlan path = new RoutePlan(previous); // Create a new path based on the previous one
+            path.addRoutes(route);
+
+            if (route.destination.equals(destination)) {
+                trips.add(path);
+                continue;
+            }
+
+            if (maxStopsLeft > 0) {
+                searchRoutes(route.destination, destination, path, maxStopsLeft - 1, trips); // Update maxStopsLeft for recursive call
+            }
+        }
+    }
+
+    public ArrayList<RoutePlan> searchRoutes(Airport source, Airport destination, int maxStops) {
+
+        System.out.println("search routes: ");
+        System.out.println("from considered: " + source);
+        System.out.println("To considered: " + destination);
+        System.out.println("max stops recieved: " + maxStops);
+
+        //final trips that will be returned
+        ArrayList<RoutePlan> trips = new ArrayList<>();
+
+        //All the routes that start at the right spot
+        ArrayList<RouteRaw> startRoutes = getSourceRoutes(source);
+
+        // what we return at the end
+        for (RouteRaw route : startRoutes) {
+            RoutePlan path = new RoutePlan(route);
+
+            if (route.destination.equals(destination)) {
+                trips.add(path);
+                continue;
+            }
+
+            if (maxStops == 0) {
+                continue;
+            }
+
+            searchRoutes(route.destination, destination, path, maxStops - 1, trips);
+        }
+
+        System.out.println("RouteTrips" + trips.size());
+
+        return trips;
+    }
+
+    public ArrayList<RouteRaw> getSourceRoutes(Airport source) {
+        ArrayList<RouteRaw> result = new ArrayList<>();
+        for (RouteRaw route : businessLogic.getPersistence().getRouteService().getRoutesRaw()) {
+            if (route.source.equals(source)) {
+                result.add(route);
+            }
+        }
+
+        return result;
+    }
+    //double lat1, double lon1, double lat2, double lon2
+
+
+    public ArrayList<RoutePlan> getFiveBest(Airport source, Airport end, int maxStops) {
+        ArrayList<RoutePlan> allTargetRouteTrips = this.searchRoutes(source, end, maxStops);
+        ArrayList<RoutePlan> result = new ArrayList<>();
+        allTargetRouteTrips.sort(Comparator.comparingDouble(RoutePlan::sumOfDistances));
+        for (int i = 0; i < Math.min(5, allTargetRouteTrips.size()); i++) {
+            result.add(allTargetRouteTrips.get(i));
+        }
+        for (RoutePlan trip : result) {
+            System.out.println();
+            System.out.println(trip);
+        }
+        return result;
+    }
+
+    /*
+
+    Alex seine Idee :D
+
+    public ArrayList<Airport> alexMethode(ArrayList<Airport> source, int maxLength) {
+        //1. get all neighbouring airports
+        if (source.size() > maxLength) {
+            return null;
+        }
+
+        ArrayList<Airport> result = new ArrayList<>();
+
+        for (Route route : disctinctRoutes) {
+
+            if (route.source.equals(source)) {
+                //add filtering for layover time
+                result.add(route);
+            }
+        }
+
+        //sort routes by distance here
+        for (Route route : result) {
+            Airport porty = route.destination;
+            ArrayList<Airport> modifiedList = source;
+            modifiedList.add(porty);
+
+            ArrayList<Airport> methodCallResult = alexMethode(modifiedList, maxLength);
+
+            if (methodCallResult != null) {
+                return methodCallResult;
+            }
+        }
+
+        return null;
+    }
+
+     */
+
+}
