@@ -1,15 +1,37 @@
-- **Trips**: A flight plan that can be one or more stops in between the point of departure to the destination.
-- **Flight**: Aerial travel from one airport to another.
-- **Customer**: ppl that take the trip. Will be registered by the Sales and NOT BE PART OF THE APP TARGET USER
 
-### Users
-- **Agent** ("Sales Employee"): Field employees that helps customer to book trips or flights at a counter
-- **Sales** ("Sales Manager" / "Sales Officer"): People in the sales department in charge of creating campaigns and promotions, therefor creating global discounts *+ Everything from Agent* 
-- **Manager** ("Account Manager"): Person that is able create and manage other accounts *+ Everything from Sales* 
-- **Captain** ("Flight Officer"): Airline workers that register upcoming flights
-- **Admin**: IT personnel that requires access for maintenance and diagnostic purposes
+| Term                             | Definition                                                                                                                                                                         |
+| -------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Airport**                      | Start-, end-, or checkpoint of a flight.                                                                                                                                           |
+| **Booking**                      | A trip that was booked by a customer.                                                                                                                                              |
+| **Business class**               | A premium seating class for a higher price with extra service.                                                                                                                     |
+| **Cancellation**                 | Refers to nullifying a whole booking and getting a refund.                                                                                                                         |
+| **Client**                       | Either a customer or a passenger.                                                                                                                                                  |
+| **Customer**                     | A person that books a trip. Doesn't necessarily take it himself.                                                                                                                   |
+| **Dashboard**                    | A visual display of key performance indicators. (e.g. occupation, profit, number of passengers and tickets, flight distance, most visited locations) for a selected period of time |
+| **Early Bird**                   | A discount offered very early.                                                                                                                                                     |
+| **Economy class**                | The standard seating class for a lower price.                                                                                                                                      |
+| **Extras**                       | Bookable extras for tickets. Extra legroom, food and/or luggage. Can be booked for every class.                                                                                    |
+| **Flight**                       | Aerial travel from one airport to another.                                                                                                                                         |
+| **Global discount (dynamic)**    | A discount applied across all offered flights for a selected time frame (Cyber-week, Christmas, etc..) (are applied automatically)                                                 |
+| **Individual discount (static)** | Price change for an individual trip. No discounts for extras!                                                                                                                      |
+| **KPI**                          | Key performance indicator to evaluate performance and success.                                                                                                                     |
+| **Last minute booking**          | Booking a trip very close to departure, often with limited availability and higher prices.                                                                                         |
+| **Passenger**                    | A person actually taking a flight / trip.                                                                                                                                          |
+| **Price**                        | Is based on distance and can be changed.                                                                                                                                           |
+| **Refund**                       | The return of money to a customer due to cancellation of the trip.                                                                                                                 |
+| **Time Discount (dynamic)**      | Discount based on the time of the booking. (Early Bird / Last Minute)                                                                                                              |
+| **Ticket**                       | A ticket for an individual flight for an individual passenger. Given out as part of a booking. Stores extras.                                                                      |
+| **Trip**                         | A combination of multiple flights, that is only calculated but not stored.                                                                                                         |
+| **Upgrade**                      | Moving to a higher class for an additional cost.                                                                                                                                   |
+| timed discounts                  | This includes last minute and early bird discounts                                                                                                                                 |
+| Flight Plan                      | Combination of flights that connect start airport and destination airport                                                                                                          |
+| Route Plan                       | Combination of routes that connect start airport and destination airport                                                                                                           |
 
-#### Trips
-- **Early Bird**
-- **Late Booking**
+| User                               | Definition                                                                                                                                                                                                                                  |
+| ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Admin**                          | IT personnel that requires access for maintenance and diagnostic purposes. Is able to create accounts for new users. Can change roles/ permissions of existing users.                                                                       |
+| **Manager** ("Accounting Manager") | Person who is able to see the dashboard and is able to choose the selected data and KPI´s. Reports about the dashboard.                                                                                                                     |
+| **Sales** ("Sales Manager")        | Person who can set global discounts for flights. Can enable / disable Early-Bird and Last-Minute discounts and can change the discount percentage. Can set the base price per kilometer (for economy and business) for a certain timeframe. |
+| **Agent** ("Sales Officer")        | Field employees that helps customer to book trips that consist of one or multiple flights. Is able to give small discounts of 1% to 5%. Can cancel bookings.                                                                                |
+
 

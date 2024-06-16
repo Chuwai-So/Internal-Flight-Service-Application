@@ -11,6 +11,7 @@
 
 
 
+
 **Topics for first Interview:**
 - customer can register?
  - what data input?
@@ -77,3 +78,8 @@ Interview Questions for 28.02.2024
 8. Just to be clear for the general use cases for this application besides creating accounts: 1. Search for different trips, which can be filtered / 2.Checking sales (trip) records / 3.Making new entries of the sales(trip)  records with different filter and also the ability to cancel them.
 9. Who has the access to cancel flights? 
 10. Should we keep the log or storage for all the canceled flights and canceled bookings
+11.  Is the business class just economy with all upgrades or is there something like extra service? 
+12. Can you upgrade business class with (e.g. extra leg room) or is it just one standard seat with all upgrades?
+13. Is the dashboard providing information about one flight or information about multiple flights and trips in a given timeframe or both?
+14. Is there a prefered name for the product?
+15. Is the Application a standalone application or is it part of a bigger system?
