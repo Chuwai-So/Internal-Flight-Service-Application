@@ -90,12 +90,14 @@ class AuthenticationManagerTest {
 
     @Test
     void employee() {
+        assertThat(businessLogic.getAuthenticationManager().employee()).isNull();
+
         doReturn(new User(1, "password")).when(authenticationService).user();
         doReturn(new Employee(1, "John", "Doe", List.of(EmployeeRole.ADMIN))).when(employeeService).getById(1);
 
         Employee employee = businessLogic.getAuthenticationManager().employee();
 
-        verify(authenticationService).user();
+        verify(authenticationService, times(2)).user();
         verify(employeeService).getById(1);
         assertThat(employee.id).isEqualTo(1);
         assertThat(employee.firstname).isEqualTo("John");
