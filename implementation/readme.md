@@ -8,10 +8,12 @@
 
 - Clone the repository
 
+<br>
 
 - Build the docker image with the Dockerfile in `/implementation/database`
 - Run docker image with port `5432` exposed
 
+<br>
 
 - Install maven dependencies
 - Run the Assembler module with vm option `--add-exports javafx.base/com.sun.javafx.event=org.controlsfx.controls`
